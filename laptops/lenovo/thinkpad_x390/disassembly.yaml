@@ -1,0 +1,177 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: lenovo
+  model: ThinkPad X390
+  aliases: ["ThinkPad X390 (non-Yoga)"]
+  machine_types: ["20Q0", "20Q1"]   # other X390 MTs may exist - check HMM cover page before adding
+  not_this_device:
+    - "ThinkPad X390 Yoga (20NN/20NQ) - different chassis and HMM"
+    - "ThinkPad T490s - shares the HMM but different screw counts/steps (HMM marks X390-only steps)"
+  identification: "Label on base cover: 'ThinkPad X390' and 'MT: 20Q0/20Q1...'. 13.3-inch clamshell."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S10_lcd_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_0, description: "Phillips #0 / #1 screwdriver (iFixit uses #0)"}
+  - {id: plastic_pry, description: "Plastic pry tool / opening pick for base cover"}
+  - {id: keyboard_tool, description: "Lenovo keyboard removal tool FRU 01LX856 (X390 keyboard removal, needed before system board)"}
+  - {id: tweezers, description: "ESD tweezers / spudger for ribbon + antenna connectors"}
+  - {id: torque_driver, description: "Torque screwdriver for reassembly (HMM gives Nm values)"}
+
+hazards:
+  - id: li_ion
+    description: "Built-in 48 Wh lithium-ion battery"
+    mitigation: "UEFI 'Disable built-in battery' before opening; disconnect connector first; no pressure on cells"
+  - id: accelerometer
+    description: "System board has an accelerometer; HMM warns against dropping/impact on the board"
+    mitigation: "Handle system board gently, no shocks"
+  - id: esd
+    description: "ESD sensitive parts"
+    mitigation: "Ground end effector"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S0b_battery_disabled, description: "Built-in battery disabled in UEFI (machine powers off by itself)"}
+  - {id: S1_safe_off, description: "Off, AC unplugged, SIM/microSD tray removed"}
+  - {id: S2_base_cover_off, description: "Base cover removed"}
+  - {id: S3_battery_removed, description: "Built-in battery disconnected and removed (PRIMARY GOAL)"}
+  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "Keyboard, SSD, WWAN, dock bracket, fan removed"}
+  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+
+transitions:
+  - id: T00_disable_battery
+    from: S0_intact
+    to: S0b_battery_disabled
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: unplug_ac, note: "HMM: AC power adapter must be disconnected"}
+      - {op: firmware_setting, target: "Windows: disable Fast Startup (Control Panel > Power Options > Choose what the power buttons do > uncheck Turn on fast startup)", note: "otherwise F1 may not enter UEFI"}
+      - {op: firmware_setting, target: "Restart, press F1 at logo -> Config -> Power -> Disable built-in battery -> Enter -> Yes"}
+      - {op: wait, duration_s: 180, note: "computer turns off; wait 3-5 minutes for it to cool"}
+    verify: "Machine is off and does not power on from power button without AC"
+    on_failure: "If the machine does not boot, skip to T01 (connector disconnect in T02 is still the hard safety step)"
+    images: [images/hmm_p69-70_disable_builtin_battery.jpg]
+    sources: [LEN-X390-HMM#p69-70]
+    confidence: official
+    conflicts: []
+
+  - id: T01_prepare
+    from: S0b_battery_disabled
+    to: S1_safe_off
+    requires: [T00_disable_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_peripherals}
+      - {op: eject_tray, target: "nano-SIM / microSD tray (if present)", tool: "SIM eject pin / straightened paper clip"}
+      - {op: flip, note: "Close lid, place upside down"}
+    verify: "No cables; tray removed"
+    on_failure: "n/a"
+    images: []
+    sources: [LEN-X390-HMM#p71]
+    confidence: official
+    conflicts: []
+
+  - id: T02_remove_base_cover
+    from: S1_safe_off
+    to: S2_base_cover_off
+    requires: [T01_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 5, captive: true, drive: phillips_0, size: not_stated, location: "base cover"}
+      - {op: pry, tool: plastic_pry, start_at: "seam near hinge / rear corners", path: "around edges to release latches"}
+      - {op: lift_remove, target: base_cover}
+    verify: "Battery visible covering front half"
+    on_failure: "Check all 5 captive screws loose"
+    images: [images/hmm_p72_1020_base_cover.jpg, images/ifixit_s1_base_cover_screws.jpg, images/ifixit_s2_base_cover_pry_a.jpg, images/ifixit_s2_base_cover_pry_b.jpg]
+    sources: [LEN-X390-HMM#p72-1020, IFIXIT-145613#1-2]
+    confidence: verified
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S2_base_cover_off
+    to: S3_battery_removed
+    requires: [T02_remove_base_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery connector at system board", method: lift_vertical, tool: "fingers / plastic spudger", note: "FIRST, before screws"}
+      - {op: remove_screws, count: 4, captive: false, size: "M2x4.5 (HMM)", color: "black, flat head, nylon-coated", drive: phillips_0, torque_nm: 0.181, location: "battery corners/edges"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out, connector free"
+    on_failure: "Swollen/stuck -> STOP"
+    images: [images/hmm_p80_1080_builtin_battery_x390.jpg, images/ifixit_s3_battery_connector_a.jpg, images/ifixit_s3_battery_connector_b.jpg, images/ifixit_s4_battery_screws_a.jpg, images/ifixit_s4_battery_screws_b.jpg, images/ifixit_s5_battery_lift_a.jpg, images/ifixit_s5_battery_lift_b.jpg]
+    sources: [LEN-X390-HMM#p79-80-1080, IFIXIT-145613#3-5]
+    confidence: conflict
+    conflicts:
+      - "Screw length: HMM M2x4.5 mm; iFixit 5.2 mm. Count (4) agrees. Trust HMM."
+
+  - id: T10_remove_lcd_unit
+    from: S3_battery_removed
+    to: S10_lcd_removed
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_display
+    note: "HMM 1190 prerequisite is only 1020 base cover; battery already removed here for safety."
+    actions:
+      - {op: remove_screws, count: 6, size: M2.5x4.5, color: silver, torque_nm: 0.294, location: "hinge brackets (X390)"}
+      - {op: rotate, target: lid, note: "open the LCD unit as shown in HMM step 2"}
+      - {op: disconnect_connector, target: "LCD (eDP) cable", method: pull_tab}
+      - {op: disconnect_connector, target: "camera / IR cable and antenna cables per HMM steps 3-8", method: coax_snap}
+      - {op: unroute_cable, target: "antenna + LCD cables out of base guides"}
+      - {op: lift_remove, target: lcd_unit}
+    verify: "LCD unit separate from base"
+    on_failure: "Re-check cable routing"
+    images: [images/hmm_p96_1190_lcd_unit_hinge_screws.jpg, images/hmm_p97_1190_lcd_unit_x390_cables.jpg, images/ifixit_lcd_panel_pry.jpg, images/ifixit_lcd_connector.jpg, images/ifixit_lcd_lift.jpg]
+    sources: [LEN-X390-HMM#p96-97-1190, IFIXIT-148344]
+    confidence: official
+    conflicts:
+      - "iFixit 148344 replaces the LCD panel only (pry bezel, panel out) - not the whole LCD unit. HMM 1190 = whole unit."
+
+  - id: T15_remove_board_prerequisites
+    from: S3_battery_removed
+    to: S15_board_prereqs_done
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_accessory, target: "1010 keyboard (X390 only)", tool: keyboard_tool, note: "procedure on HMM p.?? (1010) - not transcribed; follow HMM"}
+      - {op: remove_screws, count: 1, size: M2x2.2, target: "1030 M.2 SSD"}
+      - {op: slide_out, target: "M.2 SSD"}
+      - {op: remove_accessory, target: "1040 WWAN card (if fitted): disconnect antennas, remove screw, slide out"}
+      - {op: remove_screws, count: 1, size: M2x4.5, target: "1050 dock bracket"}
+      - {op: disconnect_connector, target: "1060 fan cable", method: jst_pull}
+      - {op: remove_screws, count: not_stated, target: "1060 fan (see HMM p.76-77 image)"}
+      - {op: lift_remove, target: fan}
+    verify: "Keyboard, SSD, WWAN, dock bracket and fan out"
+    on_failure: "Stop at unknown fastener"
+    images: [images/hmm_p76-77_1060_fan.jpg, images/hmm_p91_1170_system_board_prereq.jpg, images/ifixit_mb_fan.jpg]
+    sources: [LEN-X390-HMM#p91-1170-prereq, LEN-X390-HMM#p76-77-1060]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites, T10_remove_lcd_unit]
+    goal_relevant: bonus_motherboard
+    note: "HMM 1170 does not list LCD removal as prerequisite; LCD cable is disconnected as one of steps 1-15. T10 is listed here only because it is already done in the full-teardown order - it is optional."
+    actions:
+      - {op: disconnect_connector, target: "HMM steps 1-15: all cables/ribbons on the system board (speaker, LCD, camera, touchpad/keyboard ribbons, fingerprint, card reader, antennas...)", method: zif_flip, note: "follow HMM figure numbering"}
+      - {op: unroute_cable, target: "HMM step 16 cable"}
+      - {op: remove_screws, count: 4, size: M2x3, color: silver}
+      - {op: remove_screws, count: 2, size: M2x2.2, color: black, torque_nm: 0.181}
+      - {op: lift_remove, target: system_board, note: "accelerometer: avoid impact"}
+    verify: "Board out"
+    on_failure: "Find remaining connector"
+    images: [images/hmm_p92-93_1170_system_board_connectors.jpg, images/hmm_p93-94_1170_system_board_x390_screws.jpg, images/ifixit_mb_screws.jpg, images/ifixit_mb_ribbons.jpg, images/ifixit_mb_harness.jpg, images/ifixit_mb_lift.jpg]
+    sources: [LEN-X390-HMM#p91-94-1170, IFIXIT-148346]
+    confidence: conflict
+    conflicts:
+      - "Screws: HMM 6 total (4x M2x3 silver + 2x M2x2.2 black) for X390; iFixit motherboard guide says 11 screws (likely counts bracket/fan screws too). Trust HMM."
+
+open_questions:
+  - "Keyboard (1010) step details not transcribed - read HMM section 1010."
+  - "Fan screw count not transcribed - see images/hmm_p76-77_1060_fan.jpg."

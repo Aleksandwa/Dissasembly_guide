@@ -1,0 +1,193 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: lenovo
+  model: ThinkBook 14s Yoga ITL
+  aliases: ["Lenovo ThinkBook 14s Yoga", "'lenovo yoga 14s think book' (user's wording - interpreted as this model)"]
+  machine_types: ["20WE", "20WF"]
+  not_this_device:
+    - "ThinkBook 14s Yoga G2 IAP (21DM/21DN, 12th gen Intel) - different HMM"
+    - "ThinkBook 14s Yoga G3 IRU (21JG) - different HMM"
+    - "Lenovo Yoga Slim / Yoga 14s (consumer IdeaPad line, China) - different device"
+  identification: "Label on bottom: 'ThinkBook 14s Yoga ITL', MT 20WE/20WF. 360-degree convertible with garaged Smart Pen."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S10_lcd_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_1, description: "Phillips PH1 (HMM service tools)"}
+  - {id: phillips_0, description: "Phillips PH0"}
+  - {id: torx_t5, description: "Torx T5 (HMM lists; lower case captive screws marked with Torx/star icon in HMM figure)"}
+  - {id: pry_tool, description: "Plastic pry tool"}
+  - {id: tweezers, description: "Conductive (ESD) tweezers"}
+  - {id: acetate_tape, description: "Acetate tape (reassembly)"}
+
+hazards:
+  - id: li_ion
+    description: "Lithium-ion battery"
+    mitigation: "Disconnect cable with fingernails by the connector, never by the wire; no pressure on cells"
+  - id: pen
+    description: "Smart Pen in silo contains a rechargeable cell"
+    mitigation: "Remove pen first"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Shut down, AC unplugged, pen removed"}
+  - {id: S2_lower_case_off, description: "Lower case (bottom cover) removed"}
+  - {id: S3_battery_removed, description: "Battery disconnected and removed (PRIMARY GOAL)"}
+  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "SSD, Wi-Fi, heat sink, fan, memory, left I/O bracket removed"}
+  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac}
+      - {op: remove_accessory, target: "Smart Pen from its silo (push to eject)"}
+      - {op: flip, note: "Close lid (laptop mode), place upside down on soft surface"}
+    verify: "Pen out, no cables"
+    on_failure: "n/a"
+    images: [images/hmm_p27_service_tools.jpg]
+    sources: [LEN-TB14SY-HMM#p27-28]
+    confidence: official
+    conflicts:
+      - "No UEFI 'disable built-in battery' procedure found in this HMM (unlike ThinkPad). Battery stays live until T02 connector disconnect."
+
+  - id: T01_remove_lower_case
+    from: S1_safe_off
+    to: S2_lower_case_off
+    requires: [T00_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 6, captive: true, drive: torx_t5, size: not_stated, note: "drive type inferred from HMM icon - verify by camera"}
+      - {op: remove_screws, count: 4, captive: false, size: "M2.0xL3.5+4.5 (stepped)", drive: phillips_1}
+      - {op: pry, tool: pry_tool, path: "release latches around the edge"}
+      - {op: lift_remove, target: lower_case}
+    verify: "Battery visible"
+    on_failure: "Check all 10 screws"
+    images: [images/hmm_p28-29_lower_case.jpg]
+    sources: [LEN-TB14SY-HMM#p28-29]
+    confidence: official
+    conflicts: []
+
+  - id: T02_remove_battery
+    from: S2_lower_case_off
+    to: S3_battery_removed
+    requires: [T01_remove_lower_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery cable at system board", method: fingernail_lever, note: "do not pull the cable; FIRST"}
+      - {op: remove_screws, count: 3, size: M2xL4.0, drive: phillips_1}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out"
+    on_failure: "Swollen/stuck -> STOP"
+    images: [images/hmm_p29-30_battery_pack.jpg]
+    sources: [LEN-TB14SY-HMM#p29-30]
+    confidence: official
+    conflicts: []
+
+  - id: T10_remove_lcd_unit
+    from: S3_battery_removed
+    to: S10_lcd_removed
+    requires: [T02_remove_battery, T12_remove_heat_sink]
+    goal_relevant: bonus_display
+    note: "HMM prereqs: pen, lower case, heat sink; HMM disconnects the battery as a step. Here battery is fully removed."
+    actions:
+      - {op: peel, target: "mylar and tapes over antenna and EDP cables"}
+      - {op: disconnect_connector, target: "Wi-Fi antennas", method: coax_snap, tool: tweezers}
+      - {op: disconnect_connector, target: "EDP (display) cable", method: pull_tab}
+      - {op: unroute_cable, target: "antenna + EDP cables"}
+      - {op: rotate, target: lid, angle_deg: ">90", note: "open past 90 degrees"}
+      - {op: remove_screws, count: 4, size: M2.5xL5.5, location: "hinges"}
+      - {op: lift_remove, target: lcd_unit}
+    verify: "LCD unit separate"
+    on_failure: "Check cables"
+    images: [images/hmm_p43-44_lcd_unit.jpg]
+    sources: [LEN-TB14SY-HMM#p43-44]
+    confidence: official
+    conflicts: []
+
+  - id: T11_remove_ssd_wifi
+    from: S3_battery_removed
+    to: S3_battery_removed
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, size: M2.0xL2.0, target: "SSD (plus 1 bracket screw per HMM figure)"}
+      - {op: slide_out, target: SSD}
+      - {op: peel, target: "mylar over Wi-Fi card"}
+      - {op: disconnect_connector, target: "Wi-Fi antennas", method: coax_snap}
+      - {op: remove_screws, count: 1, size: M1.98xL3.0, target: "Wi-Fi card"}
+      - {op: slide_out, target: "Wi-Fi card"}
+    verify: "SSD and Wi-Fi out"
+    on_failure: "n/a"
+    images: [images/hmm_p31_ssd.jpg, images/hmm_p32_wifi.jpg]
+    sources: [LEN-TB14SY-HMM#p31-32]
+    confidence: official
+    conflicts: []
+
+  - id: T12_remove_heat_sink
+    from: S3_battery_removed
+    to: S3_battery_removed
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, size: M2xL2.0, target: "heat sink (follow numbered order in HMM figure)"}
+      - {op: lift_remove, target: heat_sink}
+      - {op: disconnect_connector, target: "fan cable", method: jst_pull}
+      - {op: remove_screws, count: 2, size: M2xL4.0, target: fan}
+      - {op: lift_remove, target: fan}
+    verify: "Heat sink and fan out"
+    on_failure: "n/a"
+    images: [images/hmm_p33_heatsink_fan.jpg]
+    sources: [LEN-TB14SY-HMM#p33]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_board_prerequisites
+    from: S3_battery_removed
+    to: S15_board_prereqs_done
+    requires: [T11_remove_ssd_wifi, T12_remove_heat_sink]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: peel, target: "memory shielding"}
+      - {op: release_latch, target: "memory module latches", note: "module tilts up, slide out"}
+      - {op: rotate, target: lid, note: "open hinge to reach I/O bracket screws"}
+      - {op: remove_screws, count: 2, size: M2.5xL5.5, target: "left hinge area"}
+      - {op: remove_screws, count: 4, size: M2xL4.0, target: "left I/O bracket"}
+      - {op: lift_remove, target: "left I/O bracket"}
+    verify: "Memory and left I/O bracket out"
+    on_failure: "n/a"
+    images: [images/hmm_p34_memory.jpg, images/hmm_p35_io_bracket_left.jpg]
+    sources: [LEN-TB14SY-HMM#p34-35]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: peel, target: "tapes over connectors"}
+      - {op: disconnect_connector, target: "all cables per HMM figure (EDP, I/O board, keyboard, touchpad, fingerprint, speakers, pen-silo board...)", method: zif_flip}
+      - {op: remove_screws, count: 1, size: M1.98xL3.0}
+      - {op: lift_remove, target: system_board}
+    verify: "Board out"
+    on_failure: "Find remaining cable"
+    images: [images/hmm_p41_system_board_prereq.jpg, images/hmm_p42-43_system_board.jpg]
+    sources: [LEN-TB14SY-HMM#p41-43]
+    confidence: official
+    conflicts:
+      - "Only one board screw listed in HMM - unusually few; robot must inspect for remaining screws before lifting."
+
+open_questions:
+  - "No independent (iFixit/video) teardown found for 20WE to cross-check. Confidence = official only."
+  - "Torx T5 for lower case captive screws inferred from HMM icon."

@@ -1,0 +1,153 @@
+schema_version: "1.0"
+
+device:
+  category: screen
+  manufacturer: hp
+  model: ZR2440w
+  aliases: ["HP ZR2440w 24-inch LED Backlit IPS Monitor", "XW477A8, XW477A4 (part numbers)"]
+  machine_types: []
+  not_this_device:
+    - "HP ZR24w (2009, CCFL backlight) - older sibling; its EOL doc is stored in manuals/ as RELATED_MODEL"
+    - "HP ZR2240w / ZR2740w - same family, different size"
+  identification: "Rear label 'ZR2440w'. 24.1-inch 1920x1200, height-adjustable stand with quick-release."
+
+goals:
+  primary: S3_power_board_removed
+  bonus: [S4_main_board_removed, S5_panel_separated]
+
+tools:
+  - {id: phillips_2, description: "Phillips #2 (HP ZR2040w EOL)"}
+  - {id: phillips_1, description: "Phillips #1 / 3 mm cruciform (HP ZR24w EOL)"}
+  - {id: hex_5mm, description: "5 mm hex socket for video connector jack screws (HP ZR24w EOL)"}
+  - {id: plastic_pry, description: "Plastic pry tool for rear cover / bezel snaps"}
+
+hazards:
+  - id: mains
+    description: "Internal 100-240 VAC power supply; primary capacitors can hold charge"
+    mitigation: "Unplug mains; wait >= 5 min before touching power board; do not touch primary side"
+  - id: lcd_glass
+    description: "LCD panel glass; breakage gives sharp edges"
+    mitigation: "Support panel flat; never apply point pressure"
+  - id: weee
+    description: "Selective treatment: PCBs > 10 cm2, LCD > 100 cm2, external cables (WEEE 2012/19/EU Annex VII)"
+    mitigation: "Separate into these streams"
+  - id: backlight
+    description: "W-LED backlight (TFTCentral; HP brochure: mercury-free). No mercury lamps expected."
+    mitigation: "Verify by inspection: if thin glass tubes are found, treat as CCFL (mercury)"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Mains and all signal cables unplugged, waited"}
+  - {id: S2_rear_open, description: "Stand removed and rear cover/bucket removed"}
+  - {id: S3_power_board_removed, description: "Power/inverter (LED driver) board removed"}
+  - {id: S4_main_board_removed, description: "Main (scaler) board removed"}
+  - {id: S5_panel_separated, description: "LCD module separated from chassis, front bezel, buttons"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals, target: "DVI, DisplayPort, HDMI, USB upstream"}
+      - {op: wait, duration_s: 300}
+    verify: "No cables"
+    on_failure: "n/a"
+    images: []
+    sources: [GENERIC-MONITOR]
+    confidence: provisional
+    conflicts: []
+
+  - id: T01_remove_stand
+    from: S1_safe_off
+    to: S1_safe_off
+    requires: [T00_prepare]
+    goal_relevant: prerequisite
+    actions:
+      - {op: place, note: "panel face down on soft clean surface, stand overhanging edge"}
+      - {op: press_hold, target: "quick-release button below VESA mount"}
+      - {op: slide_out, target: "stand/quick-release plate up and away"}
+      - {op: remove_screws, count: 4, size: not_stated, location: "VESA quick-release plate", note: "ZR24w EOL: 4 VESA screws hold quick release"}
+    verify: "Stand and quick-release plate removed"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-ZR24W-EOL, HP-ZR2440W-UG]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_rear
+    from: S1_safe_off
+    to: S2_rear_open
+    requires: [T01_remove_stand]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: not_stated, location: "rear cover / around I/O panel", drive: phillips_2, note: "inspect: ZR2040w has rear-cover screws; ZR24w uses 'disassembly holes' to release the rear bucket"}
+      - {op: remove_screws, count: not_stated, drive: hex_5mm, location: "DVI/VGA jack screws if they lock the cover"}
+      - {op: pry, tool: plastic_pry, path: "seam between rear cover and front bezel, all round"}
+      - {op: lift_remove, target: rear_cover, note: "watch for button-board / USB ribbon still attached"}
+    verify: "Metal chassis/shield visible"
+    on_failure: "Stop and image the seam for a human"
+    images: []
+    sources: [HP-ZR24W-EOL, HP-ZR2040W-EOL]
+    confidence: provisional
+    conflicts:
+      - "Exact ZR2440w screw counts unknown (official ZR2440w EOL PDF not retrieved)."
+
+  - id: T03_remove_power_board
+    from: S2_rear_open
+    to: S3_power_board_removed
+    requires: [T02_open_rear]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: not_stated, target: "metal shield over boards"}
+      - {op: disconnect_connector, target: "AC inlet wires, LED backlight driver cable, power-to-main-board harness", method: jst_pull}
+      - {op: remove_screws, count: not_stated, target: "power board", note: "ZR24w: 6 screws hold M/B and P/I boards together"}
+      - {op: lift_remove, target: power_board}
+    verify: "Power board out"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-ZR24W-EOL, HP-ZR2040W-EOL]
+    confidence: provisional
+    conflicts: []
+
+  - id: T04_remove_main_board
+    from: S3_power_board_removed
+    to: S4_main_board_removed
+    requires: [T03_remove_power_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "LVDS/eDP cable to panel", method: pull_tab}
+      - {op: disconnect_connector, target: "button/OSD board ribbon, USB hub cable", method: pull_tab}
+      - {op: remove_screws, count: not_stated, target: "main board + connector jack screws"}
+      - {op: lift_remove, target: main_board}
+    verify: "Main board out"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-ZR24W-EOL, HP-ZR2040W-EOL]
+    confidence: provisional
+    conflicts: []
+
+  - id: T05_separate_panel
+    from: S4_main_board_removed
+    to: S5_panel_separated
+    requires: [T04_remove_main_board]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 5, target: "chassis bracket (ZR24w value)"}
+      - {op: remove_screws, count: 4, target: "panel to chassis (ZR24w value)"}
+      - {op: lift_remove, target: "metal chassis"}
+      - {op: release_clips, target: "front bezel snaps", tool: plastic_pry}
+      - {op: lift_remove, target: "LCD module (LG LM240WU8-SLA1)"}
+      - {op: lift_remove, target: "button board and lens"}
+    verify: "Panel, bezel, buttons, chassis separated"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-ZR24W-EOL, LGD-LM240WU8]
+    confidence: provisional
+    conflicts: []
+
+open_questions:
+  - "Get the official 'HP ZR2440w Product End-of-Life Disassembly Instructions' (34 pp, 2011) from hp.com/go/recyclers (site had expired certificate when tried) or manuals.plus; then replace all provisional values."

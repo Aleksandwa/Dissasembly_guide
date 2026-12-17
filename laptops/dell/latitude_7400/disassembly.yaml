@@ -1,0 +1,215 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: dell
+  model: Latitude 7400
+  aliases: ["Dell Latitude 14 7400", "Latitude 7400 clamshell"]
+  machine_types: []   # regulatory model not confirmed from an official source (iFixit lists P102G - unverified)
+  not_this_device:
+    - "Dell Latitude 7400 2-in-1 (different chassis; Dell KB 000142782)"
+    - "Dell Inspiron 14 7400 (different product line)"
+  identification: "Label on bottom cover: 'Latitude 7400'. Clamshell (screen does not detach / no 360-degree hinge)."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S4_coin_cell_removed, S10_display_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_0, description: "Phillips #0 screwdriver (iFixit)"}
+  - {id: phillips_000, description: "Phillips #000 (iFixit motherboard guide, small screws)"}
+  - {id: plastic_scribe, description: "Plastic scribe / spudger (Dell SM: used to pry base cover)"}
+  - {id: tweezers, description: "Non-metallic or ESD tweezers for antenna/ribbon connectors"}
+  - {id: esd, description: "ESD wrist strap / grounded mat (Dell SM safety precautions)"}
+
+hazards:
+  - id: li_ion
+    description: "3-cell or 4-cell lithium-ion battery pack"
+    mitigation: "Disconnect battery cable first; no tools on/against battery; do not bend or apply pressure; stop if swollen (DELL-SM#lithium-ion-battery-precautions)"
+  - id: coin_cell
+    description: "Lithium coin cell (CMOS) on cable, under LED daughterboard cable"
+    mitigation: "Remove after main battery; do not short"
+  - id: flea_power
+    description: "Residual standby power on system board"
+    mitigation: "With AC and battery removed, press and hold power button 20 s (DELL-SM#drain-residual-flea-power)"
+  - id: esd
+    description: "System board and memory are ESD sensitive"
+    mitigation: "Ground end effector; place parts on anti-static mat"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Shut down, AC adapter and peripherals unplugged, media/smart cards removed"}
+  - {id: S2_base_cover_off, description: "Base cover removed; battery, memory, SSD, WLAN, fan visible"}
+  - {id: S3_battery_removed, description: "Main battery disconnected and out of the chassis (PRIMARY GOAL)"}
+  - {id: S3b_flea_power_drained, description: "Residual power drained"}
+  - {id: S4_coin_cell_removed, description: "CMOS coin cell removed"}
+  - {id: S10_display_removed, description: "Display assembly separated from palmrest/base (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "Memory, SSD, WLAN, power-adapter port removed (heatsink optional)"}
+  - {id: S20_system_board_removed, description: "System board out of palmrest (BONUS)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, note: "Shut down from OS if it boots"}
+      - {op: unplug_ac, target: "USB-C / barrel power adapter"}
+      - {op: disconnect_peripherals, target: "all cables, network, docking"}
+      - {op: remove_accessory, target: "SD card / smart card if present"}
+      - {op: inspect, target: "bottom cover bulging (sign of swollen battery)", note: "if bulging -> STOP, human handling"}
+    verify: "No cables attached; no power LED"
+    on_failure: "If the case is bulging, do not open; route to swollen-battery handling"
+    images: []
+    sources: [DELL-SM#before-working-inside-your-computer, DELL-SM#safety-precautions]
+    confidence: official
+    conflicts: []
+    note: "Dell recommends discharging the battery fully (run on battery until it no longer powers on) before removal. Optional for recycling but lowers fire energy."
+
+  - id: T01_remove_base_cover
+    from: S1_safe_off
+    to: S2_base_cover_off
+    requires: [T00_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: flip, note: "Lay face down (display closed) on a soft flat surface"}
+      - {op: loosen_screws, count: 8, captive: true, drive: phillips_0, size: not_stated, location: "around the base cover", note: "iFixit calls them 3 mm screws"}
+      - {op: pry, tool: plastic_scribe, start_at: "indents near the left and right hinges", path: "work along all edges to release clips"}
+      - {op: lift_remove, target: base_cover}
+    verify: "Base cover free; battery (large black pack at front) visible"
+    on_failure: "If cover does not release, re-check that all 8 captive screws are fully loosened; do not force near the battery"
+    images: [images/ifixit_s1_base_cover_screws_a.jpg, images/ifixit_s1_base_cover_screws_b.jpg, images/ifixit_s1_base_cover_lift.jpg]
+    sources: [DELL-SM#removing-the-base-cover, IFIXIT-198636#1]
+    confidence: verified
+    conflicts: []
+
+  - id: T02_remove_battery
+    from: S2_base_cover_off
+    to: S3_battery_removed
+    requires: [T01_remove_base_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery cable at system board connector", method: pull_tab, tool: fingers, note: "Pull the tag. Do this FIRST."}
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_0, size: not_stated, location: "battery top edge (towards system board)", variant: "4-cell battery"}
+      - {op: loosen_screws, count: 1, captive: true, drive: phillips_0, size: not_stated, variant: "3-cell battery (single captive screw)"}
+      - {op: lift_remove, target: battery, note: "Lift straight up; no tools under the pack"}
+    verify: "Battery out; connector end free; nothing still attached"
+    on_failure: "Battery stuck or swollen -> STOP, do not pry (Dell SM)"
+    images: [images/ifixit_s2_battery_connector.jpg, images/ifixit_s2_battery_screws.jpg, images/ifixit_s2_battery_lift.jpg]
+    sources: [DELL-SM#removing-the-battery, DELL-SM#lithium-ion-battery-precautions, IFIXIT-198636#2]
+    confidence: verified
+    conflicts:
+      - "Order: Dell disconnects the cable first, then loosens screws; iFixit loosens screws first. Use Dell order (safer)."
+
+  - id: T03_drain_flea_power
+    from: S3_battery_removed
+    to: S3b_flea_power_drained
+    requires: [T02_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: flip, note: "Open lid / access power button on keyboard deck"}
+      - {op: press_hold, target: power button, duration_s: 20}
+    verify: "Timed hold complete"
+    on_failure: "n/a"
+    images: []
+    sources: [DELL-SM#drain-residual-flea-power, DELL-SM#safety-precautions]
+    confidence: official
+    conflicts: []
+
+  - id: T04_remove_coin_cell
+    from: S3_battery_removed
+    to: S4_coin_cell_removed
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_battery
+    actions:
+      - {op: disconnect_connector, target: "LED daughterboard cable at system board", method: fingernail_lever}
+      - {op: peel, target: "LED daughterboard cable lying over the coin cell", note: "peel back only"}
+      - {op: disconnect_connector, target: "coin cell cable at system board", method: jst_pull}
+      - {op: lift_remove, target: coin_cell, note: "adhered; lift with plastic tool"}
+    verify: "Coin cell out with its cable"
+    on_failure: "n/a"
+    images: []
+    sources: [DELL-SM#removing-the-coin-cell]
+    confidence: official
+    conflicts: []
+
+  - id: T10_remove_display_assembly
+    from: S3_battery_removed
+    to: S10_display_removed
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 1, captive: false, size: M2x4, drive: phillips_0, location: "metal bracket over display cable connector on system board"}
+      - {op: lift_remove, target: "display cable metal bracket"}
+      - {op: disconnect_connector, target: "display (eDP) cable at system board", method: pull_tab}
+      - {op: unroute_cable, target: "display cable from metal bracket/guides on system board"}
+      - {op: disconnect_connector, target: "WLAN antenna cables (black + white) at WLAN card", method: coax_snap, tool: tweezers, note: "iFixit does this (removes WLAN card); Dell display page does not mention it - verify cables are free before lifting"}
+      - {op: flip, note: "Turn right side up with base cover side down"}
+      - {op: rotate, target: lid, angle_deg: 180, note: "open display 180 degrees and lay flat"}
+      - {op: remove_screws, count: 6, captive: false, size: M2.5x4, drive: phillips_0, location: "hinges (3 per hinge)"}
+      - {op: lift_remove, target: display_assembly, note: "separate from palmrest assembly"}
+    verify: "Display assembly fully separate; no cable still attached to base"
+    on_failure: "If resistance: check display cable and antenna cables are unrouted"
+    images: [images/ifixit_display_connector_bracket.jpg, images/ifixit_display_connector.jpg, images/ifixit_hinge_screws_a.jpg, images/ifixit_hinge_screws_b.jpg, images/ifixit_display_separate.jpg]
+    sources: [DELL-SM#removing-the-display-assembly, IFIXIT-208102#3-8]
+    confidence: conflict
+    conflicts:
+      - "Hinge screws: Dell SM says remove six M2.5x4 screws; iFixit says loosen six 3 mm captive screws. Trust Dell; robot should detect whether screws come out."
+      - "Display bracket screw: Dell M2x4 removed; iFixit 'loosen the 3 mm screw'."
+
+  - id: T15_remove_board_prerequisites
+    from: S10_display_removed
+    to: S15_board_prereqs_done
+    requires: [T10_remove_display_assembly]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: release_clips, target: "memory module(s)", note: "pry the side clips until module pops up, lift away from connector (DELL-SM#removing-the-memory)"}
+      - {op: remove_screws, count: 3, size: not_stated, drive: phillips_0, location: "SSD cover/shield (iFixit step 8)", note: "Dell SSD page could not be read (rate-limited) - verify"}
+      - {op: slide_out, target: "M.2 SSD", note: "after its retaining screw"}
+      - {op: remove_screws, count: 1, size: M2x3, drive: phillips_0, location: "WLAN card bracket (iFixit 208102 step 3)"}
+      - {op: slide_out, target: "WLAN card", note: "antennas already disconnected in T10"}
+      - {op: inspect, target: "power adapter port", note: "Dell lists 'remove power adapter port' as prerequisite; procedure NOT yet extracted - see manual section 'Removing the power adapter port'"}
+      - {op: inspect, target: heatsink, note: "Dell NOTE: system board can be removed with heatsink assembly installed. If removing: disconnect fan cable, remove 2x M2x3 on fan (order 2>1) and 4x M2x3 on heatsink (order 4>3>2>1)"}
+    verify: "Memory, SSD, WLAN out; power-adapter port cable free"
+    on_failure: "Stop at unknown fastener; capture image for human"
+    images: []
+    sources: [DELL-SM#removing-the-system-board, DELL-SM#removing-the-memory, DELL-SM#removing-the-heatsink-fan-assembly, IFIXIT-200748#8-11, IFIXIT-208102#3-5]
+    confidence: official
+    conflicts:
+      - "SSD screw count from iFixit only (3 screws on SSD cover)."
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, size: M2x4, location: "metal bracket over WWAN antenna cable"}
+      - {op: lift_remove, target: "WWAN antenna cable bracket"}
+      - {op: disconnect_connector, target: "power button (with fingerprint reader) cable", method: fingernail_lever}
+      - {op: disconnect_connector, target: "WWAN antenna cables (if fitted)", method: coax_snap}
+      - {op: remove_screws, count: 2, size: M2x4, location: "USB Type-C bracket"}
+      - {op: lift_remove, target: "USB Type-C bracket"}
+      - {op: disconnect_connector, target: "coin cell cable (if T04 not done)", method: jst_pull}
+      - {op: disconnect_connector, target: "speaker cable", method: jst_pull}
+      - {op: disconnect_connector, target: "LED daughterboard cable", method: zif_flip}
+      - {op: disconnect_connector, target: "USH daughterboard cable", method: zif_flip}
+      - {op: disconnect_connector, target: "touchpad cable", method: zif_flip}
+      - {op: remove_screws, count: 2, size: M2x2.5, location: "DDR ESD bracket"}
+      - {op: lift_remove, target: "DDR ESD bracket"}
+      - {op: remove_screws, count: 2, size: M2x4, location: "system board to palmrest", variant: "standard models"}
+      - {op: remove_screws, count: 3, size: M2x3, location: "system board to palmrest", variant: "models with fingerprint reader or WWAN antennas"}
+      - {op: lift_remove, target: system_board, note: "lift from palmrest assembly; handle by edges"}
+    verify: "Board free; no cable still attached"
+    on_failure: "Re-scan for remaining ribbon/cable"
+    images: [images/ifixit_mb_lift.jpg]
+    sources: [DELL-SM#removing-the-system-board, IFIXIT-200748#3-15]
+    confidence: verified
+    conflicts:
+      - "iFixit motherboard guide (student guide, flagged 'Missing Steps') uses different screw counts (e.g. three 4 mm screws with #000). Trust Dell SM."
+
+open_questions:
+  - "Dell figure images (dl.dell.com) could not be downloaded automatically - see manuals/LINKS.md"
+  - "Base cover / battery screw thread size not stated by Dell"
+  - "Power adapter port removal and Dell SSD/WLAN pages not extracted (Dell site rate-limited)"

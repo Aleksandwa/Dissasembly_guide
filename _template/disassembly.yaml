@@ -1,0 +1,49 @@
+# Copy this file to <type>/<manufacturer>/<model>/disassembly.yaml and fill it in.
+# Rules: cite every action with a source ID from sources.md; write not_stated instead of guessing.
+schema_version: "1.0"
+
+device:
+  category: laptop            # laptop | screen | phone | tablet | desktop
+  manufacturer: example
+  model: Example 1000
+  aliases: []
+  machine_types: []           # e.g. Lenovo MT 20Q0, Dell regulatory model
+  not_this_device: []         # look-alike models this guide does NOT cover
+  identification: "Where the model/type label is and what it says"
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S10_display_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_0, description: "Phillips #0 screwdriver"}
+  - {id: plastic_pry, description: "Plastic opening tool / spudger"}
+
+hazards:
+  - id: li_ion
+    description: "Lithium-ion battery: fire risk if punctured, bent or shorted"
+    mitigation: "Disconnect connector first; never pry on cells; no metal tools on cells; stop if swollen"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Powered off, AC unplugged, peripherals and cards removed"}
+  - {id: S2_base_cover_off, description: "Bottom cover removed, battery visible"}
+  - {id: S3_battery_removed, description: "Main battery disconnected and removed"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac}
+    verify: "No LEDs lit, no AC cable attached"
+    on_failure: "Do not continue"
+    images: []
+    sources: []
+    confidence: official
+    conflicts: []
+
+open_questions: []

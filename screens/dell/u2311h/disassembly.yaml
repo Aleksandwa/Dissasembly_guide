@@ -1,0 +1,167 @@
+schema_version: "1.0"
+
+device:
+  category: screen
+  manufacturer: dell
+  model: UltraSharp U2311H
+  aliases: ["U2311Hb (model on regulatory label; user wrote 'U2311HB')", "Dell U2311H"]
+  machine_types: []
+  not_this_device:
+    - "Dell U2211H / U2211Hb - shares the user guide, 21.5-inch"
+    - "Dell U2312HM - successor with LED backlight"
+  identification: "Rear label 'U2311Hb'. User guide footer: 'Model U2211Hb / U2311Hb', May 2010. 23-inch IPS, 1920x1080."
+
+goals:
+  primary: S3_power_board_removed
+  bonus: [S4_main_board_removed, S5_panel_separated, S6_ccfl_isolated]
+
+tools:
+  - {id: phillips_2, description: "Phillips #2 (VESA M4 screws)"}
+  - {id: phillips_1, description: "Phillips #1 (internal screws, assumed)"}
+  - {id: hex_5mm, description: "5 mm hex for DVI/VGA jack screws"}
+  - {id: plastic_pry, description: "Plastic pry tool"}
+
+hazards:
+  - id: mercury_ccfl
+    description: "Backlight = 4-CCFL edgelight system (user guide spec table). CCFL tubes contain mercury."
+    mitigation: "Never break the LCD module; remove CCFLs whole only in a controlled area, or send intact LCD module to WEEE mercury-lamp treatment"
+  - id: mains
+    description: "Internal 100-240 VAC 1.5 A power supply + high-voltage CCFL inverter (kV range when on)"
+    mitigation: "Unplug; wait >= 5 min; do not touch inverter transformers"
+  - id: lcd_glass
+    description: "Glass panel"
+    mitigation: "Support flat"
+  - id: weee
+    description: "PCBs > 10 cm2, LCD > 100 cm2, mercury-containing lamps (WEEE Annex VII)"
+    mitigation: "Separate streams"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Unplugged, waited"}
+  - {id: S1b_stand_off, description: "Stand removed, VESA cover off"}
+  - {id: S2_rear_open, description: "Rear cover removed"}
+  - {id: S3_power_board_removed, description: "Power/inverter board removed"}
+  - {id: S4_main_board_removed, description: "Main board + USB hub removed"}
+  - {id: S5_panel_separated, description: "LCD module separated from chassis and bezel"}
+  - {id: S6_ccfl_isolated, description: "LCD module routed to mercury treatment (or CCFLs removed intact)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals, target: "VGA, DVI, DisplayPort, USB, soundbar power"}
+      - {op: wait, duration_s: 300}
+    verify: "No cables"
+    on_failure: "n/a"
+    images: []
+    sources: [DELL-U2311H-UG]
+    confidence: official
+    conflicts: []
+
+  - id: T01_remove_stand
+    from: S1_safe_off
+    to: S1b_stand_off
+    requires: [T00_prepare]
+    goal_relevant: prerequisite
+    actions:
+      - {op: place, note: "panel face down on soft cloth/cushion on stable flat table"}
+      - {op: press_hold, target: "stand release button"}
+      - {op: lift_remove, target: stand, note: "lift up and away"}
+      - {op: remove_screws, count: 4, size: M4x10, drive: phillips_2, location: "plastic VESA cover"}
+      - {op: lift_remove, target: "VESA cover"}
+    verify: "Stand and VESA cover off; 4 screws stored"
+    on_failure: "n/a"
+    images: [images/userguide_p33-34_stand_removal_and_vesa_cover.jpg]
+    sources: [DELL-U2311H-UG#removing-the-stand, DELL-U2311H-UG#wall-mounting]
+    confidence: official
+    conflicts: []
+
+  - id: T02_open_rear
+    from: S1b_stand_off
+    to: S2_rear_open
+    requires: [T01_remove_stand]
+    goal_relevant: primary
+    actions:
+      - {op: inspect, target: "rear cover for further screws (around I/O, VESA area)"}
+      - {op: remove_screws, count: not_stated, location: "visible rear-cover screws if any"}
+      - {op: pry, tool: plastic_pry, path: "seam between front bezel and rear cover, all round", note: "snap-fit assumed"}
+      - {op: lift_remove, target: rear_cover, note: "watch for OSD/USB cables"}
+    verify: "Metal shield visible"
+    on_failure: "Stop, image for human"
+    images: []
+    sources: [GENERIC-MONITOR, HP-ZR24W-EOL]
+    confidence: provisional
+    conflicts:
+      - "Dell KB 000144813: no teardown instructions exist for monitors shipped before 2018; Dell advises against opening. All steps from here are provisional."
+
+  - id: T03_remove_power_board
+    from: S2_rear_open
+    to: S3_power_board_removed
+    requires: [T02_open_rear]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: not_stated, target: "metal shield"}
+      - {op: disconnect_connector, target: "4 CCFL lamp connectors (high voltage), AC inlet, harness to main board", method: jst_pull}
+      - {op: remove_screws, count: not_stated, target: "power/inverter board"}
+      - {op: lift_remove, target: power_board}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: []
+    sources: [GENERIC-MONITOR]
+    confidence: provisional
+    conflicts: []
+
+  - id: T04_remove_main_board
+    from: S3_power_board_removed
+    to: S4_main_board_removed
+    requires: [T03_remove_power_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "LVDS cable, OSD button cable, USB hub cable", method: pull_tab}
+      - {op: remove_screws, count: not_stated, drive: hex_5mm, target: "DVI/VGA jack screws"}
+      - {op: remove_screws, count: not_stated, target: "main board"}
+      - {op: lift_remove, target: main_board}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: []
+    sources: [GENERIC-MONITOR]
+    confidence: provisional
+    conflicts: []
+
+  - id: T05_separate_panel
+    from: S4_main_board_removed
+    to: S5_panel_separated
+    requires: [T04_remove_main_board]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: not_stated, target: "chassis frame to LCD module"}
+      - {op: release_clips, target: "front bezel"}
+      - {op: lift_remove, target: "LCD module (keep intact - contains 4 CCFLs)"}
+    verify: "LCD module intact and separated"
+    on_failure: "If glass cracks -> mercury protocol"
+    images: [images/userguide_p7_specs_4-CCFL_backlight.jpg]
+    sources: [GENERIC-MONITOR, DELL-U2311H-UG#specifications]
+    confidence: provisional
+    conflicts: []
+
+  - id: T06_isolate_ccfl
+    from: S5_panel_separated
+    to: S6_ccfl_isolated
+    requires: [T05_separate_panel]
+    goal_relevant: bonus_hazard
+    actions:
+      - {op: inspect, note: "Recommended: send intact LCD module to licensed WEEE treatment. Robot CCFL extraction only in a ventilated, mercury-controlled cell."}
+    verify: "LCD module in mercury-lamp stream"
+    on_failure: "n/a"
+    images: []
+    sources: [DELL-U2311H-UG#specifications]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "No public internal teardown found. Validate T02-T05 on a real unit with camera and add images."
