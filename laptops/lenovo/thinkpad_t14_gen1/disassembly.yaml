@@ -1,0 +1,165 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: lenovo
+  model: ThinkPad T14 Gen 1
+  aliases: ["ThinkPad T14 Gen 1 (Intel 20S0/20S1, AMD 20UD/20UE)", "shares HMM with P14s Gen 1"]
+  machine_types: ["20S0", "20S1", "20UD", "20UE"]   # T14 Gen 1 Intel 20S0/20S1, AMD 20UD/20UE; HMM also lists P14s Gen 1 MTs (20S2-20S5, 20Y1, 20Y2) - same HMM, check label
+  not_this_device:
+    - "ThinkPad T14s Gen 1 (thin model, different HMM)"
+    - "ThinkPad T14 Gen 2/3 (different HMM)"
+  identification: "Bottom label 'ThinkPad T14 Gen 1'. 14-inch. Single built-in battery (no removable battery)."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S10_lcd_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_1, description: "Phillips #1 (iFixit, captive cover screws)"}
+  - {id: phillips_00, description: "Phillips #00 (iFixit, battery screws)"}
+  - {id: plastic_pry, description: "Plastic opening tool"}
+  - {id: keyboard_tool, description: "Keyboard removal tool shipped with FRU, or pry tool (needed only for system board)"}
+
+hazards:
+  - id: li_ion
+    description: "Built-in Li-ion battery"
+    mitigation: "UEFI disable; disconnect connector first"
+  - id: coin_cell
+    description: "Coin-cell battery (FRU 1080)"
+    mitigation: "Remove in bonus path"
+  - id: accelerometer
+    description: "System board accelerometer"
+    mitigation: "No shocks"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S0b_battery_disabled, description: "Battery disabled in UEFI"}
+  - {id: S1_safe_off, description: "AC unplugged, SIM tray removed"}
+  - {id: S2_base_cover_off, description: "Base cover removed"}
+  - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "Board prerequisites removed"}
+  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+
+transitions:
+  - id: T00_disable_battery
+    from: S0_intact
+    to: S0b_battery_disabled
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: firmware_setting, target: "Disable Fast Startup (Control Panel > Power Options > Choose what the power buttons do)"}
+      - {op: firmware_setting, target: "Restart, F1 > Config > Power > Disable built-in battery > Yes"}
+      - {op: wait, duration_s: 180}
+    verify: "Computer off"
+    on_failure: "Continue; connector disconnect in T03"
+    images: [images/hmm_p74_disable_battery_1010_keyboard.jpg]
+    sources: [LEN-T14G1-HMM#p74]
+    confidence: official
+    conflicts: []
+
+  - id: T01_prepare
+    from: S0b_battery_disabled
+    to: S1_safe_off
+    requires: [T00_disable_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals}
+      - {op: eject_tray, target: "nano-SIM card tray (if present)"}
+      - {op: remove_accessory, target: "SD card / card-reader dummy (iFixit)"}
+      - {op: flip}
+    verify: "Ready"
+    on_failure: "n/a"
+    images: []
+    sources: [LEN-T14G1-HMM#p74, IFIXIT-200043#1]
+    confidence: verified
+    conflicts: []
+
+  - id: T02_remove_base_cover
+    from: S1_safe_off
+    to: S2_base_cover_off
+    requires: [T01_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 6, captive: true, drive: phillips_1, note: "iFixit: 2 top corner screws 6.8 mm + 4 screws 5.8 mm"}
+      - {op: pry, tool: plastic_pry, path: "release hooks in HMM order 2a..2k (hinge side then around)"}
+      - {op: lift_remove, target: base_cover, note: "step 3"}
+    verify: "Battery visible"
+    on_failure: "Do not force clips"
+    images: [images/hmm_p77_1020_base_cover.jpg, images/ifixit_200043_s1.jpg, images/ifixit_200043_s2.jpg]
+    sources: [LEN-T14G1-HMM#p76-77-1020, IFIXIT-200043#1-2]
+    confidence: verified
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S2_base_cover_off
+    to: S3_battery_removed
+    requires: [T02_remove_base_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery connector at system board", method: jst_pull, note: "HMM step 1. FIRST."}
+      - {op: remove_screws, count: 4, size: "M2x4 small-head", color: silver, drive: phillips_00, torque_nm: 0.181}
+      - {op: lift_remove, target: battery, note: "step 3; lift top edge"}
+    verify: "Battery out"
+    on_failure: "Swollen -> STOP"
+    images: [images/hmm_p84_1090_builtin_battery.jpg, images/hmm_p85_1090_builtin_battery_1100_fan.jpg, images/ifixit_200043_s3.jpg, images/ifixit_200043_s4.jpg]
+    sources: [LEN-T14G1-HMM#p84-85-1090, IFIXIT-200043#3-4]
+    confidence: conflict
+    conflicts:
+      - "Screw length: HMM 4 mm; iFixit 4.6 mm. Count 4 agrees."
+      - "Order: iFixit removes screws before connector; use HMM order."
+
+  - id: T10_remove_lcd_unit
+    from: S3_battery_removed
+    to: S10_lcd_removed
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: disconnect_connector, target: "antenna, LCD, camera cables (HMM steps 1-5 Intel / 1-4 AMD)", method: coax_snap}
+      - {op: unroute_cable, target: "cables from guides"}
+      - {op: remove_screws, count: 4, size: "M2.5x4 flat-head", color: silver, torque_nm: 0.294, location: "hinges"}
+      - {op: lift_remove, target: lcd_unit}
+    verify: "LCD separate"
+    on_failure: "n/a"
+    images: [images/hmm_p106_1220_lcd_unit_intel.jpg, images/hmm_p107_1220_lcd_unit_intel.jpg]
+    sources: [LEN-T14G1-HMM#p105-109-1220, IFIXIT-201085]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_board_prerequisites
+    from: S3_battery_removed
+    to: S15_board_prereqs_done
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_motherboard
+    note: "HMM 1200 list: SIM tray, 1010 keyboard (tool), 1020 base cover, 1030 SSD (1x M2x0.5+2.5 for 2280 / M2x2.5 for 2242), 1040 memory, 1060 WWAN (1x M2x2.5), 1070 WLAN (AMD, 1x M2x2.5), 1090 battery, 1100 fan (loosen 2a..2e)"
+    actions:
+      - {op: inspect, note: "Follow HMM sections in order"}
+    verify: "Prerequisites removed"
+    on_failure: "n/a"
+    images: [images/hmm_p75_1010_keyboard.jpg, images/hmm_p85_1090_builtin_battery_1100_fan.jpg]
+    sources: [LEN-T14G1-HMM#p74-86, LEN-T14G1-HMM#p99]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "connectors per HMM figure (Intel steps 1-7)", method: zif_flip}
+      - {op: remove_screws, count: 4, size: "M2x4 flat-head", color: black, torque_nm: 0.181, note: "Intel step 8 (AMD step 7)"}
+      - {op: remove_screws, count: 1, size: "M2x2.5 big-head", color: black, note: "Intel step 9 (AMD step 8)"}
+      - {op: remove_screws, count: 3, size: "M2x3 flat-head", color: silver, note: "Intel step 11 (AMD step 10)"}
+      - {op: lift_remove, target: system_board}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/hmm_p100_1200_system_board_intel.jpg, images/hmm_p101_1200_system_board_intel.jpg]
+    sources: [LEN-T14G1-HMM#p99-104-1200]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Intel vs AMD board/LCD step numbers differ; identify CPU vendor first (label sticker)."

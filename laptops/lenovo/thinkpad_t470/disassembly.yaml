@@ -1,0 +1,163 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: lenovo
+  model: ThinkPad T470
+  aliases: ["ThinkPad T470 (20HD, 20HE, 20JM, 20JN)"]
+  machine_types: ["20HD", "20HE", "20JM", "20JN"]   # listed in HMM
+  not_this_device:
+    - "ThinkPad T470s / T470p (different chassis and HMM)"
+    - "ThinkPad T480 (next generation, see laptops/lenovo/thinkpad_t480)"
+  identification: "Bottom label 'ThinkPad T470'. 14-inch. TWO batteries: removable rear battery + built-in front battery."
+
+goals:
+  primary: S4_builtin_battery_removed
+  bonus: [S10_lcd_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_1, description: "Phillips #1 (iFixit)"}
+  - {id: plastic_pry, description: "Plastic opening tool"}
+  - {id: torque_driver, description: "For reassembly"}
+
+hazards:
+  - id: li_ion_removable
+    description: "Removable rear Li-ion pack"
+    mitigation: "Remove first via two latches"
+  - id: li_ion_builtin
+    description: "Built-in Li-ion pack"
+    mitigation: "UEFI disable; disconnect connector first"
+  - id: accelerometer
+    description: "System board accelerometer"
+    mitigation: "No shocks"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S0b_battery_disabled, description: "Built-in battery disabled in UEFI"}
+  - {id: S1_removable_battery_out, description: "AC unplugged; removable battery out"}
+  - {id: S2_base_cover_off, description: "Base cover removed"}
+  - {id: S4_builtin_battery_removed, description: "Built-in battery removed (PRIMARY GOAL)"}
+  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "Board prerequisites removed"}
+  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+
+transitions:
+  - id: T00_disable_builtin_battery
+    from: S0_intact
+    to: S0b_battery_disabled
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: unplug_ac, note: "HMM: turn off, disconnect AC and all cables first"}
+      - {op: firmware_setting, target: "Windows 10: disable Fast Startup (Power Options > Change what the power buttons do)"}
+      - {op: firmware_setting, target: "Power on, F1 at logo > Config > Power > Disable built-in battery > Yes"}
+      - {op: wait, duration_s: 180}
+    verify: "Computer off"
+    on_failure: "Continue; connector disconnect in T03"
+    images: [images/hmm_p72_disable_battery_1010_removable_battery.jpg]
+    sources: [LEN-T470-HMM#p72]
+    confidence: official
+    conflicts: []
+
+  - id: T01_remove_removable_battery
+    from: S0b_battery_disabled
+    to: S1_removable_battery_out
+    requires: [T00_disable_builtin_battery]
+    goal_relevant: primary
+    actions:
+      - {op: flip}
+      - {op: release_latch, target: "left latch - slide left until it clicks"}
+      - {op: release_latch, target: "right latch - slide right and hold"}
+      - {op: slide_out, target: "removable battery toward rear, lift away"}
+      - {op: eject_tray, target: "micro SIM card (if present, FRU 1020)"}
+    verify: "Rear battery out"
+    on_failure: "n/a"
+    images: [images/hmm_p73_1010_removable_battery.jpg, images/ifixit_140359_s1.jpg, images/ifixit_140359_s2.jpg]
+    sources: [LEN-T470-HMM#p72-73, IFIXIT-140359#1-2]
+    confidence: verified
+    conflicts: []
+
+  - id: T02_remove_base_cover
+    from: S1_removable_battery_out
+    to: S2_base_cover_off
+    requires: [T01_remove_removable_battery]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 6, captive: true, drive: phillips_1, size: not_stated}
+      - {op: release_clips, target: "clips at battery-bay edge FIRST (HMM order 2-3, iFixit warns cover cracks otherwise)"}
+      - {op: release_clips, target: "remaining perimeter clips (HMM order 4)"}
+      - {op: lift_remove, target: base_cover}
+    verify: "Built-in battery visible"
+    on_failure: "n/a"
+    images: [images/hmm_p75_1030_base_cover.jpg, images/ifixit_140359_s3.jpg, images/ifixit_140359_s4.jpg]
+    sources: [LEN-T470-HMM#p74-75, IFIXIT-140359#3-5]
+    confidence: verified
+    conflicts: []
+
+  - id: T03_remove_builtin_battery
+    from: S2_base_cover_off
+    to: S4_builtin_battery_removed
+    requires: [T02_remove_base_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "built-in battery connector", method: jst_pull, note: "FIRST"}
+      - {op: remove_screws, count: not_stated, size: "M2x3 small-head", color: black, torque_nm: 0.181, note: "HMM table says 3, HMM figure shows 2, iFixit says 2 - robot must detect"}
+      - {op: lift_remove, target: builtin_battery}
+    verify: "Battery out"
+    on_failure: "Swollen -> STOP"
+    images: [images/hmm_p90_1120_builtin_battery.jpg, images/ifixit_141262_s6.jpg, images/ifixit_141262_s7.jpg]
+    sources: [LEN-T470-HMM#p89-90-1120, IFIXIT-141262#5-7]
+    confidence: conflict
+    conflicts:
+      - "Screw count: HMM table 3, HMM figure 2, iFixit 2 (5 mm). Length: HMM 3 mm vs iFixit 5 mm."
+
+  - id: T10_remove_lcd_unit
+    from: S4_builtin_battery_removed
+    to: S10_lcd_removed
+    requires: [T03_remove_builtin_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: disconnect_connector, target: "antenna cables, LCD cable, camera cable (HMM steps 1-8, same pattern as T480)", method: coax_snap}
+      - {op: unroute_cable, target: "cables from guides"}
+      - {op: remove_screws, count: 5, size: "M2.5x4 flat-head", color: black, torque_nm: 0.293, location: "hinges (step 9)"}
+      - {op: lift_remove, target: lcd_unit}
+    verify: "LCD separate"
+    on_failure: "n/a"
+    images: [images/hmm_p99_1200_lcd_unit.jpg, images/hmm_p100_1200_lcd_unit.jpg]
+    sources: [LEN-T470-HMM#p99-100-1200, IFIXIT-141430]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_board_prerequisites
+    from: S4_builtin_battery_removed
+    to: S15_board_prereqs_done
+    requires: [T03_remove_builtin_battery]
+    goal_relevant: bonus_motherboard
+    note: "HMM 1160 list: 1010, 1020, 1030, 1040 memory, 1050 storage, 1060 WWAN or 1080 M.2 SSD, 1070 WLAN/WiGig, 1090 keyboard, 1100 coin cell, 1110 speaker (4x M2x4.6), 1120 battery, 1130 smart-card reader (2x M2x3), 1140 I/O bracket (2x M2x3.5) + RJ45 bracket (3x M2x3.5), 1150 fan (loosen 2a..2e alphabetical)"
+    actions:
+      - {op: inspect, note: "Follow HMM in listed order"}
+    verify: "Prerequisites removed"
+    on_failure: "n/a"
+    images: [images/hmm_p92_1150_fan.jpg, images/hmm_p93_1150_fan.jpg, images/hmm_p94_1160_system_board.jpg]
+    sources: [LEN-T470-HMM#p89-94]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "HMM steps 1-11 (connectors per figure)", method: zif_flip}
+      - {op: remove_screws, count: 6, size: "M2x3 flat-head", color: black, torque_nm: 0.181, note: "step 12"}
+      - {op: lift_remove, target: system_board}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/hmm_p95_1160_system_board.jpg, images/hmm_p96_1160_system_board.jpg]
+    sources: [LEN-T470-HMM#p94-96-1160, IFIXIT-141261]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Verify built-in battery screw count (2 vs 3) on a real unit."

@@ -51,6 +51,10 @@ Naming rules:
 |---|---|---|---|---|---|
 | Dell Latitude 7400 (clamshell) | `laptops/dell/latitude_7400` | yes | yes | yes (2 prerequisites not fully extracted) | verified (Dell service manual + iFixit) |
 | Lenovo ThinkPad X390 (20Q0/20Q1) | `laptops/lenovo/thinkpad_x390` | yes (+ UEFI battery disable) | yes | yes | verified (Lenovo HMM + iFixit) |
+| Lenovo ThinkPad T480 (20L5/20L6) | `laptops/lenovo/thinkpad_t480` | yes (removable + built-in, UEFI disable) | yes | yes | verified (Lenovo HMM + iFixit) |
+| Lenovo ThinkPad T470 (20HD/20HE/20JM/20JN) | `laptops/lenovo/thinkpad_t470` | yes (removable + built-in, UEFI disable) | yes | yes | verified; battery screw count conflict |
+| Lenovo ThinkPad T14 Gen 1 (20S0/20S1/20UD/20UE) | `laptops/lenovo/thinkpad_t14_gen1` | yes (UEFI disable) | yes | yes | verified (Lenovo HMM + iFixit) |
+| HP EliteBook 840 G5 | `laptops/hp/elitebook_840_g5` | yes | yes | yes | official (Healthcare Edition MSG) + iFixit; Torx T8/T9 conflict |
 | Lenovo ThinkBook 14s Yoga ITL (20WE) | `laptops/lenovo/thinkbook_14s_yoga_itl` | yes | yes | yes | official (Lenovo HMM; no second source found) |
 | HP ZR2440w (24" LED monitor) | `screens/hp/zr2440w` | n/a | n/a | boards | provisional (sibling-model HP EOL docs) |
 | Dell U2311H / U2311Hb (23" CCFL monitor) | `screens/dell/u2311h` | n/a | n/a | boards | provisional (official teardown does not exist) |

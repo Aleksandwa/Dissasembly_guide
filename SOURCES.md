@@ -39,6 +39,44 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://manualslib.com/manual/2472490/Lenovo-Thinkbook-14s-Yoga.html | Mirror of HMM | ok |
 | iFixit search | nothing for this model | none |
 
+### Lenovo ThinkPad T480 → `laptops/lenovo/thinkpad_t480/`
+| URL | Found | Status |
+|---|---|---|
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t480_hmm_en.pdf | HMM: UEFI battery disable, removable battery, 6 captive cover screws, built-in battery 2x M2x3, board 6x M2x3, LCD 4x M2.5x4 | stored |
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t480_ug_en.pdf | User guide | stored |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Back+Cover+Replacement/139940 | 6 captive screws | agrees |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Internal+Battery+Replacement/139942 | 2x 4.6 mm battery screws | length differs |
+
+### Lenovo ThinkPad T470 → `laptops/lenovo/thinkpad_t470/`
+| URL | Found | Status |
+|---|---|---|
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t470_hmm_en.pdf | HMM: UEFI battery disable, 6 captive cover screws, built-in battery (table 3 / figure 2 screws), board 6x M2x3, LCD 5x M2.5x4 | stored |
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t470_ug_en.pdf | User guide | stored |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Bottom+Cover+Replacement/140359 | 6 captive screws, clip order | agrees |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Internal+Battery+Replacement/141262 | 2x 5 mm battery screws | conflicts with HMM table |
+
+### Lenovo ThinkPad T14 Gen 1 → `laptops/lenovo/thinkpad_t14_gen1/`
+| URL | Found | Status |
+|---|---|---|
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen1_p14s_gen1_hmm_en.pdf | HMM: UEFI battery disable, 6 captive cover screws, battery 4x M2x4, board 4+1+3 screws, LCD 4x M2.5x4 | stored |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Battery+Replacement/200043 | 6 captive screws, 4x 4.6 mm battery screws | agrees (length differs) |
+
+### HP EliteBook 840 G5 → `laptops/hp/elitebook_840_g5/`
+| URL | Found | Status |
+|---|---|---|
+| https://kaas.hpcloud.hp.com/pdf-public/pdf_13037776_en-US-1.pdf | Official MSG (840/846 G5 Healthcare Edition): cover 7 captive, battery 5x Torx T8, display 5x M2.5x5, board 7x M2.5x3 | stored |
+| https://support.hp.com/ie-en/product/setup-user-guides/hp-elitebook-840-g5-notebook-pc/model/2100227884 | standard MSG listed | guide list did not load |
+| https://h10032.www1.hp.com/ctg/Manual/c05922740.pdf | old standard MSG link | 404 |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Back+Cover+Replacement/109893 | 8 screws, Phillips #1 | count differs |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Battery+Replacement/109791 | Torx T9 battery screws | driver differs |
+
+### Searched, not used (HP)
+| URL | Result |
+|---|---|
+| https://h10032.www1.hp.com/ctg/Manual/c06189562.pdf, https://h10032.www1.hp.com/ctg/Manual/c06048523.pdf | 404 |
+| https://kaas.hpcloud.hp.com/pdf-public/pdf_12648735_en-US-1.pdf | HP ZBook 15v G5 MSG (other model) |
+| https://h10032.www1.hp.com/ctg/Manual/c06146792.pdf | HP 14 Laptop PC MSG (other model) |
+
 ## Screens
 
 ### HP ZR2440w → `screens/hp/zr2440w/`

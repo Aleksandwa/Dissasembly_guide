@@ -1,0 +1,158 @@
+schema_version: "1.0"
+
+device:
+  category: laptop
+  manufacturer: hp
+  model: EliteBook 840 G5
+  aliases: ["HP EliteBook 840 G5 Notebook PC", "EliteBook 846 G5 (same guide)"]
+  machine_types: []
+  not_this_device:
+    - "EliteBook 830 G5 / 850 G5 (13.3 / 15.6 inch siblings)"
+    - "EliteBook 840 G6 (similar chassis, different guide)"
+  identification: "Service label on bottom: 'HP EliteBook 840 G5'. 14-inch."
+  source_caveat: "Official HP guide used here is the 840 G5 / 846 G5 *Healthcare Edition* Maintenance and Service Guide. The standard 840 G5 guide could not be downloaded. Healthcare Edition uses the same platform; iFixit (standard 840 G5) agrees on main steps."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S10_display_removed, S20_system_board_removed]
+
+tools:
+  - {id: phillips_1, description: "Phillips #1 (iFixit)"}
+  - {id: torx_t8, description: "Torx T8 (HP MSG: battery screws T8 2.0x4.0). iFixit used T9 - check fit"}
+  - {id: plastic_pry, description: "Plastic opening tool"}
+
+hazards:
+  - id: li_ion
+    description: "3-cell 50 Wh Li-ion battery (spare 933321-855)"
+    mitigation: "Disconnect cable first; HP has no BIOS battery-disable step in this guide"
+  - id: rtc
+    description: "RTC coin cell on cable"
+    mitigation: "Remove in bonus path"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_safe_off, description: "Shut down, AC + devices unplugged"}
+  - {id: S2_base_cover_off, description: "Bottom cover removed"}
+  - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S10_display_removed, description: "Display assembly removed (BONUS)"}
+  - {id: S15_board_prereqs_done, description: "Keyboard, RJ-45 board, fan removed"}
+  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_safe_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, note: "shut down through OS (not hibernate)"}
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals}
+      - {op: flip, note: "upside down on flat surface"}
+    verify: "Off"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-840G5HC-MSG#p42]
+    confidence: official
+    conflicts: []
+
+  - id: T01_remove_bottom_cover
+    from: S1_safe_off
+    to: S2_base_cover_off
+    requires: [T00_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 5, captive: true, drive: phillips_1, note: "HP (1)"}
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_1, location: "inset", note: "HP (2)"}
+      - {op: pry, tool: plastic_pry, start_at: "under the display, upper left corner", path: "around edges; two middle points release with lift"}
+      - {op: lift_remove, target: bottom_cover, note: "no cables attached to cover"}
+    verify: "Battery visible"
+    on_failure: "Re-check screws"
+    images: [images/msg_p43_bottom_cover.jpg, images/ifixit_109893_s1.jpg, images/ifixit_109893_s2.jpg, images/ifixit_109893_s3.jpg]
+    sources: [HP-840G5HC-MSG#p42-43, IFIXIT-109893]
+    confidence: conflict
+    conflicts:
+      - "Screw count: HP 5 + 2 inset = 7 captive; iFixit 5 + 3 (8), 'some models differ'. Robot: loosen all visible screws."
+
+  - id: T02_remove_battery
+    from: S2_base_cover_off
+    to: S3_battery_removed
+    requires: [T01_remove_bottom_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery cable at system board", method: jst_pull, note: "grip connector head sides, not wires. FIRST."}
+      - {op: remove_screws, count: 5, size: "2.0x4.0", drive: torx_t8}
+      - {op: rotate, target: battery, note: "rotate top edge upward"}
+      - {op: lift_remove, target: battery, note: "tabs on bottom edge sit in chassis clips"}
+    verify: "Battery out"
+    on_failure: "Swollen -> STOP"
+    images: [images/msg_p55_battery.jpg, images/msg_p56_battery.jpg, images/ifixit_109791_s4.jpg, images/ifixit_109791_s5.jpg, images/ifixit_109791_s6.jpg]
+    sources: [HP-840G5HC-MSG#p55-56, IFIXIT-109791#4-6]
+    confidence: conflict
+    conflicts:
+      - "Driver: HP Torx T8; iFixit Torx T9. Order: iFixit removes screws before connector; use HP order."
+
+  - id: T10_remove_display
+    from: S3_battery_removed
+    to: S10_display_removed
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: disconnect_connector, target: "WWAN antenna cables (1) and WLAN antenna cables (2)", method: coax_snap}
+      - {op: unroute_cable, target: "antenna cables from clips (3)"}
+      - {op: disconnect_connector, target: "display cable (4) and camera cable (5)", method: pull_tab}
+      - {op: unroute_cable, target: "display/camera cables from clips (6)"}
+      - {op: place, note: "upside down, open display, display hanging off table edge"}
+      - {op: remove_screws, count: 5, size: "M2.5x5.0", drive: phillips_1, location: "display hinges"}
+      - {op: lift_remove, target: display_assembly, note: "lift straight up"}
+    verify: "Display separate"
+    on_failure: "n/a"
+    images: [images/msg_p77_display.jpg, images/msg_p78_display.jpg]
+    sources: [HP-840G5HC-MSG#p77-78]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_board_prerequisites
+    from: S3_battery_removed
+    to: S15_board_prereqs_done
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, size: "M2.0x3.0", location: "keyboard (marked with keyboard symbol)"}
+      - {op: press_hold, target: "keyboard back through release hole near fan (thin tool)"}
+      - {op: flip, note: "upright, open fully"}
+      - {op: rotate, target: keyboard, note: "lift top edge, rotate onto palm rest"}
+      - {op: disconnect_connector, target: "keyboard, pointing stick, backlight ZIF cables", method: zif_flip}
+      - {op: lift_remove, target: keyboard}
+      - {op: inspect, target: "RJ-45 board and bracket (MSG p.52) - not transcribed"}
+      - {op: remove_screws, count: 5, size: "M2.0x3.0", location: "fan, top side under keyboard"}
+      - {op: disconnect_connector, target: "fan cable (bottom side)", method: jst_pull}
+      - {op: loosen_screws, count: 2, captive: true, location: "fan, bottom side"}
+      - {op: lift_remove, target: fan}
+    verify: "Keyboard, RJ-45 board, fan removed"
+    on_failure: "n/a"
+    images: []
+    sources: [HP-840G5HC-MSG#p51-53, HP-840G5HC-MSG#p71-72]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_system_board
+    from: S15_board_prereqs_done
+    to: S20_system_board_removed
+    requires: [T15_remove_board_prerequisites]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, size: "M2.5x3.0", location: "top side (computer upright, open)"}
+      - {op: flip, note: "close, upside down"}
+      - {op: disconnect_connector, target: "RTC battery, fingerprint, NFC, speaker, display, camera, power-button board, USB, smart-card reader cables", method: zif_flip}
+      - {op: remove_screws, count: 4, size: "M2.5x3.0", location: "bottom side"}
+      - {op: lift_remove, target: system_board, note: "lift right side at angle, pull up and right to free left-side ports"}
+    verify: "Board out (heat sink, SSD, RAM, WLAN may stay on board)"
+    on_failure: "n/a"
+    images: [images/msg_p73_system_board.jpg, images/msg_p74_system_board.jpg, images/msg_p75_system_board.jpg]
+    sources: [HP-840G5HC-MSG#p73-76]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Get the standard (non-Healthcare) 840 G5 Maintenance and Service Guide from support.hp.com and diff screw counts."

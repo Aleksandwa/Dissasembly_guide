@@ -1,0 +1,11 @@
+# Sources – Lenovo ThinkPad T14 Gen 1
+
+IDs are used in `disassembly.yaml`. Accessed 2026-12-17. HMM printed page = PDF page − 6.
+
+| ID | URL | What it gave | Status |
+|---|---|---|---|
+| LEN-T14G1-HMM | https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen1_p14s_gen1_hmm_en.pdf | Official HMM "T14 Gen 1 and P14s Gen 1". Disable built-in battery (p.74); keyboard (p.74-76); base cover: 6 captive screws, hook order 2a-2k (p.76-77); SSD, memory, WWAN, WLAN (p.78-83); 1090 battery: connector, 4x M2x4 silver, 0.181 Nm (p.84-85); fan (p.85-86); 1200 system board: 4x M2x4 + 1x M2x2.5 + 3x M2x3 (p.99-104); 1220 LCD unit 4x M2.5x4 silver, 0.294 Nm (p.105-109) | stored |
+| IFIXIT-200043 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Battery+Replacement/200043 | 6 captive screws (2x 6.8 mm + 4x 5.8 mm, Phillips #1), 4x 4.6 mm battery screws (Phillips #00) | count agrees, length differs |
+| IFIXIT-217784 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Battery+Disconnection/217784 | battery disconnection | listed |
+| IFIXIT-201085 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Screen+Replacement/201085 | screen | listed |
+| IFIXIT-208138 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+CMOS+Battery+Replacement/208138 | coin cell | listed |
