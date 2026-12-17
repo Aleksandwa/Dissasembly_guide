@@ -1,0 +1,4 @@
+# Manuals – iPhone 13 Pro Max
+
+No official service manual stored yet. Web guide used: https://www.ifixit.com/Guide/iPhone+13+Pro+Max+Battery+Replacement/146610
+Official Apple manuals (iPhone 12 and later, SE 2022): https://support.apple.com/self-service-repair

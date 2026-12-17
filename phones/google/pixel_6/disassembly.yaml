@@ -1,0 +1,122 @@
+schema_version: "1.0"
+
+device:
+  category: phone
+  manufacturer: google
+  model: Pixel 6
+  aliases: ["GB7N6", "G9S9B", "G8VOU"]
+  machine_types: []
+  not_this_device:
+    - "Pixel 6 Pro (curved screen, different guide)"
+    - "Pixel 6a (different phone)"
+  identification: "Settings > About phone. 6.4-inch flat screen, horizontal camera bar."
+
+goals:
+  primary: S4_battery_removed
+  bonus: [S2_screen_removed]
+
+tools:
+  - {id: heat, description: "iOpener (3 min on screen), or Anti-Clamp + iOpener"}
+  - {id: suction_cup, description: "Suction handle"}
+  - {id: opening_pick, description: "Opening picks (tip only, 3-4 mm; 2-3 mm near front camera)"}
+  - {id: torx_t3, description: "Torx T3 (motherboard cover)"}
+  - {id: spudger, description: "Spudger"}
+  - {id: tweezers, description: "Blunt tweezers"}
+  - {id: ipa, description: "Isopropyl alcohol >90 %"}
+  - {id: plastic_card, description: "Plastic card for battery"}
+
+hazards:
+  - id: li_ion
+    description: "Glued Li-ion battery under graphite film"
+    mitigation: "Battery <25 %; no direct heat on battery; IPA + plastic card only"
+  - id: oled
+    description: "Back of OLED screen extremely fragile"
+    mitigation: "Grip by edges, place on soft cloth"
+  - id: clips
+    description: "Screen held by adhesive AND plastic clips"
+    mitigation: "Shallow pick depth"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_off, description: "Battery < 25 %, off, cables unplugged, SIM out"}
+  - {id: S2_screen_removed, description: "Screen removed (BONUS - also required for battery)"}
+  - {id: S3_battery_disconnected, description: "Motherboard cover off, battery disconnected"}
+  - {id: S4_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: inspect, target: "battery below 25 %, no swelling"}
+      - {op: power_off}
+      - {op: disconnect_peripherals}
+      - {op: eject_tray, target: "SIM tray"}
+    verify: "Off"
+    on_failure: "Swollen -> STOP"
+    images: []
+    sources: [IFIXIT-148798#1]
+    confidence: community
+    conflicts: []
+
+  - id: T01_remove_screen
+    from: S1_off
+    to: S2_screen_removed
+    requires: [T00_prepare]
+    goal_relevant: primary
+    note: "On Pixel 6 the battery is removed from the front, so the screen must come off first."
+    actions:
+      - {op: wait, tool: heat, note: "heat screen >= 3 min (bottom edge first)"}
+      - {op: pry, tool: suction_cup, note: "suction at bottom edge, lift, insert pick (tip only)"}
+      - {op: pry, tool: opening_pick, path: "bottom -> bottom-left corner -> left edge -> top (2-3 mm near camera) -> right edge; leave picks in; reheat 1-2 min if adhesive cools"}
+      - {op: rotate, target: screen, note: "open right side to the left like a book; do not strain display cable"}
+      - {op: lift_remove, target: "metal bracket over display connector", tool: tweezers}
+      - {op: disconnect_connector, target: "display flex cable", method: lift_vertical, tool: spudger}
+      - {op: lift_remove, target: screen, note: "edges only; soft cloth"}
+    verify: "Screen removed"
+    on_failure: "Pick blocked = too deep (clips) -> withdraw"
+    images: [images/ifixit_148798_s5.jpg, images/ifixit_148798_s11.jpg, images/ifixit_148798_s13.jpg, images/ifixit_148798_s14.jpg]
+    sources: [IFIXIT-148798#2-15, IFIXIT-148797#2-14]
+    confidence: community
+    conflicts: []
+
+  - id: T02_disconnect_battery
+    from: S2_screen_removed
+    to: S3_battery_disconnected
+    requires: [T01_remove_screen]
+    goal_relevant: primary
+    actions:
+      - {op: wait, tool: heat, note: "heat REAR glass 2 min (not the battery directly) to loosen graphite film"}
+      - {op: peel, target: "graphite film off left edge of battery and motherboard shield", tool: tweezers}
+      - {op: remove_screws, count: 8, size: "4.8 mm", drive: torx_t3, location: "motherboard cover"}
+      - {op: remove_screws, count: 1, size: "2.4 mm", drive: torx_t3, location: "motherboard cover"}
+      - {op: lift_remove, target: motherboard_cover}
+      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, tool: spudger}
+    verify: "Battery disconnected"
+    on_failure: "n/a"
+    images: [images/ifixit_148797_s18.jpg, images/ifixit_148797_s20.jpg, images/ifixit_148797_s22.jpg]
+    sources: [IFIXIT-148797#16-22, IFIXIT-148798#16-22]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S3_battery_disconnected
+    to: S4_battery_removed
+    requires: [T02_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: peel, tool: ipa, note: "adhesive only at top and bottom of battery; tilt phone ~45 degrees, apply IPA, wait"}
+      - {op: pry, tool: opening_pick, note: "gap between battery top edge and motherboard, tilt pick down to make room"}
+      - {op: pry, tool: plastic_card, path: "under top-right corner, slide along right edge to bottom edge"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out, undeformed"
+    on_failure: "If stuck: IPA + 2 min heat on rear glass; never force"
+    images: [images/ifixit_148798_s24.jpg, images/ifixit_148798_s26.jpg, images/ifixit_148798_s27.jpg]
+    sources: [IFIXIT-148798#23-27]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Motherboard removal not modelled. Google publishes Pixel repair manuals via iFixit partnership - add the official Google document if found."

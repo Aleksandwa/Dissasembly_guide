@@ -1,0 +1,108 @@
+schema_version: "1.0"
+
+device:
+  category: phone
+  manufacturer: samsung
+  model: Galaxy A52
+  aliases: ["SM-A525F (4G)", "Galaxy A52 5G SM-A526B (similar, verify)"]
+  machine_types: []
+  not_this_device:
+    - "Galaxy A52s 5G (SM-A528) - similar body, verify"
+    - "Galaxy A53 / A51 - different internals"
+  identification: "Settings > About phone > Model number. 6.5-inch, plastic back."
+
+goals:
+  primary: S3_battery_removed
+  bonus: []
+
+tools:
+  - {id: heat, description: "iOpener >= 2 min on back cover"}
+  - {id: suction_cup, description: "Suction handle"}
+  - {id: opening_pick, description: "Opening picks"}
+  - {id: phillips_00, description: "Phillips (4.4 mm screws)"}
+  - {id: spudger, description: "Spudger"}
+  - {id: ipa, description: "Adhesive remover or IPA >= 90 %"}
+  - {id: plastic_card, description: "Plastic card"}
+
+hazards:
+  - id: li_ion
+    description: "Glued Li-ion battery"
+    mitigation: "Disconnect first; IPA; plastic card only"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_off, description: "Off, SIM out"}
+  - {id: S2_back_off, description: "Back cover off"}
+  - {id: S2b_battery_disconnected, description: "Battery disconnected"}
+  - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: eject_tray, target: "SIM tray"}
+    verify: "Off"
+    on_failure: "Swollen -> STOP"
+    images: []
+    sources: [IFIXIT-148528]
+    confidence: community
+    conflicts: []
+
+  - id: T01_remove_back_cover
+    from: S1_off
+    to: S2_back_off
+    requires: [T00_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: wait, tool: heat, note: ">= 2 min on back cover"}
+      - {op: pry, tool: suction_cup, note: "suction at right edge, lift, insert pick"}
+      - {op: pry, tool: opening_pick, path: "right edge to top-right corner, then around; third pick at bottom edge; leave picks in"}
+      - {op: lift_remove, target: back_cover}
+    verify: "Back cover off"
+    on_failure: "Reheat"
+    images: [images/ifixit_148528_s2.jpg, images/ifixit_148528_s8.jpg]
+    sources: [IFIXIT-148528#1-8, IFIXIT-148121]
+    confidence: community
+    conflicts: []
+
+  - id: T02_disconnect_battery
+    from: S2_back_off
+    to: S2b_battery_disconnected
+    requires: [T01_remove_back_cover]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 10, size: "4.4 mm", drive: phillips_00, location: "motherboard cover"}
+      - {op: pry, tool: opening_pick, target: "motherboard cover from left edge"}
+      - {op: lift_remove, target: motherboard_cover}
+      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, tool: spudger}
+    verify: "Battery disconnected"
+    on_failure: "n/a"
+    images: [images/ifixit_148528_s9.jpg, images/ifixit_148528_s11.jpg]
+    sources: [IFIXIT-148528#9-11]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S2b_battery_disconnected
+    to: S3_battery_removed
+    requires: [T02_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "interconnect cable", method: lift_vertical}
+      - {op: unroute_cable, target: "bend interconnect cable toward charging port (no sharp fold); tape aside"}
+      - {op: peel, tool: ipa, note: "drops into left-edge gap; tilt 45 degrees; wait >= 1 min"}
+      - {op: pry, tool: plastic_card, note: "insert at widest gap, slide under battery"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out"
+    on_failure: "Repeat IPA; never bend"
+    images: [images/ifixit_148528_s14.jpg, images/ifixit_148528_s15.jpg, images/ifixit_148528_s16.jpg]
+    sources: [IFIXIT-148528#12-16]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Only one (community) source. Find Samsung service documentation to verify."

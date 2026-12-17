@@ -1,0 +1,140 @@
+schema_version: "1.0"
+
+device:
+  category: phone
+  manufacturer: samsung
+  model: Galaxy S21 5G
+  aliases: ["SM-G991B", "SM-G991U", "SM-G991N"]
+  machine_types: []
+  not_this_device:
+    - "Galaxy S21+ (SM-G996) / S21 Ultra (SM-G998) - larger, different internals"
+    - "Galaxy S21 FE (SM-G990) - different phone"
+  identification: "Settings > About phone > Model number SM-G991x. 6.2-inch, plastic back, camera bump merged into frame corner."
+
+goals:
+  primary: S3_battery_removed
+  bonus: [S20_motherboard_removed]
+
+tools:
+  - {id: heat, description: "iOpener / controlled heat (2 min per edge)"}
+  - {id: suction_cup, description: "Suction cup / handle"}
+  - {id: opening_pick, description: "Opening picks (insert max 5 mm)"}
+  - {id: phillips_00, description: "Phillips #00 (4 mm screws)"}
+  - {id: spudger, description: "Spudger"}
+  - {id: tweezers, description: "Tweezers"}
+  - {id: ipa, description: "Isopropyl alcohol >90 % (battery adhesive)"}
+
+hazards:
+  - id: li_ion
+    description: "Glued Li-ion pouch battery; display cable runs across it"
+    mitigation: "Disconnect battery press connector early; IPA to soften glue; no bending/puncture"
+  - id: heat
+    description: "Heat needed for back cover; plastic back and battery heat-sensitive"
+    mitigation: "2 min per edge with iOpener-level heat; no heat gun on one spot"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_off, description: "Powered off, SIM tray out"}
+  - {id: S2_back_off, description: "Back cover removed"}
+  - {id: S2b_battery_disconnected, description: "Battery press connector lifted"}
+  - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S20_motherboard_removed, description: "Motherboard removed (BONUS)"}
+
+transitions:
+  - id: T00_prepare
+    from: S0_intact
+    to: S1_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: inspect, target: "battery level < 25 % (iFixit general rule) and no swelling"}
+      - {op: power_off}
+      - {op: eject_tray, target: "SIM tray"}
+    verify: "Off"
+    on_failure: "Swollen -> STOP"
+    images: []
+    sources: [IFIXIT-148741#1]
+    confidence: community
+    conflicts: []
+
+  - id: T01_remove_back_cover
+    from: S1_off
+    to: S2_back_off
+    requires: [T00_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: wait, note: "heat bottom edge of back cover 2 min", tool: heat}
+      - {op: pry, tool: suction_cup, note: "suction cup centre of bottom edge, lift to gap; insert pick max 5 mm"}
+      - {op: pry, tool: opening_pick, path: "bottom edge; heat left edge 2 min, slice left; heat right edge 2 min, slice right; leave picks in to stop resealing"}
+      - {op: wait, note: "heat camera shell 2 min (lots of adhesive)"}
+      - {op: pry, tool: opening_pick, path: "between camera shell and frame, angle pick downward to avoid flash plate; slice adhesive right of camera"}
+      - {op: lift_remove, target: back_cover}
+    verify: "Back cover off; motherboard bracket visible"
+    on_failure: "Reheat and retry"
+    images: [images/ifixit_148741_s1.jpg, images/ifixit_148741_s2.jpg, images/ifixit_148741_s15.jpg, images/ifixit_148741_s18.jpg]
+    sources: [IFIXIT-148741#1-18, IFIXIT-148649]
+    confidence: community
+    conflicts: []
+
+  - id: T02_disconnect_battery
+    from: S2_back_off
+    to: S2b_battery_disconnected
+    requires: [T01_remove_back_cover]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 5, size: "4 mm", drive: phillips_00, location: "motherboard bracket"}
+      - {op: release_clips, target: "motherboard bracket (unclip with tweezers, keep attached to charging coil)"}
+      - {op: disconnect_connector, target: "battery press connector", method: lift_vertical, tool: spudger, note: "pry only under connector edge"}
+    verify: "Battery connector lifted"
+    on_failure: "n/a"
+    images: [images/ifixit_148741_s19.jpg, images/ifixit_148741_s20.jpg, images/ifixit_148741_s21.jpg]
+    sources: [IFIXIT-148741#19-21]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S2b_battery_disconnected
+    to: S3_battery_removed
+    requires: [T02_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "wireless charging coil press connector", method: lift_vertical}
+      - {op: peel, target: "wireless charging coil (light adhesive) - remove with bracket"}
+      - {op: remove_screws, count: 6, size: "4 mm", drive: phillips_00, location: "loudspeaker"}
+      - {op: lift_remove, target: loudspeaker}
+      - {op: disconnect_connector, target: "primary + secondary interconnect cables (both ends)", method: lift_vertical}
+      - {op: lift_remove, target: "interconnect cables"}
+      - {op: disconnect_connector, target: "display cable bottom and top press connectors", method: lift_vertical}
+      - {op: lift_remove, target: "display cable (runs over battery)"}
+      - {op: peel, tool: ipa, note: "1-2 drops IPA >90 % into gaps around battery perimeter; wait"}
+      - {op: pry, tool: suction_cup, note: "suction cup at centre of right edge; pick in widest gap, rotate to long edge; steady pull"}
+      - {op: lift_remove, target: battery, note: "no bending; more IPA if stuck"}
+    verify: "Battery out, undeformed"
+    on_failure: "Deformed battery -> fire-safe bin"
+    images: [images/ifixit_148741_s24.jpg, images/ifixit_148741_s33.jpg, images/ifixit_148741_s34.jpg, images/ifixit_148741_s35.jpg, images/ifixit_148741_s36.jpg]
+    sources: [IFIXIT-148741#22-36]
+    confidence: community
+    conflicts: []
+
+  - id: T20_remove_motherboard
+    from: S2b_battery_disconnected
+    to: S20_motherboard_removed
+    requires: [T02_disconnect_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "wireless coil, earpiece speaker", method: lift_vertical}
+      - {op: remove_screws, count: 7, size: "4 mm", location: "earpiece speaker to motherboard"}
+      - {op: disconnect_connector, target: "front camera, 5G antenna (orange, green, cable), power button, display, secondary + main interconnect", method: lift_vertical}
+      - {op: remove_screws, count: 1, size: "4 mm", location: "camera bracket / motherboard"}
+      - {op: disconnect_connector, target: "ultra-wide camera, wide+tele camera (remove cameras)", method: lift_vertical}
+      - {op: lift_remove, target: motherboard}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: []
+    sources: [IFIXIT-148811]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Screen removal from the front is destructive on this model (iFixit sells screen+battery as one part, guide 148783). Not modelled."
+  - "Find Samsung's own self-repair guide for S21 to raise confidence."

@@ -1,0 +1,1391 @@
+[
+ {
+  "category": "laptops",
+  "manufacturer": "dell",
+  "model": "Latitude 7400",
+  "aliases": [
+   "Dell Latitude 14 7400",
+   "Latitude 7400 clamshell"
+  ],
+  "path": "laptops/dell/latitude_7400",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "hp",
+  "model": "EliteBook 840 G5",
+  "aliases": [
+   "HP EliteBook 840 G5 Notebook PC",
+   "EliteBook 846 G5 (same guide)"
+  ],
+  "path": "laptops/hp/elitebook_840_g5",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "conflict"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "lenovo",
+  "model": "ThinkBook 14s Yoga ITL",
+  "aliases": [
+   "Lenovo ThinkBook 14s Yoga",
+   "'lenovo yoga 14s think book' (user's wording - interpreted as this model)"
+  ],
+  "path": "laptops/lenovo/thinkbook_14s_yoga_itl",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "official"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "lenovo",
+  "model": "ThinkPad T14 Gen 1",
+  "aliases": [
+   "ThinkPad T14 Gen 1 (Intel 20S0/20S1, AMD 20UD/20UE)",
+   "shares HMM with P14s Gen 1"
+  ],
+  "path": "laptops/lenovo/thinkpad_t14_gen1",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "conflict",
+   "official",
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "lenovo",
+  "model": "ThinkPad T470",
+  "aliases": [
+   "ThinkPad T470 (20HD, 20HE, 20JM, 20JN)"
+  ],
+  "path": "laptops/lenovo/thinkpad_t470",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "conflict",
+   "official",
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "lenovo",
+  "model": "ThinkPad T480",
+  "aliases": [
+   "ThinkPad T480 (20L5, 20L6)"
+  ],
+  "path": "laptops/lenovo/thinkpad_t480",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "conflict",
+   "official",
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "laptops",
+  "manufacturer": "lenovo",
+  "model": "ThinkPad X390",
+  "aliases": [
+   "ThinkPad X390 (non-Yoga)"
+  ],
+  "path": "laptops/lenovo/thinkpad_x390",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "conflict",
+   "official",
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 1st Generation",
+  "aliases": [],
+  "path": "phones/apple/iphone_1st_generation",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 3G",
+  "aliases": [],
+  "path": "phones/apple/iphone_3g",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 3GS",
+  "aliases": [],
+  "path": "phones/apple/iphone_3gs",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 4",
+  "aliases": [],
+  "path": "phones/apple/iphone_4",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 4 Verizon",
+  "aliases": [],
+  "path": "phones/apple/iphone_4_verizon",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 4S",
+  "aliases": [],
+  "path": "phones/apple/iphone_4s",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 5",
+  "aliases": [],
+  "path": "phones/apple/iphone_5",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 5c",
+  "aliases": [],
+  "path": "phones/apple/iphone_5c",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 5s",
+  "aliases": [],
+  "path": "phones/apple/iphone_5s",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 6",
+  "aliases": [],
+  "path": "phones/apple/iphone_6",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 6 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_6_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 6s",
+  "aliases": [],
+  "path": "phones/apple/iphone_6s",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 6s Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_6s_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 7",
+  "aliases": [],
+  "path": "phones/apple/iphone_7",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 7 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_7_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 8",
+  "aliases": [],
+  "path": "phones/apple/iphone_8",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 8 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_8_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 11",
+  "aliases": [],
+  "path": "phones/apple/iphone_11",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 11 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_11_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 11 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_11_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 12",
+  "aliases": [
+   "iPhone 12 (A2172, A2402, A2403, A2404)"
+  ],
+  "path": "phones/apple/iphone_12",
+  "guide": "yes",
+  "battery": true,
+  "display": true,
+  "motherboard": false,
+  "confidence": [
+   "conflict",
+   "official",
+   "verified"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 12 mini",
+  "aliases": [],
+  "path": "phones/apple/iphone_12_mini",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 12 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_12_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 12 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_12_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 13",
+  "aliases": [],
+  "path": "phones/apple/iphone_13",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 13 mini",
+  "aliases": [],
+  "path": "phones/apple/iphone_13_mini",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 13 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_13_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 13 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_13_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 14",
+  "aliases": [],
+  "path": "phones/apple/iphone_14",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 14 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_14_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 14 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_14_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 14 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_14_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 15",
+  "aliases": [],
+  "path": "phones/apple/iphone_15",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 15 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_15_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 15 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_15_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 15 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_15_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 16",
+  "aliases": [],
+  "path": "phones/apple/iphone_16",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 16 Plus",
+  "aliases": [],
+  "path": "phones/apple/iphone_16_plus",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 16 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_16_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 16 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_16_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 16e",
+  "aliases": [],
+  "path": "phones/apple/iphone_16e",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 17",
+  "aliases": [],
+  "path": "phones/apple/iphone_17",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 17 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_17_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 17 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_17_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 17e",
+  "aliases": [],
+  "path": "phones/apple/iphone_17e",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 18 Pro",
+  "aliases": [],
+  "path": "phones/apple/iphone_18_pro",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone 18 Pro Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_18_pro_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone Air",
+  "aliases": [],
+  "path": "phones/apple/iphone_air",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone SE",
+  "aliases": [],
+  "path": "phones/apple/iphone_se",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone SE 2020",
+  "aliases": [],
+  "path": "phones/apple/iphone_se_2020",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone SE 2022",
+  "aliases": [],
+  "path": "phones/apple/iphone_se_2022",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone X",
+  "aliases": [],
+  "path": "phones/apple/iphone_x",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone XR",
+  "aliases": [],
+  "path": "phones/apple/iphone_xr",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone XS",
+  "aliases": [],
+  "path": "phones/apple/iphone_xs",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone XS Max",
+  "aliases": [],
+  "path": "phones/apple/iphone_xs_max",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone Air MagSafe Battery",
+  "aliases": [],
+  "path": null,
+  "guide": "no",
+  "battery": false,
+  "display": false,
+  "motherboard": false,
+  "confidence": [],
+  "auto_generated": false,
+  "review_status": "no_battery_guide",
+  "ifixit": "https://www.ifixit.com/Device/iPhone_Air_MagSafe_Battery"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "apple",
+  "model": "iPhone Duo",
+  "aliases": [],
+  "path": null,
+  "guide": "no",
+  "battery": false,
+  "display": false,
+  "motherboard": false,
+  "confidence": [],
+  "auto_generated": false,
+  "review_status": "no_battery_guide",
+  "ifixit": "https://www.ifixit.com/Device/iPhone_Duo"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "google",
+  "model": "Pixel 6",
+  "aliases": [
+   "GB7N6",
+   "G9S9B",
+   "G8VOU"
+  ],
+  "path": "phones/google/pixel_6",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Galaxy A52",
+  "aliases": [
+   "SM-A525F (4G)",
+   "Galaxy A52 5G SM-A526B (similar, verify)"
+  ],
+  "path": "phones/samsung/galaxy_a52",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Galaxy S21 5G",
+  "aliases": [
+   "SM-G991B",
+   "SM-G991U",
+   "SM-G991N"
+  ],
+  "path": "phones/samsung/galaxy_s21",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A3 2015",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a3_2015",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A3 2016",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a3_2016",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A3 (2017)",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a3_2017",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A5",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a5",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A5 (2016)",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a5_2016",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A5 (2017)",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a5_2017",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A10",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a10",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A11",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a11",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A15",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a15",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung galaxy a20e",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a20e",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A32 5G",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a32_5g",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A40",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a40",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A42 5G",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a42_5g",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A50",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a50",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "phones",
+  "manufacturer": "samsung",
+  "model": "Samsung Galaxy A51",
+  "aliases": [],
+  "path": "phones/samsung/galaxy_a51",
+  "guide": "yes",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": true,
+  "review_status": "needs_human_review"
+ },
+ {
+  "category": "screens",
+  "manufacturer": "dell",
+  "model": "UltraSharp U2311H",
+  "aliases": [
+   "U2311Hb (model on regulatory label; user wrote 'U2311HB')",
+   "Dell U2311H"
+  ],
+  "path": "screens/dell/u2311h",
+  "guide": "yes",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ },
+ {
+  "category": "screens",
+  "manufacturer": "hp",
+  "model": "ZR2440w",
+  "aliases": [
+   "HP ZR2440w 24-inch LED Backlit IPS Monitor",
+   "XW477A8, XW477A4 (part numbers)"
+  ],
+  "path": "screens/hp/zr2440w",
+  "guide": "yes",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "reviewed"
+ }
+]

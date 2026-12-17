@@ -106,3 +106,29 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 |---|---|
 | EU WEEE Directive 2012/19/EU, Annex VII | selective treatment: batteries, PCBs > 10 cm², LCD > 100 cm², mercury lamps |
 | https://www.ifixit.com | community photo guides (CC BY-NC-SA 3.0) |
+
+## Phones
+
+### Apple iPhone 12 → `phones/apple/iphone_12/` (hand-made)
+| URL | Found | Status |
+|---|---|---|
+| https://support.apple.com/en-us/100464 | Official Apple iPhone 12 Repair Manual (HTML). Sections used: battery safety 100299, first steps 100300, screws 100467, tools 100468, SIM 100469, display 100470, speaker 100472, battery 100473, internal view 100465 | read, extract in `manuals/` |
+| https://www.ifixit.com/Guide/iPhone+12+Battery+Replacement/140588 | Community battery path; agrees on order (battery connector first) | ok |
+| https://www.macrumors.com/how-to/download-apple-self-service-repair-manuals/ | Says Apple manuals exist for iPhone 12/13/SE 2022 families | used to find manuals |
+
+### Samsung Galaxy S21, Galaxy A52, Google Pixel 6 (hand-made from iFixit)
+| URL | Found |
+|---|---|
+| https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Battery+Replacement/148741 | S21 back cover, bracket screws, battery connector, IPA removal |
+| https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Motherboard+Replacement/148811 | S21 motherboard |
+| https://www.ifixit.com/Guide/Samsung+Galaxy+A52+Battery+Replacement/148528 | A52 battery |
+| https://www.ifixit.com/Guide/Google+Pixel+6+Battery+Replacement/148798 | Pixel 6 screen-first battery path, Torx T3 cover |
+| https://www.ifixit.com/Guide/How+to+Disconnect+the+Battery+in+the+Google+Pixel+6/148797 | Pixel 6 battery disconnect |
+
+### Bulk drafts (all iPhones, all Samsung phones)
+| URL | Found |
+|---|---|
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/iPhone | 57 iPhone device pages; battery guides converted to DRAFT yaml by `tools/ifixit_import.py` |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Samsung_Android_Phone | Samsung phone tree (Galaxy S, Note, A, J, M, Z, older models); battery guides converted to DRAFT yaml |
+| https://www.ifixit.com/api/2.0/guides/<id> | Step text + images for each converted guide (exact URL in each device `sources.md`) |
+| `tools/coverage/*.json` | Every device found, including those with **no** battery guide |

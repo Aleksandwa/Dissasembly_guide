@@ -1,0 +1,572 @@
+[
+ {
+  "device": "iPhone Duo",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_Duo",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "iPhone 18 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_18_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+18+Pro+Max+Battery+Replacement/238626",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+18+Pro+Max+Screen+Replacement/238624",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_18_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 18 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_18_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+18+Pro+Battery+Replacement/240027",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+18+Pro+Screen+Replacement/240028",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_18_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 17e",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_17e",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+17e+Battery+Replacement/212408",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+17e+Screen+Replacement/212404",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_17e",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone Air",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_Air",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+Air+Battery+Replacement/196436",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+Air+Screen+Replacement/196410",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_air",
+  "status": "draft_generated"
+ },
+ {
+  "device": "iPhone Air MagSafe Battery",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_Air_MagSafe_Battery",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "iPhone 17 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_17_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Max+Battery+Replacement/198146",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Max+Screen+Replacement/198145",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Max+Logic+Board+Installation/206406",
+  "path": "phones/apple/iphone_17_pro_max",
+  "status": "draft_generated"
+ },
+ {
+  "device": "iPhone 17 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_17_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Battery+Replacement/199458",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Screen+Replacement/199459",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+17+Pro+Logic+Board+Intermediate+Installation/207246",
+  "path": "phones/apple/iphone_17_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 17",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_17",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+17+Battery+Replacement/196398",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+17+Screen+Replacement/196400",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_17",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 16e",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_16e",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+16e+Battery+Replacement/186615",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+16e+Screen+Replacement/186614",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_16e",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 16 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_16_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Max+Battery+Replacement/178831",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Max+Screen+Replacement/178634",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Max+Logic+Board+Installation/181163",
+  "path": "phones/apple/iphone_16_pro_max",
+  "status": "draft_generated"
+ },
+ {
+  "device": "iPhone 16 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_16_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Battery+Replacement/180299",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Screen+Replacement/180298",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+16+Pro+Logic+Board+Installation/181160",
+  "path": "phones/apple/iphone_16_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 16 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_16_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+16+Plus+Battery+Replacement/177854",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+16+Plus+Screen+Replacement/177847",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_16_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 16",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_16",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+16+Battery+Replacement/177286",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+16+Screen+Replacement/177288",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_16",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 15 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_15_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+15+Pro+Max+Battery+Replacement/166239",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+15+Pro+Max+Screen+Replacement/166233",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+15+Pro+Max+Logic+Board+(Motherboard)+Replacement/248650",
+  "path": "phones/apple/iphone_15_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 15 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_15_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+15+Pro+Battery+Replacement/166394",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+15+Pro+Screen+Replacement/166303",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_15_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 15 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_15_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+15+Plus+Battery+Replacement/166864",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+15+Plus+Screen+Replacement/166783",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_15_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 15",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_15",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+15+Battery+Replacement/165733",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+15+Screen+Replacement/165669",
+  "motherboard_guide": "https://www.ifixit.com/Guide/(New)+iPhone+15+Back+Glass+Installation+(for+Logic+Board)/203485",
+  "path": "phones/apple/iphone_15",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 14 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_14_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+14+Pro+Max+Battery+Replacement/153006",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+14+Pro+Max+Display+Replacement/236542",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_14_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 14 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_14_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+14+Pro+Battery+Replacement/152973",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+14+Pro+Screen+Replacement/152972",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_14_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 14 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_14_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+14+Plus+Battery+Replacement/153339",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+14+Plus+Screen+Replacement/153338",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_14_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 14",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_14",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+14+Battery+Replacement/152966",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+14+Screen+Replacement/152975",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+14+Logic+Board+Replacement/154852",
+  "path": "phones/apple/iphone_14",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone SE 2022",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_SE_2022",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+SE+2022+Battery+Replacement/150436",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+SE+2022+Screen+Replacement/150440",
+  "motherboard_guide": "https://www.ifixit.com/Guide/How+to+disconnect+the+Logic+Board+in+the+iPhone+SE+2022/150431",
+  "path": "phones/apple/iphone_se_2022",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 13 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_13_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+13+Pro+Max+Battery+Replacement/146610",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+13+Pro+Max+Screen+Replacement/146566",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_13_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 13 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_13_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+13+Pro+Battery+Replacement/146608",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+13+Pro+Screen+Replacement/146552",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+13+Pro+Motherboard+Separation/145138",
+  "path": "phones/apple/iphone_13_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 13 mini",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_13_mini",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+13+mini+Battery+Replacement/145508",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+13+mini+Display+Assembly+Replacement/145505",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_13_mini",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 13",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_13",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+13+Battery+Replacement/145896",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+13+Screen+Replacement/145897",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_13",
+  "status": "draft_generated"
+ },
+ {
+  "device": "iPhone 12 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_12_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+12+Pro+Max+Battery+Replacement/141661",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+12+Pro+Max+Display+Assembly+Replacement/141652",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_12_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 12 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_12_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+12+Pro+Battery+Replacement/140611",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+12+Pro+Display+Assembly+Replacement/140590",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_12_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 12 mini",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_12_mini",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+12+mini+Battery+Replacement/139693",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+12+mini+Display+Assembly+Replacement/139974",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_12_mini",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 12",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_12",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+12+Battery+Replacement/140588",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+12+Display+Assembly+Replacement/140571",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_12",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone SE 2020",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_SE_2020",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+SE+2020+Battery+Replacement/133814",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+SE+2020+Screen+Replacement/133817",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+SE+2020+Logic+Board+Replacement/133872",
+  "path": "phones/apple/iphone_se_2020",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 11 Pro Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_11_Pro_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+11+Pro+Max+Battery+Replacement/128034",
+  "screen_guide": "https://www.ifixit.com/Guide/How+To+Replace++iPhone+11+Pro+Max+Broken+Screen+Successfully-OCA+Lamination+Machine/134876",
+  "motherboard_guide": "https://www.ifixit.com/Guide/How+To+Fix+iPhone+11+Pro+Max+Face+ID+Not+Available+-+Motherboard+Repair/136762",
+  "path": "phones/apple/iphone_11_pro_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 11 Pro",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_11_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+11+Pro+Battery+Replacement/127686",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+11+Pro+Screen+Replacement/127512",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+11+Pro+Logic+Board+Replacement/127623",
+  "path": "phones/apple/iphone_11_pro",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 11",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_11",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+11+Battery+Replacement/127450",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+11+Display+Panel+Replacement/126236",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+11+Logic+Board+Replacement/127445",
+  "path": "phones/apple/iphone_11",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone XR",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_XR",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+XR+Battery+Replacement/116553",
+  "screen_guide": "https://www.ifixit.com/Guide/How+to+restore+True+Tone+after+screen+replacement+on+iPhone+XR/127822",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+XR+Logic+Board+Replacement/126272",
+  "path": "phones/apple/iphone_xr",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone XS Max",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_XS_Max",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+XS+Max+Battery+Replacement/117345",
+  "screen_guide": "https://www.ifixit.com/Guide/How+to+restore+True+Tone+after+screen+replacement+on+iPhone+XS+Max/132955",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_xs_max",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone XS",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_XS",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+XS+Battery+Replacement/117346",
+  "screen_guide": "https://www.ifixit.com/Guide/How+To+Restore+True+Tone+After+Screen+Replacement+On+iPhone+XS/128934",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_xs",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone X",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_X",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+X+Battery+Replacement/147277",
+  "screen_guide": "https://www.ifixit.com/Guide/How+to+Fix+iPhone+X+Face+ID+Not+Working+After+Screen+Replacement/128932",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+X+Logic+Board+(Motherboard)+Replacement/151179",
+  "path": "phones/apple/iphone_x",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 8 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_8_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+8+Plus+Battery+Replacement/110844",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+8+Plus+Display+Assembly+Replacement/100958",
+  "motherboard_guide": null,
+  "path": "phones/apple/iphone_8_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 8",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_8",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+8+Battery+Replacement/110866",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+8+Display+Replacement+(detailed+video+with+reassambly)/104116",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Logic+Board+Connectors/111055",
+  "path": "phones/apple/iphone_8",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 7 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_7_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+7+Plus+Battery+Replacement/67612",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+7+Plus+Display+Assembly+Replacement/72055",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+7+Plus+Logic+Board+Replacement/95825",
+  "path": "phones/apple/iphone_7_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 7",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_7",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+7+Battery+Replacement/67528",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+7+Display+Assembly+Replacement/95424",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+7+Logic+Board+Replacement/76050",
+  "path": "phones/apple/iphone_7",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone SE",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_SE",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+SE+Battery+Replacement/61303",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+SE+Screen+Replacement/61305",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+SE+Logic+Board+Replacement/61314",
+  "path": "phones/apple/iphone_se",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 6s Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_6s_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+6s+Plus+Battery+Replacement/51380",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+6s+Plus+Display+Assembly+Replacement/51221",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+6s+Plus+Logic+Board+Replacement/51228",
+  "path": "phones/apple/iphone_6s_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 6s",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_6s",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+6s+Battery+Replacement/56607",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+6s+Display+Replacement/49759",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+6s+Logic+Board+Replacement/57073",
+  "path": "phones/apple/iphone_6s",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 6 Plus",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_6_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+6+Plus+Battery+Replacement/29424",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+6+Plus+Screen+Replacement/30265",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+6+Plus+Logic+Board+Replacement/31180",
+  "path": "phones/apple/iphone_6_plus",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 6",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_6",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+6+Battery+Replacement/29363",
+  "screen_guide": "https://www.ifixit.com/Guide/How+To+Fix+Vertical+Lines+On+An+iPhone+Screen+After+Replacement/45221",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+6+Logic+Board+Replacement/30696",
+  "path": "phones/apple/iphone_6",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 5s",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_5s",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+5s+Battery+Replacement/20303",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+5s+Display+Assembly+Replacement/21943",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+5s+Logic+Board+Replacement/20246",
+  "path": "phones/apple/iphone_5s",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 5c",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_5c",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+5c+Battery+Replacement/21745",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+5c+Screen+Replacement/21068",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+5c+Logic+Board/39528",
+  "path": "phones/apple/iphone_5c",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 5",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_5",
+  "battery_guide": "https://www.ifixit.com/Guide/How+to+replace+your+iPhone+5+battery/10587",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+5+Display+Assembly+Replacement/37793",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+5+Logic+Board+Replacement/10700",
+  "path": "phones/apple/iphone_5",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 4S",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_4S",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+4S+Battery+Replacement/7111",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+4S+-+Display+&+Touch+screen+Home+Button+Replacement/28498",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Disassembling+iPhone+4S+Logic+Board/7154",
+  "path": "phones/apple/iphone_4s",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 4 Verizon",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_4_Verizon",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+4+Verizon+Battery+Replacement/4883",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+4+(CDMA-Verizon)+Screen+Replacement/5061",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+4+Verizon+Logic+Board+Replacement/4892",
+  "path": "phones/apple/iphone_4_verizon",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 4",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_4",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+4+Battery+Replacement/3141",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+4+Display+Assembly+Replacement/3148",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+4+Logic+Board+Replacement/3143",
+  "path": "phones/apple/iphone_4",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 3GS",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_3GS",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+3GS+Battery+Replacement/1545",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+3GS+Display+Replacement/1542",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+3GS+Logic+Board+Replacement/1543",
+  "path": "phones/apple/iphone_3gs",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 3G",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_3G",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+3G+Battery+Replacement/577",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+3G+Display+Replacement/574",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+3G+Logic+Board+Replacement/575",
+  "path": "phones/apple/iphone_3g",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "iPhone 1st Generation",
+  "manufacturer": "apple",
+  "ifixit_category": "https://www.ifixit.com/Device/iPhone_1st_Generation",
+  "battery_guide": "https://www.ifixit.com/Guide/iPhone+1st+Generation+Battery+Replacement/448",
+  "screen_guide": "https://www.ifixit.com/Guide/iPhone+1st+Generation+Display+Assembly+Replacement/449",
+  "motherboard_guide": "https://www.ifixit.com/Guide/iPhone+1st+Generation+Logic+Board+Replacement/447",
+  "path": "phones/apple/iphone_1st_generation",
+  "status": "existing_guide_kept"
+ }
+]

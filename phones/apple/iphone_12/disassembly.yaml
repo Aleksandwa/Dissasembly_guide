@@ -1,0 +1,174 @@
+schema_version: "1.0"
+
+device:
+  category: phone
+  manufacturer: apple
+  model: iPhone 12
+  aliases: ["iPhone 12 (A2172, A2402, A2403, A2404)"]
+  machine_types: []
+  not_this_device:
+    - "iPhone 12 Pro (same 6.1-inch size, different cameras - Apple manual is separate)"
+    - "iPhone 12 mini / 12 Pro Max (different sizes and tools)"
+  identification: "Settings > General > About > Model Name; model number on SIM tray slot. 6.1-inch, flat aluminium edges, dual camera."
+
+goals:
+  primary: S4_battery_removed
+  bonus: [S3_display_removed]
+
+tools:
+  - {id: torx_security, description: "Torx security bit (bottom screws next to Lightning port; iFixit calls them pentalobe P2, 6.75 mm)"}
+  - {id: micro_stix, description: "Micro stix (trilobe) bit - cowling screws"}
+  - {id: jcis, description: "JCIS (crosshead) bit - speaker screws"}
+  - {id: super_screw_bit, description: "Super screw bit - Taptic Engine super screw"}
+  - {id: torque_black, description: "Torque driver black 0.35 kgf cm"}
+  - {id: torque_gray, description: "Torque driver gray 0.55 kgf cm"}
+  - {id: heated_fixture, description: "Apple heated display removal fixture + 6.1-inch heated display pocket (or heat source + suction cup, iFixit)"}
+  - {id: adhesive_cutter, description: "Apple adhesive cutter / opening pick marked at 3 mm"}
+  - {id: black_stick, description: "Nylon probe (spudger)"}
+  - {id: tweezers, description: "ESD-safe tweezers"}
+  - {id: sand, description: "Sand container (8-10 cups dry sand) within 2 ft - thermal event response"}
+
+hazards:
+  - id: li_ion_soft_pouch
+    description: "Soft-pouch Li-ion battery glued with 4 stretch-release adhesive strips. Puncture/bend = thermal event."
+    mitigation: "Discharge fully before repair (Apple: flashlight on until phone turns off). No metal or sharp tools on the battery. Sand within reach."
+  - id: heat
+    description: "Display adhesive must be heated; heat also reaches the battery"
+    mitigation: "Use controlled fixture (Apple) or keep heat source moving; screen 'slightly too hot to touch' (iFixit)"
+  - id: flex_cables
+    description: "Display flex cables on the right/left edge"
+    mitigation: "Never tilt bottom of display more than 5 degrees during cutting; pick depth max 3 mm (2 mm on left edge)"
+  - id: glass
+    description: "Glass front and back"
+    mitigation: "See Apple 'Broken Glass Safety'"
+
+states:
+  - {id: S0_intact, description: "As received"}
+  - {id: S1_discharged_off, description: "Battery fully discharged, phone off, cases and cables removed, SIM tray out"}
+  - {id: S2_display_open, description: "Display adhesive cut, display tilted up on suction cups"}
+  - {id: S2b_battery_disconnected, description: "Battery flex cable lifted off connector (phone cannot power on)"}
+  - {id: S3_display_removed, description: "Display fully removed (BONUS)"}
+  - {id: S3b_speaker_removed, description: "Speaker and Taptic super screw removed"}
+  - {id: S4_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+
+transitions:
+  - id: T00_discharge_and_prepare
+    from: S0_intact
+    to: S1_discharged_off
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_peripherals, target: "all cables, cases, covers, backup batteries"}
+      - {op: inspect, target: "battery swelling (display lifting / gap at edges)", note: "if swollen -> STOP, human + sand protocol"}
+      - {op: firmware_setting, target: "turn on flashlight; wait until phone turns off by itself (Apple battery discharge method)"}
+      - {op: power_off}
+      - {op: eject_tray, target: "SIM tray (SIM-eject tool)"}
+    verify: "Phone off and will not power on; SIM tray out"
+    on_failure: "If battery level unknown, Apple says do not repair"
+    images: []
+    sources: [APPLE-IP12#battery-safety, APPLE-IP12#first-steps, APPLE-IP12#sim-tray, IFIXIT-140588#1-3]
+    confidence: verified
+    conflicts:
+      - "Apple: discharge fully. iFixit: discharge below 25 %. Use Apple (lower energy)."
+
+  - id: T01_open_display
+    from: S1_discharged_off
+    to: S2_display_open
+    requires: [T00_discharge_and_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 2, drive: torx_security, location: "bottom edge, one each side of Lightning connector"}
+      - {op: place, target: "heated display pocket, display up, Lightning connector to pocket bottom; clamp down"}
+      - {op: wait, duration_s: 120, note: "fixture heats; wait for beep / green screen"}
+      - {op: place, target: "suction cup aligned with bottom edge of display, lower and lock"}
+      - {op: pry, note: "turn knob counter-clockwise until gap appears (wait 30 s if not)"}
+      - {op: pry, tool: adhesive_cutter, path: "bottom edge right and left", note: "max 5 degree tilt"}
+      - {op: place, target: "release suction cup; eject pocket; move phone to repair tray"}
+      - {op: pry, tool: adhesive_cutter, path: "top and sides at 45 degrees, starting middle top", note: "slide display slightly toward bottom first"}
+      - {op: rotate, target: display, note: "tilt up onto repair-tray suction cups after internal clips release"}
+    verify: "Display free on all edges, held up by suction cups"
+    on_failure: "Battery dented/punctured visible -> STOP"
+    images: [images/apple_d01_bottom_security_screws.jpg, images/apple_d03_heat_pocket.jpg, images/apple_d10_display_gap.jpg, images/apple_d11_adhesive_cutter.jpg, images/apple_d18_max_5_degrees.jpg, images/apple_d20_display_lift.png]
+    sources: [APPLE-IP12#display, IFIXIT-140588#3-21]
+    confidence: verified
+    conflicts:
+      - "Apple uses a heated fixture (time-controlled). iFixit uses hair dryer/iOpener + suction handle. Robot should use controlled heat."
+      - "Screw drive: Apple 'Torx security'; iFixit 'pentalobe P2 6.75 mm'."
+
+  - id: T02_disconnect_battery
+    from: S2_display_open
+    to: S2b_battery_disconnected
+    requires: [T01_open_display]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 2, drive: micro_stix, location: "lower cowling (trilobe)"}
+      - {op: lift_remove, target: lower_cowling, tool: tweezers}
+      - {op: remove_screws, count: 4, drive: micro_stix, location: "upper cowling (trilobe); hold cowling while removing last screw"}
+      - {op: lift_remove, target: upper_cowling, tool: tweezers}
+      - {op: disconnect_connector, target: "battery flex cable", method: lift_vertical, tool: black_stick, note: "MUST be first connector (Apple). Bend slightly away from socket (iFixit)."}
+    verify: "Battery flex lifted clear of socket"
+    on_failure: "n/a"
+    images: [images/apple_d20_lower_cowling_screws.jpg, images/apple_d21_upper_cowling_screws.png]
+    sources: [APPLE-IP12#display, IFIXIT-140588#22-24]
+    confidence: conflict
+    conflicts:
+      - "Cowling screw counts: Apple 2 lower + 4 upper; iFixit shows one cover with 2x 1.1 mm Y000 screws over battery/display connectors. Robot: detect screws."
+
+  - id: T03_remove_display
+    from: S2b_battery_disconnected
+    to: S3_display_removed
+    requires: [T02_disconnect_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: disconnect_connector, target: "display flex", method: lift_vertical, tool: black_stick}
+      - {op: disconnect_connector, target: "Multi-Touch flex", method: lift_vertical, tool: black_stick}
+      - {op: disconnect_connector, target: "receiver (front sensor) flex", method: lift_vertical, tool: black_stick}
+      - {op: lift_remove, target: display, note: "hold by edges; place face down on clean surface; do not touch back of display"}
+      - {op: peel, target: "residual adhesive around enclosure perimeter (tweezers)"}
+    verify: "Display removed"
+    on_failure: "n/a"
+    images: [images/apple_d20_display_lift.png]
+    sources: [APPLE-IP12#display, IFIXIT-140588#25-30]
+    confidence: verified
+    conflicts: []
+
+  - id: T04_remove_speaker
+    from: S3_display_removed
+    to: S3b_speaker_removed
+    requires: [T03_remove_display]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 4, drive: jcis, location: "speaker (crosshead)"}
+      - {op: lift_remove, target: speaker, tool: black_stick, note: "tilt up then remove"}
+      - {op: remove_screws, count: 1, drive: super_screw_bit, location: "upper right corner of Taptic Engine (super screw)"}
+    verify: "Speaker out; bottom battery tabs accessible"
+    on_failure: "n/a"
+    images: [images/apple_b01_taptic_super_screw.jpg]
+    sources: [APPLE-IP12#speaker, APPLE-IP12#battery]
+    confidence: official
+    conflicts:
+      - "iFixit removes the SIM reader and Taptic Engine as well (s33-42); Apple keeps them in place. Apple path is shorter."
+
+  - id: T05_remove_battery
+    from: S3b_speaker_removed
+    to: S4_battery_removed
+    requires: [T04_remove_speaker]
+    goal_relevant: primary
+    actions:
+      - {op: peel, target: "bottom-right adhesive tab off battery", tool: tweezers, note: "do not scrape/puncture battery"}
+      - {op: peel, target: "bottom-right adhesive strip: twist strip around tweezers held close and parallel to battery, pull toward bottom of phone until fully out", note: "do not pull strip against parts or screws"}
+      - {op: peel, target: "bottom-left adhesive strip, same method; pull away from Taptic Engine"}
+      - {op: rotate, target: repair_tray}
+      - {op: peel, target: "two top adhesive strips; keep tweezers in channel between battery and camera cowling"}
+      - {op: inspect, note: "if all 4 strips came out -> lift battery. If >=1 strip out -> lift with black stick only at an insertion point whose strip is fully removed. If all 4 broke -> STOP, do not pry."}
+      - {op: lift_remove, target: battery, tool: black_stick, note: "lift just enough to grip; never lever on enclosure edge"}
+      - {op: inspect, target: "enclosure damage"}
+    verify: "Battery out intact (no dents, bends, swelling)"
+    on_failure: "Cannot remove -> STOP (Apple). Thermal signs (smoke, hiss, puffing) -> dump sand on it immediately."
+    images: [images/apple_b00_battery_locator.jpg, images/apple_b02_adhesive_tab_locator.jpg, images/apple_b03_lower_peel.jpg, images/apple_b06_lower_twirl.png, images/apple_b07_lower_pull.png, images/apple_b09_upper_peel.jpg, images/apple_b10_upper_twirl.jpg, images/apple_b15_black_stick_points.jpg, images/apple_b17_battery_out.jpg]
+    sources: [APPLE-IP12#battery, IFIXIT-140588#43-]
+    confidence: verified
+    conflicts: []
+
+open_questions:
+  - "Logic board removal not covered (Apple manual has no logic-board section for iPhone 12). See iFixit teardown 152903."
