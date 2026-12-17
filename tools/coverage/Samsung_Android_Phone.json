@@ -1,0 +1,3847 @@
+[
+ {
+  "device": "Samsung Galaxy A series 2019",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A_series_2019",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A01",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A01",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A01 Core",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A01_Core",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A02",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A02",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A02s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A02s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A03",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A03",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A03 Core",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A03_Core",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A03s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A03s",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A03s+Screen+Replacement/162344",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A04",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A04",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A04e",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A04e",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A04s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A04s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A05",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A05",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A05s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A05s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A06",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A06",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A06+Battery+Replacement/233726",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A06+Screen+Replacement/238919",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a06",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy A07",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A07",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A07+Battery+Replacement/232168",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a07",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy A10",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A10",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A10+Battery+Replacement/133543",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A10+Screen+Replacement/133953",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A10+Motherboard+Cover+Replacement/133544",
+  "path": "phones/samsung/galaxy_a10",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A10e",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A10e",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A10e+Motherboard+Cover+Replacement/137141",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A10s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A10s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A11",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A11",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A11+Battery+Replacement/178088",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A11+Display+Assembly+Replacement/178581",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A11+Motherboard+Replacement/178381",
+  "path": "phones/samsung/galaxy_a11",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A12",
+  "manufacturer": "samsung",
+  "status": "error: 0"
+ },
+ {
+  "device": "Samsung Galaxy A12 Nacho (SM-A127M)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A12_Nacho_(SM-A127M)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A13",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A13",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A13 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A13_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A14",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A14",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A14+Screen+Replacement/182481",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A14 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A14_5G",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A14+5G+Display+Replacement/233923",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A15",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A15",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A15+Battery+Replacement/174146",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A15+Screen+Assembly+Replacement/174174",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a15",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A15 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A15_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung galaxy A16",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_A16",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+galaxy+A16+Screen+Replacement/246653",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A16 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A16_5G",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A16+5G+Display+Replacement/206442",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A17",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A17",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A17 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A17_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A18 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A18_4G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A2 Core",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A2_Core",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung galaxy a20e",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_a20e",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A20e+Battery+Replacement/142658",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A20e+Display+Replacement/126788",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a20e",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A20s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A20s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A21",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A21",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A21s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A21s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A22",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A22",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A22 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A22_5G",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A22-A22+5G+Screen+Replacement/163821",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A23",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A23",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A23 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A23_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A24",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A24",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A24 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A24_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A25",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A25",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A26 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A26_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A27",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A27",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A3 2015",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A3_2015",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+2015+Battery+Replacement/90255",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+Display+Replacement/90169",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a3_2015",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A3 2016",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A3_2016",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+2016+Battery+Replacement/91779",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+2016+Display+Replacement/92153",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a3_2016",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung A3 2016 Model - A310F",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_A3_2016_Model_-_A310F",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+A3+2016+Model+-+A310F+Display+-+LCD+Replacement/88020",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A3 (2017)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A3_(2017)",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+(2017)+Battery+Replacement/105323",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+(2017)+Display+Replacement/114336",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+(2017)+Motherboard+Cover+including+NFC+Antenna+and+Loudspeaker+Replacement/105322",
+  "path": "phones/samsung/galaxy_a3_2017",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A3 2017 A320F",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A3_2017_A320F",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A3+2017+A320F+Display+Replacement/87764",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A3 Core",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A3_Core",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A30",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A30",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A30s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A30s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A31",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A31",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A32",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A32",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A32 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A32_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A32+5G+Battery+Replacement/148119",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A32+5G+Screen+Replacement/148120",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a32_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A33 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A33_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A34",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A34",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A34+Battery+Replacement/239804",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a34",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung A 35",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_A_35",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A35 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A35_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A36",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A36",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A36 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A36_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A37",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A37",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A40",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A40",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A40+Battery+Replacement/139364",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A40+Display+Replacement/139688",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a40",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A40s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A40s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A41",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A41",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A41+Display+Replacement/146614",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A42 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A42_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A42+5G+Battery+Replacement/214705",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a42_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A5",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+Battery+Replacement/88889",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+Display+Replacement/88880",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a5",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A5 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A5_(2016)",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+(2016)+Battery+Replacement/90937",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+(2016)+Display+Replacement/90936",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a5_2016",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A5 (2017)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A5_(2017)",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+(2017)+Battery+Replacement/113886",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+(2017)+Display+Replacement/113873",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A5+(2017)+Motherboard+Cover+including+NFC+Antenna+and+Loudspeaker+Replacement/105247",
+  "path": "phones/samsung/galaxy_a5_2017",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A50",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A50",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A50+Battery+Replacement/132665",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A50+Display+Assembly+with+Frame+Replacement/139936",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a50",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A50s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A50s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A51",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A51",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A51+Battery+Replacement/134468",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A51+Display+replacement/134732",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a51",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A51 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A51_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A52",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A52",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A52+Battery+Replacement/148528",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A52+Screen+Replacement/148635",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a52",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "Samsung Galaxy A52 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A52_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A52s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A52s",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A52s+Screen+replacement/151836",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A53 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A53_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A53+5G+Battery+Replacement/150564",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a53_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A54",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A54",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A54 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A54_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A54+5G+Battery+Replacement/208289",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A54+5G+Motherboard+Replacement/210489",
+  "path": "phones/samsung/galaxy_a54_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A55",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A55",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A56 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A56_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A57",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A57",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A6",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A6",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A6 (2017)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A6_(2017)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A6 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A6_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A60",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A60",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy a7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_a7",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A7 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A7_(2016)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A7 (2017)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A7_(2017)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A7 2018",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A7_2018",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+A7+(2018)+SM-A750FN++Display++Replacement/135491",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "samsung galaxy a70",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/samsung_galaxy_a70",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A70+Battery+Replacement/144298",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A70+Screen++Replacement/144481",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a70",
+  "status": "draft_generated"
+ },
+ {
+  "device": "A70",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/A70",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A70s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A70s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Galaxy A71",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_A71",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+A71++(A715F)++Original+Screen+Replacement/133526",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A71 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A71_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Galaxy A71 5g",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_A71_5g",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A72",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A72",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A72+Battery+Replacement/151408",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A72+Screen+Replacement/151410",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_a72",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy A73",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A73",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A8 2015",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A8_2015",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A8(2018)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A8(2018)",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A8++(2018)+Display+Replacement/140182",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A8 2016",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A8_2016",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A8  (2018)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A8__(2018)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A80",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A80",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+A80+Display+Assembly+Disassembly+and+Reassembly+Replacement/132386",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A82 5G Repair",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A82_5G_Repair",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A8s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A8s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A9 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A9_(2016)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A9 (2018)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A9_(2018)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A9 Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A9_Pro",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A90",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A90",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy A90 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_A90_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Avant",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Avant",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J7 V",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J7_V",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J7+Max+Battery+Replacement/122432",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J7+Screen+Replacement/122836",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J7+V+Motherboard+Replacement/148413",
+  "path": "phones/samsung/galaxy_j7_v",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung J docomo",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_J_docomo",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J1",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J1",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J1+Battery+Replacement/108380",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J1+Glass+Screen+Replacement/105507",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J1+Logic+Board+Main+Camera+Front+Camera+Earpiece+Loudspeaker++Replacement/87209",
+  "path": "phones/samsung/galaxy_j1",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy J1 2016",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J1_2016",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J1mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J1mini",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J2",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J2 prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J2_prime",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J2 Pure",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J2_Pure",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Galaxy J3 prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_J3_prime",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Galaxy+J3+Prime+LCD+Screen++Replacement/108240",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_(2016)",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+(2016)+Battery+Replacement/118929",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+2016+LCD+screen+Replacement/76867",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Motherboard+Replacement/100196",
+  "path": "phones/samsung/galaxy_j3_2016",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy J3 2016 Duos",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_2016_Duos",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 (2018)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_(2018)",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+(2018)+Screen+Replacement/139604",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 2017",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_2017",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 Eclipse",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_Eclipse",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Eclipse+Battery+Replacement/115511",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Eclipse+Display+Assembly+Replacement/115514",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Eclipse+Motherboard+Replacement/115541",
+  "path": "phones/samsung/galaxy_j3_eclipse",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy J3 Emerge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_Emerge",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Emerge+Screen+Replacement/119148",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Emerge+Motherboard+Replacement/119240",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 Luna Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_Luna_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Luna+Pro+Battery+Replacement/105314",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Luna+Pro+Phone+Screen+Replacement/105311",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Luna+Pro+Motherboard+Change+Replacement/105313",
+  "path": "phones/samsung/galaxy_j3_luna_pro",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy J3 Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_Prime",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Prime+Battery+and+SIM+Card+Replacement/143737",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_j3_prime",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung J3 (2017) Sm-j330fm",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_J3_(2017)_Sm-j330fm",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+J3+(2017)+Sm-j330fm+Display+Replacement/125578",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung galaxy j4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_j4",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J5 (2015)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J5_(2015)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J5 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J5_(2016)",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J5+(2016)+A+Glass+-+Screen+Only+Replacement/101765",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J5 (2017)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J5_(2017)",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J5+(2017)+(J530F)+Display+Replacement/119866",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung galaxy J5 Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_J5_Prime",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J6",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J6",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J6+Display+Replacement/125589",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J7",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J7+Battery+Replacement/120848",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J7+Glass+-+Screen+Replacement/111165",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_j7",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy J7 (2016)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J7_(2016)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J7 2017",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J7_2017",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J7 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J7_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy j7 Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_j7_Prime",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy j7 Refine",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_j7_Refine",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Galax J8",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galax_J8",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J8 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J8_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung J1 Ace",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_J1_Ace",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung J7 Max",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_J7_Max",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung J7 Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_J7_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+J7+Pro+Battery+Replacement/97916",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+J7+Pro+LCD+Display+Replacement/97915",
+  "motherboard_guide": null,
+  "path": "phones/samsung/j7_pro",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy M01",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M01",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M01 Core",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M01_Core",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M01s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M01s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M02",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M02",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M02s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M02s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M04",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M04",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M05",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M05",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M06",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M06",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M06+Battery+Replacement/245945",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_m06",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy M07",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M07",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M10",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M10",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M10s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M10s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M11",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M11",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M12",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M12",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M13",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M13",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M13 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M13_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M14",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M14",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M15",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M15",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M16",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M16",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M17",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M17",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M20",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M20",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M21 2021",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M21_2021",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M21s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M21s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M22",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M22",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M23",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M23",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M30",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M30",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M30s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M30s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M31",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M31",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M31+Battery+Replacement/136245",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M31+AMOLED+Screen+&+Digitizer+Replacement/136246",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M31+Motherboard+Cover/136248",
+  "path": "phones/samsung/galaxy_m31",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy M31s",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M31s",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M32",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M32",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M32 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M32_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M33 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M33_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M34 5G Repair",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M34_5G_Repair",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung galaxy M35 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_M35_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M36",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M36",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M40",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M40",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M42",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M42",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M51",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M51",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M51+Battery+Replacement/138183",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+M51+Screen+Replacement/138184",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_m51",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy M52",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M52",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M53",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M53",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy M62",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_M62",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S26 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S26_Ultra",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S26 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S26_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S26 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S26_FE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S26",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S26",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S25 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25+Ultra+Battery+Replacement/204790",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+and+Rear+Cameras+Removal/204793",
+  "path": "phones/samsung/galaxy_s25_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S25 Edge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_Edge",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25+Edge+Screen+Replacement/245471",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Logic+Board+and+Rear+Cameras+Removal/190075",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S25 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25++Battery+Replacement/205871",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+and+Rear+Cameras+Removal/205860",
+  "path": "phones/samsung/galaxy_s25_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S25",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S25",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25+Battery+Replacement/206387",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25+Motherboard+Replacement/206389",
+  "path": "phones/samsung/galaxy_s25",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S25 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S25_FE",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S25+FE+Battery+Replacement/206306",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+and+Rear+Cameras+Removal/206307",
+  "path": "phones/samsung/galaxy_s25_fe",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S24 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S24_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Ultra+Battery+Replacement/175800",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Ultra+Screen+Replacement/208240",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+Removal/175781",
+  "path": "phones/samsung/galaxy_s24_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S24 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S24_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Plus+Battery+Replacement/175392",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Plus+Screen+Replacement/175393",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+Removal/175301",
+  "path": "phones/samsung/galaxy_s24_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "S24 fe",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/S24_fe",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S24",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S24",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Battery+Replacement/175612",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Screen+Replacement/175579",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S24+Motherboard+Replacement/175127",
+  "path": "phones/samsung/galaxy_s24",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Galaxy S23 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_S23_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Galaxy+S23+Ultra+Battery+Replacement/173949",
+  "screen_guide": "https://www.ifixit.com/Guide/Galaxy+S23+Ultra+Screen+Replacement/173953",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Ultra+Earpiece+Speaker+and+Motherboard+Cover+Replacement/161224",
+  "path": "phones/samsung/galaxy_s23_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Galaxy S23 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_S23_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Plus+Battery+Replacement/177885",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Plus+Screen+Replacement/176656",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+Removal/177891",
+  "path": "phones/samsung/galaxy_s23_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S23 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S23_FE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S23",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S23",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Battery+Replacement/174225",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S23+Screen+Replacement/175309",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Motherboard+Removal/173909",
+  "path": "phones/samsung/galaxy_s23",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S22 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S22_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Ultra+Battery+Replacement/163948",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Ultra+Screen+and+Battery+Assembly+Replacement/155140",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Ultra+Laser+AF+and+Motherboard+Cover+Replacement/155137",
+  "path": "phones/samsung/galaxy_s22_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S22 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S22_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Plus+Screen+and+Battery+Assembly+Replacement/155215",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Plus+Screen+and+Battery+Assembly+Replacement/155215",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s22_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S22",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S22",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Battery+Replacement/163932",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Screen+Replacement/151022",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S22+Laser+AF+and+Motherboard+Cover+Replacement/155625",
+  "path": "phones/samsung/galaxy_s22",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S21 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S21_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Ultra+Battery+Replacement/148256",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Ultra+Screen+Replacement/148258",
+  "motherboard_guide": "https://www.ifixit.com/Guide/How+to+remove+the+motherboard+assembly+in+the+Samsung+Galaxy+S21+Ultra/149525",
+  "path": "phones/samsung/galaxy_s21_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S21 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S21_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Plus+Battery+Replacement/148576",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Plus+Display+Cable+Replacement/148662",
+  "motherboard_guide": "https://www.ifixit.com/Guide/How+to+remove+the+motherboard+assembly+in+the+Samsung+Galaxy+S21+Plus/149367",
+  "path": "phones/samsung/galaxy_s21_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S21 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S21_FE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "galaxy s21",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/galaxy_s21",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S20 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S20_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Ultra+Battery+Replacement/135441",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Ultra+Screen+Replacement/139909",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Ultra+Motherboard+Assembly+Removal/135442",
+  "path": "phones/samsung/galaxy_s20_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S20 Plus 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S20_Plus_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S20 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S20_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Plus+Battery+Replacement/136348",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Plus+Screen+Replacement/133913",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Plus+Motherboard+Assembly+Removal/136351",
+  "path": "phones/samsung/galaxy_s20_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S20 FE 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S20_FE_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+FE+5G+Battery+Replacement/160785",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+FE+5G+Screen+Replacement/160793",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+FE+5G+Motherboard+Replacement/160784",
+  "path": "phones/samsung/galaxy_s20_fe_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S20 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S20_FE",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+FE+(SM-G780F)+Display+Assembly+Replacement/143692",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Galaxy S20",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_S20",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Battery+Replacement/132827",
+  "screen_guide": "https://www.ifixit.com/Guide/Galaxy+S20+Display+Replacement/132691",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S20+Motherboard+Assembly+Removal/136947",
+  "path": "phones/samsung/galaxy_s20",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S10 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S10_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S10 Lite",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S10_Lite",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S10e",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S10e",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10e+Battery+Replacement/121285",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10e+Screen+Replacement/128193",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10e+Motherboard+Prereq/143679",
+  "path": "phones/samsung/galaxy_s10e",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S10 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S10_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10++Battery+Replacement/120691",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10+Plus+Original++Screen+Replacement/133662",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10+Plus+Motherboard+Replacement/122233",
+  "path": "phones/samsung/galaxy_s10_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S10",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S10",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10+Battery+Replacement/121826",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10+Display++Assembly+Replacement/133034",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S10+Motherboard+Replacement/121821",
+  "path": "phones/samsung/galaxy_s10",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S9 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S9_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Plus+Battery+Replacement/117082",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Plus+Display+Replacement/117092",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Plus+Motherboard+Mid+Cover+Replacement/136565",
+  "path": "phones/samsung/galaxy_s9_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S9",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S9",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Battery+Replacement/116660",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Display+Replacement/116670",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S9+Motherboard+Replacement/119296",
+  "path": "phones/samsung/galaxy_s9",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S8 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S8_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8++Battery+Replacement/105681",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Plus+Display+Adhesive+Replacement/122831",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Plus+Motherboard+Replacement/110118",
+  "path": "phones/samsung/galaxy_s8_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S8 Active",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S8_Active",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Active+Battery+Replacement/119333",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Active+Display+Replacement/119561",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Active+Motherboard+Replacement/119305",
+  "path": "phones/samsung/galaxy_s8_active",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S8",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S8",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Battery+Replacement/90309",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Display+Adhesive+Replacement/122819",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S8+Motherboard+Replacement/90316",
+  "path": "phones/samsung/galaxy_s8",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S7 Active",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S7_Active",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Active+Battery+Replacement/108065",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Active+Screen+Replacement/108023",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Active+Motherboard+Replacement/108024",
+  "path": "phones/samsung/galaxy_s7_active",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S7 Edge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S7_Edge",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Edge+Battery+Replacement/105877",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Edge+Display+Adhesive+Replacement/122812",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s7_edge",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S7",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Battery+Replacement/90299",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S7+Display+Replacement/63992",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s7",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S6 Active",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S6_Active",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Active+Battery+Replacement/86173",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Active+Digitizer-LCD+Screen+Assembly+Replacement/85052",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Active+Motherboard+Replacement/86178",
+  "path": "phones/samsung/galaxy_s6_active",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S6 Edge Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S6_Edge_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge++Battery+Replacement/106951",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge++Display+Replacement/106866",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge++Motherboard+Replacement/106840",
+  "path": "phones/samsung/galaxy_s6_edge_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S6 Edge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S6_Edge",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge+Battery+Replacement/47480",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge+Display+Assembly+and+Frame+Replacement/47482",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Edge+Motherboard+Replacement/47476",
+  "path": "phones/samsung/galaxy_s6_edge",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S6",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S6",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Battery+Replacement/44648",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Display+Frame+Replacement/44656",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S6+Motherboard+Replacement/44654",
+  "path": "phones/samsung/galaxy_s6",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung galaxy s5 neo",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_s5_neo",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Neo+Display+Replacement/60329",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S5 Mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S5_Mini",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Mini+Battery+Replacement/30346",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Mini+Display+Assembly+Replacement/30904",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Mini+Motherboard+Replacement/30915",
+  "path": "phones/samsung/galaxy_s5_mini",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S5 Sport",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S5_Sport",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Sport+Battery+Replacement/62062",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Sport+Screen+Replacement/62288",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Sport+Motherboard+Replacement/62367",
+  "path": "phones/samsung/galaxy_s5_sport",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S5 Active",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S5_Active",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Active+Battery+Replacement/32027",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Active+Display+Replacement/33154",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Active+Motherboard+Replacement/33967",
+  "path": "phones/samsung/galaxy_s5_active",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S5",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Battery+Replacement/25380",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Display+Assembly+Replacement/26914",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S5+Motherboard+Replacement/25479",
+  "path": "phones/samsung/galaxy_s5",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Battery+Replacement/108195",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+-+S+Display+Assembly+Replacement/77415",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S21",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S21",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Battery+Replacement/148741",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+Replacement/148742",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Motherboard+Replacement/148811",
+  "path": "phones/samsung/galaxy_s21",
+  "status": "existing_guide_kept"
+ },
+ {
+  "device": "Samsung Galaxy S4 Mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S4_Mini",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Mini+Battery+Replacement/30476",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Mini+Screen+and+Digitizer+Replacement/88813",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Mini+Motherboard+Replacement+%5BVerizon%5D/102798",
+  "path": "phones/samsung/galaxy_s4_mini",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S4 Active",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S4_Active",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Active+Battery+Replacement/35026",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Active+Display+Assembly+Replacement/97989",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Active+Motherboard+Replacement/35133",
+  "path": "phones/samsung/galaxy_s4_active",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S4",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Battery+Replacement/16460",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S4+Bare+Screen+Replacement/134308",
+  "motherboard_guide": "https://www.ifixit.com/Guide/2+motherboard+models+of++Samsung+S4+GT-i9500/54641",
+  "path": "phones/samsung/galaxy_s4",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung galaxy s III neo",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_s_III_neo",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy SIII Mini VE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_SIII_Mini_VE",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+SIII+Mini+VE+Battery+Replacement/32730",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_siii_mini_ve",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy SIII Mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_SIII_Mini",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+SIII+Mini+Battery+Replacement/255351",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+III+i8190+mini+Display+++Touch+Screen+Replacement/23219",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_siii_mini",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S III",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_III",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+III+Battery+Replacement/12507",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+III+LCD+Display-Front+Glass+Replacement/28326",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+III+Motherboard+Replacement/12696",
+  "path": "phones/samsung/galaxy_s_iii",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S II T989",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_II_T989",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+II+T989+Battery+Replacement/23954",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+II+T989+Motherboard+Replacement/24046",
+  "path": "phones/samsung/galaxy_s_ii_t989",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S II Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_II_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S II i757 skyrocket HD",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_II_i757_skyrocket_HD",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S II",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_II",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+II+Screen+Replacement/132896",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_4G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S Advance",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_Advance",
+  "battery_guide": "https://www.ifixit.com/Guide/Replacing+the+battery+of+your+Galaxy+S+Advance/173283",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s_advance",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S Blaze",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_Blaze",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Blaze+Battery+Replacement/40978",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Blaze+Display+Replacement/17064",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Blaze+Motherboard+Replacement/40473",
+  "path": "phones/samsung/galaxy_s_blaze",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Ace Duos S6802",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Ace_Duos_S6802",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S M110S",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_M110S",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_Plus",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Trend Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Trend_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Trend+Plus+Battery+Replacement/140012",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_trend_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy S Vibrant",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_Vibrant",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Vibrant+Battery+Replacement/12632",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S+Vibrant+LCD+Screen+Replacement/12640",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_s_vibrant",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S3 Neo",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S3_Neo",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S3+Neo+Battery+Replacement/183452",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+S3+Neo+Motherboard+Replacement/183468",
+  "path": "phones/samsung/galaxy_s3_neo",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy S3 Mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S3_Mini",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Note",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Battery+Replacement/14234",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Display+Assembly+Replacement/16384",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Motherboard+Replacement/16269",
+  "path": "phones/samsung/galaxy_note",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note II",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_II",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+II+Battery+Replacement/16405",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+II+Display+Assembly+Replacement/16453",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+II+Motherboard+Replacement/16449",
+  "path": "phones/samsung/galaxy_note_ii",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note 3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_3",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+3+Battery+Replacement/31009",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+3+Display+Assembly+Replacement/31020",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+3+Motherboard+Replacement/31012",
+  "path": "phones/samsung/galaxy_note_3",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note 4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_4",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+4+Battery+Replacement/38111",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+4+Display+Replacement/110378",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+4+Motherboard+Replacement/38884",
+  "path": "phones/samsung/galaxy_note_4",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Note Edge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_Edge",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Edge+Battery+Replacement/108464",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Edge+Display+Assembly+Replacement/128540",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+Edge+Motherboard+Replacement/108520",
+  "path": "phones/samsung/galaxy_note_edge",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Note5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note5",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note5+Battery+Replacement/51173",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note5+Display+Replacement/108503",
+  "motherboard_guide": "https://www.ifixit.com/Guide/How+to+replace+Samsung+Galaxy+Note+5+motherboard/45649",
+  "path": "phones/samsung/galaxy_note5",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note7",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note7+Screen+Assembly+Replacement/197808",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Note Fan Edition",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_Fan_Edition",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Note8",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note8",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note8+Battery+Replacement/112251",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note+8+Display+Replacement/112101",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note8+Motherboard+prereq/112537",
+  "path": "phones/samsung/galaxy_note8",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note9",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note9",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note9+Battery+Replacement/136639",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note9+Display+Assembly+Replacement/136666",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note9+Motherboard+Replacement/136642",
+  "path": "phones/samsung/galaxy_note9",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note10",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note10",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10+Battery+Replacement/137537",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10+Screen+Replacement/137538",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10+Motherboard+Replacement/137532",
+  "path": "phones/samsung/galaxy_note10",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Galaxy Note10 Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Galaxy_Note10_Plus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++Battery+Replacement/138318",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++Screen+Replacement/138325",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++Motherboard+Replacement/138322",
+  "path": "phones/samsung/galaxy_note10_plus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note10 Plus 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note10_Plus_5G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++5G+Battery+Replacement/145574",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++5G+Screen+Replacement/145579",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note10++5G+Motherboard+Replacement/145576",
+  "path": "phones/samsung/galaxy_note10_plus_5g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note 20",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_20",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Battery+Replacement/142057",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Screen+Replacement/142090",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Motherboard+Replacement/142075",
+  "path": "phones/samsung/galaxy_note_20",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note 20 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_20_Ultra",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Ultra+Battery+Replacement/142710",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Ultra+Screen+Replacement/142730",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Note20+Ultra+Motherboard+Replacement/142701",
+  "path": "phones/samsung/galaxy_note_20_ultra",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note10 Lite",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note10_Lite",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Note 20 Ultra 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_20_Ultra_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Note20 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note20_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip3",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Z+Flip+3+Screen+and+Frame+Assembly+Replacement/163999",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip 4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip_4",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Z+Flip+4+Display+Replacement/181528",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip 5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip_5",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip 6",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip_6",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip7 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip7_FE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Z Flip 7 FE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Z_Flip_7_FE",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Z+Flip+7+FE+Screen+Replacement+Replacement/208237",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Flip8",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Flip8",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Fold",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Fold",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Fold2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Fold2",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Fold3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Fold3",
+  "battery_guide": "https://www.ifixit.com/Guide/Galaxy+Z+Fold3+replacement+battery+replacement/170382",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_z_fold3",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Fold 4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Fold_4",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Fold5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Fold5",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Fold 6",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Fold_6",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsug Galaxy Z Fold 7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsug_Galaxy_Z_Fold_7",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Fold8",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Fold8",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Z Fold8 Ultra",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Z_Fold8_Ultra",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Focus S",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Focus_S",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Nexus S",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Nexus_S",
+  "battery_guide": "https://www.ifixit.com/Guide/Nexus+S+Battery+Replacement/7399",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Nexus+S+Motherboard+Replacement/8800",
+  "path": "phones/samsung/nexus_s",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Admire",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Admire",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Admire+Screen+Replacement/36195",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Admire+Motherboard+Replacement/36197",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Captivate",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Captivate",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Captivate+Battery+Replacement/6818",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Captivate+Motherboard+Replacement/6823",
+  "path": "phones/samsung/captivate",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Captivate Glide",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Captivate_Glide",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Captivate+Glide+Screen+Replacement/30237",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Captivate+Glide+Motherboard+Replacement/30232",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Core Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Core_Prime",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Core+Prime+Battery+Replacement/223998",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Core+Prime+Screen+Replacement/148706",
+  "motherboard_guide": null,
+  "path": "phones/samsung/core_prime",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Droid Charge",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Droid_Charge",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Droid+Charge+Battery+Replacement/11082",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Droid+Charge+Screen+Replacement/11057",
+  "motherboard_guide": null,
+  "path": "phones/samsung/droid_charge",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Epic 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Epic_4G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Epic+4G+Battery+Replacement/11312",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/epic_4g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Epic 4G Touch",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Epic_4G_Touch",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Epic+4G+Touch+Battery+Replacement/16177",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Epic+4G+Touch+Motherboard+Replacement/16205",
+  "path": "phones/samsung/epic_4g_touch",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Exhibit II 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Exhibit_II_4G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Exhibit+II+4G+Battery+Replacement/45091",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Exhibit+II+4G+Display+Assembly+Replacement/45033",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Exhibit+II+4G+Motherboard+Replacement/45085",
+  "path": "phones/samsung/exhibit_ii_4g",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Fascinate",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Fascinate",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Fascinate+Motherboard+Replacement/5687",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy 551",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_551",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Ace",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Ace",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Ace+Battery+Replacement/148874",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Ace+Touch+screen+Glass+LCD+Display+Earpiece+Loudspeaker+Main+Camera+Replacement/45391",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Disassembling+Samsung+Galaxy+Ace+Logic+Board/10569",
+  "path": "phones/samsung/galaxy_ace",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Ace II x",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Ace_II_x",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Ace+II+x+Display+Digitizer+Replacement/14596",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Alpha",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Alpha",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Alpha+Battery+Replacement/36858",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Alpha+Display+Assembly+Replacement/37505",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Alpha+Motherboard+Replacement/128497",
+  "path": "phones/samsung/galaxy_alpha",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Attain 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Attain_4G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Attain+4G+Battery+Replacement/34771",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Attain+4G+Logic+Board+Replacement/34773",
+  "path": "phones/samsung/galaxy_attain_4g",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Centura",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Centura",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Centura+Battery+Replacement/85444",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Centura+Screen+Replacement/86320",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_centura",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Core LTE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Core_LTE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Core Prime SM-G361F",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Core_Prime_SM-G361F",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Core Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Core_Prime",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Core+Prime+Battery++Replacement/115202",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Core+Prime+Screen+Replacement/115710",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_core_prime",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Core Prime G360G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Core_Prime_G360G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Discover",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Discover",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy E7",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_E7",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Fame S6812i",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Fame_S6812i",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Fame+S6812i+Battery+Replacement/33544",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Fame+S6812i+LCD+Screen+Replacement/33766",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Fame+S6812i+Motherboard+Replacement/37132",
+  "path": "phones/samsung/galaxy_fame_s6812i",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy fit s5670",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_fit_s5670",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Grand",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Grand",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Grand Duos",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Grand_Duos",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Grand Neo Plus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Grand_Neo_Plus",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Grand+Neo+Plus+Touch+screen+Digitizer+Glass+Replacement/62532",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Grand Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Grand_Prime",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Grand+Prime+Battery+Replacement/56753",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Grand+Prime+Screen+and+digitizer+Replacement/78460",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Grand+Prime+Motherboard+Replacement/59750",
+  "path": "phones/samsung/galaxy_grand_prime",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Light",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Light",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Light+Battery+Replacement/31622",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Light+Motherboard+Replacement/32699",
+  "path": "phones/samsung/galaxy_light",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Mega",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Mega",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mega+Battery+Replacement/56750",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mega+Display+Assembly+Replacement/47845",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mega+Motherboard+Replacement/59741",
+  "path": "phones/samsung/galaxy_mega",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Mega 2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Mega_2",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mega+2+Battery+Replacement/97749",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mega+2+Screen+&+Digitizer+Assembly+Replacement/97752",
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_mega_2",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Mini",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Mini",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Mini+Battery+Replacement/142890",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_mini",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Nexus",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Nexus",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Nexus+Battery+Replacement/30280",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Nexus+Main+Display+Glass+Replacement/17516",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Nexus+Motherboard+Replacement/30281",
+  "path": "phones/samsung/galaxy_nexus",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Pocket (GT-S5300)",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Pocket_(GT-S5300)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Pocket Neo S5310",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Pocket_Neo_S5310",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Pocket+Neo+S5310+LCD+Display+Touch+screen+Replacement/38162",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Pocket+Neo+S5310+Logic+Board+Replacement/38163",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung C7 Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_C7_Pro",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+C7+Pro++Screen+Replacement/123087",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Continuum",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Continuum",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Victory 4G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Victory_4G",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Victory+4G+Battery+Replacement/31120",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Victory+4G+Screen+Replacement/30827",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Victory+4G+Motherboard+Replacement/31167",
+  "path": "phones/samsung/galaxy_victory_4g",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Ace 4",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Ace_4",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Ace 4 LTE",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Ace_4_LTE",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Amp 2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Amp_2",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Amp+2+Battery+Replacement/111905",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Amp+2+Screen+Replacement/112045",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Amp+2+Motherboard+Replacement/112053",
+  "path": "phones/samsung/galaxy_amp_2",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Core 2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Core_2",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy S Duos",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_S_Duos",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Express 3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Express_3",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Express+3+Battery+Replacement/102688",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Express+3+Screen+Replacement/110382",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Express+3+Motherboard+Replacement/110432",
+  "path": "phones/samsung/galaxy_express_3",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung galaxy F12",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_galaxy_F12",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy F13",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_F13",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy F23",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_F23",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy F41",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_F41",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy F42",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_F42",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy J3 Mission",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3_Mission",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Mission+Battery+Replacement/114739",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Mission+Screen+Replacement/115248",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3+Mission+Motherboard+Replacement/115250",
+  "path": "phones/samsung/galaxy_j3_mission",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy J3V",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_J3V",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+J3V+Motherboard+Replacement/99096",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Jean2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Jean2",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Luna",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Luna",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Luna+Battery++Replacement/106097",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Luna+LCD+display+Replacement/106601",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Luna+Motherboard+Replacement/106341",
+  "path": "phones/samsung/galaxy_luna",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Note 3 Neo",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Note_3_Neo",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy On5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_On5",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+On5+Battery+Replacement/115214",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+On5+Display+Assembly+Replacement/115980",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+On5+Motherboard+Replacement/115979",
+  "path": "phones/samsung/galaxy_on5",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy Prevail",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Prevail",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Prevail+Touch+Screen+Replacement/71154",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Prevail 2",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Prevail_2",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Prevail+2+Battery+Replacement/32190",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_prevail_2",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Prime",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Prime",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Prime+Battery+Replacement/112208",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_prime",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Samsung Galaxy R",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_R",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+R+Battery+Replacement/31187",
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+R+Motherboard+Replacement/31208",
+  "path": "phones/samsung/galaxy_r",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Rush",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Rush",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Rush+Display+Replacement/31819",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Rush+Motherboard+Replacement/32271",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy SL",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_SL",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Sol",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Sol",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Sol+Battery+Replacement/108398",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/galaxy_sol",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Star Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Star_Pro",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Star+Pro++Battery+Replacement/61964",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Star+Pro++Screen+Replacement/62075",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Star+Pro+Motherboard+Replacement/62078",
+  "path": "phones/samsung/galaxy_star_pro",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung Galaxy Trend 3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Trend_3",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy W SGH-T679M",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_W_SGH-T679M",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Xcover 5",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Xcover_5",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Xcover 3",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Xcover_3",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Xcover GT-S6590",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Xcover_GT-S6590",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy XCover Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_XCover_Pro",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+XCover+Pro+Screen+Replacement/213294",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+XCover+Pro+Motherboard+Replacement/218610",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Y",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Y",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Y+LCD+Display+Replacement/116008",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Galaxy+Y+Motherboard+Replacement/116007",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Y Duos",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Y_Duos",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Y Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Y_Pro",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Galaxy Young",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Galaxy_Young",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung GT-S5302",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_GT-S5302",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Intercept",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Intercept",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Moment",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Moment",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Moment+Battery++Replacement/61259",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/moment",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung REX 80 - GT-S5220R",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_REX_80_-_GT-S5220R",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Rugby Pro",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Rugby_Pro",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Serenata SGH-F310",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Serenata_SGH-F310",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Serene",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Serene",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung SGH-F480",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_SGH-F480",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+SGH-F480+Battery+Replacement/165495",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "phones/samsung/sgh_f480",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung SGH-L760",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_SGH-L760",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Sidekick",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Sidekick",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Stratosphere",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Stratosphere",
+  "battery_guide": "https://www.ifixit.com/Guide/Samsung+Stratosphere+Battery+Replacement/19570",
+  "screen_guide": "https://www.ifixit.com/Guide/Samsung+Stratosphere+Display+Replacement/19569",
+  "motherboard_guide": "https://www.ifixit.com/Guide/Samsung+Stratosphere+Motherboard+Replacement/19572",
+  "path": "phones/samsung/stratosphere",
+  "status": "battery_guide_unreadable"
+ },
+ {
+  "device": "Samsung W21 5G",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_W21_5G",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Samsung Wave GT-5330",
+  "manufacturer": "samsung",
+  "ifixit_category": "https://www.ifixit.com/Device/Samsung_Wave_GT-5330",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ }
+]
