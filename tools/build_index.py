@@ -35,11 +35,11 @@ def main():
             if c.get('status') == 'draft_generated' or c.get('status') == 'existing_guide_kept':
                 continue
             key = (c['manufacturer'], c['device'].lower())
-            if key in have:
+            if key in have or (c.get('path') and (c['manufacturer'], c['path'].split('/')[-1]) in have):
                 continue
             have.add(key)
-            rows.append({'category': 'phones', 'manufacturer': c['manufacturer'], 'model': c['device'], 'aliases': [],
-                         'path': None, 'guide': 'no', 'battery': False, 'display': False, 'motherboard': False,
+            rows.append({'category': c.get('type', 'phones'), 'manufacturer': c['manufacturer'], 'model': c['device'], 'aliases': [],
+                         'path': c.get('path') if c.get('status') == 'manual_only' else None, 'guide': 'no', 'battery': False, 'display': False, 'motherboard': False,
                          'confidence': [], 'auto_generated': False, 'review_status': c.get('status'),
                          'ifixit': c.get('ifixit_category')})
     nat = lambda s: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', s.lower())]
@@ -62,7 +62,8 @@ def main():
             lines.append(f"| {r['model']} | `{r['path']}` | {'x' if r['battery'] else ''} | {'x' if r['display'] else ''} | "
                          f"{'x' if r['motherboard'] else ''} | {', '.join(r['confidence'])} | {st} |")
         else:
-            lines.append(f"| {r['model']} | no guide | | | | | {r['review_status']} |")
+            where = f"manual only: `{r['path']}`" if r.get('path') else 'no guide'
+            lines.append(f"| {r['model']} | {where} | | | | | {r['review_status']} |")
     lines += ['', END]
     readme = os.path.join(ROOT, 'README.md')
     txt = open(readme, encoding='utf-8').read()

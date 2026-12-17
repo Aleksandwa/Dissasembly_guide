@@ -49,8 +49,10 @@ def leaves(title, depth=0, seen=None):
         return
     kids = [k if isinstance(k, str) else k.get('title') for k in (c.get('children') or [])]
     kids = [k for k in kids if k and not re.search(r'accessor|parts|case', k, re.I)]
-    own_battery = depth > 0 and any(re.search(r'battery', g['title'], re.I) and title.lower() in g['title'].lower()
-                                    for g in (c.get('guides') or []))
+    # a device page with only a few accessory sub-pages (e.g. iPhone Air) is still a device; a series page is not
+    own_battery = depth > 0 and len(kids) <= 3 and any(
+        re.fullmatch(re.escape(title.lower()) + r'\s+battery\s+replacement', g['title'].lower().strip())
+        for g in (c.get('guides') or []))
     if not kids or own_battery:  # a device with accessory sub-pages (e.g. iPhone Air) is still a device
         yield title, c
     for k in kids:
@@ -66,7 +68,7 @@ def clean(t):
 
 def slug(device, mfr):
     s = device.lower()
-    s = re.sub(r'^(apple|samsung)\s+', '', s)
+    s = re.sub(r'^(apple|' + re.escape(mfr.lower()) + r')\s+', '', s)
     s = re.sub(r'[^a-z0-9]+', '_', s).strip('_')
     return s
 
@@ -156,7 +158,7 @@ def pick_guides(guides, device):
 def build(device, cat, type_dir, mfr):
     guides = cat.get('guides') or []
     bat, disc, scr, mb, td = pick_guides(guides, device)
-    rec = {'device': device, 'manufacturer': mfr, 'ifixit_category': f'https://www.ifixit.com/Device/{device.replace(" ", "_")}',
+    rec = {'device': device, 'manufacturer': mfr, 'type': type_dir, 'ifixit_category': f'https://www.ifixit.com/Device/{device.replace(" ", "_")}',
            'battery_guide': bat[0]['url'] if bat else None, 'screen_guide': scr[0]['url'] if scr else None,
            'motherboard_guide': mb[0]['url'] if mb else None, 'path': None, 'status': 'no_battery_guide'}
     if not bat:
@@ -171,7 +173,7 @@ def build(device, cat, type_dir, mfr):
     for cand in bat[:4]:  # some guides are stubs or prerequisite-only; try the next one
         time.sleep(0.2)
         g = get(f"{API}/guides/{cand['guideid']}")
-        if g and len(g.get('steps') or []) >= 3:
+        if g and len(g.get('steps') or []) >= 1:  # 1-2 step guides = user-removable battery, still valid
             break
         g = None
     if not g:
@@ -190,6 +192,8 @@ def build(device, cat, type_dir, mfr):
     imgs = []
     for i in keys:
         media = (g['steps'][i].get('media') or {}).get('data') or []
+        if not isinstance(media, list):  # video steps return a dict
+            media = []
         url = media[0].get('large') if media and isinstance(media[0], dict) else None
         if url:
             fn = f'ifixit_{gid}_s{i + 1}.jpg'
@@ -232,15 +236,26 @@ def build(device, cat, type_dir, mfr):
         oq.append(f"Motherboard steps not converted - see {mb[0]['url']}")
     if mfr == 'apple':
         oq.append('Check https://support.apple.com/self-service-repair for an official Apple repair manual for this model; if it exists, extract it and upgrade confidence.')
+    elif type_dir == 'laptops':
+        oq.append("Look for the manufacturer's service manual (Lenovo HMM, Dell service manual, HP Maintenance and Service Guide, etc.) and upgrade this draft.")
+    if type_dir == 'laptops':
+        ident = 'Confirm model / machine type on the bottom label or BIOS before following this guide.'
+        variants = 'Check generation, screen size and CPU variants (e.g. Gen 1/2, 13"/15", Intel/AMD) - they can differ'
+        hazards = [{'id': 'li_ion', 'description': 'Lithium-ion battery pack (screwed and/or glued)',
+                    'mitigation': 'Unplug AC; use firmware battery-disable if the maker offers it; disconnect battery connector first after opening; no metal tools on cells; no bending; fire-safe bin within reach'},
+                   {'id': 'esd', 'description': 'ESD-sensitive boards', 'mitigation': 'Ground end-effector and work surface'}]
+    else:
+        ident = 'Confirm model number in Settings > About, on the SIM tray slot, or on the back label.'
+        variants = 'Check size variants (mini/Plus/Pro/Max/Ultra/FE/5G) - they are separate folders'
+        hazards = [{'id': 'li_ion', 'description': 'Glued lithium-ion pouch battery', 'mitigation': 'Discharge (<25 % or fully); disconnect connector before other work; no metal or sharp tools on the cell; no bending; sand container within reach'},
+                   {'id': 'heat', 'description': 'Adhesive is softened with heat; battery is heat-sensitive', 'mitigation': 'Controlled low heat, keep source moving, never heat the battery directly'}]
     doc = {
         'schema_version': '1.0', 'auto_generated': True, 'review_status': 'needs_human_review',
         'device': {'category': type_dir.rstrip('s'), 'manufacturer': mfr, 'model': device, 'aliases': [], 'machine_types': [],
-                   'not_this_device': ['Check size variants (mini/Plus/Pro/Max/Ultra/FE/5G) - they are separate folders'],
-                   'identification': 'Confirm model number in Settings > About, on the SIM tray slot, or on the back label.'},
+                   'not_this_device': [variants], 'identification': ident},
         'goals': {'primary': 'S2_battery_removed', 'bonus': []},
         'tools': tools,
-        'hazards': [{'id': 'li_ion', 'description': 'Glued lithium-ion pouch battery', 'mitigation': 'Discharge (<25 % or fully); disconnect connector before other work; no metal or sharp tools on the cell; no bending; sand container within reach'},
-                    {'id': 'heat', 'description': 'Adhesive is softened with heat; battery is heat-sensitive', 'mitigation': 'Controlled low heat, keep source moving, never heat the battery directly'}],
+        'hazards': hazards,
         'states': states, 'transitions': trans, 'open_questions': oq}
     open(os.path.join(folder, 'disassembly.yaml'), 'w', encoding='utf-8').write(
         f'# DRAFT generated by tools/ifixit_import.py from {g["url"]} - needs human review\n' + to_yaml(doc) + '\n')
@@ -262,6 +277,7 @@ def build(device, cat, type_dir, mfr):
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')  # model names contain non-ASCII characters
     root, type_dir, mfr = sys.argv[1:4]
     recs = []
     for device, cat in leaves(root):

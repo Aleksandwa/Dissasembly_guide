@@ -55,7 +55,7 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Bottom+Cover+Replacement/140359 | 6 captive screws, clip order | agrees |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Internal+Battery+Replacement/141262 | 2x 5 mm battery screws | conflicts with HMM table |
 
-### Lenovo ThinkPad T14 Gen 1 → `laptops/lenovo/thinkpad_t14_gen1/`
+### Lenovo ThinkPad T14 Gen 1 → `laptops/lenovo/thinkpad_t14_gen_1/`
 | URL | Found | Status |
 |---|---|---|
 | https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen1_p14s_gen1_hmm_en.pdf | HMM: UEFI battery disable, 6 captive cover screws, battery 4x M2x4, board 4+1+3 screws, LCD 4x M2.5x4 | stored |
@@ -132,3 +132,34 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/Samsung_Android_Phone | Samsung phone tree (Galaxy S, Note, A, J, M, Z, older models); battery guides converted to DRAFT yaml |
 | https://www.ifixit.com/api/2.0/guides/<id> | Step text + images for each converted guide (exact URL in each device `sources.md`) |
 | `tools/coverage/*.json` | Every device found, including those with **no** battery guide |
+
+## Laptops – bulk drafts and extra manuals
+
+### iFixit laptop categories imported by `tools/ifixit_import.py` (DRAFT guides, battery removal only)
+| Root category (API) | Folder |
+|---|---|
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Lenovo_Laptop | laptops/lenovo |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Dell_Laptop | laptops/dell |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/HP_Laptop | laptops/hp |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Mac_Laptop | laptops/apple |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Asus_Laptop | laptops/asus |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Acer_Laptop | laptops/acer |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Microsoft_Surface | laptops/microsoft |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Toshiba_Laptop | laptops/toshiba |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Samsung_Laptop | laptops/samsung |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/MSI_Laptop | laptops/msi |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Razer_Laptop | laptops/razer |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Sony_Laptop | laptops/sony |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Fujitsu_Laptop | laptops/fujitsu |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Panasonic_Laptop | laptops/panasonic |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Google_Chromebook | laptops/google |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/LG_Laptop | laptops/lg |
+| https://www.ifixit.com/api/2.0/wikis/CATEGORY/Huawei_Laptop | laptops/huawei (no battery guides found) |
+
+Each draft's own `sources.md` names the exact guide URL. `tools/coverage/*.json` lists every device found, with or without guide.
+
+### Lenovo Hardware Maintenance Manuals stored (tools/manual_list.json)
+Found by HEAD requests on `https://download.lenovo.com/pccbbs/mobiles_pdf/` (patterns `<model>_hmm_en.pdf`, `tp_<model>_hmm_en.pdf`, `<a>_<b>_hmm_en.pdf`) and a web search:
+t490, t495, t450, tp_x280, e14_gen2_e15_gen2, t14_gen3_p14s_gen3, t14_gen2_p14s_gen2, t15_gen1_p15s_gen1, t470s, e490, e590, l480, l580, p53, p50, t440, a285, tp_t590, tp_p52, tp_p72, tp_p73 (`..._hmm_en.pdf`).
+Also exists but not stored: t490_p43s_hmm_en.pdf (combined T490 / P43s manual; T490 has its own manual stored).
+Found by search, not yet stored: (x200/x201, t420s, l420/l421/l520, e430/e430c/e435, x9_15_gen1, p16_gen3_t16g_gen3, t14s_gen6_t14s_2in1_gen1, l14_g6_l16_g2).

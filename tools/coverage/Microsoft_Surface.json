@@ -1,0 +1,35 @@
+[
+ {
+  "device": "Microsoft Surface 2",
+  "manufacturer": "microsoft",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Microsoft_Surface_2",
+  "battery_guide": null,
+  "screen_guide": "https://www.ifixit.com/Guide/Microsoft+Surface+2+Screen+Replacement/57572",
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Microsoft Surface 3",
+  "manufacturer": "microsoft",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Microsoft_Surface_3",
+  "battery_guide": "https://www.ifixit.com/Guide/Microsoft+Surface+3+Battery+Replacement/52684",
+  "screen_guide": "https://www.ifixit.com/Guide/Microsoft+Surface+3+Display+Replacement/52221",
+  "motherboard_guide": null,
+  "path": "laptops/microsoft/surface_3",
+  "status": "draft_generated"
+ },
+ {
+  "device": "Microsoft Surface RT",
+  "manufacturer": "microsoft",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Microsoft_Surface_RT",
+  "battery_guide": "https://www.ifixit.com/Guide/Microsoft+Surface+Battery+Pack+Replacement/12587",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "laptops/microsoft/surface_rt",
+  "status": "draft_generated"
+ }
+]

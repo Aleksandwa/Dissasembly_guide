@@ -1,0 +1,8 @@
+# Sources – Toshiba Satellite E55t
+
+Auto-generated 2026-12-17 by tools/ifixit_import.py. No official manufacturer manual stored.
+
+| ID | URL | What it gave |
+|---|---|---|
+| IFIXIT-125262 | https://www.ifixit.com/Guide/Toshiba+Satellite+E55t+Battery+Replacement/125262 | Battery replacement guide (5 steps) - source of all actions |
+| IFIXIT-DEVICE | https://www.ifixit.com/Device/Toshiba_Satellite_E55t | Device page / guide list |

@@ -1,0 +1,35 @@
+[
+ {
+  "device": "Huawei MateBook D 15 (2020)",
+  "manufacturer": "huawei",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Huawei_MateBook_D_15_(2020)",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": "https://www.ifixit.com/Guide/Huawei+MateBook+D+15+(2020)+Motherboard+Replacement/252800",
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Huawei MateBook E 2022",
+  "manufacturer": "huawei",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Huawei_MateBook_E_2022",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "Huawei matebook X",
+  "manufacturer": "huawei",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/Huawei_matebook_X",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ }
+]

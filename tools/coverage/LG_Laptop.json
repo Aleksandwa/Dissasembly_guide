@@ -1,0 +1,46 @@
+[
+ {
+  "device": "LG E500-K",
+  "manufacturer": "lg",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/LG_E500-K",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "LG Gram 15Z990",
+  "manufacturer": "lg",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/LG_Gram_15Z990",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "LG gram 15.6 15Z90S-H",
+  "manufacturer": "lg",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/LG_gram_15.6_15Z90S-H",
+  "battery_guide": null,
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": null,
+  "status": "no_battery_guide"
+ },
+ {
+  "device": "LG Notebook LGC40 A410",
+  "manufacturer": "lg",
+  "type": "laptops",
+  "ifixit_category": "https://www.ifixit.com/Device/LG_Notebook_LGC40_A410",
+  "battery_guide": "https://www.ifixit.com/Guide/LG+Notebook+LGC40+A410+Battery+Replacement/76086",
+  "screen_guide": null,
+  "motherboard_guide": null,
+  "path": "laptops/lg/notebook_lgc40_a410",
+  "status": "draft_generated"
+ }
+]
