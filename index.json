@@ -15731,7 +15731,7 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
@@ -56219,12 +56219,10 @@
   "display": true,
   "motherboard": true,
   "confidence": [
-   "conflict",
-   "official",
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",

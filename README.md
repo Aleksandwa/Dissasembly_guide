@@ -10,7 +10,7 @@ Every device is described as a **state machine**: the device moves from state to
 
 1773 devices have a guide; 4211 more were found without one. Machine-readable copy: `index.json`. Look up a model here first: if it is listed with a path, open `<path>/disassembly.yaml`.
 
-Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT` = auto-generated from one iFixit guide, must be reviewed before robot use.
+Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT` = auto-generated from one iFixit guide, must be reviewed before robot use. `hand-made` = checked against documents only. No guide has been tested on a real device yet.
 
 
 ### laptops / acer
@@ -1031,7 +1031,7 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 | Dell XPS M1730 | `laptops/dell/xps_m1730` | x |  |  | community | DRAFT |
 | Inspiron 17 5758 | `laptops/dell/inspiron_17_5758` | x |  |  | community | DRAFT |
 | Inspiron 7359 2-in-1 | `laptops/dell/inspiron_7359_2_in_1` | x |  |  | community | DRAFT |
-| Latitude 7400 | `laptops/dell/latitude_7400` | x | x | x | verified | reviewed |
+| Latitude 7400 | `laptops/dell/latitude_7400` | x | x | x | verified | hand-made |
 | Vostro 1720 | `laptops/dell/vostro_1720` | x |  |  | community | DRAFT |
 | XPS M2010 MXP061 | `laptops/dell/xps_m2010_mxp061` | x |  |  | community | DRAFT |
 | Alienware 16 Area-51 | no guide | | | | | no_battery_guide |
@@ -1765,7 +1765,7 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 
 | Model | Guide | B | D | M | Confidence | Status |
 |---|---|---|---|---|---|---|
-| EliteBook 840 G5 | `laptops/hp/elitebook_840_g5` | x | x | x | conflict | reviewed |
+| EliteBook 840 G5 | `laptops/hp/elitebook_840_g5` | x | x | x | conflict | hand-made |
 | HP 14-ac151nr | `laptops/hp/14_ac151nr` | x |  |  | community | DRAFT |
 | HP 14-am052nr | `laptops/hp/14_am052nr` | x |  |  | community | DRAFT |
 | HP 14-an012nr repair | `laptops/hp/14_an012nr_repair` | x |  |  | community | DRAFT |
@@ -3708,16 +3708,16 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 | Lenovo Yoga C940-14 | `laptops/lenovo/yoga_c940_14` | x |  |  | community | DRAFT |
 | Lenovo Yoga C940-15IRH | `laptops/lenovo/yoga_c940_15irh` | x |  |  | community | DRAFT |
 | Lenovo Z70-80 | `laptops/lenovo/z70_80` | x |  |  | community | DRAFT |
-| ThinkBook 14s Yoga ITL | `laptops/lenovo/thinkbook_14s_yoga_itl` | x | x | x | official | reviewed |
+| ThinkBook 14s Yoga ITL | `laptops/lenovo/thinkbook_14s_yoga_itl` | x | x | x | official | hand-made |
 | ThinkPad Edge E31 | `laptops/lenovo/thinkpad_edge_e31` | x |  |  | community | DRAFT |
-| ThinkPad T14 Gen 1 | `laptops/lenovo/thinkpad_t14_gen_1` | x | x | x | conflict, official, verified | reviewed |
+| ThinkPad T14 Gen 1 | `laptops/lenovo/thinkpad_t14_gen_1` | x | x | x | conflict, official, verified | hand-made |
 | ThinkPad T420 | `laptops/lenovo/thinkpad_t420` | x |  |  | community | DRAFT |
-| ThinkPad T470 | `laptops/lenovo/thinkpad_t470` | x | x | x | conflict, official, verified | reviewed |
-| ThinkPad T480 | `laptops/lenovo/thinkpad_t480` | x | x | x | conflict, official, verified | reviewed |
+| ThinkPad T470 | `laptops/lenovo/thinkpad_t470` | x | x | x | conflict, official, verified | hand-made |
+| ThinkPad T480 | `laptops/lenovo/thinkpad_t480` | x | x | x | conflict, official, verified | hand-made |
 | ThinkPad X1 Carbon (1st Gen) | `laptops/lenovo/thinkpad_x1_carbon_1st_gen` | x |  |  | community | DRAFT |
 | ThinkPad X1 Carbon (3rd Gen) | `laptops/lenovo/thinkpad_x1_carbon_3rd_gen` | x |  |  | community | DRAFT |
 | ThinkPad X1 Carbon (5th Gen) | `laptops/lenovo/thinkpad_x1_carbon_5th_gen` | x |  |  | community | DRAFT |
-| ThinkPad X390 | `laptops/lenovo/thinkpad_x390` | x | x | x | conflict, official, verified | reviewed |
+| ThinkPad X390 | `laptops/lenovo/thinkpad_x390` | x | x | x | verified | hand-made |
 | ThinkPad Yoga 12 | `laptops/lenovo/thinkpad_yoga_12` | x |  |  | community | DRAFT |
 | 320-15IAP Laptop (ideapad) - Type 80XR | no guide | | | | | no_battery_guide |
 | IBM Thinkpad 700C | no guide | | | | | no_battery_guide |
@@ -5666,7 +5666,7 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 | iPhone 11 | `phones/apple/iphone_11` | x |  |  | community | DRAFT |
 | iPhone 11 Pro | `phones/apple/iphone_11_pro` | x |  |  | community | DRAFT |
 | iPhone 11 Pro Max | `phones/apple/iphone_11_pro_max` | x |  |  | community | DRAFT |
-| iPhone 12 | `phones/apple/iphone_12` | x | x |  | conflict, official, verified | reviewed |
+| iPhone 12 | `phones/apple/iphone_12` | x | x |  | conflict, official, verified | hand-made |
 | iPhone 12 mini | `phones/apple/iphone_12_mini` | x |  |  | community | DRAFT |
 | iPhone 12 Pro | `phones/apple/iphone_12_pro` | x |  |  | community | DRAFT |
 | iPhone 12 Pro Max | `phones/apple/iphone_12_pro_max` | x |  |  | community | DRAFT |
@@ -5708,16 +5708,16 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 
 | Model | Guide | B | D | M | Confidence | Status |
 |---|---|---|---|---|---|---|
-| Pixel 6 | `phones/google/pixel_6` | x |  |  | community | reviewed |
+| Pixel 6 | `phones/google/pixel_6` | x |  |  | community | hand-made |
 
 ### phones / samsung
 
 | Model | Guide | B | D | M | Confidence | Status |
 |---|---|---|---|---|---|---|
-| Galaxy A52 | `phones/samsung/galaxy_a52` | x |  |  | community | reviewed |
+| Galaxy A52 | `phones/samsung/galaxy_a52` | x |  |  | community | hand-made |
 | Galaxy Note10 Plus | `phones/samsung/galaxy_note10_plus` | x |  |  | community | DRAFT |
 | Galaxy S20 | `phones/samsung/galaxy_s20` | x |  |  | community | DRAFT |
-| Galaxy S21 5G | `phones/samsung/galaxy_s21` | x |  | x | community | reviewed |
+| Galaxy S21 5G | `phones/samsung/galaxy_s21` | x |  | x | community | hand-made |
 | Galaxy S23 Plus | `phones/samsung/galaxy_s23_plus` | x |  |  | community | DRAFT |
 | Galaxy S23 Ultra | `phones/samsung/galaxy_s23_ultra` | x |  |  | community | DRAFT |
 | Nexus S | `phones/samsung/nexus_s` | x |  |  | community | DRAFT |
@@ -6104,13 +6104,13 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 
 | Model | Guide | B | D | M | Confidence | Status |
 |---|---|---|---|---|---|---|
-| UltraSharp U2311H | `screens/dell/u2311h` |  | x | x | provisional | reviewed |
+| UltraSharp U2311H | `screens/dell/u2311h` |  | x | x | provisional | hand-made |
 
 ### screens / hp
 
 | Model | Guide | B | D | M | Confidence | Status |
 |---|---|---|---|---|---|---|
-| ZR2440w | `screens/hp/zr2440w` |  | x | x | provisional | reviewed |
+| ZR2440w | `screens/hp/zr2440w` |  | x | x | provisional | hand-made |
 
 <!-- MODEL-INDEX:END -->
 
@@ -6150,7 +6150,8 @@ Legend: B = battery removal, D = display/screen, M = motherboard. Status `DRAFT`
 21. Official manufacturer document first, then iFixit, then a third source if they disagree. Log **every** search (also failures) in `SOURCES.md` and in the device `sources.md`.
 22. Store full manuals in `manuals/`; if download is blocked, put the URL in `manuals/sources.md`. Every `manuals/` and `images/` folder has a `sources.md` mapping files to URLs.
 23. Never overwrite a reviewed guide with an auto-generated one (the import tool skips existing guides).
-24. After any change run `python tools/build_index.py` so the Model index and `index.json` stay correct.
+24. After any change run `python tools/check_guide.py <folder>` and then `python tools/build_index.py`.
+25. No guide in this dataset has been tested on a real device. First run of any guide: human supervised.
 
 ## 1. Priorities (in this order)
 
@@ -6171,6 +6172,7 @@ Dissasembly_guide/
 │   └── disassembly.yaml      ← copy this to start a new device by hand
 ├── tools/
 │   ├── build_index.py        ← rebuilds the Model index + index.json
+│   ├── check_guide.py        ← checks a guide can be followed start to end, draws screw_map.svg
 │   ├── ifixit_import.py      ← bulk-creates DRAFT guides from iFixit
 │   └── coverage/*.json       ← every device the import tool found (with/without guide)
 ├── laptops/                  ← <type>
@@ -6199,8 +6201,9 @@ See the **Model index** at the top (generated). Hand-made, reviewed guides as of
 
 | Device | Notes |
 |---|---|
-| Dell Latitude 7400 | Dell service manual + iFixit; 2 motherboard prerequisites not fully extracted |
-| Lenovo ThinkPad X390, T480, T470, T14 Gen 1 | Lenovo HMM + iFixit; UEFI battery disable; T470 battery screw count conflict |
+| Dell Latitude 7400 | COMPLETE teardown with screw positions (Dell service manual + iFixit) |
+| Lenovo ThinkPad X390 | COMPLETE teardown with screw positions (Lenovo HMM + iFixit). Use these two as the model for new guides |
+| Lenovo ThinkPad T480, T470, T14 Gen 1 | Lenovo HMM + iFixit; UEFI battery disable; T470 battery screw count conflict |
 | Lenovo ThinkBook 14s Yoga ITL | Lenovo HMM only |
 | HP EliteBook 840 G5 | HP MSG (Healthcare Edition) + iFixit; Torx T8/T9 conflict |
 | HP ZR2440w, Dell U2311H (monitors) | provisional (no official teardown available) |
@@ -6213,7 +6216,7 @@ Top-level keys:
 
 | key | meaning |
 |---|---|
-| `schema_version` | currently `"1.0"` |
+| `schema_version` | `"1.0"`, or `"1.1"` when the guide has positions (section 4.4) |
 | `auto_generated` | `true` if made by `tools/ifixit_import.py` (absent = hand-made) |
 | `review_status` | `needs_human_review` for drafts; set to `reviewed` (and remove `auto_generated`) after a human checked it |
 | `device` | `category`, `manufacturer`, `model`, `aliases`, `machine_types`, `not_this_device` (look-alikes the guide does NOT apply to), `identification` (how to confirm the model), optional `source_caveat` |
@@ -6258,12 +6261,21 @@ Auto-generated drafts also have `step` (source step number) and `note` (the sour
 `power_off`, `unplug_ac`, `disconnect_peripherals`, `firmware_setting` (BIOS/UEFI/OS setting, e.g. disable battery, flashlight discharge), `eject_tray`, `remove_accessory` (pen, SIM, connector cover…), `flip` (turn device over), `place` (position/orientation/fixture), `heat` (soften adhesive; see rule 14), `loosen_screws` (captive screws, stay in part), `remove_screws` (screws come out — robot must store them), `pry` (plastic tool / pick / suction along a seam), `release_latch` / `release_clips`, `disconnect_connector`, `peel` (tape, mylar, film, adhesive strips, adhesive remover), `unroute_cable`, `lift_remove`, `slide_out`, `rotate` (hinge/lid/display/battery), `press_hold` (e.g. power button), `wait`, `inspect`.
 
 ### 4.2 Connector `method` vocabulary
-`pull_tab` (pull tag/loop straight out), `fingernail_lever` (lever plug out with fingernail, never pull wire), `zif_flip` (flip locking flap, then slide ribbon out), `lift_vertical` (press-fit board-to-board / phone flex, lift straight up), `coax_snap` (antenna U.FL, lift straight up with tweezers/spudger), `jst_pull` (grip housing sides, pull parallel to board).
+`pull_tab` (pull tag/loop straight out), `fingernail_lever` (lever plug out with fingernail, never pull wire), `zif_flip` (flip locking flap, then slide ribbon out), `lift_vertical` (press-fit board-to-board / phone flex, lift straight up), `coax_snap` (antenna U.FL, lift straight up with tweezers/spudger), `jst_pull` (grip housing sides, pull parallel to board), `bail_latch` (swing the metal bar up, then slide the plug out parallel to the board).
+
+Never guess the method: a plug pulled the wrong way breaks. Take the direction from the arrow in the manual figure and write it in `direction` (`+x`, `-y`, `+z`...).
 
 ### 4.3 Screw fields
 `count`, `captive` (true/false/not_stated), `drive` (`phillips_0`, `phillips_00`, `phillips_000`, `phillips_1`, `phillips_2`, `torx_t3`, `torx_t5`, `torx_t8`, `torx_security`, `pentalobe_p2`, `tri_point_y000`, `trilobe`, `jcis`, `super_screw`, `standoff`, `hex_5mm`…), `size` (ISO style `M2x4` or length `4 mm`, use `not_stated` if unknown), `color`, `torque_nm` (for reassembly; only if the source states it), `location`.
 
-### 4.4 Confidence levels
+### 4.4 Positions (schema 1.1)
+- `coordinate_frame`: laptop with **bottom side up**, hinge edge away from the viewer, origin at the front-left corner, x right, y toward the hinge, z up, in mm. `when_flipped` gives the mirrored x.
+- `positions: [[x, y], ...]` on screw and connector actions, always with `tol_mm`. Number of positions + `unlocated` must equal `count`.
+- `variant` on an action: do it only for that variant. `alternative_to` on a transition: use it instead of the named one. `precondition`: check first. `goals.final`: state after the last step.
+- How to measure: take a photo from above that shows all four corners, correct the perspective with the official outer size, read the screw centres, and compare with the manual's drawing. Set `tol_mm` from the difference.
+- The robot moves to the position and then finds the screw head by camera inside `tol_mm`. It never drives a screw from coordinates alone.
+
+### 4.5 Confidence levels
 - `verified` — official manufacturer document AND an independent source agree.
 - `official` — official manufacturer document only.
 - `community` — iFixit/forum/video only.

@@ -67,3 +67,31 @@ Prerequisites: base cover, battery, memory, SSD, WLAN, heatsink-fan (optional â€
 
 ## After working inside your computer
 Replace all screws (no loose screws inside), reconnect devices, power on.
+
+---
+
+# Second reading, 2026-12-22 (pages that were blocked before). Condensed.
+
+Every procedure starts with: before working inside your computer, base cover off, battery out.
+
+- **SSD (M.2 2280 shown; 2230 has its own bracket and plate):** loosen 3 captive screws; remove plate; lift slightly and pull out.
+- **WLAN card:** 1x M2x3; bracket; 2 antenna cables; lift slightly and slide out.
+- **WWAN card:** 1x M2x3; bracket; antenna cables; remove card.
+- **Power adapter port:** 1x M2x3; bracket; unplug cable; lift port out.
+- **Speakers:** unplug; unroute cable near the coin cell; peel tape at the touchpad button board; 4x M2x3; lift out.
+- **LED daughterboard:** unplug ribbon; 1x M2x3; lift.
+- **Touchpad button board (speakers out first):** unplug at touchpad module; 2x M2x2.5; remove.
+- **Smart card reader (SSD and speakers out first):** unplug at USH board; unplug touchpad button cable; 4x M2x2.5; remove.
+- **Hinge cap (display assembly off):** open hinges to 90 degrees; slide cap toward the right hinge and lift.
+- **Hinges:** unroute antenna and display cables; 4x M2.5x5; lift.
+- **Display bezel:** pry at the indents beside the hinges, then along the outer edges.
+- **Display panel:** 4x M2x2.5; flip the panel over. Do not pull the stretch-release tapes; do not separate the brackets from the panel. Peel tape, open latch, unplug the eDP cable.
+- **Camera / microphone module:** unplug; pry off with a plastic scribe.
+- **Display cable:** peel the tape at the camera module; peel the cable out of its channel.
+- **Power-button board (system board and speakers out first):** 2x M2x2.5; remove. With fingerprint reader it also has a cable to the system board.
+- **Keyboard (system board, coin cell, power-button board out first):** unplug keyboard and backlight ribbons at the touchpad module; 19x M1.6x2 (carbon fibre) or 21x M1.6x2 (aluminium); separate from palmrest; 5x M2x2 to split keyboard from support plate.
+
+# Specifications (Setup and Specifications manual)
+
+- Width 321.35 mm, depth 214.08 mm. Height aluminium 16.75 front / 18.20 rear; carbon fibre 17.82 / 18.96 mm.
+- Battery 3-cell 42 Wh: 200.5 x 95.9 x 5.7 mm, 192.5 g. 4-cell 60 Wh: 238 x 95.9 x 5.7 mm, 270 g. Coin cell CR2032.

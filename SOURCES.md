@@ -163,3 +163,11 @@ Found by HEAD requests on `https://download.lenovo.com/pccbbs/mobiles_pdf/` (pat
 t490, t495, t450, tp_x280, e14_gen2_e15_gen2, t14_gen3_p14s_gen3, t14_gen2_p14s_gen2, t15_gen1_p15s_gen1, t470s, e490, e590, l480, l580, p53, p50, t440, a285, tp_t590, tp_p52, tp_p72, tp_p73 (`..._hmm_en.pdf`).
 Also exists but not stored: t490_p43s_hmm_en.pdf (combined T490 / P43s manual; T490 has its own manual stored).
 Found by search, not yet stored: (x200/x201, t420s, l420/l421/l520, e430/e430c/e435, x9_15_gen1, p16_gen3_t16g_gen3, t14s_gen6_t14s_2in1_gen1, l14_g6_l16_g2).
+
+## Update 2026-12-22: complete X390 and Latitude 7400 guides
+| URL | Found |
+|---|---|
+| https://www.dell.com/support/manuals/en-us/latitude-14-7400-laptop/lat7400_service_manual/ | All 24 removal pages with figures read in a browser (earlier 403 limit was gone) |
+| https://www.dell.com/support/manuals/en-us/latitude-14-7400-laptop/lat7400_setup_specifications/ | Official size and battery data |
+| https://download.lenovo.com/pccbbs/mobiles_pdf/tp_t490s_x390_hmm_en.pdf | All X390 removal sections (1010-1200, 2010-2060) read, vector drawings measured |
+| https://www.ifixit.com/api/2.0/guides/ 145613, 145642, 148344, 148346, 198636, 200748, 208102 | High-resolution photos measured for screw positions |
