@@ -10,7 +10,7 @@ For every leaf device under the root category it:
   * if found and <type>/<manufacturer>/<model>/disassembly.yaml does NOT exist yet, writes a DRAFT
     disassembly.yaml (auto_generated: true, review_status: needs_human_review), sources.md,
     manuals/sources.md, images/sources.md and downloads 3 key step images;
-  * records every device (with or without guide) in tools/coverage/<root>.json for the model index.
+  * prints every device it saw; devices without a guide are not stored.
 Hand-made guides are never overwritten. Run tools/build_index.py afterwards.
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -287,8 +287,6 @@ def main():
             r = {'device': device, 'manufacturer': mfr, 'status': f'error: {e}'}
         recs.append(r)
         print(r['status'], '|', device, flush=True)
-    os.makedirs(os.path.join(ROOT_DIR, 'tools', 'coverage'), exist_ok=True)
-    json.dump(recs, open(os.path.join(ROOT_DIR, 'tools', 'coverage', f'{root}.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print('devices:', len(recs), 'drafts:', sum(r['status'] == 'draft_generated' for r in recs))
 
 

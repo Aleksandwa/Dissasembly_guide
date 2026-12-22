@@ -1,0 +1,23 @@
+{
+  "_about": "Real job from the ThinkPad X390. Photo: iFixit guide 148346 step 7, size 'huge'. compare_mm = same screws measured in Lenovo's drawing.",
+  "photo_px": [1600, 1200],
+  "size_mm": [312, 217.2],
+  "corners_px": [[300, 310], [1320, 328], [1379.5, 1041], [202, 1014.5]],
+  "z_mm": -3,
+  "points_px": {
+    "fan front left": [597, 539],
+    "fan rear left": [605, 425],
+    "fan rear right": [792, 427],
+    "fan front right": [787, 543],
+    "board black left": [553, 614],
+    "board black middle": [912, 528]
+  },
+  "compare_mm": {
+    "fan front left": [95, 144],
+    "fan rear left": [96, 181],
+    "fan rear right": [153, 181],
+    "fan front right": [154, 142],
+    "board black left": [88, 120],
+    "board black middle": [187, 149]
+  }
+}

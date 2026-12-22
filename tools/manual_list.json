@@ -5,19 +5,6 @@
  {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/tp_x280_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_x280"], "title": "Lenovo ThinkPad X280 Hardware Maintenance Manual"},
  {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/e14_gen2_e15_gen2_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_e14_gen_2", "laptops/lenovo/thinkpad_e15_gen_2"], "title": "Lenovo ThinkPad E14 Gen 2 / E15 Gen 2 Hardware Maintenance Manual"},
  {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen3_p14s_gen3_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t14_gen_3"], "title": "Lenovo ThinkPad T14 Gen 3 / P14s Gen 3 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen2_p14s_gen2_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t14_gen_2"], "title": "Lenovo ThinkPad T14 Gen 2 / P14s Gen 2 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/t15_gen1_p15s_gen1_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t15_gen_1"], "title": "Lenovo ThinkPad T15 Gen 1 / P15s Gen 1 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/t470s_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t470s"], "title": "Lenovo ThinkPad T470s Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/e490_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_e490"], "title": "Lenovo ThinkPad E490 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/e590_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_e590"], "title": "Lenovo ThinkPad E590 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/l480_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_l480"], "title": "Lenovo ThinkPad L480 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/l580_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_l580"], "title": "Lenovo ThinkPad L580 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/p53_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_p53"], "title": "Lenovo ThinkPad P53 Hardware Maintenance Manual"},
  {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/p50_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_p50"], "title": "Lenovo ThinkPad P50 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/t440_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t440"], "title": "Lenovo ThinkPad T440 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/a285_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_a285"], "title": "Lenovo ThinkPad A285 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/tp_t590_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_t590"], "title": "Lenovo ThinkPad T590 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/tp_p52_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_p52"], "title": "Lenovo ThinkPad P52 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/tp_p72_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_p72"], "title": "Lenovo ThinkPad P72 Hardware Maintenance Manual"},
- {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/tp_p73_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_p73"], "title": "Lenovo ThinkPad P73 Hardware Maintenance Manual"}
+ {"url": "https://download.lenovo.com/pccbbs/mobiles_pdf/a285_hmm_en.pdf", "folders": ["laptops/lenovo/thinkpad_a285"], "title": "Lenovo ThinkPad A285 Hardware Maintenance Manual"}
 ]

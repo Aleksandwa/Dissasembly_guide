@@ -131,7 +131,6 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/iPhone | 57 iPhone device pages; battery guides converted to DRAFT yaml by `tools/ifixit_import.py` |
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/Samsung_Android_Phone | Samsung phone tree (Galaxy S, Note, A, J, M, Z, older models); battery guides converted to DRAFT yaml |
 | https://www.ifixit.com/api/2.0/guides/<id> | Step text + images for each converted guide (exact URL in each device `sources.md`) |
-| `tools/coverage/*.json` | Every device found, including those with **no** battery guide |
 
 ## Laptops – bulk drafts and extra manuals
 
@@ -156,11 +155,12 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/LG_Laptop | laptops/lg |
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/Huawei_Laptop | laptops/huawei (no battery guides found) |
 
-Each draft's own `sources.md` names the exact guide URL. `tools/coverage/*.json` lists every device found, with or without guide.
+Each draft's own `sources.md` names the exact guide URL.
 
-### Lenovo Hardware Maintenance Manuals stored (tools/manual_list.json)
+### Lenovo Hardware Maintenance Manuals found
 Found by HEAD requests on `https://download.lenovo.com/pccbbs/mobiles_pdf/` (patterns `<model>_hmm_en.pdf`, `tp_<model>_hmm_en.pdf`, `<a>_<b>_hmm_en.pdf`) and a web search:
 t490, t495, t450, tp_x280, e14_gen2_e15_gen2, t14_gen3_p14s_gen3, t14_gen2_p14s_gen2, t15_gen1_p15s_gen1, t470s, e490, e590, l480, l580, p53, p50, t440, a285, tp_t590, tp_p52, tp_p72, tp_p73 (`..._hmm_en.pdf`).
+Stored: t490, t495, t450, tp_x280, e14_gen2_e15_gen2, t14_gen3_p14s_gen3, p50, a285. The other files in this list are not stored, because those models have no guide here. Download them from the address above when you make one.
 Also exists but not stored: t490_p43s_hmm_en.pdf (combined T490 / P43s manual; T490 has its own manual stored).
 Found by search, not yet stored: (x200/x201, t420s, l420/l421/l520, e430/e430c/e435, x9_15_gen1, p16_gen3_t16g_gen3, t14s_gen6_t14s_2in1_gen1, l14_g6_l16_g2).
 

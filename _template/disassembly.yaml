@@ -1,49 +1,153 @@
-# Copy this file to <type>/<manufacturer>/<model>/disassembly.yaml and fill it in.
-# Rules: cite every action with a source ID from sources.md; write not_stated instead of guessing.
-schema_version: "1.0"
+# Copy to <type>/<manufacturer>/<model>/disassembly.yaml. Replace every value: all numbers here are placeholders.
+# This is the skeleton up to the battery. Continue in the same way until goals.final (README section 4, step 5).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
 
 device:
-  category: laptop            # laptop | screen | phone | tablet | desktop
+  category: laptop
   manufacturer: example
   model: Example 1000
   aliases: []
-  machine_types: []           # e.g. Lenovo MT 20Q0, Dell regulatory model
-  not_this_device: []         # look-alike models this guide does NOT cover
-  identification: "Where the model/type label is and what it says"
+  machine_types: []
+  not_this_device: ["Example 1000s - look-alike with other screws"]
+  identification: "Where the model name is printed, and the outer size"
+
+coordinate_frame:
+  description: "Lid closed, BOTTOM SIDE UP, hinge edge away from the viewer. Origin = front-left corner of the outline. x to the right, y toward the hinge, z up out of the table."
+  width_mm: 300.0       # official outer size
+  depth_mm: 200.0
+  landmarks: "Something visible that proves the orientation, e.g. fan at the rear left"
+  when_flipped: "Keyboard side up with the hinge still away from the viewer: x_new = 300 - x, y unchanged."
+  how_measured: "Which photo, compared with what, difference in mm"
+  use: "Move to the position, then find the screw head with the camera inside tol_mm. Never drive a screw from coordinates alone."
 
 goals:
-  primary: S3_battery_removed
-  bonus: [S10_display_removed, S20_system_board_removed]
+  primary: S05_battery_removed
+  bonus: []             # e.g. S06_coin_cell_removed, S13_display_removed, S18_system_board_removed
+  final: S05_battery_removed   # change to the last state of the full teardown
 
 tools:
-  - {id: phillips_0, description: "Phillips #0 screwdriver"}
-  - {id: plastic_pry, description: "Plastic opening tool / spudger"}
+  - {id: phillips_0, description: "Phillips #0, magnetic tip"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: esd_tweezers, description: "ESD-safe plastic or coated tweezers"}
 
 hazards:
   - id: li_ion
-    description: "Lithium-ion battery: fire risk if punctured, bent or shorted"
-    mitigation: "Disconnect connector first; never pry on cells; no metal tools on cells; stop if swollen"
+    description: "Lithium battery, type and Wh from the label. Assume it is LIVE until its plug is out."
+    mitigation: "Unplug it before touching anything else inside. No metal tools near it. Never pry under, bend or press it."
+  - id: swollen_battery
+    description: "Before opening: bottom cover bulges or the laptop rocks on a flat table. After opening: pouch is rounded or lifts off."
+    mitigation: "STOP. Hand over to a human. No force, no heat."
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
 
 states:
-  - {id: S0_intact, description: "As received"}
-  - {id: S1_safe_off, description: "Powered off, AC unplugged, peripherals and cards removed"}
-  - {id: S2_base_cover_off, description: "Bottom cover removed, battery visible"}
-  - {id: S3_battery_removed, description: "Main battery disconnected and removed"}
+  - {id: S00_as_received, description: "Closed laptop"}
+  - {id: S01_powered_off, description: "Off. Battery disabled or run down, or treated as live"}
+  - {id: S02_ready_to_open, description: "No cables or cards, bottom side up"}
+  - {id: S03_base_cover_off, description: "Battery visible"}
+  - {id: S04_battery_unplugged, description: "Battery plug out of its socket"}
+  - {id: S05_battery_removed, description: "PRIMARY GOAL"}
 
 transitions:
-  - id: T00_prepare
-    from: S0_intact
-    to: S1_safe_off
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_powered_off
     requires: []
     goal_relevant: prerequisite
+    precondition: "Laptop starts. Otherwise use T01b."
     actions:
-      - {op: power_off}
-      - {op: unplug_ac}
-    verify: "No LEDs lit, no AC cable attached"
-    on_failure: "Do not continue"
+      - {op: inspect, target: "whole case", check: "flat, no bulge, no liquid, no smell. See hazard swollen_battery"}
+      - {op: firmware_setting, target: "The maker's battery-disable setting, if it has one. Otherwise run the battery down"}
+    verify: "Without the charger, pressing the power button does nothing"
+    on_failure: "Use T01b"
     images: []
-    sources: []
+    sources: ["MAKER-SM#p1"]
     confidence: official
     conflicts: []
 
-open_questions: []
+  - id: T01b_cannot_boot
+    alternative_to: T01_power_off
+    from: S00_as_received
+    to: S01_powered_off
+    requires: []
+    goal_relevant: prerequisite
+    precondition: "Laptop is dead or locked"
+    actions:
+      - {op: inspect, target: "whole case", check: "as in T01"}
+      - {op: unplug_ac}
+      - {op: press_hold, target: "power button", duration_s: 10, note: "Normal forced power-off. Not from the manual"}
+    verify: "No light, no fan noise"
+    on_failure: "If it will not turn off: STOP, human"
+    note: "The battery is still LIVE. T04 is then the step that makes the laptop safe."
+    images: []
+    sources: [GENERAL-PRACTICE]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_prepare
+    from: S01_powered_off
+    to: S02_ready_to_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals}
+      - {op: remove_accessory, target: "cards, trays, pen"}
+      - {op: flip, note: "Lid closed, bottom side up, hinge away. Matches coordinate_frame"}
+    verify: "Nothing plugged in or inserted"
+    on_failure: "n/a"
+    images: []
+    sources: ["MAKER-SM#p1"]
+    confidence: official
+    conflicts: []
+
+  - id: T03_remove_base_cover
+    from: S02_ready_to_open
+    to: S03_base_cover_off
+    requires: [T02_prepare]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 4, captive: true, drive: phillips_0, size: not_stated, positions: [[10, 190], [290, 190], [10, 10], [290, 10]], tol_mm: 4}
+      - {op: pry, tool: plastic_pry, start_at: "where the manual's arrow starts", path: "order of the edges"}
+      - {op: lift_remove, target: "base cover", direction: "+z"}
+    verify: "Cover off, battery visible and flat"
+    on_failure: "Will not lift: re-check all screws"
+    images: []
+    sources: ["MAKER-SM#p2", "IFIXIT-000000#1"]
+    confidence: verified
+    conflicts: []
+
+  - id: T04_unplug_battery
+    from: S03_base_cover_off
+    to: S04_battery_unplugged
+    requires: [T03_remove_base_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery plug: colour, shape, where", method: jst_pull, direction: "-y (from the ARROW in the manual's drawing, never guessed)", positions: [[150, 110]], tol_mm: 5}
+      - {op: place, target: "plug", note: "Fold it back onto the battery and cover it with insulating tape"}
+    verify: "Visible gap between plug and socket"
+    on_failure: "Stop pulling, look for a latch or tape. No metal"
+    images: []
+    sources: ["MAKER-SM#p3", "IFIXIT-000000#2"]
+    confidence: verified
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_battery_unplugged
+    to: S05_battery_removed
+    requires: [T04_unplug_battery]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M2x4, positions: [[40, 100], [260, 100]], tol_mm: 4}
+      - {op: lift_remove, target: "battery", direction: "+z", grip: "flat suction or wide padded gripper on both short ends"}
+      - {op: inspect, target: "battery", check: "no dent, puncture or swelling. Then fire-safe container"}
+    verify: "Battery out, screws in the bin"
+    on_failure: "Does not lift with light force: count screws again. Swollen or stuck: STOP, human"
+    images: []
+    sources: ["MAKER-SM#p3", "IFIXIT-000000#3"]
+    confidence: verified
+    conflicts: ["Write every disagreement between sources here, with both values"]
+
+open_questions:
+  - "Nobody has run this guide on a real unit yet. First run: human supervised, camera check before every action."
+  - "Everything not found, not measured or only guessed from a drawing"

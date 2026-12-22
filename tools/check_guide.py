@@ -2,7 +2,8 @@
 
 Usage (from the Dissasembly_guide folder):  python tools/check_guide.py laptops/lenovo/thinkpad_x390 [more folders]
 Checks: every transition can be reached and `requires` is already done; the final state is reached; screw counts match
-the number of positions; positions lie inside the device; cited source IDs exist in sources.md; images exist.
+the number of positions; positions lie inside the device; cited source IDs exist in sources.md; images exist; `op` is in the
+vocabulary; every plug has a method. FAIL lines must be fixed. TODO lines are gaps to close or list in open_questions.
 Exit code 1 if anything fails. Requires PyYAML.
 """
 import os, sys
@@ -10,6 +11,10 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COLORS = ['#c0392b', '#2471a3', '#1e8449', '#b9770e', '#7d3c98', '#117a65', '#a04000', '#34495e', '#d81b60', '#0277bd']
+
+OPS = set('''power_off unplug_ac disconnect_peripherals firmware_setting eject_tray remove_accessory flip place heat loosen_screws
+remove_screws pry release_latch release_clips disconnect_connector peel unroute_cable lift_remove slide_out rotate press_hold wait
+inspect'''.split())
 
 
 def walk(y):
@@ -41,7 +46,7 @@ def check(folder):
     err, final = walk(y)
     f = y.get('coordinate_frame', {})
     w, h = f.get('width_mm'), f.get('depth_mm')
-    marks = []
+    marks, todo = [], []
     for t in y['transitions']:
         for s in t['sources']:
             if f"| {s.split('#')[0]} |" not in src:
@@ -49,7 +54,18 @@ def check(folder):
         for i in t.get('images', []):
             if not os.path.exists(os.path.join(d, i)):
                 err.append(f"{t['id']}: missing image {i}")
+        if t['confidence'] == 'verified' and len({s.split('#')[0] for s in t['sources']}) < 2:
+            err.append(f"{t['id']}: verified needs two different sources")
         for a in t['actions']:
+            if a['op'] not in OPS:
+                err.append(f"{t['id']}: unknown op {a['op']}")
+            if a['op'] == 'disconnect_connector':
+                if 'method' not in a:
+                    err.append(f"{t['id']}: plug without method: {a.get('target')}")
+                if 'direction' not in a:
+                    todo.append(f"{t['id']}: no direction for plug: {a.get('target')}")
+            if 'screws' in a['op'] and ('positions' not in a or a.get('unlocated')):
+                todo.append(f"{t['id']}: {a.get('unlocated', a['count'])} screws not measured")
             pos = a.get('positions')
             if pos is None:
                 continue
@@ -67,6 +83,8 @@ def check(folder):
     print(f"{'FAIL' if err else 'OK'}  {folder}: {len(y['transitions'])} steps, ends in {final}, {n} screw positions")
     for e in err:
         print('   -', e)
+    for e in todo:
+        print('   TODO', e)
     return not err
 
 
