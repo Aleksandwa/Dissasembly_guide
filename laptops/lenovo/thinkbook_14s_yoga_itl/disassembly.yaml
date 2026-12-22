@@ -1,193 +1,482 @@
-schema_version: "1.0"
+# Complete teardown, whole laptop to bare upper case and bare lid. Follow transitions top to bottom.
+# Page references "HMM p.N" are PRINTED page numbers; the PDF page is N + 6.
+# Lenovo names left and right as seen from the KEYBOARD side. This guide uses x and y, bottom side up, so Lenovo's "left" is at high x.
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
 
 device:
   category: laptop
   manufacturer: lenovo
   model: ThinkBook 14s Yoga ITL
-  aliases: ["Lenovo ThinkBook 14s Yoga", "'lenovo yoga 14s think book' (user's wording - interpreted as this model)"]
+  aliases: ["Lenovo ThinkBook 14s Yoga", "ThinkBook 14s Yoga Gen 1"]
   machine_types: ["20WE", "20WF"]
   not_this_device:
-    - "ThinkBook 14s Yoga G2 IAP (21DM/21DN, 12th gen Intel) - different HMM"
-    - "ThinkBook 14s Yoga G3 IRU (21JG) - different HMM"
-    - "Lenovo Yoga Slim / Yoga 14s (consumer IdeaPad line, China) - different device"
-  identification: "Label on bottom: 'ThinkBook 14s Yoga ITL', MT 20WE/20WF. 360-degree convertible with garaged Smart Pen."
+    - "ThinkBook 14s Yoga G2 IAP (21DM, 21DN) - different manual"
+    - "ThinkBook 14s Yoga G3 IRU (21JG) - different manual"
+    - "Yoga 14s / Yoga Slim (consumer line) - different laptop"
+  identification: "Printed on the bottom, under the vents: 'Model Name: ThinkBook 14s Yoga ITL'. 320 x 216 x 16.9 mm. Screen folds all the way round. Pen in a slot in the side."
+
+coordinate_frame:
+  description: "Lid closed, BOTTOM SIDE UP, hinge edge away from the viewer. Origin = front-left corner of the outline. x to the right, y toward the hinge, z up out of the table."
+  width_mm: 320.0
+  depth_mm: 216.0
+  landmarks: "Large fan is at the rear left. SSD and the metal port brackets are on the right. Pen slot is in the left edge at y 98."
+  when_flipped: "Keyboard side up with the hinge still away from the viewer: x_new = 320 - x, y unchanged."
+  how_measured: "LaptopMedia photo from above, corrected with the official outer size, and compared with Lenovo's flat drawing of the bottom (HMM p.53). 8 cover holes: median difference 1.8 mm, worst 2.7 mm."
+  use: "Move to the position, then find the screw head with the camera inside tol_mm. Never drive a screw from coordinates alone."
 
 goals:
-  primary: S3_battery_removed
-  bonus: [S10_lcd_removed, S20_system_board_removed]
+  primary: S05_battery_removed
+  bonus: [S06_coin_cell_removed, S12_display_removed, S20_system_board_removed]
+  final: S22_fully_disassembled
 
 tools:
-  - {id: phillips_1, description: "Phillips PH1 (HMM service tools)"}
-  - {id: phillips_0, description: "Phillips PH0"}
-  - {id: torx_t5, description: "Torx T5 (HMM lists; lower case captive screws marked with Torx/star icon in HMM figure)"}
-  - {id: pry_tool, description: "Plastic pry tool"}
-  - {id: tweezers, description: "Conductive (ESD) tweezers"}
-  - {id: acetate_tape, description: "Acetate tape (reassembly)"}
+  - {id: torx_t5, description: "Torx T5, for the 10 bottom cover screws"}
+  - {id: phillips_0, description: "Phillips #0, magnetic tip. Lenovo lists PH1 and PH0 without saying which screw takes which; test the fit"}
+  - {id: phillips_1, description: "Phillips #1, for the M2.5 hinge screws if PH0 is loose"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: esd_tweezers, description: "ESD-safe plastic or coated tweezers for plugs, latches, antennas and tape"}
 
 hazards:
   - id: li_ion
-    description: "Lithium-ion battery"
-    mitigation: "Disconnect cable with fingernails by the connector, never by the wire; no pressure on cells"
-  - id: pen
-    description: "Smart Pen in silo contains a rechargeable cell"
-    mitigation: "Remove pen first"
+    description: "Lithium-ion battery L19C4PDB, 15.44 V, 60 Wh, 4 cells. Assume it is LIVE until its plug is out. This laptop has no documented battery-off setting."
+    mitigation: "Unplug it before touching anything else inside. No metal tools near it. Never pry under, bend or press it."
+  - id: swollen_battery
+    description: "Before opening: bottom cover bulges or the laptop rocks on a flat table. After opening: black pack is rounded or lifts off."
+    mitigation: "STOP. Hand over to a human. No force, no heat."
+  - {id: pen, description: "The Lenovo Smart Pen charges in its slot, so it holds a small rechargeable cell", mitigation: "Take it out first. Do not crush. Battery waste"}
+  - {id: coin_cell, description: "Coin cell in black wrap on a red/black wire", mitigation: "Do not short it. Store separately from the main battery"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: glass, description: "Touch screen glass can crack", mitigation: "Hold by the edges, no point pressure"}
 
 states:
-  - {id: S0_intact, description: "As received"}
-  - {id: S1_safe_off, description: "Shut down, AC unplugged, pen removed"}
-  - {id: S2_lower_case_off, description: "Lower case (bottom cover) removed"}
-  - {id: S3_battery_removed, description: "Battery disconnected and removed (PRIMARY GOAL)"}
-  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
-  - {id: S15_board_prereqs_done, description: "SSD, Wi-Fi, heat sink, fan, memory, left I/O bracket removed"}
-  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+  - {id: S00_as_received, description: "Closed laptop"}
+  - {id: S01_powered_off, description: "Off. Battery treated as live"}
+  - {id: S02_ready_to_open, description: "No cables, pen out, bottom side up"}
+  - {id: S03_lower_case_off, description: "Battery visible across the front half"}
+  - {id: S04_battery_unplugged, description: "Battery plug out of its socket"}
+  - {id: S05_battery_removed, description: "PRIMARY GOAL"}
+  - {id: S06_coin_cell_removed, description: "No energy source left inside"}
+  - {id: S07_ssd_removed, description: "SSD out"}
+  - {id: S08_wifi_removed, description: "Wi-Fi card out"}
+  - {id: S09_heatsink_removed, description: "Heat sink out"}
+  - {id: S10_fan_removed, description: "Fan out"}
+  - {id: S11_memory_removed, description: "Memory module out"}
+  - {id: S12_display_removed, description: "Lid separate from base"}
+  - {id: S13_port_brackets_removed, description: "Metal port brackets on both sides out"}
+  - {id: S14_pen_holder_removed, description: "Plastic pen holder out"}
+  - {id: S15_io_board_removed, description: "Small port board at the rear left out"}
+  - {id: S16_pen_cable_removed, description: "Pen charger cable out"}
+  - {id: S17_fingerprint_removed, description: "Fingerprint board out"}
+  - {id: S18_speakers_removed, description: "Both speakers out"}
+  - {id: S19_board_cables_off, description: "All cables off the motherboard"}
+  - {id: S20_system_board_removed, description: "Motherboard out. Base is the upper case with keyboard and touchpad, which Lenovo treats as one part"}
+  - {id: S21_panel_removed, description: "Lid: LCD module out"}
+  - {id: S22_fully_disassembled, description: "Lid: cables, camera and hinges out. Only the bare lid with its glued antennas is left"}
 
 transitions:
-  - id: T00_prepare
-    from: S0_intact
-    to: S1_safe_off
+  - id: T01_shut_down
+    from: S00_as_received
+    to: S01_powered_off
     requires: []
     goal_relevant: prerequisite
+    precondition: "Laptop starts and is not locked. Otherwise use T01b."
     actions:
-      - {op: power_off}
+      - {op: inspect, target: "whole case", check: "flat, no bulge, no liquid, no smell. See hazard swollen_battery"}
+      - {op: power_off, target: "Windows: hold Shift while choosing Shut down, so that it turns off fully"}
+    verify: "Screen dark, no light, no fan noise"
+    on_failure: "Use T01b"
+    note: "Lenovo's manual has no battery-off setting for this model. The battery stays LIVE until T04."
+    images: []
+    sources: ["LEN-TB14SY-HMM#p28"]
+    confidence: official
+    conflicts: []
+
+  - id: T01b_cannot_boot
+    alternative_to: T01_shut_down
+    from: S00_as_received
+    to: S01_powered_off
+    requires: []
+    goal_relevant: prerequisite
+    precondition: "Laptop is dead, locked or has no working screen"
+    actions:
+      - {op: inspect, target: "whole case", check: "as in T01"}
       - {op: unplug_ac}
-      - {op: remove_accessory, target: "Smart Pen from its silo (push to eject)"}
-      - {op: flip, note: "Close lid (laptop mode), place upside down on soft surface"}
-    verify: "Pen out, no cables"
-    on_failure: "n/a"
-    images: [images/hmm_p27_service_tools.jpg]
-    sources: [LEN-TB14SY-HMM#p27-28]
-    confidence: official
-    conflicts:
-      - "No UEFI 'disable built-in battery' procedure found in this HMM (unlike ThinkPad). Battery stays live until T02 connector disconnect."
+      - {op: press_hold, target: "power button", duration_s: 10, note: "Normal forced power-off. Not from the manual"}
+    verify: "No light, no fan noise"
+    on_failure: "If it will not turn off: STOP, human"
+    note: "The battery is still LIVE. T04 is then the step that makes the laptop safe."
+    images: []
+    sources: [GENERAL-PRACTICE]
+    confidence: provisional
+    conflicts: []
 
-  - id: T01_remove_lower_case
-    from: S1_safe_off
-    to: S2_lower_case_off
-    requires: [T00_prepare]
-    goal_relevant: primary
+  - id: T02_prepare
+    from: S01_powered_off
+    to: S02_ready_to_open
+    requires: [T01_shut_down]
+    goal_relevant: prerequisite
     actions:
-      - {op: loosen_screws, count: 6, captive: true, drive: torx_t5, size: not_stated, note: "drive type inferred from HMM icon - verify by camera"}
-      - {op: remove_screws, count: 4, captive: false, size: "M2.0xL3.5+4.5 (stepped)", drive: phillips_1}
-      - {op: pry, tool: pry_tool, path: "release latches around the edge"}
-      - {op: lift_remove, target: lower_case}
-    verify: "Battery visible"
-    on_failure: "Check all 10 screws"
-    images: [images/hmm_p28-29_lower_case.jpg]
-    sources: [LEN-TB14SY-HMM#p28-29]
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals}
+      - {op: remove_accessory, target: "microSD card, if one is inserted"}
+      - {op: remove_accessory, target: "Lenovo Smart Pen", direction: "straight out of its slot in the side", note: "Bottom side up the slot is in the LEFT edge at y 98. If the slot is empty, go on"}
+      - {op: flip, note: "Lid closed, bottom side up, hinge away. Matches coordinate_frame"}
+    verify: "Nothing plugged in. Pen slot empty"
+    on_failure: "Pen stuck: do not open the cover, the pen holder can break"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p28", "LEN-TB14SY-HMM#p53"]
     confidence: official
     conflicts: []
 
-  - id: T02_remove_battery
-    from: S2_lower_case_off
-    to: S3_battery_removed
-    requires: [T01_remove_lower_case]
+  - id: T03_remove_lower_case
+    from: S02_ready_to_open
+    to: S03_lower_case_off
+    requires: [T02_prepare]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "battery cable at system board", method: fingernail_lever, note: "do not pull the cable; FIRST"}
-      - {op: remove_screws, count: 3, size: M2xL4.0, drive: phillips_1}
-      - {op: lift_remove, target: battery}
-    verify: "Battery out"
-    on_failure: "Swollen/stuck -> STOP"
+      - {op: loosen_screws, count: 6, captive: true, drive: torx_t5, size: not_stated, positions: [[17, 200], [158, 192], [303, 200], [19, 122], [158, 119], [301, 110]], tol_mm: 3, note: "Screws stay in the cover. Loosen until each one spins freely"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t5, size: "M2.0x(3.5+4.5)", head: "stepped", positions: [[17, 5], [85, 5], [235, 5], [303, 5]], tol_mm: 3, note: "Along the front edge. These come out"}
+      - {op: pry, tool: plastic_pry, start_at: "front edge", path: "front edge first, then both sides, hinge edge last", note: "Order from Lenovo's arrows. The battery is right behind the front edge: insert only the tip and keep the tool flat"}
+      - {op: lift_remove, target: "lower case", direction: "+z", note: "No cable is attached to it"}
+    verify: "Cover off. Black battery with white Lenovo label visible. It is flat"
+    on_failure: "Will not lift: re-check all 10 screws. Do not push the tool deeper"
+    images: [images/hmm_p28-29_lower_case.jpg, images/hmm_p53_bottom_drawing.png]
+    sources: ["LEN-TB14SY-HMM#p28-29", "LEN-TB14SY-HMM#p53", "LAPTOPMEDIA-744806#1"]
+    confidence: verified
+    conflicts: []
+
+  - id: T04_unplug_battery
+    from: S03_lower_case_off
+    to: S04_battery_unplugged
+    requires: [T03_remove_lower_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "battery plug: metal-topped plug with red, black and thin coloured wires, on the board just behind the battery, in front of the silver memory cover", method: jst_pull, direction: "-y (flat along the board, toward the battery and front edge)", tool: "fingertips or plastic_pry on both ears of the plug", positions: [[209, 104]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it. Pull on the plug, never on the wires (Lenovo)"}
+      - {op: place, target: "plug", note: "Fold it back onto the battery and cover it with insulating tape so it cannot touch the board"}
+    verify: "Visible gap between plug and socket"
+    on_failure: "Will not slide: push left and right side in turn, a little at a time. No metal"
     images: [images/hmm_p29-30_battery_pack.jpg]
-    sources: [LEN-TB14SY-HMM#p29-30]
+    sources: ["LEN-TB14SY-HMM#p30"]
     confidence: official
     conflicts: []
 
-  - id: T10_remove_lcd_unit
-    from: S3_battery_removed
-    to: S10_lcd_removed
-    requires: [T02_remove_battery, T12_remove_heat_sink]
-    goal_relevant: bonus_display
-    note: "HMM prereqs: pen, lower case, heat sink; HMM disconnects the battery as a step. Here battery is fully removed."
+  - id: T05_remove_battery
+    from: S04_battery_unplugged
+    to: S05_battery_removed
+    requires: [T04_unplug_battery]
+    goal_relevant: primary
     actions:
-      - {op: peel, target: "mylar and tapes over antenna and EDP cables"}
-      - {op: disconnect_connector, target: "Wi-Fi antennas", method: coax_snap, tool: tweezers}
-      - {op: disconnect_connector, target: "EDP (display) cable", method: pull_tab}
-      - {op: unroute_cable, target: "antenna + EDP cables"}
-      - {op: rotate, target: lid, angle_deg: ">90", note: "open past 90 degrees"}
-      - {op: remove_screws, count: 4, size: M2.5xL5.5, location: "hinges"}
-      - {op: lift_remove, target: lcd_unit}
-    verify: "LCD unit separate"
-    on_failure: "Check cables"
-    images: [images/hmm_p43-44_lcd_unit.jpg]
-    sources: [LEN-TB14SY-HMM#p43-44]
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: M2x4, positions: [[45, 93], [266, 93], [61, 6]], tol_mm: 3, note: "Beside the 'M2X4' arrows printed on the battery"}
+      - {op: inspect, target: "fourth 'M2X4' arrow, near x 252 y 6", check: "This hole is normally EMPTY. If your unit has a screw there, remove it too"}
+      - {op: lift_remove, target: "battery, about 240 mm wide", direction: "+z", grip: "flat suction or wide padded gripper on both short ends", note: "Not glued according to the manual. The yellow speaker wire runs under it, do not catch it"}
+      - {op: inspect, target: "battery", check: "no dent, puncture or swelling. Then fire-safe container"}
+    verify: "Battery out, 3 screws in the bin"
+    on_failure: "Does not lift with light force: look at the fourth arrow again. Swollen or stuck: STOP, human"
+    images: [images/hmm_p29-30_battery_pack.jpg]
+    sources: ["LEN-TB14SY-HMM#p30", "LAPTOPMEDIA-744806#2"]
+    confidence: verified
+    conflicts: ["Count: Lenovo says 3. The battery label has four 'M2X4' arrows. The photo shows 3 screws and an empty fourth hole."]
+
+  - id: T06_remove_coin_cell
+    from: S05_battery_removed
+    to: S06_coin_cell_removed
+    requires: [T05_remove_battery]
+    goal_relevant: bonus_battery
+    actions:
+      - {op: disconnect_connector, target: "coin-cell plug JRTC1, red/black twisted wire, small board at the left edge", method: jst_pull, direction: "+y (toward the hinge)", tool: esd_tweezers, positions: [[11, 129]], tol_mm: 4, note: "Hold the plug, not the wire"}
+      - {op: lift_remove, target: "coin cell in black wrap, centre near x 22 y 159", tool: plastic_pry, direction: "+z", note: "Lift from the edge"}
+    verify: "Cell and wire out"
+    on_failure: "Do not cut the wire"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p37-38"]
     confidence: official
     conflicts: []
 
-  - id: T11_remove_ssd_wifi
-    from: S3_battery_removed
-    to: S3_battery_removed
-    requires: [T02_remove_battery]
-    goal_relevant: bonus_motherboard
+  - id: T07_remove_ssd
+    from: S06_coin_cell_removed
+    to: S07_ssd_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    variants: "42 mm SSD sits on a metal bracket (shown). 80 mm SSD uses the same screw without bracket. A second SSD slot lies nearer the front right"
     actions:
-      - {op: remove_screws, count: 1, size: M2.0xL2.0, target: "SSD (plus 1 bracket screw per HMM figure)"}
-      - {op: slide_out, target: SSD}
-      - {op: peel, target: "mylar over Wi-Fi card"}
-      - {op: disconnect_connector, target: "Wi-Fi antennas", method: coax_snap}
-      - {op: remove_screws, count: 1, size: M1.98xL3.0, target: "Wi-Fi card"}
-      - {op: slide_out, target: "Wi-Fi card"}
-    verify: "SSD and Wi-Fi out"
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x2, positions: [[270, 189]], tol_mm: 3}
+      - {op: slide_out, target: "SSD with its metal bracket", direction: "+y (toward the hinge)", note: "Lift the screw end slightly first"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x2, positions: [[271, 151]], tol_mm: 3, variant: "42 mm SSD", note: "Only to split SSD and bracket. Can be done after it is out; position is while still in the laptop"}
+      - {op: inspect, target: "second SSD slot near x 281 y 100", check: "If an SSD is fitted there: remove its screw and slide it out. Not described by Lenovo"}
+    verify: "Both slots empty"
+    on_failure: "Do not twist the SSD"
+    images: [images/hmm_p31_ssd.jpg]
+    sources: ["LEN-TB14SY-HMM#p30-31", "LAPTOPMEDIA-744806#3"]
+    confidence: verified
+    conflicts: []
+
+  - id: T08_remove_wifi
+    from: S07_ssd_removed
+    to: S08_wifi_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "clear film over the antenna plugs on the Wi-Fi card"}
+      - {op: disconnect_connector, target: "2 antenna plugs, black and grey wire", method: coax_snap, direction: "+z", tool: esd_tweezers, positions: [[128, 145], [128, 140]], tol_mm: 3}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M1.98x3, positions: [[126, 135]], tol_mm: 3}
+      - {op: slide_out, target: "Wi-Fi card", direction: "-x (toward the fan)", note: "Lift the screw end slightly first"}
+    verify: "Socket empty"
     on_failure: "n/a"
-    images: [images/hmm_p31_ssd.jpg, images/hmm_p32_wifi.jpg]
-    sources: [LEN-TB14SY-HMM#p31-32]
+    images: [images/hmm_p32_wifi.jpg]
+    sources: ["LEN-TB14SY-HMM#p32"]
     confidence: official
     conflicts: []
 
-  - id: T12_remove_heat_sink
-    from: S3_battery_removed
-    to: S3_battery_removed
-    requires: [T02_remove_battery]
-    goal_relevant: bonus_motherboard
+  - id: T09_remove_heatsink
+    from: S08_wifi_removed
+    to: S09_heatsink_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: 3, size: M2xL2.0, target: "heat sink (follow numbered order in HMM figure)"}
-      - {op: lift_remove, target: heat_sink}
-      - {op: disconnect_connector, target: "fan cable", method: jst_pull}
-      - {op: remove_screws, count: 2, size: M2xL4.0, target: fan}
-      - {op: lift_remove, target: fan}
-    verify: "Heat sink and fan out"
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: M2x2, positions: [[223, 186], [192, 151], [254, 151]], tol_mm: 3, note: "Large round heads on the ends of the black spring arms. Turn each a little at a time, in turn"}
+      - {op: peel, target: "black tape where the two pipes pass over the fan, near x 123 y 193"}
+      - {op: lift_remove, target: "heat sink with both pipes", direction: "+z", note: "Thermal paste sticks: rock gently a few degrees. The fan stays"}
+    verify: "Bare CPU visible"
+    on_failure: "Still stuck: check screws and tape. Never pry against the CPU"
+    images: [images/hmm_p33_heatsink_fan.jpg]
+    sources: ["LEN-TB14SY-HMM#p33", "LAPTOPMEDIA-744806#4"]
+    confidence: verified
+    conflicts: ["The tape is visible in the photo. Lenovo does not mention it."]
+
+  - id: T10_remove_fan
+    from: S09_heatsink_removed
+    to: S10_fan_removed
+    requires: [T09_remove_heatsink]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "fan plug, black, 4 thin wires, right of the fan", method: jst_pull, direction: "-y", tool: esd_tweezers, positions: [[128, 165]], tol_mm: 4}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M2x4, positions: [[35, 187], [118, 125]], tol_mm: 3}
+      - {op: lift_remove, target: "fan", direction: "+z", note: "Do not press the middle of the fan"}
+    verify: "Fan out"
     on_failure: "n/a"
     images: [images/hmm_p33_heatsink_fan.jpg]
-    sources: [LEN-TB14SY-HMM#p33]
+    sources: ["LEN-TB14SY-HMM#p33-34"]
     confidence: official
     conflicts: []
 
-  - id: T15_remove_board_prerequisites
-    from: S3_battery_removed
-    to: S15_board_prereqs_done
-    requires: [T11_remove_ssd_wifi, T12_remove_heat_sink]
+  - id: T11_remove_memory
+    from: S10_fan_removed
+    to: S11_memory_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    precondition: "Lift the silver cover first. If no module is in the socket, skip the last two actions; 8 GB is soldered to the board"
+    actions:
+      - {op: lift_remove, target: "silver metal cover, x 163 to 248, y 108 to 148", direction: "+z", tool: plastic_pry, note: "Clipped on, no screws"}
+      - {op: release_clips, target: "metal clips at both short ends of the green module, both at the same time", direction: "outward, left clip -x and right clip +x", tool: plastic_pry, note: "The module springs up at an angle"}
+      - {op: slide_out, target: "memory module", direction: "+y and up, at the angle it sprang to"}
+    verify: "Socket empty"
+    on_failure: "Module does not spring up: a clip is still closed"
+    images: [images/hmm_p34_memory.jpg]
+    sources: ["LEN-TB14SY-HMM#p34-35"]
+    confidence: official
+    conflicts: []
+
+  - id: T12_remove_display
+    from: S11_memory_removed
+    to: S12_display_removed
+    requires: [T08_remove_wifi, T09_remove_heatsink]
+    goal_relevant: bonus_display
+    actions:
+      - {op: peel, target: "2 black tapes holding the antenna wires on the board, between fan plug and CPU"}
+      - {op: unroute_cable, target: "both antenna wires, back to the hinge at the left", note: "No tension on the wires"}
+      - {op: disconnect_connector, target: "screen cable: flat black plug with pull tape, right side, left of the port brackets", method: lift_vertical, direction: "+z (straight UP by the tape)", tool: esd_tweezers, positions: [[290, 152]], tol_mm: 5, note: "This plug lifts UP, unlike the battery plug"}
+      - {op: unroute_cable, target: "black screen cable, back to the hinge at the right"}
+      - {op: rotate, target: "lid", angle_deg: 100, note: "Let the lid hang down over the table edge, more than 90 degrees open, base still bottom side up. Support the lid"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2.5x5.5, positions: [[10, 192], [25, 196], [290, 195], [304, 187]], tol_mm: 4, note: "2 per hinge. HOLD the lid now, it is loose after the last screw. Other holes in the hinge plates are empty or rivets"}
+      - {op: lift_remove, target: "both hinge plates up off the base, then the lid", direction: "+z", note: "Put the lid on foam, screen up"}
+    verify: "Lid separate, no cable between lid and base"
+    on_failure: "Resistance means a cable is still attached. Stop and look"
+    images: [images/hmm_p43-44_lcd_unit.jpg]
+    sources: ["LEN-TB14SY-HMM#p43-44"]
+    confidence: official
+    conflicts: []
+
+  - id: T13_remove_port_brackets
+    from: S12_display_removed
+    to: S13_port_brackets_removed
+    requires: [T12_remove_display]
+    goal_relevant: prerequisite
+    note: "Lenovo removes 2 hinge screws and folds the hinge up first. Here the hinges are already gone."
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: M2x4, positions: [[307, 166], [308, 142], [310, 117], [310, 97]], tol_mm: 3, note: "Right edge. Lenovo calls this the LEFT I/O bracket"}
+      - {op: lift_remove, target: "long metal bracket over the ports, right edge", direction: "+z"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x4, positions: [[8, 168]], tol_mm: 3, note: "Left edge. Lenovo calls this the RIGHT I/O bracket"}
+      - {op: lift_remove, target: "small metal bracket over the USB port, left edge", direction: "+z"}
+    verify: "Ports on both sides uncovered, 5 screws in the bin"
+    on_failure: "n/a"
+    images: [images/hmm_p35_io_bracket_left.jpg]
+    sources: ["LEN-TB14SY-HMM#p35-37"]
+    confidence: official
+    conflicts: []
+
+  - id: T14_remove_pen_holder
+    from: S13_port_brackets_removed
+    to: S14_pen_holder_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M1.6x3, positions: [[46, 107], [5, 85]], tol_mm: 5}
+      - {op: lift_remove, target: "long black plastic pen holder in front of the fan", direction: "+z", note: "Its cable is still plugged in at the small board: lay it aside, do not pull"}
+    verify: "Holder loose"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p38"]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_io_board
+    from: S14_pen_holder_removed
+    to: S15_io_board_removed
+    requires: [T06_remove_coin_cell, T10_remove_fan, T13_remove_port_brackets, T14_remove_pen_holder]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "pen cable plug JPEN1, black", method: jst_pull, direction: "+x", tool: esd_tweezers, positions: [[28, 126]], tol_mm: 4}
+      - {op: disconnect_connector, target: "fingerprint ribbon JFP1, blue end", method: zif_flip, direction: "+x", tool: esd_tweezers, positions: [[19, 134]], tol_mm: 4, note: "Flip the latch, then pull the ribbon out flat"}
+      - {op: disconnect_connector, target: "wide port-board ribbon JIO1 (blue end) at the front edge of the motherboard, the left of the two wide ones", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[131, 98]], tol_mm: 5}
+      - {op: lift_remove, target: "small port board with its wide ribbon", direction: "+x to pull the USB port out of the side wall, then +z", note: "Lenovo lists no screw for this board; look for one before lifting"}
+    verify: "Board and ribbon out"
+    on_failure: "Port caught in the side wall: move further in +x first"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p39"]
+    confidence: official
+    conflicts: []
+
+  - id: T16_remove_pen_cable
+    from: S15_io_board_removed
+    to: S16_pen_cable_removed
+    requires: [T15_remove_io_board]
+    goal_relevant: optional
+    actions:
+      - {op: peel, target: "black square tape over the pen charger cable, rear left area"}
+      - {op: lift_remove, target: "pen charger cable", direction: "+z"}
+    verify: "Cable out"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p40"]
+    confidence: official
+    conflicts: []
+
+  - id: T17_remove_fingerprint
+    from: S16_pen_cable_removed
+    to: S17_fingerprint_removed
+    requires: [T15_remove_io_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M1.6x3, positions: [[15, 120], [21, 126]], tol_mm: 12, note: "On the small black bracket at the left edge, under where the port board was. Read from the drawing only"}
+      - {op: lift_remove, target: "fingerprint board with its ribbon", direction: "+z"}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p41"]
+    confidence: official
+    conflicts: []
+
+  - id: T18_remove_speakers
+    from: S17_fingerprint_removed
+    to: S18_speakers_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "speaker plug JSPK1, front right corner of the motherboard, yellow and white wires", method: jst_pull, direction: "-y", tool: esd_tweezers, positions: [[308, 84]], tol_mm: 4}
+      - {op: unroute_cable, target: "yellow speaker wire out of its guides across the front area"}
+      - {op: lift_remove, target: "both speakers together, joined by the wire", direction: "+z", note: "No screws: they sit on orange rubber rings. Ease the rings off their posts"}
+    verify: "Both speakers out"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p39-40"]
+    confidence: official
+    conflicts: []
+
+  - id: T19_unplug_system_board
+    from: S18_speakers_removed
+    to: S19_board_cables_off
+    requires: [T12_remove_display, T15_remove_io_board, T18_remove_speakers]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: peel, target: "memory shielding"}
-      - {op: release_latch, target: "memory module latches", note: "module tilts up, slide out"}
-      - {op: rotate, target: lid, note: "open hinge to reach I/O bracket screws"}
-      - {op: remove_screws, count: 2, size: M2.5xL5.5, target: "left hinge area"}
-      - {op: remove_screws, count: 4, size: M2xL4.0, target: "left I/O bracket"}
-      - {op: lift_remove, target: "left I/O bracket"}
-    verify: "Memory and left I/O bracket out"
-    on_failure: "n/a"
-    images: [images/hmm_p34_memory.jpg, images/hmm_p35_io_bracket_left.jpg]
-    sources: [LEN-TB14SY-HMM#p34-35]
+      - {op: disconnect_connector, target: "wide keyboard ribbon JKB1 (blue end), front edge of the board, the right of the two wide ones", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[166, 98]], tol_mm: 5}
+      - {op: disconnect_connector, target: "narrow dark backlight ribbon in the slanted socket, between keyboard ribbon and battery socket", method: zif_flip, direction: "along the ribbon, toward -x and -y", tool: esd_tweezers, positions: [[196, 102]], tol_mm: 5}
+      - {op: disconnect_connector, target: "touchpad ribbon JTP1, small, blue end marked MB", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[245, 98]], tol_mm: 4}
+      - {op: inspect, target: "whole board edge", check: "Everything loose: battery, speaker, port board, keyboard, backlight, touchpad, screen cable, fan, antennas"}
+    verify: "No ribbon or plug left in any socket"
+    on_failure: "Latch will not flip: check which side lifts. Do not pull a ribbon with a closed latch"
+    images: [images/hmm_p42-43_system_board.jpg]
+    sources: ["LEN-TB14SY-HMM#p42"]
     confidence: official
     conflicts: []
 
   - id: T20_remove_system_board
-    from: S15_board_prereqs_done
+    from: S19_board_cables_off
     to: S20_system_board_removed
-    requires: [T15_remove_board_prerequisites]
+    requires: [T07_remove_ssd, T08_remove_wifi, T09_remove_heatsink, T10_remove_fan, T11_remove_memory, T13_remove_port_brackets, T19_unplug_system_board]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: peel, target: "tapes over connectors"}
-      - {op: disconnect_connector, target: "all cables per HMM figure (EDP, I/O board, keyboard, touchpad, fingerprint, speakers, pen-silo board...)", method: zif_flip}
-      - {op: remove_screws, count: 1, size: M1.98xL3.0}
-      - {op: lift_remove, target: system_board}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M1.98x3, positions: [[122, 119]], tol_mm: 3, note: "Orange ring, left edge of the board. Only one: the port bracket screws held the other side"}
+      - {op: inspect, target: "whole board", check: "No other screw left. Threaded posts without a screw are normal"}
+      - {op: lift_remove, target: "system board", direction: "raise the left side, then pull toward -x so the ports leave the right wall, then +z", note: "Hold by the edges. ESD mat"}
     verify: "Board out"
-    on_failure: "Find remaining cable"
+    on_failure: "Board flexes: a screw or ribbon is left. Stop"
     images: [images/hmm_p41_system_board_prereq.jpg, images/hmm_p42-43_system_board.jpg]
-    sources: [LEN-TB14SY-HMM#p41-43]
+    sources: ["LEN-TB14SY-HMM#p41-43"]
     confidence: official
-    conflicts:
-      - "Only one board screw listed in HMM - unusually few; robot must inspect for remaining screws before lifting."
+    conflicts: []
+
+  - id: T21_remove_lcd_module
+    from: S20_system_board_removed
+    to: S21_panel_removed
+    requires: [T12_remove_display]
+    goal_relevant: bonus_display
+    note: "Works on the lid from T12. Lid lies flat on foam."
+    actions:
+      - {op: release_clips, target: "long strip cover along the hinge edge of the lid", tool: plastic_pry, note: "Lift it at three places along its length"}
+      - {op: lift_remove, target: "2 small black rubber pieces, one inside each hinge barrel", tool: esd_tweezers, note: "Pull them sideways out of the barrels"}
+      - {op: flip, target: "lid", note: "Screen up"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M1.6x1.5, location: "hinge edge of the screen, in the middle part, where the strip cover was"}
+      - {op: peel, target: "2 stretch tapes under the left and right side of the screen", tool: esd_tweezers, direction: "grab the black tab at each lower corner, pull slowly toward the hinge edge, flat", note: "If a tape tears, stop: the glass is still glued there"}
+      - {op: rotate, target: "LCD module: raise its TOP edge and turn it over toward the hinge side", note: "2 cables still attached at the back"}
+      - {op: peel, target: "tape over the screen cable plug on the back of the module"}
+      - {op: disconnect_connector, target: "screen cable at the module, gold plug", method: bail_latch, direction: "away from the module, flat", tool: esd_tweezers, note: "Swing the metal bar up first, then slide the plug out"}
+      - {op: peel, target: "black tape over the touch cable plug, next to it"}
+      - {op: disconnect_connector, target: "touch cable", method: zif_flip, direction: "along the cable, flat, away from the green board", tool: esd_tweezers, note: "Lenovo's drawing shows only the pull. Look for a flap first"}
+      - {op: lift_remove, target: "LCD module"}
+    verify: "Module out, glass whole"
+    on_failure: "Glass cracks: stop, gloves, collect all pieces"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p45-47"]
+    confidence: official
+    conflicts: []
+
+  - id: T22_strip_lid
+    from: S21_panel_removed
+    to: S22_fully_disassembled
+    requires: [T21_remove_lcd_module]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "screen cable at the sensor board, top edge of the lid, blue end", method: zif_flip, direction: "away from the top edge, flat", tool: esd_tweezers}
+      - {op: peel, target: "screen cable: glued flat strip down the lid, then out through the hinge"}
+      - {op: lift_remove, target: "2 square microphone rubbers at the top edge", tool: esd_tweezers}
+      - {op: lift_remove, target: "camera shutter, top middle", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "camera ribbon marked 'Camera'", method: zif_flip, direction: "away from the top edge, flat", tool: esd_tweezers}
+      - {op: lift_remove, target: "camera, then the sensor board with its cable", tool: plastic_pry}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_0, size: M2x2, location: "3 per hinge, in the two lower corners of the lid"}
+      - {op: lift_remove, target: "both hinges"}
+    verify: "Bare lid with only the glued antennas left. Lenovo has no removal step for the antennas"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-TB14SY-HMM#p48-51"]
+    confidence: official
+    conflicts: []
 
 open_questions:
-  - "No independent (iFixit/video) teardown found for 20WE to cross-check. Confidence = official only."
-  - "Torx T5 for lower case captive screws inferred from HMM icon."
+  - "Nobody has run this guide on a real ThinkBook 14s Yoga yet. First run: human supervised, camera check before every action."
+  - "Force limits, pry depth and screw torque are in no source. Measure on a real unit."
+  - "The battery plug direction comes from Lenovo's drawing only. The photo shows the plug seated with its wires leaving toward the front, which fits."
+  - "Not measured: the 2 LCD module screws and the 6 hinge screws in the lid."
+  - "Fingerprint screws are read from the drawing only (tol_mm 12)."
+  - "Lenovo lists PH1 and PH0 but not per screw. Which one fits must be tested."
+  - "Keyboard and touchpad stay in the upper case. Lenovo sells them as one part and gives no steps to split them."

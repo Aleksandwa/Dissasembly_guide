@@ -30,7 +30,7 @@ Order of importance:
 - Two sources were compared, and every disagreement is written down.
 - `check_guide.py` prints `OK`, and every remaining `TODO` is explained in `open_questions`.
 
-Copy the quality of these two: `laptops/lenovo/thinkpad_x390` and `laptops/dell/latitude_7400`. Open one of them before you start. Older hand-made guides and all `DRAFT` guides are below this standard.
+Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/dell/latitude_7400` and `laptops/lenovo/thinkbook_14s_yoga_itl`. Open one of them before you start. Older hand-made guides and all `DRAFT` guides are below this standard.
 
 ## 2. Find a guide
 
@@ -100,7 +100,7 @@ You need three things: the maker's **service manual**, the maker's **official ou
    - Apple: Self Service Repair manuals (iPhone 12 and later, some Macs): `https://support.apple.com/self-service-repair` → Repair Manuals (HTML, e.g. iPhone 12 = https://support.apple.com/en-us/100464).
    - Samsung / Google: self-repair guides are published with iFixit (Samsung Self-Repair, Google Pixel parts program).
 2. iFixit: device page `https://www.ifixit.com/Device/<Device_Name>`; API `https://www.ifixit.com/api/2.0/wikis/CATEGORY/<Device_Name>` (guide list) and `/api/2.0/guides/<id>` (steps + images).
-3. A third independent source when 1 and 2 disagree or one is missing (manualslib, repair forums, teardown videos).
+3. A third independent source when 1 and 2 disagree or one is missing. LaptopMedia ("Inside <model> – disassembly and upgrade options") often has a sharp photo of the whole inside. Also manualslib, repair forums, teardown videos.
 
 - Official size: the maker's user guide or "setup and specifications" page. Search the text for `mm`. Check which number is width and which is depth: Lenovo's X390 guide has the two labels swapped.
 - Search results and AI summaries are only pointers. Open the document itself.
@@ -204,6 +204,7 @@ Coordinate frame, always the same: lid closed, **bottom side up**, hinge edge aw
    The example is the real X390 job. Run it once first: it prints the X390 fan positions.
 4. `calibration error` must be under 6 px. Higher means a corner was read wrongly.
 5. Photo shows only part of the laptop, or a hand hides a corner? Use `known` instead of `corners_px`: six or more points you have already measured in another photo.
+   Best drawing to compare with: a flat view of the bottom with the screw holes, often on the label page at the end of the manual. It gives the cover screws directly.
 6. **Check with a second source.** Measure the same screws in the manual's drawing (`"drawing": true` with `known`), or check that left and right screws are symmetric. The difference tells you `tol_mm`:
 
 | How it was measured | `tol_mm` |

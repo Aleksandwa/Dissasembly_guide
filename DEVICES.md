@@ -1399,7 +1399,7 @@ B = battery removal, D = display/screen, M = motherboard. `DRAFT` = auto-generat
 | Lenovo Yoga C940-14 | `laptops/lenovo/yoga_c940_14` | x |  |  | community | DRAFT |
 | Lenovo Yoga C940-15IRH | `laptops/lenovo/yoga_c940_15irh` | x |  |  | community | DRAFT |
 | Lenovo Z70-80 | `laptops/lenovo/z70_80` | x |  |  | community | DRAFT |
-| ThinkBook 14s Yoga ITL | `laptops/lenovo/thinkbook_14s_yoga_itl` | x | x | x | official | hand-made |
+| ThinkBook 14s Yoga ITL | `laptops/lenovo/thinkbook_14s_yoga_itl` | x | x | x | official, verified | hand-made |
 | ThinkPad Edge E31 | `laptops/lenovo/thinkpad_edge_e31` | x |  |  | community | DRAFT |
 | ThinkPad T14 Gen 1 | `laptops/lenovo/thinkpad_t14_gen_1` | x | x | x | conflict, official, verified | hand-made |
 | ThinkPad T420 | `laptops/lenovo/thinkpad_t420` | x |  |  | community | DRAFT |

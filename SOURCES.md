@@ -37,6 +37,7 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://download.lenovo.com/consumer/mobiles_pub/thinkbook_14s_yoga_hmm.pdf | HMM: lower case 6 captive + 4 screws; battery 3x M2xL4.0; LCD 4x M2.5xL5.5; system board | stored |
 | https://download.lenovo.com/consumer/mobiles_pub/thinkbook_14s_yoga_ug_en.pdf | User guide | stored |
 | https://manualslib.com/manual/2472490/Lenovo-Thinkbook-14s-Yoga.html | Mirror of HMM | ok |
+| https://laptopmedia.com/highlights/inside-lenovo-thinkbook-14s-yoga-disassembly-and-upgrade-options/ | Second source: 10 Torx cover screws, photo of the inside measured for screw positions | linked |
 | iFixit search | nothing for this model | none |
 
 ### Lenovo ThinkPad T480 → `laptops/lenovo/thinkpad_t480/`

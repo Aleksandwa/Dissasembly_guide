@@ -20276,17 +20276,18 @@
   "model": "ThinkBook 14s Yoga ITL",
   "aliases": [
    "Lenovo ThinkBook 14s Yoga",
-   "'lenovo yoga 14s think book' (user's wording - interpreted as this model)"
+   "ThinkBook 14s Yoga Gen 1"
   ],
   "path": "laptops/lenovo/thinkbook_14s_yoga_itl",
   "battery": true,
   "display": true,
   "motherboard": true,
   "confidence": [
-   "official"
+   "official",
+   "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
