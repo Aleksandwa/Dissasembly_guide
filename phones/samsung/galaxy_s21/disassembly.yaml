@@ -117,9 +117,10 @@ transitions:
     conflicts: []
 
   - id: T20_remove_motherboard
-    from: S2b_battery_disconnected
+    from: S3_battery_removed
     to: S20_motherboard_removed
-    requires: [T02_disconnect_battery]
+    requires: [T03_remove_battery]
+    note: "iFixit does this with the battery still in place. Here the battery is already out, so the charging coil, display cable and interconnect cables are already unplugged: skip those plugs."
     goal_relevant: bonus_motherboard
     actions:
       - {op: disconnect_connector, target: "wireless coil, earpiece speaker", method: lift_vertical}

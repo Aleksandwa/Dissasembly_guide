@@ -1,0 +1,97 @@
+# Example guide for the device class "scanners" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: scanner
+  manufacturer: canon
+  model: "CanoScan N670U"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Scanners with a lamp tube: it can contain mercury"
+  identification: "Thin flatbed scanner, 'N670U' on the lid. Power comes from USB."
+
+coordinate_frame:
+  description: "Scanner lies flat, lid opened fully, buttons toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: metal_spudger, description: "Metal spudger, only on the case, never near the battery"}
+
+hazards:
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: springs, description: "Springs can jump out", mitigation: "Cover the part with a tray or cloth while releasing it"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_glass_off, description: "Glass bed off"}
+  - {id: S03_end_of_sources, description: "Sensor bar out. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_peripherals, target: "USB cable"}
+      - {op: rotate, target: "lid: open it"}
+    verify: "No cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-51930#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_glass
+    from: S01_safe
+    to: S02_glass_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "glued plastic strip on the left long side", tool: metal_spudger, note: "Slow. Bending snaps it"}
+      - {op: lift_remove, target: "plastic strip"}
+      - {op: pry, target: "glued plastic strip on the right long side", tool: metal_spudger}
+      - {op: lift_remove, target: "plastic strip"}
+      - {op: slide_out, target: "plastic bar at the lower end of the glass", direction: "forward until it stops"}
+      - {op: pry, target: "front edge of the glass: rest it on the tool", tool: metal_spudger}
+      - {op: slide_out, target: "glass bed", direction: "slowly toward the viewer"}
+    verify: "Sensor bar visible, glass whole"
+    on_failure: "Glass sticks: cut again, no force"
+    images: [images/ifixit_51930_s3.jpg, images/ifixit_51930_s6.jpg, images/ifixit_51930_s8.jpg]
+    sources: ["IFIXIT-51930#2-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_sensor
+    from: S02_glass_off
+    to: S03_end_of_sources
+    requires: [T02_remove_glass]
+    goal_relevant: primary
+    actions:
+      - {op: unroute_cable, target: "white ribbon of the sensor bar"}
+      - {op: disconnect_connector, target: "white ribbon at the sensor bar", method: jst_pull, direction: "straight out, rocking", tool: tweezers, note: "The source shows no latch: look first"}
+      - {op: lift_remove, target: "small metal spring behind the front buttons", tool: tweezers, note: "Under tension: cover it"}
+      - {op: flip, target: "sensor bar"}
+      - {op: peel, target: "drive belt off the gears"}
+      - {op: lift_remove, target: "sensor bar"}
+    verify: "Sensor bar separate"
+    on_failure: "n/a"
+    images: [images/ifixit_51930_s10.jpg, images/ifixit_51930_s13.jpg, images/ifixit_51930_s14.jpg]
+    sources: ["IFIXIT-51930#9-15"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motor and circuit board are not covered."

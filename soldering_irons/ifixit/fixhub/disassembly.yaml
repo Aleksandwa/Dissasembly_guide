@@ -1,0 +1,94 @@
+# Example guide for the device class "soldering_irons" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: soldering_iron
+  manufacturer: ifixit
+  model: "FixHub Smart Soldering Iron"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "The FixHub power station has a lithium battery and is not covered"
+  identification: "Pen-shaped USB-C soldering iron with an LED ring. No battery inside."
+
+coordinate_frame:
+  description: "Iron lies on a heat-proof mat, tip to the left."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_fully_disassembled
+  bonus: []
+  final: S03_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+
+hazards:
+  - {id: heater, description: "Heating element and metal parts stay hot after use", mitigation: "Wait until everything is at room temperature"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Cold and unplugged"}
+  - {id: S02_tip_off, description: "Cap and tip off"}
+  - {id: S03_fully_disassembled, description: "Main board out"}
+
+transitions:
+  - id: T01_cool_and_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, target: "slide switch: blue = off"}
+      - {op: wait, duration_s: 300, note: "Leave it PLUGGED IN until the LED ring is blue: the light works only with power"}
+      - {op: inspect, target: "LED ring", check: "Blue, below 40 degrees C"}
+      - {op: rotate, target: "blue cable collar: counter-clockwise, then pull it"}
+      - {op: unplug_ac, target: "USB-C cable"}
+    verify: "LED was blue, no cable"
+    on_failure: "Purple or orange: wait"
+    images: [images/ifixit_176866_s2.jpg, images/ifixit_176866_s4.jpg]
+    sources: ["IFIXIT-176866#1-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_cap_tip
+    from: S01_safe
+    to: S02_tip_off
+    requires: [T01_cool_and_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: slide_out, target: cap}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "8.0 mm", location: "deep inside the cap", note: "Needs a long driver"}
+      - {op: lift_remove, target: "cap tip and spring clip"}
+      - {op: slide_out, target: "soldering tip", direction: "straight out of the front", note: "Cold? Check again"}
+    verify: "Handle without tip"
+    on_failure: "n/a"
+    images: [images/ifixit_176866_s6.jpg, images/ifixit_176866_s7.jpg, images/ifixit_176866_s10.jpg]
+    sources: ["IFIXIT-176866#6-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board
+    from: S02_tip_off
+    to: S03_fully_disassembled
+    requires: [T02_remove_cap_tip]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: "3.4 mm, blue", location: "end cap"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "3.4 mm, black", location: "base of the case"}
+      - {op: slide_out, target: "blue end cap"}
+      - {op: lift_remove, target: "switch slider"}
+      - {op: slide_out, target: "main board", direction: "out of the rear end"}
+      - {op: rotate, target: "case: twist it below the grip and pull the grip off"}
+    verify: "Grip, case, board separate"
+    on_failure: "n/a"
+    images: [images/ifixit_176866_s11.jpg, images/ifixit_176866_s14.jpg, images/ifixit_176866_s15.jpg]
+    sources: ["IFIXIT-176866#11-15"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

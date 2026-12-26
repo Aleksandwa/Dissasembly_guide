@@ -1,0 +1,111 @@
+# Example guide for the device class "kitchen_scales" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: kitchen_scale
+  manufacturer: amazonbasics
+  model: EK3211
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Flat kitchen scale, label 'ELECTRONIC KITCHEN SCALE', EK3211."
+
+coordinate_frame:
+  description: "Scale lies upside down for T01, then on its feet."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_batteries_out
+  bonus: [S03_board_out]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+
+hazards:
+  - {id: alkaline, description: "AA or AAA cells can leak", mitigation: "White or brown crust: gloves, human"}
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_batteries_out, description: "Batteries out"}
+  - {id: S02_top_off, description: "Top plate off"}
+  - {id: S03_board_out, description: "Board with display out"}
+  - {id: S04_fully_disassembled, description: "Load cell out"}
+
+transitions:
+  - id: T01_remove_batteries
+    from: S00_as_received
+    to: S01_batteries_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: flip, note: "Upside down"}
+      - {op: release_latch, target: "battery cover"}
+      - {op: lift_remove, target: batteries}
+    verify: "Battery bay empty"
+    on_failure: "Leaking cells: gloves, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_top
+    from: S01_batteries_out
+    to: S02_top_off
+    requires: [T01_remove_batteries]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "On its feet"}
+      - {op: peel, target: "label 'ELECTRONIC KITCHEN SCALE'"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "under the label", note: "Very tight, strips easily: press hard"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "top plate"}
+      - {op: lift_remove, target: "top plate", note: "Two small clips below the display"}
+    verify: "Load cell visible"
+    on_failure: "n/a"
+    images: [images/ifixit_137064_s1.jpg, images/ifixit_137064_s3.jpg]
+    sources: ["IFIXIT-137064#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board
+    from: S02_top_off
+    to: S03_board_out
+    requires: [T02_remove_top]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "circuit board"}
+      - {op: lift_remove, target: "board with display and buttons", note: "Thin wires to the load cell"}
+    verify: "Board loose"
+    on_failure: "Wires tight: stop"
+    images: [images/ifixit_137064_s5.jpg]
+    sources: ["IFIXIT-137064#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_load_cell
+    from: S03_board_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "load cell mount"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "load cell on its bracket"}
+      - {op: lift_remove, target: "bracket and spacer plate"}
+    verify: "Base empty"
+    on_failure: "n/a"
+    images: [images/ifixit_137064_s7.jpg, images/ifixit_137064_s8.jpg]
+    sources: ["IFIXIT-137064#7-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Battery type and cover are not in the source."
+  - "The brand AmazonBasics was read from the photo of step 3."

@@ -1,0 +1,56 @@
+# Example guide for the device class "thermometers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: thermometer
+  manufacturer: xiaomi
+  model: "Mijia Bluetooth Thermometer 2"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Glass thermometers with mercury: not electronic, never open"
+  identification: "White 43 mm square thermometer with LCD."
+
+coordinate_frame:
+  description: "Thermometer lies on its screen."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_end_of_sources
+  bonus: []
+  final: S01_end_of_sources
+
+tools:
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+  - {id: swallow, description: "Coin cells and small parts are dangerous for children if swallowed", mitigation: "Closed, labelled container"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_end_of_sources, description: "Coin cell out. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_end_of_sources
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: "crack at the lower edge of the back", tool: plastic_pry, path: "all round, clip by clip"}
+      - {op: lift_remove, target: back}
+      - {op: lift_remove, target: "CR2032 cell", tool: plastic_pry, note: "From its upper edge"}
+    verify: "Holder empty"
+    on_failure: "No force. Go back along the seam"
+    images: [images/ifixit_176722_s1.jpg, images/ifixit_176722_s2.jpg]
+    sources: ["IFIXIT-176722#1-2"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Board and screen are not covered."
+  - "Size is from memory."

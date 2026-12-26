@@ -1,0 +1,93 @@
+# Example guide for the device class "electric_toothbrushes" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electric_toothbrush
+  manufacturer: oral_b
+  model: "Pro 1000"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Oral-B iO, Genius: other inside"
+  identification: "'Oral-B' handle with one button and round brush heads."
+
+coordinate_frame:
+  description: "Handle lies on its side, bottom cap toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
+
+hazards:
+  - {id: nicd, description: "NiCd or NiMH cells: cadmium is toxic", mitigation: "Own waste stream. Leak: STOP, human with gloves"}
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: soldered, description: "Battery wires are soldered. The battery stays connected and live", mitigation: "No cutting or soldering by the robot. A human separates them"}
+  - {id: springs, description: "Springs can jump out", mitigation: "Cover the part with a tray or cloth while releasing it"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, empty, dry"}
+  - {id: S02_inside_out, description: "Inside unit out of the handle"}
+  - {id: S03_end_of_sources, description: "Button plate off. Motor, board and battery stay one block. End of the robot work"}
+
+transitions:
+  - id: T01_prepare
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_accessory, target: "charger and brush head: pull it straight off"}
+      - {op: firmware_setting, target: "run it until the battery is empty"}
+      - {op: peel, target: "water and toothpaste rests: dry it"}
+    verify: "Dry handle"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-101091#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_handle
+    from: S01_off
+    to: S02_inside_out
+    requires: [T01_prepare]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "end cap at the bottom", tool: plastic_pry}
+      - {op: lift_remove, target: spring}
+      - {op: press_hold, target: "metal brush shaft: press it into the handle"}
+      - {op: slide_out, target: "inside unit", direction: "out of the bottom"}
+    verify: "Handle empty"
+    on_failure: "Shaft pressure too high: stop"
+    images: [images/ifixit_101091_s2.jpg, images/ifixit_101091_s3.jpg]
+    sources: ["IFIXIT-101091#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_hand_over_block
+    from: S02_inside_out
+    to: S03_end_of_sources
+    requires: [T02_open_handle]
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: "pressure plate of the button", tool: flat_2_5mm}
+      - {op: place, target: "whole block in the battery waste bin", note: "Battery is SOLDERED and live. Fire-safe bin. A human separates it. The coil and motor are soldered too"}
+    verify: "Block whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_101091_s4.jpg, images/ifixit_101091_s6.jpg, images/ifixit_101091_s8.jpg]
+    sources: ["IFIXIT-101091#4-8"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source does not name the battery type (NiMH or lithium). Read the cell."
+  - "Philips Sonicare opens differently: do not press on its shaft, that breaks the locking tabs (iFixit 40877)."

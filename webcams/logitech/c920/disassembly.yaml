@@ -1,0 +1,111 @@
+# Example guide for the device class "webcams" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: webcam
+  manufacturer: logitech
+  model: C920
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "C920s, C922: similar, not checked"
+  identification: "Wide webcam, 'HD 1080p' on the front, two microphones."
+
+coordinate_frame:
+  description: "Webcam lies on its lens on a soft mat, foot up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_fully_disassembled
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_covers_off, description: "Side covers off"}
+  - {id: S03_foot_off, description: "Lens cover, bracket and foot off"}
+  - {id: S04_fully_disassembled, description: "Circuit board and cable out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_side_covers
+    from: S01_safe
+    to: S02_covers_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "stickers on both sides of the bottom"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "under the stickers", note: "Source: \"small Phillips\""}
+      - {op: release_clips, target: "side covers: press into the screw holes", tool: plastic_pry}
+      - {op: lift_remove, target: "both side covers"}
+    verify: "Eight more screws visible"
+    on_failure: "n/a"
+    images: [images/ifixit_115077_s1.jpg, images/ifixit_115077_s2.jpg]
+    sources: ["IFIXIT-115077#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_foot
+    from: S02_covers_off
+    to: S03_foot_off
+    requires: [T02_remove_side_covers]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_0, size: not_stated, location: "under the side covers"}
+      - {op: lift_remove, target: "lens cover"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_0, size: not_stated, location: "metal bracket"}
+      - {op: lift_remove, target: "rubber pieces of both microphones"}
+      - {op: lift_remove, target: "metal supports and foot"}
+    verify: "Circuit board visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_115077_s3.jpg, images/ifixit_115077_s4.jpg, images/ifixit_115077_s5.jpg]
+    sources: ["IFIXIT-115077#3-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_board
+    from: S03_foot_off
+    to: S04_fully_disassembled
+    requires: [T03_remove_foot]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "circuit board"}
+      - {op: disconnect_connector, target: "USB cable", method: jst_pull, direction: "straight out", note: "Look for a lock first"}
+      - {op: lift_remove, target: "circuit board with the lens", note: "Do not touch the lens"}
+      - {op: release_clips, target: "cable holder"}
+      - {op: slide_out, target: "cable with its holder"}
+    verify: "Case empty"
+    on_failure: "n/a"
+    images: [images/ifixit_115077_s6.jpg, images/ifixit_115077_s7.jpg, images/ifixit_115077_s9.jpg]
+    sources: ["IFIXIT-115077#6-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

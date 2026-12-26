@@ -1,0 +1,141 @@
+# Example guide for the device class "electronic_toys" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electronic_toy
+  manufacturer: hasbro
+  model: "Furby (2012)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Furby 1998, Furby Boom, Furby Connect"
+  identification: "Fur-covered talking toy with LCD eyes, 2012 version."
+
+coordinate_frame:
+  description: "Furby is upside down, base up, tail away from the viewer, unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_batteries_out
+  bonus: [S05_fully_disassembled]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: metal_spudger, description: "Metal spudger, only on the case, never near the battery"}
+  - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
+
+hazards:
+  - {id: alkaline, description: "AA or AAA cells can leak", mitigation: "White or brown crust: gloves, human"}
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: swallow, description: "Coin cells and small parts are dangerous for children if swallowed", mitigation: "Closed, labelled container"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_batteries_out, description: "AA cells out"}
+  - {id: S02_base_off, description: "Base ring off"}
+  - {id: S03_back_off, description: "Fur up, back shell off"}
+  - {id: S04_speaker_out, description: "Speaker out"}
+  - {id: S05_fully_disassembled, description: "Circuit board and motor out"}
+
+transitions:
+  - id: T01_remove_batteries
+    from: S00_as_received
+    to: S01_batteries_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: flip, note: "Upside down"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_0, size: not_stated, location: "battery cover, if it has a screw"}
+      - {op: lift_remove, target: "battery cover and AA cells"}
+    verify: "Battery bay empty"
+    on_failure: "Leaking cells: gloves, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_base_ring
+    from: S01_batteries_out
+    to: S02_base_off
+    requires: [T01_remove_batteries]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: flat_2_5mm, size: "10 mm", location: base}
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_0, size: "10 mm", location: "base ring"}
+      - {op: lift_remove, target: "base ring", note: "Sharp edges"}
+      - {op: unroute_cable, target: "white ribbon off its tab"}
+      - {op: rotate, target: "fur: roll it downward"}
+      - {op: disconnect_connector, target: "red wire", method: jst_pull, direction: "straight out"}
+    verify: "Clips visible"
+    on_failure: "n/a"
+    images: [images/ifixit_72349_s1.jpg, images/ifixit_72349_s2.jpg, images/ifixit_72349_s4.jpg]
+    sources: ["IFIXIT-72349#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_fur_back
+    from: S02_base_off
+    to: S03_back_off
+    requires: [T02_remove_base_ring]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_clips, target: "four clips: two in the middle, one on each side", tool: metal_spudger, note: "Press up into the clip and pull the seam"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "10 mm", location: body}
+      - {op: slide_out, target: "fur: up until the face is free"}
+      - {op: peel, target: "aluminium tape", note: "Do not pull the yellow wire at its end"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: "10 mm", location: "two on the sides, two at the top of the back plate"}
+      - {op: release_clips, target: "clips below the ears", tool: metal_spudger}
+      - {op: lift_remove, target: "back shell"}
+    verify: "Circuit board visible"
+    on_failure: "n/a"
+    images: [images/ifixit_72349_s5.jpg, images/ifixit_72349_s9.jpg, images/ifixit_72349_s12.jpg]
+    sources: ["IFIXIT-72349#5-12"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_speaker
+    from: S03_back_off
+    to: S04_speaker_out
+    requires: [T03_remove_fur_back]
+    goal_relevant: optional
+    actions:
+      - {op: lift_remove, target: "speaker unit"}
+      - {op: release_clips, target: "two latches of the speaker housing", tool: tweezers}
+      - {op: disconnect_connector, target: "speaker plug", method: jst_pull, direction: "straight out", tool: tweezers}
+    verify: "Speaker separate"
+    on_failure: "n/a"
+    images: [images/ifixit_72349_s13.jpg, images/ifixit_72349_s15.jpg]
+    sources: ["IFIXIT-72349#13-15"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_board_motor
+    from: S04_speaker_out
+    to: S05_fully_disassembled
+    requires: [T04_remove_speaker]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "10 mm", location: "circuit board"}
+      - {op: rotate, target: "circuit board: lift it"}
+      - {op: disconnect_connector, target: "light sensor plug", method: jst_pull, direction: "straight out", tool: tweezers, note: "Open the socket lightly with tweezers"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "motor housing"}
+      - {op: lift_remove, target: "motor housing", note: "Grease inside"}
+      - {op: disconnect_connector, target: "red motor plug", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: lift_remove, target: motor}
+    verify: "Motor and board separate"
+    on_failure: "Other plugs left: note and unplug"
+    images: [images/ifixit_72357_s13.jpg, images/ifixit_72357_s15.jpg, images/ifixit_72357_s16.jpg]
+    sources: ["IFIXIT-72357#13-16"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Battery removal is not in the source."
+  - "LCD eyes and gears are not covered."

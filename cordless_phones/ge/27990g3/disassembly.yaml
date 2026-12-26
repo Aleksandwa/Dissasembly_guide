@@ -1,0 +1,94 @@
+# Example guide for the device class "cordless_phones" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: cordless_phone
+  manufacturer: ge
+  model: "27990G3 (handset)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Cordless home telephone with answering base, 'GE 27990G3', 2001."
+
+coordinate_frame:
+  description: "Handset lies on its keys, battery door up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: [S03_fully_disassembled]
+  final: S03_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pliers, description: "Small pliers"}
+
+hazards:
+  - {id: nicd, description: "NiCd or NiMH cells: cadmium is toxic", mitigation: "Own waste stream. Leak: STOP, human with gloves"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery out"}
+  - {id: S02_handset_open, description: "Back of the handset off"}
+  - {id: S03_fully_disassembled, description: "Both boards and speaker out, still joined by a soldered ribbon"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: remove_accessory, target: "handset off its base"}
+      - {op: slide_out, target: "battery door"}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out", tool: pliers, note: "Hold the plug"}
+      - {op: lift_remove, target: battery, note: "NiCd, 3.6 V, three cells: toxic cadmium"}
+    verify: "Bay empty"
+    on_failure: "Leak: STOP, human with gloves"
+    images: [images/ifixit_45470_s2.jpg, images/ifixit_45470_s3.jpg]
+    sources: ["IFIXIT-45470#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_handset
+    from: S01_battery_out
+    to: S02_handset_open
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "inside the battery bay"}
+      - {op: pry, target: "back of the case", tool: plastic_pry, path: "all round", note: "Very tight"}
+      - {op: lift_remove, target: "charging contacts"}
+    verify: "Two boards visible"
+    on_failure: "n/a"
+    images: [images/ifixit_45470_s4.jpg, images/ifixit_45470_s5.jpg]
+    sources: ["IFIXIT-45470#4-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_boards
+    from: S02_handset_open
+    to: S03_fully_disassembled
+    requires: [T02_open_handset]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "wireless board"}
+      - {op: rotate, target: "wireless board: fold it up", note: "Short soldered ribbon"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "main board"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: speaker}
+      - {op: lift_remove, target: "both boards with the speaker"}
+    verify: "Front case empty"
+    on_failure: "n/a"
+    images: [images/ifixit_45470_s7.jpg, images/ifixit_45470_s8.jpg, images/ifixit_45470_s9.jpg]
+    sources: ["IFIXIT-45470#7-10"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The two base stations are described in iFixit 45470 (steps 15 to 40) but are not converted. They are connected to mains and to the phone line: unplug both."

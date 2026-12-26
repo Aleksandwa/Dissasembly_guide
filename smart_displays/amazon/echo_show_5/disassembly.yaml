@@ -1,0 +1,115 @@
+# Example guide for the device class "smart_displays" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smart_display
+  manufacturer: amazon
+  model: "Echo Show 5"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Echo Show 5 2nd and 3rd generation"
+    - "Echo Show 8"
+  identification: "5.5-inch smart display with a wedge-shaped fabric body and a camera."
+
+coordinate_frame:
+  description: "Device lies on its screen on a soft mat, camera edge away from the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_board_out
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_000, description: "Phillips #000"}
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_case_open, description: "Body folded open at the camera edge"}
+  - {id: S03_board_out, description: "Motherboard out"}
+  - {id: S04_end_of_sources, description: "Microphone board and camera out. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "power adapter"}
+    verify: "Dark screen, no cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-155900#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_case_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "grey bottom cover", tool: plastic_pry, note: Glued}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t6, size: not_stated, location: "under the bottom cover"}
+      - {op: release_clips, target: "six clips along the sides", tool: plastic_pry, note: "Only 2 mm deep: ribbons beside the camera"}
+      - {op: rotate, target: "body: fold it open along the camera edge", note: "Any other side tears the ribbons"}
+    verify: "Motherboard visible, ribbons whole"
+    on_failure: "No force. Go back along the seam"
+    images: [images/ifixit_155900_s2.jpg, images/ifixit_155900_s3.jpg, images/ifixit_155900_s4.jpg]
+    sources: ["IFIXIT-155900#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_motherboard
+    from: S02_case_open
+    to: S03_board_out
+    requires: [T02_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "red and black power plug", method: jst_pull, direction: "straight out", note: "Look for a lock first"}
+      - {op: disconnect_connector, target: "five ribbons, one at a time", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: remove_screws, count: 6, captive: false, drive: torx_t6, size: "4 mm", location: motherboard}
+      - {op: lift_remove, target: motherboard, direction: "straight up"}
+    verify: "Board out"
+    on_failure: "A ribbon is left"
+    images: [images/ifixit_155900_s5.jpg, images/ifixit_155900_s6.jpg, images/ifixit_155900_s7.jpg]
+    sources: ["IFIXIT-155900#5-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_microphone_camera
+    from: S03_board_out
+    to: S04_end_of_sources
+    requires: [T03_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_000, size: "4 mm", location: "metal bracket"}
+      - {op: lift_remove, target: "metal bracket", tool: tweezers}
+      - {op: disconnect_connector, target: "ribbon between speaker housing and microphone board", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "The source does not show a latch: look first"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_000, size: "4 mm", location: "microphone board"}
+      - {op: lift_remove, target: "microphone board", tool: tweezers}
+      - {op: lift_remove, target: camera, tool: tweezers, note: "Light glue on its ribbon"}
+    verify: "Only the glued display is left"
+    on_failure: "n/a"
+    images: [images/ifixit_155900_s9.jpg, images/ifixit_155900_s11.jpg, images/ifixit_155900_s13.jpg]
+    sources: ["IFIXIT-155900#9-13"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The display is glued. The source starts to heat it and then stops, so this guide leaves it in the frame."
+  - "The tool list says T6, step 7 says \"T6 Security\". Check the head."

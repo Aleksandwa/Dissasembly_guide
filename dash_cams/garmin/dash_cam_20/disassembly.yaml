@@ -1,0 +1,132 @@
+# Example guide for the device class "dash_cams" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: dash_cam
+  manufacturer: garmin
+  model: "Dash Cam 20"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Dash Cam 10, 30, 35"
+  identification: "Small square car camera, 'GARMIN' on the front."
+
+coordinate_frame:
+  description: "Camera held so that its mount socket faces the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_battery_out
+  bonus: [S05_fully_disassembled]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: torx_t5, description: "Torx T5"}
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, card out"}
+  - {id: S02_case_open, description: "Case open"}
+  - {id: S03_battery_disconnected, description: "Battery unplugged"}
+  - {id: S04_battery_out, description: "Battery out"}
+  - {id: S05_fully_disassembled, description: "Motherboard out"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: eject_tray, target: "microSD card"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-73786#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_off
+    to: S02_case_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_t6, size: "9 mm", location: "mount socket"}
+      - {op: lift_remove, target: "mount socket"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "5 mm", location: "side with the product label"}
+      - {op: pry, target: "top case off the bottom case", tool: plastic_pry, note: "The source uses metal. Try plastic first"}
+    verify: "Battery frame visible"
+    on_failure: "n/a"
+    images: [images/ifixit_73786_s2.jpg, images/ifixit_73786_s4.jpg, images/ifixit_73786_s5.jpg]
+    sources: ["IFIXIT-73786#2-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_disconnect_battery
+    from: S02_case_open
+    to: S03_battery_disconnected
+    requires: [T02_open_case]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "5 mm", location: "metal battery frame"}
+      - {op: peel, target: "green tape over the battery plug", tool: tweezers}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out", tool: tweezers, note: "Do not tear the black cord between board and metal mount"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Socket empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_73786_s6.jpg, images/ifixit_73786_s7.jpg]
+    sources: ["IFIXIT-73786#6-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_battery
+    from: S03_battery_disconnected
+    to: S04_battery_out
+    requires: [T03_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: "battery off its frame", tool: plastic_pry, path: "left to right", note: "Glued. Plastic only, no bending"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery flat and whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_73786_s8.jpg]
+    sources: ["IFIXIT-73786#8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_motherboard
+    from: S04_battery_out
+    to: S05_fully_disassembled
+    requires: [T04_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: pry, target: "corner of the metal case off the motherboard", tool: plastic_pry}
+      - {op: lift_remove, target: "metal case"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t5, size: "5 mm", location: motherboard}
+      - {op: disconnect_connector, target: "plug at the top right of the motherboard", method: jst_pull, direction: "straight out", tool: tweezers, note: "Type not stated: look first"}
+      - {op: flip, target: motherboard}
+      - {op: disconnect_connector, target: "plug beside the card slot", method: jst_pull, direction: "straight out", tool: tweezers, note: "Type not stated: look first"}
+      - {op: lift_remove, target: "motherboard off the front case and copper strip"}
+    verify: "Front case empty"
+    on_failure: "Cable left: stop"
+    images: [images/ifixit_74805_s10.jpg, images/ifixit_74805_s11.jpg, images/ifixit_74805_s12.jpg]
+    sources: ["IFIXIT-74805#7-13"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

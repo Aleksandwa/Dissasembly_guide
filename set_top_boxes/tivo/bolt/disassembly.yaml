@@ -1,0 +1,98 @@
+# Example guide for the device class "set_top_boxes" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: set_top_box
+  manufacturer: tivo
+  model: BOLT
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "TiVo Roamio, Premiere: mains power supply inside"
+  identification: "Bent white TV recorder, 'TiVo BOLT' on the bottom."
+
+coordinate_frame:
+  description: "Box lies upside down, bottom up, sockets away from the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: torx_security_t9, description: "Torx security TR9 (hole in the tip)"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_housing_off, description: "Housing off"}
+  - {id: S03_end_of_sources, description: "Hard drive out. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+      - {op: eject_tray, target: CableCARD, variant: "box with a card"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_housing
+    from: S01_safe
+    to: S02_housing_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_security_t9, size: "longer or shorter than the others", location: "back, above the HDMI socket", note: "Keep it apart"}
+      - {op: release_clips, target: "two clips of the card slot cover"}
+      - {op: lift_remove, target: "card slot cover", direction: "straight up"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t9, size: not_stated, location: "in the card slot area, at the outer corners", note: "Count read from the photo, not from the text"}
+      - {op: release_clips, target: "clips of the short housing part", tool: pick}
+      - {op: lift_remove, target: "short housing part", direction: "straight up", note: "Prongs on one side"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_security_t9, size: not_stated, location: "two beside the fan, one at the drive corner", note: "Count read from the photo, not from the text"}
+      - {op: release_clips, target: "clips round the long housing part", tool: pick, note: "Leave a pick in each"}
+      - {op: lift_remove, target: "long housing part"}
+    verify: "Fan, drive and board visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_113140_s1.jpg, images/ifixit_113140_s3.jpg, images/ifixit_113140_s4.jpg, images/ifixit_113140_s5.jpg, images/ifixit_113140_s6.jpg]
+    sources: ["IFIXIT-113140#1-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_drive
+    from: S02_housing_off
+    to: S03_end_of_sources
+    requires: [T02_remove_housing]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_security_t9, size: not_stated, location: "drive tray, on the circuit board side", note: "Count read from the photo, not from the text"}
+      - {op: disconnect_connector, target: "hard drive cable", method: jst_pull, direction: "straight out", note: "Blue data cable and power wires. Look for a clip"}
+      - {op: lift_remove, target: "hard drive with tray"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: torx_security_t9, size: not_stated, location: "tray to the drive"}
+    verify: "Drive separate"
+    on_failure: "n/a"
+    images: [images/ifixit_113140_s7.jpg]
+    sources: ["IFIXIT-113140#7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Circuit board and fan removal are not covered."
+  - "Which screw is the odd length is not stated in words."

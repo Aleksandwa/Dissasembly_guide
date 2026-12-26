@@ -1,0 +1,115 @@
+# Example guide for the device class "gps_navigators" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: gps_navigator
+  manufacturer: garmin
+  model: "nuvi 255W"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other nuvi models: other screws"
+  identification: "4.3-inch car navigator, 'nuvi 255W' on the label."
+
+coordinate_frame:
+  description: "Navigator lies on its screen on a soft mat, bottom edge toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_end_of_sources
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: torx_t5, description: "Torx T5"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: card, description: "Stiff plastic cards"}
+  - {id: ipa, description: "Isopropyl alcohol, over 90 %"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off and checked"}
+  - {id: S02_case_open, description: "Case open"}
+  - {id: S03_battery_disconnected, description: "Battery unplugged, motherboard loose"}
+  - {id: S04_end_of_sources, description: "Battery out. As far as the source goes"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, no swelling"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_off
+    to: S02_case_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "barcode sticker on the bottom edge"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "8.4 mm", location: "bottom edge, under the sticker"}
+      - {op: pry, target: seam, tool: plastic_pry, path: "all round", note: "Gold ribbon joins screen and board: open only a little"}
+      - {op: lift_remove, target: "power button"}
+    verify: "Motherboard visible, ribbon whole"
+    on_failure: "No force. Go back along the seam"
+    images: [images/ifixit_7673_s2.jpg, images/ifixit_7673_s3.jpg]
+    sources: ["IFIXIT-7673#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_disconnect_battery
+    from: S02_case_open
+    to: S03_battery_disconnected
+    requires: [T02_open_case]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: "6.70 mm", location: motherboard}
+      - {op: rotate, target: "motherboard: lift it a little", note: "The battery plug is under it, still live"}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out, wiggling slowly", note: "Hold the plug, not the wires"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Plug free"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_7673_s5.jpg, images/ifixit_7673_s6.jpg]
+    sources: ["IFIXIT-7673#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_battery
+    from: S03_battery_disconnected
+    to: S04_end_of_sources
+    requires: [T03_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: place, target: "a little solvent beside the battery", tool: ipa, note: "Not in the source"}
+      - {op: pry, target: battery, tool: card, note: "Strong glue. The source uses force: a robot must not. No bending"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery flat and whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_7673_s7.jpg]
+    sources: ["IFIXIT-7673#7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Tool list says Phillips #00, the step says #0. Check the fit."
+  - "Screen removal is not covered."

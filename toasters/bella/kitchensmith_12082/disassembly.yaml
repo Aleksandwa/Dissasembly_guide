@@ -1,0 +1,127 @@
+# Example guide for the device class "toasters" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: toaster
+  manufacturer: bella
+  model: "KitchenSmith 2 Slice Toaster 12082"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Two-slot toaster, '12082' on the bottom label."
+
+coordinate_frame:
+  description: "Toaster lies upside down in T02, then stands on its feet. Front = side with the lever."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_fully_disassembled
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: metal_spudger, description: "Metal spudger, only on the case, never near the battery"}
+  - {id: triangle_2, description: "Triangle bit #2 (TA2)"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: heater, description: "Heating element and metal parts stay hot after use", mitigation: "Wait until everything is at room temperature"}
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+  - {id: springs, description: "Springs can jump out", mitigation: "Cover the part with a tray or cloth while releasing it"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and cold, crumbs out"}
+  - {id: S02_cover_off, description: "Plastic cover off"}
+  - {id: S03_lift_out, description: "Bread lift and top bar out"}
+  - {id: S04_fully_disassembled, description: "Side panels, crumb tray and bread holders out. Back panel stays on its wires"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
+      - {op: lift_remove, target: "crumbs, over a tray"}
+    verify: "Cold, no mains"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_plastic_cover
+    from: S01_safe
+    to: S02_cover_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: slide_out, target: "lever handle", direction: "straight off the front", note: "Hard pull"}
+      - {op: flip, note: "Upside down"}
+      - {op: lift_remove, target: "two rubber feet pads", tool: tweezers}
+      - {op: remove_screws, count: 4, captive: false, drive: triangle_2, size: "100.0 mm", location: bottom}
+      - {op: flip, note: "Standing on its feet"}
+      - {op: lift_remove, target: "plastic cover", direction: "straight up", note: "The knob sits on the board: wiggle"}
+    verify: "Metal frame visible"
+    on_failure: "Check the four screws"
+    images: [images/ifixit_144971_s1.jpg, images/ifixit_144971_s3.jpg, images/ifixit_144971_s4.jpg]
+    sources: ["IFIXIT-144971#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_lift
+    from: S02_cover_off
+    to: S03_lift_out
+    requires: [T02_remove_plastic_cover]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_clips, target: "four bent metal tabs of the top cover", tool: metal_spudger, note: "Each tab bends only once or twice"}
+      - {op: release_clips, target: "tab above the lever"}
+      - {op: slide_out, target: "metal rod under that tab", direction: "straight up, wiggling"}
+      - {op: lift_remove, target: "spring at the front", note: "Cover it"}
+      - {op: release_clips, target: "two tabs at the back"}
+      - {op: lift_remove, target: "bread holder base", direction: "up, then toward the viewer"}
+      - {op: lift_remove, target: "spring part of the bread holder"}
+      - {op: release_clips, target: "two tabs of the middle bar"}
+      - {op: lift_remove, target: "middle bar"}
+    verify: "Lift mechanism out"
+    on_failure: "n/a"
+    images: [images/ifixit_144971_s5.jpg, images/ifixit_144971_s7.jpg, images/ifixit_144971_s10.jpg, images/ifixit_144971_s12.jpg]
+    sources: ["IFIXIT-144971#5-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_panels
+    from: S03_lift_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_lift]
+    goal_relevant: primary
+    actions:
+      - {op: release_latch, target: "crumb tray"}
+      - {op: release_clips, target: "two tabs of the crumb tray"}
+      - {op: lift_remove, target: "crumb tray"}
+      - {op: release_clips, target: "twelve tabs of the side panels", tool: metal_spudger}
+      - {op: lift_remove, target: "both side panels", note: "Lower edge outward first"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "8.0 mm", location: back}
+      - {op: release_clips, target: "two tabs at the back"}
+      - {op: rotate, target: "back panel: pull it a little away", note: "Its wires hold: never pull it off"}
+      - {op: lift_remove, target: "bread holders"}
+    verify: "Heater frames visible"
+    on_failure: "n/a"
+    images: [images/ifixit_144971_s15.jpg, images/ifixit_144971_s17.jpg, images/ifixit_144971_s19.jpg, images/ifixit_144971_s22.jpg]
+    sources: ["IFIXIT-144971#14-22"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The heater wires are not taken off in the source."
+  - "Screw length 100 mm is written so in the source."

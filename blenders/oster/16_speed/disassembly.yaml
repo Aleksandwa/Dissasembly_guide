@@ -1,0 +1,94 @@
+# Example guide for the device class "blenders" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: blender
+  manufacturer: oster
+  model: "16-Speed Blender"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Blender base with 16 speed buttons, 'Oster' on the front."
+
+coordinate_frame:
+  description: "Base stands upside down on a soft mat, bottom up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: pliers, description: "Small pliers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+  - {id: springs, description: "Springs can jump out", mitigation: "Cover the part with a tray or cloth while releasing it"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, jug and blades off"}
+  - {id: S02_bottom_open, description: "Bottom plate off"}
+  - {id: S03_end_of_sources, description: "Motor loose, one soldered wire left. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: lift_remove, target: "jug with the blades", note: "Sharp blades"}
+      - {op: flip, target: base, note: "Bottom up"}
+    verify: "No jug, no mains"
+    on_failure: "n/a"
+    images: [images/ifixit_25417_s1.jpg]
+    sources: ["IFIXIT-25417#1-2", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_safe
+    to: S02_bottom_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "16 mm", location: "left and right of the vent", note: "Count read from the photo, not from the text"}
+      - {op: lift_remove, target: "plastic bottom"}
+    verify: "Fan and motor visible"
+    on_failure: "Look for more screws"
+    images: [images/ifixit_25417_s3.jpg]
+    sources: ["IFIXIT-25417#3-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_motor
+    from: S02_bottom_open
+    to: S03_end_of_sources
+    requires: [T02_remove_bottom]
+    goal_relevant: primary
+    actions:
+      - {op: rotate, target: "drive knob on top: turn it counter-clockwise with a wrench while another gripper holds the fan", tool: pliers}
+      - {op: lift_remove, target: "motor with fan", note: "Wires attached"}
+      - {op: disconnect_connector, target: "white wire at the motor", method: jst_pull, direction: "straight off", note: "A spring behind the contact jumps out: cover it"}
+      - {op: flip, target: motor}
+      - {op: disconnect_connector, target: "black wire at the motor", method: jst_pull, direction: "straight off", note: "Second spring: cover it"}
+      - {op: place, target: "motor beside the base", note: "The yellow wire is SOLDERED to the board. A human separates it"}
+    verify: "Two springs and two brushes in the bin"
+    on_failure: "Spring lost: search before going on"
+    images: [images/ifixit_25417_s5.jpg, images/ifixit_25417_s7.jpg, images/ifixit_25417_s8.jpg]
+    sources: ["IFIXIT-25417#5-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The screw count is not in the text. Two were counted in the photo."

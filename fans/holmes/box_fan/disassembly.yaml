@@ -1,0 +1,96 @@
+# Example guide for the device class "fans" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: fan
+  manufacturer: holmes
+  model: "Box Fan"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Square 20-inch fan, 'Holmes' on the front grille."
+
+coordinate_frame:
+  description: "Fan lies flat, brand label up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_fully_disassembled
+  bonus: []
+  final: S03_fully_disassembled
+
+tools:
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and cool"}
+  - {id: S02_grilles_off, description: "Both grilles and the feet off"}
+  - {id: S03_fully_disassembled, description: "Motor and blade out and apart"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug, then the cord at the back of the fan"}
+      - {op: wait, duration_s: 1800, note: "The motor is hot after use"}
+    verify: "No cord"
+    on_failure: "n/a"
+    images: [images/ifixit_50451_s1.jpg]
+    sources: ["IFIXIT-50451#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_grilles
+    from: S01_safe
+    to: S02_grilles_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: not_stated, size: not_stated, location: "edge of the front grille"}
+      - {op: lift_remove, target: "front grille"}
+      - {op: slide_out, target: "two feet", direction: up, note: "They break easily"}
+      - {op: flip, note: "Back up"}
+      - {op: remove_screws, count: 6, captive: false, drive: not_stated, size: not_stated, location: "edge of the back grille"}
+      - {op: lift_remove, target: "back grille"}
+    verify: "Blade and motor visible"
+    on_failure: "n/a"
+    images: [images/ifixit_50451_s2.jpg, images/ifixit_50451_s3.jpg, images/ifixit_143516_s3.jpg]
+    sources: ["IFIXIT-50451#2-3", "IFIXIT-143516#2-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_motor
+    from: S02_grilles_off
+    to: S03_fully_disassembled
+    requires: [T02_remove_grilles]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "motor mounts to the frame"}
+      - {op: lift_remove, target: "frame off the motor"}
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "mounts on the motor"}
+      - {op: lift_remove, target: mounts}
+      - {op: slide_out, target: "blade off the motor shaft", note: "The source does not say how it is fixed: look for a clip or nut"}
+    verify: "Motor, blade, frame separate"
+    on_failure: "n/a"
+    images: [images/ifixit_50451_s4.jpg, images/ifixit_50451_s6.jpg, images/ifixit_50451_s7.jpg]
+    sources: ["IFIXIT-50451#4-7", "IFIXIT-143516#5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source names no driver type."
+  - "Many fan motors have a run capacitor. Do not touch its contacts."

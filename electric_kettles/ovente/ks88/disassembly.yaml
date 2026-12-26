@@ -1,0 +1,144 @@
+# Example guide for the device class "electric_kettles" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electric_kettle
+  manufacturer: ovente
+  model: "KS88 Series"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Kettle with a separate power base, 'KS88' on the label."
+
+coordinate_frame:
+  description: "Kettle is upside down, base plate up, until step T04."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_cutoff_out
+  bonus: [S04_handle_off]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: nut_5_5mm, description: "Nut driver 5.5 mm"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: heater, description: "Heating element and metal parts stay hot after use", mitigation: "Wait until everything is at room temperature"}
+  - {id: water, description: "Water may be left inside", mitigation: "Empty and dry it before opening"}
+  - {id: springs, description: "Springs can jump out", mitigation: "Cover the part with a tray or cloth while releasing it"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off its base, cold, empty"}
+  - {id: S02_base_open, description: "Base open"}
+  - {id: S03_cutoff_out, description: "Thermal switch out"}
+  - {id: S04_handle_off, description: "Handle and its electronics out"}
+  - {id: S05_fully_disassembled, description: "Processor board and lid apart. The heater stays in the kettle"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug of the power base"}
+      - {op: lift_remove, target: "kettle off the base"}
+      - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
+      - {op: inspect, target: kettle, check: "No water left"}
+    verify: "Cold and dry"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_base
+    from: S01_safe
+    to: S02_base_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_2, size: "11 mm", location: "middle of the kettle bottom"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: "15 mm", location: "next to the handle"}
+      - {op: lift_remove, target: "bottom cover"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "9 mm", location: "both sides of the round power socket", note: "One has a washer"}
+      - {op: lift_remove, target: "power socket"}
+    verify: "Wires visible"
+    on_failure: "n/a"
+    images: [images/ifixit_137016_s1.jpg, images/ifixit_137016_s2.jpg]
+    sources: ["IFIXIT-137016#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_cutoff
+    from: S02_base_open
+    to: S03_cutoff_out
+    requires: [T02_open_base]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "yellow earth wire", method: jst_pull, direction: "straight off", note: "Press its small tab"}
+      - {op: disconnect_connector, target: "black wires on the thermal switch", method: jst_pull, direction: "straight off, wiggling"}
+      - {op: remove_screws, count: 3, captive: false, drive: nut_5_5mm, size: not_stated, location: "nuts of the thermal switch", note: "The top one has a washer. Count read from the photo, not from the text"}
+      - {op: lift_remove, target: "thermal switch"}
+      - {op: disconnect_connector, target: "two black wires on the heater", method: jst_pull, direction: "straight off, wiggling"}
+    verify: "No wire on the heater"
+    on_failure: "n/a"
+    images: [images/ifixit_137016_s3.jpg, images/ifixit_137016_s4.jpg, images/ifixit_137016_s7.jpg]
+    sources: ["IFIXIT-137016#3-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_handle
+    from: S03_cutoff_out
+    to: S04_handle_off
+    requires: [T03_remove_cutoff]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: pry, target: "handle cover: sides and bottom", tool: plastic_pry}
+      - {op: slide_out, target: "handle cover", direction: up, note: "Press it toward the kettle first"}
+      - {op: lift_remove, target: "button and gel piece"}
+      - {op: disconnect_connector, target: "wires on the small boards", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "8.2 mm", location: "lower board"}
+      - {op: unroute_cable, target: "wires through the base of the handle, with the lower board and the LED"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "19 mm", location: "top of the handle"}
+      - {op: lift_remove, target: handle, direction: "away from the kettle", note: "Press the lid button"}
+      - {op: lift_remove, target: "temperature sensor in the kettle bottom"}
+    verify: "Bare kettle with lid"
+    on_failure: "n/a"
+    images: [images/ifixit_137016_s8.jpg, images/ifixit_137016_s11.jpg, images/ifixit_137016_s13.jpg]
+    sources: ["IFIXIT-137016#8-14"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_split_handle_lid
+    from: S04_handle_off
+    to: S05_fully_disassembled
+    requires: [T04_remove_handle]
+    goal_relevant: optional
+    actions:
+      - {op: press_hold, target: "bottom of the processor board: push it out of the handle"}
+      - {op: pry, target: "button cover off the processor board", tool: plastic_pry}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "8.5 mm", location: "processor board"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "inside of the lid"}
+      - {op: lift_remove, target: "metal lid cover"}
+      - {op: slide_out, target: "metal hinge rod", tool: plastic_pry, note: "A spring sits on it: cover it"}
+      - {op: lift_remove, target: lid}
+    verify: "All parts separate"
+    on_failure: "n/a"
+    images: [images/ifixit_137016_s17.jpg, images/ifixit_137016_s19.jpg]
+    sources: ["IFIXIT-137016#15-21"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Tool list says 5 mm nut driver, the step says 5.5 mm."
+  - "The heating element cannot be taken out of the kettle."

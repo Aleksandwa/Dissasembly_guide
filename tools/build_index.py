@@ -10,7 +10,11 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Classes whose primary goal is not a main battery (mains power supply, lamp, coin cell ...)
 NO_BATTERY = {'screens', 'tvs', 'desktops', 'all_in_ones', 'game_consoles', 'media_players', 'routers', 'printers', 'projectors',
-              'external_drives', 'security_cameras', 'vr_headsets'}
+              'external_drives', 'security_cameras', 'vr_headsets',
+              'smart_speakers', 'smart_displays', 'webcams', 'hair_dryers', 'coffee_makers', 'electric_kettles',
+              'toasters', 'blenders', 'rice_cookers', 'food_processors', 'photo_frames', 'clock_radios', 'turntables',
+              'network_switches', 'soundbars', 'soldering_irons', 'network_storage', 'docking_stations', 'scanners',
+              'graphics_cards', 'fans', 'racing_wheels', 'set_top_boxes', 'smart_home_hubs', 'air_purifiers'}
 
 
 def summarize(path):

@@ -1,0 +1,87 @@
+# Example guide for the device class "smart_home_hubs" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smart_home_hub
+  manufacturer: philips
+  model: "Hue Bridge Pro"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Hue Bridge v2 (white, square)"
+  identification: "Black square box with one round button, 'hue' on the front."
+
+coordinate_frame:
+  description: "Bridge lies on its button side, rubber foot up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_fully_disassembled
+  bonus: []
+  final: S03_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_case_open, description: "Bottom off"}
+  - {id: S03_fully_disassembled, description: "Circuit board out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_case_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "rubber ring on the bottom", note: "No sharp tool"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "corners, under the rubber"}
+      - {op: lift_remove, target: "bottom plate"}
+    verify: "Circuit board visible"
+    on_failure: "n/a"
+    images: [images/ifixit_199547_s1.jpg]
+    sources: ["IFIXIT-199547#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board
+    from: S02_case_open
+    to: S03_fully_disassembled
+    requires: [T02_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: rotate, target: "circuit board: fold it up gently"}
+      - {op: lift_remove, target: "circuit board"}
+    verify: "Shell empty"
+    on_failure: "It holds: look for a clip"
+    images: []
+    sources: ["IFIXIT-199547#1"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Very short source: one step."

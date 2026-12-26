@@ -1,9 +1,0 @@
-# Sources – Acer Aspire S3-391-6046
-
-Auto-generated 2026-12-17 by tools/ifixit_import.py. No official manufacturer manual stored.
-
-| ID | URL | What it gave |
-|---|---|---|
-| IFIXIT-115649 | https://www.ifixit.com/Guide/Acer+Aspire+S3-391-6046+Battery+Replacement/115649 | Battery replacement guide (7 steps) - source of all actions |
-| IFIXIT-116201 | https://www.ifixit.com/Guide/Acer+Aspire+S3-391-6046+Screen+Replacement/116201 | Screen (listed, not converted) |
-| IFIXIT-DEVICE | https://www.ifixit.com/Device/Acer_Aspire_S3-391-6046 | Device page / guide list |

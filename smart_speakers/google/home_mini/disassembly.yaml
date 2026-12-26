@@ -1,0 +1,110 @@
+# Example guide for the device class "smart_speakers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smart_speaker
+  manufacturer: google
+  model: "Home Mini"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Nest Mini (2nd generation): other power plug and screws"
+  identification: "Round fabric speaker, 98 mm wide, micro-USB port. First generation."
+
+coordinate_frame:
+  description: "Speaker lies on its fabric side, rubber foot up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_fully_disassembled
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: torx_t8, description: "Torx T8"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_bottom_off, description: "Lower half off"}
+  - {id: S03_speaker_out, description: "Speaker out"}
+  - {id: S04_fully_disassembled, description: "Board with USB port out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_safe
+    to: S02_bottom_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "rubber foot", note: Glued}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t6, size: "7 mm", location: "under the rubber foot"}
+      - {op: lift_remove, target: "lower half, a few cm only", note: "A black ribbon connects the halves"}
+      - {op: disconnect_connector, target: "black ribbon between the halves", method: zif_flip, direction: "straight out", tool: tweezers, note: "Flip the latch toward the outside of the case"}
+    verify: "Halves apart, ribbon whole"
+    on_failure: "Ribbon tight: stop"
+    images: [images/ifixit_109922_s2.jpg, images/ifixit_109922_s4.jpg]
+    sources: ["IFIXIT-109922#2-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_speaker
+    from: S02_bottom_off
+    to: S03_speaker_out
+    requires: [T02_remove_bottom]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t8, size: "7.8 mm", location: speaker, note: "The source also lists a TR8 driver: check the head"}
+      - {op: disconnect_connector, target: "speaker wires", method: jst_pull, direction: "straight out", note: "Look for a lock first"}
+      - {op: lift_remove, target: speaker}
+    verify: "Speaker separate"
+    on_failure: "n/a"
+    images: [images/ifixit_109942_s6.jpg, images/ifixit_109942_s7.jpg]
+    sources: ["IFIXIT-109942#6-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_board
+    from: S03_speaker_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_speaker]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t6, size: "5.3 mm", location: board}
+      - {op: lift_remove, target: "black metal plate"}
+      - {op: lift_remove, target: board}
+    verify: "Lower half empty"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_110343_s6.jpg, images/ifixit_110343_s8.jpg]
+    sources: ["IFIXIT-110343#6-8"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Guide order: iFixit removes the board without taking the speaker out. The two parts sit in different halves."
+  - "The case width is from memory."

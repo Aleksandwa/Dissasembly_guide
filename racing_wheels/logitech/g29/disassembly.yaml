@@ -1,0 +1,91 @@
+# Example guide for the device class "racing_wheels" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: racing_wheel
+  manufacturer: logitech
+  model: "G29 Driving Force"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "G920, G923"
+  identification: "Racing wheel for games, 'G29' on the base, blue stripe at the top of the wheel."
+
+coordinate_frame:
+  description: "Wheel base clamped to the table, wheel toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: hex_4mm, description: "Hex key 4 mm"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_wheel_off, description: "Steering wheel off its column"}
+  - {id: S03_end_of_sources, description: "Button boards out. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_wheel
+    from: S01_safe
+    to: S02_wheel_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: hex_4mm, size: "32 mm", location: "front plate of the wheel"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_00, size: "10 mm", location: "back of the wheel", note: "Turn the wheel 60 degrees for each screw"}
+      - {op: lift_remove, target: "steering wheel, a few cm only", note: "Cable attached"}
+      - {op: disconnect_connector, target: "cable at the circuit board", method: jst_pull, direction: "straight out"}
+    verify: "Wheel in the gripper"
+    on_failure: "n/a"
+    images: [images/ifixit_155670_s1.jpg, images/ifixit_155670_s2.jpg, images/ifixit_155670_s3.jpg]
+    sources: ["IFIXIT-155670#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_boards
+    from: S02_wheel_off
+    to: S03_end_of_sources
+    requires: [T02_remove_wheel]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_00, size: "10 mm", location: "large circuit board"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "8 mm", location: "small circuit board"}
+      - {op: lift_remove, target: "both boards with the buttons"}
+    verify: "Bare wheel"
+    on_failure: "n/a"
+    images: [images/ifixit_155670_s4.jpg, images/ifixit_155670_s5.jpg, images/ifixit_155670_s6.jpg]
+    sources: ["IFIXIT-155670#4-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motors, gears and pedals are not covered."

@@ -1,0 +1,60 @@
+# Example guide for the device class "multimeters" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: multimeter
+  manufacturer: ifixit
+  model: "Digital Multimeter"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Hand-held meter with 'iFixit' on the front, AAA cells."
+
+coordinate_frame:
+  description: "Meter lies on its screen, kickstand up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_end_of_sources
+  bonus: []
+  final: S01_end_of_sources
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+
+hazards:
+  - {id: alkaline, description: "AA or AAA cells can leak", mitigation: "White or brown crust: gloves, human"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_end_of_sources, description: "AAA cells out. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_batteries
+    from: S00_as_received
+    to: S01_end_of_sources
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "BOTH test leads", note: "A lead on a live circuit makes the inside dangerous"}
+      - {op: flip, note: "Kickstand up"}
+      - {op: rotate, target: "kickstand: open it fully"}
+      - {op: loosen_screws, count: 1, captive: true, drive: phillips_2, size: not_stated, location: "battery cover"}
+      - {op: rotate, target: "battery cover: swing its lower edge out"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: "AAA cells"}
+    verify: "Battery bay empty"
+    on_failure: "Leaking cells: gloves, human"
+    images: [images/ifixit_163242_s3.jpg, images/ifixit_163242_s4.jpg, images/ifixit_163242_s5.jpg]
+    sources: ["IFIXIT-163242#1-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Fuse (iFixit 163239) and circuit board are not converted."
+  - "After repair a multimeter must be checked by a human before it is used on mains."

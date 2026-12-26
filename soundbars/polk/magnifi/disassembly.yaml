@@ -1,0 +1,109 @@
+# Example guide for the device class "soundbars" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: soundbar
+  manufacturer: polk
+  model: MagniFi
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Long black soundbar, 'polk' on the front."
+
+coordinate_frame:
+  description: "Soundbar lies on its front on a soft mat, back up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_power_supply_out
+  bonus: [S04_end_of_sources]
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_back_open, description: "Back open, inner panels loose"}
+  - {id: S03_power_supply_out, description: "Inner power adapter out: main hazard gone"}
+  - {id: S04_end_of_sources, description: "Motherboard out. Speakers stay in the bar. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_back
+    from: S01_safe
+    to: S02_back_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_1, size: "10 mm", location: back}
+      - {op: rotate, target: "back cover: lift it a little", note: "Two flat panels are wired to it"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "10 mm", location: "two flat panels under the cover, two each"}
+    verify: "Motherboard visible"
+    on_failure: "n/a"
+    images: [images/ifixit_116735_s1.jpg, images/ifixit_116735_s2.jpg]
+    sources: ["IFIXIT-116735#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_power_supply
+    from: S02_back_open
+    to: S03_power_supply_out
+    requires: [T02_open_back]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "cables of the inner power adapter", method: jst_pull, direction: "straight out", note: "Hold the plug, not the board"}
+      - {op: lift_remove, target: "inner power adapter", note: "Edges only"}
+    verify: "Adapter out"
+    on_failure: "n/a"
+    images: [images/ifixit_116735_s3.jpg]
+    sources: ["IFIXIT-116735#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_power_supply_out
+    to: S04_end_of_sources
+    requires: [T03_remove_power_supply]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "three wire sets on the motherboard", method: jst_pull, direction: "straight up"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "10 mm", location: "motherboard, two on each side"}
+      - {op: rotate, target: "motherboard: lift one edge"}
+      - {op: disconnect_connector, target: "wire set on its underside", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: motherboard}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/ifixit_116555_s3.jpg, images/ifixit_116555_s4.jpg]
+    sources: ["IFIXIT-116555#3-4"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

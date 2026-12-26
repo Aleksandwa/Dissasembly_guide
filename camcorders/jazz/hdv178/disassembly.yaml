@@ -1,0 +1,117 @@
+# Example guide for the device class "camcorders" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: camcorder
+  manufacturer: jazz
+  model: HDV178
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Small silver camcorder with flip-out screen. 'HDV178' inside the battery bay."
+
+coordinate_frame:
+  description: "Camcorder lies on its flip-out screen side, battery cover up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: [S04_end_of_sources]
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery out"}
+  - {id: S02_trim_off, description: "Hidden screws out, glued trim off"}
+  - {id: S03_case_open, description: "Halves apart"}
+  - {id: S04_end_of_sources, description: "Motherboard out. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: press_hold, target: "grooved plastic on the back cover"}
+      - {op: slide_out, target: "back cover", direction: "in the direction of its small arrow"}
+      - {op: lift_remove, target: battery, note: "Start at its lower edge, on the wrist strap side"}
+    verify: "Battery bay empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_5004_s1.jpg, images/ifixit_5004_s3.jpg]
+    sources: ["IFIXIT-5004#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_trim
+    from: S01_battery_out
+    to: S02_trim_off
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "4.5 mm", location: "camera mount on the bottom, near the wrist strap"}
+      - {op: lift_remove, target: "camera mount"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "4.5 mm", location: "near the battery slot"}
+      - {op: pry, target: "lens cover", tool: plastic_pry, path: "all round", note: Glued}
+      - {op: pry, target: "silver strip on the top", tool: plastic_pry, note: "Whole outline first, or it snaps"}
+      - {op: pry, target: "silver strip on the side under the lens", tool: plastic_pry}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "4 mm", location: "under that strip"}
+      - {op: pry, target: "rubber cap over the buttons", tool: plastic_pry}
+      - {op: lift_remove, target: "block of three buttons"}
+    verify: "Four screws and four trim parts out"
+    on_failure: "n/a"
+    images: [images/ifixit_5004_s4.jpg, images/ifixit_5004_s6.jpg, images/ifixit_5004_s8.jpg]
+    sources: ["IFIXIT-5004#4-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_split_case
+    from: S02_trim_off
+    to: S03_case_open
+    requires: [T02_remove_trim]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_clips, target: "both case halves: pull evenly on both sides"}
+    verify: "Motherboard visible"
+    on_failure: "Stuck: a screw is left"
+    images: [images/ifixit_5004_s11.jpg]
+    sources: ["IFIXIT-5004#11"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_case_open
+    to: S04_end_of_sources
+    requires: [T03_split_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: lift_remove, target: "rubber button mat", tool: tweezers}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: not_stated, location: "corners of the motherboard"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "4 mm", location: "under the top button"}
+      - {op: inspect, target: motherboard, check: "Any wire to the case? The source shows no plug"}
+      - {op: lift_remove, target: motherboard}
+    verify: "Board out"
+    on_failure: "Wire tight: stop"
+    images: [images/ifixit_5004_s13.jpg, images/ifixit_5004_s14.jpg]
+    sources: ["IFIXIT-5004#12-15"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Screen and lens are not covered."

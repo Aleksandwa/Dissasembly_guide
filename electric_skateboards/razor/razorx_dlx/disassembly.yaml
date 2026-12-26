@@ -1,0 +1,139 @@
+# Example guide for the device class "electric_skateboards" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electric_skateboard
+  manufacturer: razor
+  model: "RazorX DLX"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "RazorX Cruiser"
+  identification: "Wooden electric skateboard with one motor wheel, 'RAZOR' on the deck."
+
+coordinate_frame:
+  description: "Board lies upside down, wheels up, unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_battery_out
+  bonus: [S05_fully_disassembled]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: hex_3mm, description: "Hex key 3 mm"}
+  - {id: hex_4mm, description: "Hex key 4 mm"}
+  - {id: wrench_8mm, description: "Wrench 8 mm"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off and checked"}
+  - {id: S02_battery_out, description: "Battery out"}
+  - {id: S03_deck_off, description: "Axles and control box off the deck"}
+  - {id: S04_motor_loose, description: "Motor and battery cage loose"}
+  - {id: S05_fully_disassembled, description: "Control board and motor apart"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: place, target: "wheels free of the floor"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, no swelling"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_battery
+    from: S01_off
+    to: S02_battery_out
+    requires: [T01_power_off]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: hex_4mm, size: "25 mm", location: "battery cover"}
+      - {op: slide_out, target: "battery cover", direction: forward}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out", note: "High current. Look for a lock first"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+      - {op: slide_out, target: battery, direction: "out of its cage"}
+    verify: "Cage empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_179421_s1.jpg, images/ifixit_179421_s2.jpg]
+    sources: ["IFIXIT-179421#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_trucks
+    from: S02_battery_out
+    to: S03_deck_off
+    requires: [T02_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Wheels down"}
+      - {op: remove_screws, count: 6, captive: false, drive: hex_3mm, size: "22 mm", location: "top of the deck"}
+      - {op: remove_screws, count: 4, captive: false, drive: hex_3mm, size: "32 mm", location: "top of the deck", note: "Hold the nuts from below"}
+      - {op: lift_remove, target: deck}
+    verify: "Bare deck"
+    on_failure: "n/a"
+    images: [images/ifixit_179416_s3.jpg]
+    sources: ["IFIXIT-179416#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motor
+    from: S03_deck_off
+    to: S04_motor_loose
+    requires: [T03_remove_trucks]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: hex_4mm, size: "20 mm", location: "metal plate at the motor"}
+      - {op: lift_remove, target: "metal plate"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "15 mm", location: "motor cable"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "15 mm", location: "battery cage"}
+      - {op: remove_screws, count: 2, captive: false, drive: wrench_8mm, size: not_stated, location: "standoffs of the battery cage", note: "Nylon washers on both sides"}
+      - {op: lift_remove, target: "battery cage"}
+    verify: "Control board visible"
+    on_failure: "n/a"
+    images: [images/ifixit_179416_s4.jpg, images/ifixit_179416_s5.jpg, images/ifixit_179416_s6.jpg]
+    sources: ["IFIXIT-179416#4-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_controller
+    from: S04_motor_loose
+    to: S05_fully_disassembled
+    requires: [T04_remove_motor]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "20 mm", location: "control board"}
+      - {op: peel, target: "silicone and hot glue on the plugs"}
+      - {op: disconnect_connector, target: "DC plug, two wires", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "power button plug, four wires", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "hall sensor plug, six wires", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "three green motor plugs", method: jst_pull, direction: "apart, along the wire", note: "Tight. Hold both housings"}
+      - {op: lift_remove, target: "control board"}
+    verify: "Plastic housing empty"
+    on_failure: "n/a"
+    images: [images/ifixit_179416_s7.jpg, images/ifixit_179416_s8.jpg, images/ifixit_179416_s9.jpg]
+    sources: ["IFIXIT-179416#7-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

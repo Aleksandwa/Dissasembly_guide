@@ -1,0 +1,113 @@
+# Example guide for the device class "graphics_cards" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: graphics_card
+  manufacturer: msi
+  model: "GeForce RTX 3080 SUPRIM"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "RTX 3080 cards of other makers: other screws"
+  identification: "Large three-fan graphics card, 'SUPRIM GEFORCE RTX' on the edge, dragon on the fans."
+
+coordinate_frame:
+  description: "Card lies on its fans, metal back plate up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_fully_disassembled
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Out of the PC and cold"}
+  - {id: S02_back_plate_off, description: "Back plate off"}
+  - {id: S03_brackets_off, description: "Side screws, cross bracket and side bracket off"}
+  - {id: S04_fully_disassembled, description: "Cooler and circuit board apart"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, target: PC}
+      - {op: unplug_ac, target: "mains cable of the PC"}
+      - {op: wait, duration_s: 600, note: "Cooling and discharging"}
+      - {op: lift_remove, target: "card out of its slot", note: "Power plugs, bracket screws and slot latch first. Not in the source"}
+    verify: "Card on the mat"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_back_plate
+    from: S01_safe
+    to: S02_back_plate_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: "two lengths", location: "back plate", note: "Short ones are marked in the photo. Keep them apart"}
+      - {op: lift_remove, target: "back plate", note: "Thermal pads stick: straight up, slowly"}
+    verify: "Circuit board visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_255744_s1.jpg, images/ifixit_255744_s2.jpg]
+    sources: ["IFIXIT-255744#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_brackets
+    from: S02_back_plate_off
+    to: S03_brackets_off
+    requires: [T02_remove_back_plate]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "both long edges", note: "Torx heads, size not stated"}
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "cross bracket behind the chip", note: "Crosswise, half a turn each. Count read from the photo, not from the text"}
+      - {op: lift_remove, target: "cross bracket"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "long side bracket"}
+      - {op: slide_out, target: "side bracket", note: "One thermal pad on it"}
+    verify: "Only the cooler holds the board"
+    on_failure: "n/a"
+    images: [images/ifixit_255744_s3.jpg, images/ifixit_255744_s4.jpg, images/ifixit_255744_s5.jpg]
+    sources: ["IFIXIT-255744#3-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_split_cooler
+    from: S03_brackets_off
+    to: S04_fully_disassembled
+    requires: [T03_remove_brackets]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "fan and light cables, both sides", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "fan frame: beside the fans"}
+      - {op: lift_remove, target: "fan frame"}
+      - {op: rotate, target: "circuit board: twist it a few degrees to loosen the paste", note: "Never pry at the chip"}
+      - {op: lift_remove, target: "circuit board", direction: "straight up, very slowly"}
+    verify: "Bare chip visible, not chipped"
+    on_failure: "It holds: a screw is left"
+    images: [images/ifixit_255744_s7.jpg, images/ifixit_255744_s8.jpg, images/ifixit_255744_s9.jpg]
+    sources: ["IFIXIT-255744#7-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source gives almost no screw counts and no sizes. Count the heads."
+  - "The source title says only \"Nvidia GeForce RTX 3080\". Maker and series were read from the photos."

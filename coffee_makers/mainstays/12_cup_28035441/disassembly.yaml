@@ -1,0 +1,91 @@
+# Example guide for the device class "coffee_makers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: coffee_maker
+  manufacturer: mainstays
+  model: "12 Cup Drip Coffee Maker 28035441"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Capsule and espresso machines: pump and pressure, other build"
+  identification: "White drip coffee maker with one on/off switch. Number on the bottom label."
+
+coordinate_frame:
+  description: "Machine lies upside down, bottom up, after water is out."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: heater, description: "Heating element and metal parts stay hot after use", mitigation: "Wait until everything is at room temperature"}
+  - {id: water, description: "Water may be left inside", mitigation: "Empty and dry it before opening"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, cold, empty"}
+  - {id: S02_bottom_open, description: "Bottom plate off"}
+  - {id: S03_end_of_sources, description: "Heater unit loose. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
+      - {op: lift_remove, target: "jug, filter basket and water rests"}
+    verify: "Cold and dry"
+    on_failure: "Water inside: let it drain"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_safe
+    to: S02_bottom_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "13 mm", location: "small hole near the middle of the bottom"}
+      - {op: release_latch, target: "two latches at the back and bottom", tool: plastic_pry, note: "Often stuck on old machines"}
+      - {op: pry, target: "bottom plate", tool: plastic_pry}
+      - {op: lift_remove, target: "bottom plate", direction: "up and away from the front"}
+    verify: "Heater and wires visible"
+    on_failure: "n/a"
+    images: [images/ifixit_165513_s2.jpg, images/ifixit_165513_s3.jpg, images/ifixit_165513_s4.jpg]
+    sources: ["IFIXIT-165513#1-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_heater
+    from: S02_bottom_open
+    to: S03_end_of_sources
+    requires: [T02_remove_bottom]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "metal brace of the heater"}
+      - {op: lift_remove, target: "heater with brace", note: "Wires and hose are still attached: do not pull"}
+    verify: "Heater loose on its wires"
+    on_failure: "n/a"
+    images: [images/ifixit_165513_s6.jpg]
+    sources: ["IFIXIT-165513#6"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "How to take the wires and the hose off is not in the source."

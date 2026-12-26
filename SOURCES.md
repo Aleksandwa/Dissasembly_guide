@@ -149,6 +149,7 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 | https://www.ifixit.com/Guide/How+to+Disconnect+the+Battery+in+the+Google+Pixel+6/148797 | Pixel 6 battery disconnect |
 
 ### Bulk drafts (all iPhones, all Samsung phones)
+The drafts were removed on 2026-12-26, see the last section.
 | URL | Found |
 |---|---|
 | https://www.ifixit.com/api/2.0/wikis/CATEGORY/iPhone | 57 iPhone device pages; battery guides converted to DRAFT yaml by `tools/ifixit_import.py` |
@@ -156,6 +157,7 @@ User's "U2311HB" = U2311H; regulatory model U2311Hb.
 | https://www.ifixit.com/api/2.0/guides/<id> | Step text + images for each converted guide (exact URL in each device `sources.md`) |
 
 ## Laptops – bulk drafts and extra manuals
+The drafts were removed on 2026-12-26, see the last section. The manuals were kept.
 
 ### iFixit laptop categories imported by `tools/ifixit_import.py` (DRAFT guides, battery removal only)
 | Root category (API) | Folder |
@@ -266,3 +268,101 @@ Searched, nothing usable:
 | iFixit 152882 (Watch Series 3 Taptic Engine) | Page exists, 0 steps |
 | iFixit 77717 (HP LE2202X), 209257 (Dell E2310H) | First one read, Dell 173FPb was more complete. Second one has no steps |
 | Microwave ovens | Not searched on purpose: high-voltage capacitor |
+
+## Update 2026-12-26: second round of device classes
+
+197 search terms were sent to the iFixit search API.
+
+| Guide | URL | Found | Status |
+|---|---|---|---|
+| `graphics_cards/msi/rtx_3080_suprim` | https://www.ifixit.com/Guide/Nvidia+GeForce+RTX+3080+Thermal+paste+Replacement/255744 | Nvidia GeForce RTX 3080 Thermal paste Replacement (9 steps) | read in full |
+| `network_storage/synology/ds218_plus` | https://www.ifixit.com/Guide/SYNOLOGY+DS218++:+a+complete+disassembly+in+rules/112475 | SYNOLOGY DS218 +: a complete disassembly in rules (14 steps) | read in full |
+| `docking_stations/lenovo/thinkpad_ultra_dock_40aj` | https://www.ifixit.com/Guide/Lenovo+Thinkpad+Ultra+Dock+AJ40+Disassembly/145498 | Lenovo Thinkpad Ultra Dock AJ40 Disassembly (11 steps) | read in full |
+| `scanners/canon/canoscan_n670u` | https://www.ifixit.com/Guide/Canon+CanoScan+N670U+Sensor+Bar+Replacement/51930 | Canon CanoScan N670U Sensor Bar Replacement (15 steps) | read in full |
+| `webcams/logitech/c920` | https://www.ifixit.com/Guide/Logitech+C920+Webcam+Disassembly/115077 | Logitech C920 Webcam Disassembly (12 steps) | read in full |
+| `network_switches/cisco/catalyst_2960_s` | https://www.ifixit.com/Guide/Cisco+Catalyst+2960-S+Series+Network+Switch+Fan+Replacement/162074 | Cisco Catalyst 2960-S Series Network Switch Fan Replacement (17 steps) | read in full |
+| `mobile_hotspots/verizon/jetpack_4g_lte` | https://www.ifixit.com/Guide/Verizon+Jetpack+4G+LTE+Mobile+Hotspot+Screen+Replacement/115059 | Verizon Jetpack 4G LTE Mobile Hotspot Screen Replacement (8 steps) | read in full |
+| `smart_home_hubs/philips/hue_bridge_pro` | https://www.ifixit.com/Teardown/Philips+Hue+Bridge+Pro/199547 | Philips Hue Bridge Pro (5 steps) | read in full |
+| `smart_speakers/google/home_mini` | https://www.ifixit.com/Guide/Google+Home+Mini+Disassembly/109922 | Google Home Mini Disassembly (5 steps) | read in full |
+| `smart_speakers/google/home_mini` | https://www.ifixit.com/Guide/Google+Home+Mini+Speaker+Replacement/109942 | Google Home Mini Speaker Replacement (7 steps) | read in full |
+| `smart_speakers/google/home_mini` | https://www.ifixit.com/Guide/Google+Home+Mini+USB+Power+Port+Replacement/110343 | Google Home Mini USB Power Port Replacement (8 steps) | read in full |
+| `smart_displays/amazon/echo_show_5` | https://www.ifixit.com/Guide/Amazon+Echo+Show+5+Display+Replacement/155900 | Amazon Echo Show 5 Display Replacement (14 steps) | read in full |
+| `soundbars/polk/magnifi` | https://www.ifixit.com/Guide/Polk+MagniFi+Soundbar+Internal+Power+Adapter+Replacement/116735 | Polk MagniFi Soundbar Internal Power Adapter Replacement (3 steps) | read in full |
+| `soundbars/polk/magnifi` | https://www.ifixit.com/Guide/Polk+MagniFi+Soundbar+Motherboard+Replacement/116555 | Polk MagniFi Soundbar Motherboard Replacement (4 steps) | read in full |
+| `boomboxes/sony/cfd_s05` | https://www.ifixit.com/Guide/Sony+Radio+CD+player+and+cassette+player+CFD-S05+Circuit+Board+Replacement/19918 | Sony Radio CD player and cassette player CFD-S05 Circuit Board Replacement (10 steps) | read in full |
+| `portable_radios/majority/eddington` | https://www.ifixit.com/Guide/Majority+Eddington+portable+DAB+radio+Battery+Replacement/219446 | Majority Eddington portable DAB radio Battery Replacement (5 steps) | read in full |
+| `clock_radios/impuls/led_alarm_clock` | https://www.ifixit.com/Guide/Impuls+LED+Alarm+Clock+Radio+Disassembly/104213 | Impuls LED Alarm Clock Radio Disassembly (22 steps) | read in full |
+| `turntables/technics/sl_1900` | https://www.ifixit.com/Guide/Technics+SL-1900+Turntable+Disassembly/147873 | Technics SL-1900 Turntable Disassembly (7 steps) | read in full |
+| `set_top_boxes/tivo/bolt` | https://www.ifixit.com/Guide/TiVo+Bolt+Hard+Drive+Replacement/113140 | TiVo Bolt Hard Drive Replacement (8 steps) | read in full |
+| `photo_frames/smartparts/sp800ws` | https://www.ifixit.com/Teardown/SmartParts+SP800WS+Digital+Photo+Frame+Teardown/2294 | SmartParts SP800WS Digital Photo Frame Teardown (12 steps) | read in full |
+| `music_keyboards/yamaha/pss_130` | https://www.ifixit.com/Guide/How+to+Replace+a+Speaker+on+a+Yamaha+PSS-130+Keyboard/132815 | How to Replace a Speaker on a Yamaha PSS-130 Keyboard (9 steps) | read in full |
+| `camcorders/jazz/hdv178` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Motherboard+Replacement/5004 | Jazz HDV178 Camcorder Motherboard Replacement (15 steps) | read in full |
+| `racing_wheels/logitech/g29` | https://www.ifixit.com/Guide/Logitech+G29+Steering+Wheel+Motherboard+Replacement/155670 | Logitech G29 Steering Wheel Motherboard Replacement (7 steps) | read in full |
+| `smart_locks/august/smart_lock_asl_02` | https://www.ifixit.com/Guide/August+Smart+Lock+Accelerometer+Replacement/99384 | August Smart Lock Accelerometer Replacement (5 steps) | read in full |
+| `smart_locks/august/smart_lock_asl_02` | https://www.ifixit.com/Guide/August+Smart+Lock+Gear+Replacement/98942 | August Smart Lock Gear Replacement (2 steps) | read in full |
+| `video_doorbells/ring/video_doorbell` | https://www.ifixit.com/Guide/Ring+Video+Doorbell++Camera+Replacement/105632 | Ring Video Doorbell  Camera Replacement (5 steps) | read in full |
+| `video_doorbells/ring/video_doorbell` | https://www.ifixit.com/Guide/Ring+Video+Doorbell+Battery+Replacement/105644 | Ring Video Doorbell Battery Replacement (2 steps) | read in full |
+| `baby_monitors/vtech/vm3254` | https://www.ifixit.com/Guide/VTech+VM3254+Monitor+Circuit+Board+and+Screen+Replacement/159916 | VTech VM3254 Monitor Circuit Board and Screen Replacement (8 steps) | read in full |
+| `air_purifiers/fulminare/h13` | https://www.ifixit.com/Guide/Fulminare+H13+True+HEPA+Air+Purifier+Ionizer+Wires+Replacement/162225 | Fulminare H13 True HEPA Air Purifier Ionizer Wires Replacement (6 steps) | read in full |
+| `fans/holmes/box_fan` | https://www.ifixit.com/Guide/Holmes+box+fan+motor+replacement/50451 | Holmes box fan motor replacement (8 steps) | read in full |
+| `fans/holmes/box_fan` | https://www.ifixit.com/Guide/Holmes+Box+Fan+Cleaning/143516 | Holmes Box Fan Cleaning (9 steps) | read in full |
+| `cordless_phones/ge/27990g3` | https://www.ifixit.com/Teardown/GE+27990G3+Cordless+Phone+Teardown/45470 | GE 27990G3 Cordless Phone Teardown (42 steps) | read in full |
+| `thermometers/xiaomi/mijia_bluetooth_2` | https://www.ifixit.com/Guide/MiJia+Bluetooth+Thermometer+(2+Battery)+Replacement/176722 | MiJia Bluetooth Thermometer (2 Battery) Replacement (2 steps) | read in full |
+| `coffee_makers/mainstays/12_cup_28035441` | https://www.ifixit.com/Guide/Mainstays+White+12+Cup+Drip+Coffee+Maker+28035441+Disassembly/165513 | Mainstays White 12 Cup Drip Coffee Maker 28035441 Disassembly (7 steps) | read in full |
+| `electric_kettles/ovente/ks88` | https://www.ifixit.com/Guide/Ovente+Electric+Kettle+KS88+Series+Disassembly/137016 | Ovente Electric Kettle KS88 Series Disassembly (21 steps) | read in full |
+| `toasters/bella/kitchensmith_12082` | https://www.ifixit.com/Guide/Bella+KitchenSmith+2+Slice+Toaster+12082+Disassembly/144971 | Bella KitchenSmith 2 Slice Toaster 12082 Disassembly (23 steps) | read in full |
+| `rice_cookers/oster/4722` | https://www.ifixit.com/Guide/Oster+Electric+Rice+Cooker+4722-000+Disassembly/177108 | Oster Electric Rice Cooker 4722-000 Disassembly (9 steps) | read in full |
+| `blenders/oster/16_speed` | https://www.ifixit.com/Guide/Oster+16-Speed+Blender+Fan+and+Motor+Replacement/25417 | Oster 16-Speed Blender Fan and Motor Replacement (9 steps) | read in full |
+| `food_processors/cuisinart/fp_14dca` | https://www.ifixit.com/Guide/Disassembling+Cuisinart+FP-14DCA+Food+Processor/216668 | Disassembling Cuisinart FP-14DCA Food Processor (5 steps) | read in full |
+| `kitchen_scales/amazonbasics/ek3211` | https://www.ifixit.com/Guide/EK3211+Kitchen+Scale+Disassembly/137064 | EK3211 Kitchen Scale Disassembly (9 steps) | read in full |
+| `electric_toothbrushes/oral_b/pro_1000` | https://www.ifixit.com/Guide/Oral-B+White+Pro+1000+Battery+Replacement/101091 | Oral-B White Pro 1000 Battery Replacement (8 steps) | read in full |
+| `electric_shavers/braun/series_4000` | https://www.ifixit.com/Guide/Braun+Shaver+4000+Series+Disassembly/165566 | Braun Shaver 4000 Series Disassembly (4 steps) | read in full |
+| `electric_shavers/braun/series_4000` | https://www.ifixit.com/Guide/Braun+Series+4000+Shaver+Replacement+battery+Replacement/165569 | Braun Series 4000 Shaver Replacement battery Replacement (6 steps) | read in full |
+| `hair_dryers/braun/satin_hair_3` | https://www.ifixit.com/Guide/Braun+Satin+Hair+3+Hairdryer+Disassembly/104458 | Braun Satin Hair 3 Hairdryer Disassembly (12 steps) | read in full |
+| `massage_guns/hyggly/percussive` | https://www.ifixit.com/Guide/Hyggly+Percussive+Massage+Gun+Battery+Replacement/165807 | Hyggly Percussive Massage Gun Battery Replacement (9 steps) | read in full |
+| `blood_pressure_monitors/sanitas/sbm67` | https://www.ifixit.com/Guide/Repairing+the+Sanitas+SBM67+blood+pressure+monitor+control+unit+button/199501 | Repairing the Sanitas SBM67 blood pressure monitor control unit button (3 steps) | read in full |
+| `fitness_trackers/fitbit/charge_2` | https://www.ifixit.com/Guide/Fitbit+Charge+2+Battery+Replacement/142159 | Fitbit Charge 2 Battery Replacement (22 steps) | read in full |
+| `electric_scooters/segway/ninebot_max` | https://www.ifixit.com/Guide/Segway+Ninebot+Max+Battery+Replacement/142867 | Segway Ninebot Max Battery Replacement (6 steps) | read in full |
+| `electric_skateboards/razor/razorx_dlx` | https://www.ifixit.com/Guide/RazorX+DLX+Electric+Skateboard+Battery+Replacement/179421 | RazorX DLX Electric Skateboard Battery Replacement (2 steps) | read in full |
+| `electric_skateboards/razor/razorx_dlx` | https://www.ifixit.com/Guide/RazorX+DLX+Electric+Skateboard+Control+Module+Replacement/179416 | RazorX DLX Electric Skateboard Control Module Replacement (9 steps) | read in full |
+| `gps_navigators/garmin/nuvi_255w` | https://www.ifixit.com/Guide/Garmin+Nuvi+255W+Battery+Replacement/7673 | Garmin Nuvi 255W Battery Replacement (7 steps) | read in full |
+| `dash_cams/garmin/dash_cam_20` | https://www.ifixit.com/Guide/Garmin+Dash+Cam+20+Battery+Replacement/73786 | Garmin Dash Cam 20 Battery Replacement (8 steps) | read in full |
+| `dash_cams/garmin/dash_cam_20` | https://www.ifixit.com/Guide/Garmin+Dash+Cam+20+Motherboard+Replacement/74805 | Garmin Dash Cam 20 Motherboard Replacement (13 steps) | read in full |
+| `car_key_fobs/volkswagen/3g0_959_752` | https://www.ifixit.com/Guide/Volkswagen+Key+Fob+3G0.959.752+Disassembly/146276 | Volkswagen Key Fob 3G0.959.752 Disassembly (1 steps) | read in full |
+| `item_trackers/apple/airtag` | https://www.ifixit.com/Guide/AirTag+Battery+Replacement/142990 | AirTag Battery Replacement (4 steps) | read in full |
+| `item_trackers/apple/airtag` | https://www.ifixit.com/Teardown/Apple+Air+Tag+Teardown/218935 | Apple Air Tag Teardown (6 steps) | read in full |
+| `solar_lanterns/d_light/s2` | https://www.ifixit.com/Guide/d.light+Solar+Lantern+S2+Battery+Replacement/99606 | d.light Solar Lantern S2 Battery Replacement (3 steps) | read in full |
+| `solar_lanterns/d_light/s2` | https://www.ifixit.com/Guide/d.light+Solar+Lantern+S2+Circuit+Board+Replacement/100622 | d.light Solar Lantern S2 Circuit Board Replacement (5 steps) | read in full |
+| `flashlights/anker/lc_90` | https://www.ifixit.com/Teardown/Anker+LC-90+Rechargeable+Flashlight+Teardown/128244 | Anker LC-90 Rechargeable Flashlight Teardown (4 steps) | read in full |
+| `walkie_talkies/kidzlane/walkie_talkie` | https://www.ifixit.com/Guide/Kidzlane+Walkie-Talkie++Battery+Replacement/60942 | Kidzlane Walkie-Talkie  Battery Replacement (2 steps) | read in full |
+| `walkie_talkies/kidzlane/walkie_talkie` | https://www.ifixit.com/Guide/Kidzlane+Walkie-Talkie+Antenna+Replacement/60944 | Kidzlane Walkie-Talkie Antenna Replacement (4 steps) | read in full |
+| `soldering_irons/ifixit/fixhub` | https://www.ifixit.com/Guide/Smart+Soldering+Iron+Complete+Disassembly/176866 | Smart Soldering Iron Complete Disassembly (16 steps) | read in full |
+| `multimeters/ifixit/digital_multimeter` | https://www.ifixit.com/Guide/iFixit+Digital+Multimeter+Batteries+Replacement/163242 | iFixit Digital Multimeter Batteries Replacement (5 steps) | read in full |
+| `rc_cars/geardup/ford_mustang_gt` | https://www.ifixit.com/Guide/Geardup+RC+Ford+Mustang+GT+Car+Circuit+Board+Replacement/37068 | Geardup RC Ford Mustang GT Car Circuit Board Replacement (10 steps) | read in full |
+| `electronic_toys/hasbro/furby_2012` | https://www.ifixit.com/Guide/Hasbro+furby+2012+Speaker+Replacement/72349 | Hasbro furby 2012 Speaker Replacement (15 steps) | read in full |
+| `electronic_toys/hasbro/furby_2012` | https://www.ifixit.com/Guide/Hasbro+furby+2012+DC+Motor+Replacement/72357 | Hasbro furby 2012 DC Motor Replacement (16 steps) | read in full |
+
+Searched, not used:
+
+| Searched | Reason |
+|---|---|
+| Apple Pencil teardown (52955), LED bulb (158078) | Sealed devices. The pencil guide was seen in the results only, not read |
+| Remote control (133997), clothes iron (112061), jump starter (6178) | No model, no screw counts or no opening steps |
+| Action camera GoPro Hero 3 (42106), Magic Trackpad (12884), Toshiba DVD player (182488), Wacom DTC 133 (188459) | Only battery cover, or one or two steps |
+| Smoke detectors, dehumidifiers, induction cooktops, tube guitar amplifiers | Left out for safety, see README section 6 |
+| Hoverboards, e-bikes, car stereos, hearing aids, paper shredders, sewing machines, 3D printers, label printers, garage door openers | Results were empty or, by their titles, about adjustment, cleaning or one single part. Not read in full |
+
+## Update 2026-12-26: unfinished guides removed
+
+1,759 automatic `DRAFT` guides (1,617 laptops, 142 phones) were removed. Each was converted from one iFixit guide, had one or two steps, covered the battery only, and had screw counts guessed from keywords.
+They are still in the git history, in commit `fc58a2694d`. Restore one folder with `git checkout fc58a2694d -- laptops/BRAND/MODEL`.
+
+Guide removed, official service manual kept, ready for a real guide:
+- `laptops/lenovo/thinkpad_a285`
+- `laptops/lenovo/thinkpad_e14_gen_2`
+- `laptops/lenovo/thinkpad_p50`
+- `laptops/lenovo/thinkpad_t14_gen_3`
+- `laptops/lenovo/thinkpad_t450`
+- `laptops/lenovo/thinkpad_t490`
+- `laptops/lenovo/thinkpad_t495`
+- `laptops/lenovo/thinkpad_x280`

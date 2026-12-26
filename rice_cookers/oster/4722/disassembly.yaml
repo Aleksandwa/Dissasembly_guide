@@ -1,0 +1,111 @@
+# Example guide for the device class "rice_cookers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: rice_cooker
+  manufacturer: oster
+  model: "Rice Cooker 4722-000"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Rice cookers with a clock: they also have a lithium cell"
+  identification: "Small rice cooker with one lever, '4722' on the bottom."
+
+coordinate_frame:
+  description: "Cooker is upside down, bottom up, bowl and lid removed."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_wires_off
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: heater, description: "Heating element and metal parts stay hot after use", mitigation: "Wait until everything is at room temperature"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, cold, bowl out"}
+  - {id: S02_bottom_open, description: "Bottom tray off"}
+  - {id: S03_wires_off, description: "Mains wires and switch off the heater"}
+  - {id: S04_fully_disassembled, description: "Heater and light board out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
+      - {op: lift_remove, target: "lid and inner bowl"}
+      - {op: flip, note: "Bottom up"}
+    verify: "Cold, no mains"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_bottom
+    from: S01_safe
+    to: S02_bottom_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "6.0 mm", location: bottom}
+      - {op: lift_remove, target: "bottom tray"}
+    verify: "Wires visible"
+    on_failure: "n/a"
+    images: [images/ifixit_177108_s1.jpg]
+    sources: ["IFIXIT-177108#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_wiring
+    from: S02_bottom_open
+    to: S03_wires_off
+    requires: [T02_open_bottom]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "7.6 mm", location: "copper lever"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "7.6 mm", location: "wires on the heater, middle"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "7.6 mm", location: "red wire and mains socket"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "9.4 mm", location: "mains socket tray, frees two white wires"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "16.1 mm", location: "switch lever"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "7.4 mm", location: "beside the switch lever"}
+      - {op: lift_remove, target: "switch lever"}
+    verify: "No wire on the heater"
+    on_failure: "n/a"
+    images: [images/ifixit_177108_s2.jpg, images/ifixit_177108_s4.jpg, images/ifixit_177108_s6.jpg]
+    sources: ["IFIXIT-177108#2-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_heater
+    from: S03_wires_off
+    to: S04_fully_disassembled
+    requires: [T03_remove_wiring]
+    goal_relevant: optional
+    actions:
+      - {op: flip, note: "Opening up"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "8.1 mm", location: "heater plate, from inside the pot"}
+      - {op: lift_remove, target: "heater plate"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "9.8 mm", location: "middle of the small light board"}
+      - {op: lift_remove, target: "light board with its wires"}
+    verify: "Bare housing"
+    on_failure: "n/a"
+    images: [images/ifixit_177108_s7.jpg, images/ifixit_177108_s8.jpg]
+    sources: ["IFIXIT-177108#7-8"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

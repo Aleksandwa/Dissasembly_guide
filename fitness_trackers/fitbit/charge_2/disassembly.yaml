@@ -1,0 +1,102 @@
+# Example guide for the device class "fitness_trackers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: fitness_tracker
+  manufacturer: fitbit
+  model: "Charge 2"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Charge HR, Charge 3 and later"
+  identification: "Wristband with a tall touch screen and one side button."
+
+coordinate_frame:
+  description: "Tracker lies on its back, screen up, side button to the left."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: [S02_screen_open]
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: heat_pad, description: "Heat pad (iOpener) or controlled warm air"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: soldered, description: "Battery wires are soldered. The battery stays connected and live", mitigation: "No cutting or soldering by the robot. A human separates them"}
+  - {id: heat, description: "Glue has to be warmed", mitigation: "Warm, not hot. Never heat the battery directly"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, bands removed"}
+  - {id: S02_screen_open, description: "Screen folded open and unplugged"}
+  - {id: S03_end_of_sources, description: "Motherboard and battery out as one block. End of the robot work"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: remove_accessory, target: "both wrist bands"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Bare tracker"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_142159_s1.jpg]
+    sources: ["IFIXIT-142159#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_screen
+    from: S01_off
+    to: S02_screen_open
+    requires: [T01_power_off]
+    goal_relevant: bonus_display
+    actions:
+      - {op: heat, target: screen, tool: heat_pad, duration_s: 120, note: "Not glued, but heat loosens it"}
+      - {op: pry, target: "gap round the screen", tool: plastic_pry, start_at: "top left corner", path: "down the left side, along the bottom, up the right side, along the top"}
+      - {op: pry, target: "top left, then top right corner: twist the tool", tool: plastic_pry, note: "Opens the clips"}
+      - {op: rotate, target: "screen: fold it toward the bottom edge", note: "Ribbon attached"}
+      - {op: peel, target: "black sticker over the screen plug", tool: tweezers}
+      - {op: disconnect_connector, target: "screen ribbon", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: lift_remove, target: screen}
+    verify: "Screen separate"
+    on_failure: "No force. Go back along the seam"
+    images: [images/ifixit_142159_s3.jpg, images/ifixit_142159_s7.jpg, images/ifixit_142159_s10.jpg, images/ifixit_142159_s12.jpg]
+    sources: ["IFIXIT-142159#2-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board_with_battery
+    from: S02_screen_open
+    to: S03_end_of_sources
+    requires: [T02_open_screen]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "2.5 mm", location: "motherboard cover"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "2.8 mm", location: "motherboard cover", note: "Driver size is not in the source"}
+      - {op: lift_remove, target: "motherboard cover", tool: tweezers}
+      - {op: disconnect_connector, target: "heart rate sensor ribbon", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: pry, target: "motherboard with the battery under it", tool: pick, note: "Stay on the board edge, away from the battery"}
+      - {op: place, target: "whole block in a fire-safe bin", note: "Battery is SOLDERED and live. Fire-safe bin. A human separates it"}
+    verify: "Block whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_142159_s14.jpg, images/ifixit_142159_s16.jpg, images/ifixit_142159_s17.jpg]
+    sources: ["IFIXIT-142159#14-22"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

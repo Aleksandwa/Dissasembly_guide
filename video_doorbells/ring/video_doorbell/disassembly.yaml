@@ -1,0 +1,115 @@
+# Example guide for the device class "video_doorbells" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: video_doorbell
+  manufacturer: ring
+  model: "Video Doorbell (1st generation)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Video Doorbell 2, 3, Pro"
+  identification: "Rectangular doorbell with camera on top and a round lit button."
+
+coordinate_frame:
+  description: "Doorbell is OFF the wall and lies on its front."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S01_off_wall, S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off_wall, description: "Without mains and off the wall"}
+  - {id: S02_case_open, description: "Back case loose, battery wire attached"}
+  - {id: S03_battery_out, description: "Battery unplugged, stays in the back case"}
+  - {id: S04_fully_disassembled, description: "Motherboard and camera out"}
+
+transitions:
+  - id: T01_remove_from_wall
+    from: S00_as_received
+    to: S01_off_wall
+    requires: []
+    goal_relevant: bonus_hazard
+    actions:
+      - {op: unplug_ac, target: "doorbell transformer at the breaker", variant: "wired installation", note: "Done and measured by a HUMAN"}
+      - {op: lift_remove, target: "doorbell off its wall plate", note: "The source starts with a loose doorbell"}
+    verify: "No wire attached"
+    on_failure: "Not measured: STOP"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_off_wall
+    to: S02_case_open
+    requires: [T01_remove_from_wall]
+    goal_relevant: prerequisite
+    actions:
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_00, size: "1 mm", location: "bottom side"}
+      - {op: pry, target: "aluminium plate", tool: plastic_pry}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "1 mm", location: "under the plate"}
+      - {op: pry, target: "back case", tool: plastic_pry, note: "Do not lift it off: battery wire"}
+    verify: "Battery plug visible"
+    on_failure: "n/a"
+    images: [images/ifixit_105632_s1.jpg, images/ifixit_105632_s2.jpg]
+    sources: ["IFIXIT-105632#1-2", "IFIXIT-105644#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_disconnect_battery
+    from: S02_case_open
+    to: S03_battery_out
+    requires: [T02_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: battery, method: lift_vertical, direction: "straight up", note: "Hold the plug"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+      - {op: lift_remove, target: "back case with the battery", note: "Fire-safe bin"}
+    verify: "Front half has no battery"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-105632#2", "IFIXIT-105644#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_battery_out
+    to: S04_fully_disassembled
+    requires: [T03_disconnect_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 9, captive: false, drive: phillips_00, size: "1 mm", location: motherboard}
+      - {op: lift_remove, target: "motherboard, slowly", note: "Camera ribbon attached"}
+      - {op: disconnect_connector, target: "camera ribbon", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "The source does not show a latch: look first"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "1 mm", location: camera}
+      - {op: disconnect_connector, target: "black and red wire on the motherboard", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: lift_remove, target: camera}
+    verify: "Front case empty"
+    on_failure: "Ribbon tight: stop"
+    images: [images/ifixit_105632_s3.jpg, images/ifixit_105632_s4.jpg, images/ifixit_105632_s5.jpg]
+    sources: ["IFIXIT-105632#3-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "How the battery is fixed inside the back case is not in the source."
+  - "Screw length \"1 mm\" is written so in the source and looks too short."

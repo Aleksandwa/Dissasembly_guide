@@ -1,0 +1,90 @@
+# Example guide for the device class "electric_shavers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electric_shaver
+  manufacturer: braun
+  model: "Series 4000 (for example 4740)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Braun Series 5, 7, 9"
+  identification: "Foil shaver, model number on the back."
+
+coordinate_frame:
+  description: "Shaver stands on its head, charging port up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: nicd, description: "NiCd or NiMH cells: cadmium is toxic", mitigation: "Own waste stream. Leak: STOP, human with gloves"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off and checked"}
+  - {id: S02_inside_out, description: "Shaving head with inside unit out of the housing"}
+  - {id: S03_end_of_sources, description: "Two cells out. As far as the source goes"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, no swelling"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_housing
+    from: S01_off
+    to: S02_inside_out
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "two coloured caps beside the charging port", tool: tweezers, note: "Held by friction"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "2.38 mm thread", location: "under the caps", note: "Each has a red O-ring"}
+      - {op: slide_out, target: "shaving head with the inside unit", direction: "out of the housing", note: "Steady pull, only friction"}
+    verify: "Housing empty"
+    on_failure: "Check both screws"
+    images: [images/ifixit_165566_s2.jpg, images/ifixit_165566_s3.jpg, images/ifixit_165566_s4.jpg]
+    sources: ["IFIXIT-165566#2-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_batteries
+    from: S02_inside_out
+    to: S03_end_of_sources
+    requires: [T02_open_housing]
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: "two cells out of their contact springs", tool: plastic_pry, note: "Non-conductive tool. Do not bridge the ends"}
+    verify: "Holder empty"
+    on_failure: "Leak: STOP, human with gloves"
+    images: [images/ifixit_165569_s5.jpg]
+    sources: ["IFIXIT-165569#5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source says Ni-Cd cells. Read the label."
+  - "Motor and board removal are not covered."

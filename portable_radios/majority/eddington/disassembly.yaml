@@ -1,0 +1,94 @@
+# Example guide for the device class "portable_radios" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: portable_radio
+  manufacturer: majority
+  model: Eddington
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Portable DAB radio, 'Majority' on the front."
+
+coordinate_frame:
+  description: "Radio lies on its front on a soft mat, back up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: soldered, description: "Battery wires are soldered. The battery stays connected and live", mitigation: "No cutting or soldering by the robot. A human separates them"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off and checked"}
+  - {id: S02_back_open, description: "Back loose, battery wires attached"}
+  - {id: S03_end_of_sources, description: "Open radio handed to a human. End of the robot work"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, no swelling"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_back
+    from: S01_off
+    to: S02_back_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "6 mm self-tapping", location: base}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: "6 mm machine screw", location: "antenna, at the back"}
+      - {op: slide_out, target: antenna}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "9 mm self-tapping", location: "behind the closed antenna"}
+      - {op: pry, target: back, tool: plastic_pry, note: "The battery is glued to it, wires go to the board: open it like a book"}
+    verify: "Battery visible, wires not tight"
+    on_failure: "No force. Go back along the seam"
+    images: [images/ifixit_219446_s1.jpg]
+    sources: ["IFIXIT-219446#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_hand_over
+    from: S02_back_open
+    to: S03_end_of_sources
+    requires: [T02_open_back]
+    goal_relevant: primary
+    actions:
+      - {op: inspect, target: "two solder points BAT+ and BAT-", check: "Nothing metal near them", note: "Close together, always live"}
+      - {op: place, target: "open radio in a fire-safe tray", note: "Battery is SOLDERED and live. Fire-safe bin. A human separates it. Then the battery is eased off the back with a plastic card"}
+    verify: "Radio open, battery flat"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_219446_s2.jpg]
+    sources: ["IFIXIT-219446#2"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Screw heads are not described."
+  - "Speaker, screen and board are not covered."

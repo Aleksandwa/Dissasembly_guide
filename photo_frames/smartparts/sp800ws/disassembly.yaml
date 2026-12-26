@@ -1,0 +1,143 @@
+# Example guide for the device class "photo_frames" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: photo_frame
+  manufacturer: smartparts
+  model: SP800WS
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "8-inch digital photo frame, 'SP800WS' on the back."
+
+coordinate_frame:
+  description: "Frame lies on its glass on a soft mat, stand up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_coin_cell_out
+  bonus: [S05_screen_out, S06_fully_disassembled]
+  final: S06_fully_disassembled
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_unit_out, description: "Electronic unit out of the wooden frame"}
+  - {id: S03_back_open, description: "Back open, screen unplugged"}
+  - {id: S04_coin_cell_out, description: "Coin cell out"}
+  - {id: S05_screen_out, description: "Screen out"}
+  - {id: S06_fully_disassembled, description: "Logic board out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+      - {op: eject_tray, target: "memory card"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_unit
+    from: S01_safe
+    to: S02_unit_out
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "peg screws that hold the unit in the frame"}
+      - {op: lift_remove, target: "electronic unit"}
+    verify: "Frame, glass and cardboard separate"
+    on_failure: "n/a"
+    images: [images/ifixit_2294_s2.jpg]
+    sources: ["IFIXIT-2294#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_back
+    from: S02_unit_out
+    to: S03_back_open
+    requires: [T02_remove_unit]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 7, captive: false, drive: phillips_00, size: not_stated, location: "round the back", note: "Count read from the photo, not from the text. One was missing on that unit"}
+      - {op: rotate, target: "back: open it like a book", note: "Cables attached"}
+      - {op: disconnect_connector, target: "backlight plug", method: jst_pull, direction: "straight out", note: "Can carry high voltage when powered"}
+      - {op: disconnect_connector, target: "two picture ribbons", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Slide the brown latch toward the cable first"}
+    verify: "Halves apart"
+    on_failure: "n/a"
+    images: [images/ifixit_2294_s3.jpg, images/ifixit_2294_s4.jpg, images/ifixit_2294_s5.jpg]
+    sources: ["IFIXIT-2294#3-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_coin_cell
+    from: S03_back_open
+    to: S04_coin_cell_out
+    requires: [T03_open_back]
+    goal_relevant: primary
+    actions:
+      - {op: lift_remove, target: "round coin cell on the logic board", tool: plastic_pry, note: "Seen in the photo of step 9. The text does not name it"}
+    verify: "Holder empty"
+    on_failure: "Soldered: leave it, mark the board"
+    images: [images/ifixit_2294_s9.jpg]
+    sources: ["IFIXIT-2294#9"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_screen
+    from: S04_coin_cell_out
+    to: S05_screen_out
+    requires: [T04_remove_coin_cell]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_00, size: not_stated, location: "two metal brackets of the screen"}
+      - {op: lift_remove, target: "two metal brackets"}
+      - {op: lift_remove, target: "LCD panel", note: "Keep it whole: the backlight type is not stated"}
+    verify: "Panel out, whole"
+    on_failure: "n/a"
+    images: [images/ifixit_2294_s6.jpg]
+    sources: ["IFIXIT-2294#6"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_logic_board
+    from: S05_screen_out
+    to: S06_fully_disassembled
+    requires: [T05_remove_screen]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "speaker plugs", method: jst_pull, direction: "straight out", tool: tweezers, note: "iFixit pulls the wires here because the plastic is brittle. Try the plug first, very lightly"}
+      - {op: remove_screws, count: 7, captive: false, drive: phillips_00, size: not_stated, location: "logic boards", note: "Count read from the photo, not from the text"}
+      - {op: lift_remove, target: "logic board"}
+    verify: "Case with speakers left"
+    on_failure: "n/a"
+    images: [images/ifixit_2294_s7.jpg, images/ifixit_2294_s9.jpg]
+    sources: ["IFIXIT-2294#7-10"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

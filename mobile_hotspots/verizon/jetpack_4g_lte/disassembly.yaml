@@ -1,0 +1,93 @@
+# Example guide for the device class "mobile_hotspots" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: mobile_hotspot
+  manufacturer: verizon
+  model: "Jetpack 4G LTE Mobile Hotspot"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Pocket Wi-Fi box with a small screen, 'Verizon' on the front. Exact model not in the source."
+
+coordinate_frame:
+  description: "Hotspot lies on its screen, back up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: [S03_fully_disassembled]
+  final: S03_fully_disassembled
+
+tools:
+  - {id: phillips_000, description: "Phillips #000"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery and SIM card out"}
+  - {id: S02_case_open, description: "Case open"}
+  - {id: S03_fully_disassembled, description: "Motherboard and screen apart"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: charger}
+      - {op: pry, target: "back cover at its small notch", tool: plastic_pry, note: "By hand"}
+      - {op: lift_remove, target: battery, note: "Hold it at the edges"}
+      - {op: eject_tray, target: "SIM card"}
+    verify: "Battery bay empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_115059_s1.jpg, images/ifixit_115059_s2.jpg]
+    sources: ["IFIXIT-115059#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_battery_out
+    to: S02_case_open
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_000, size: not_stated, location: "four corners"}
+      - {op: pry, target: "plastic frame", tool: plastic_pry, path: "all round"}
+    verify: "Motherboard free"
+    on_failure: "n/a"
+    images: [images/ifixit_115059_s5.jpg, images/ifixit_115059_s6.jpg]
+    sources: ["IFIXIT-115059#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_motherboard
+    from: S02_case_open
+    to: S03_fully_disassembled
+    requires: [T02_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: lift_remove, target: "motherboard with screen"}
+      - {op: flip, target: motherboard, note: "Screen up"}
+      - {op: peel, target: "orange tape"}
+      - {op: lift_remove, target: screen, note: "Ribbon type is not stated: look for a latch"}
+    verify: "Two parts"
+    on_failure: "Ribbon tight: stop"
+    images: [images/ifixit_115059_s7.jpg, images/ifixit_115059_s8.jpg]
+    sources: ["IFIXIT-115059#7-8"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The unit in the photos was already broken and had no battery."

@@ -1,0 +1,117 @@
+# Example guide for the device class "turntables" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: turntable
+  manufacturer: technics
+  model: "SL-1900"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Direct-drive turntable, 'Technics SL-1900' on the front."
+
+coordinate_frame:
+  description: "Turntable stands on its feet, tone arm on the right, unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_end_of_sources
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_platter_off, description: "Cover, cartridge and platter off"}
+  - {id: S03_top_off, description: "Plastic top off"}
+  - {id: S04_end_of_sources, description: "Tone arm out. Motor and board stay in the base. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "power cable or adapter"}
+      - {op: disconnect_peripherals, target: "all other cables"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_platter
+    from: S01_safe
+    to: S02_platter_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "clear cover", direction: "straight up"}
+      - {op: rotate, target: "collar of the cartridge: unscrew it"}
+      - {op: lift_remove, target: cartridge, note: "Never touch the needle"}
+      - {op: lift_remove, target: "rubber mat"}
+      - {op: lift_remove, target: "metal platter by its two large holes", direction: "straight up", note: Heavy}
+    verify: "Motor shaft visible"
+    on_failure: "n/a"
+    images: [images/ifixit_147873_s1.jpg]
+    sources: ["IFIXIT-147873#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_top
+    from: S02_platter_off
+    to: S03_top_off
+    requires: [T02_remove_platter]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "On its side, not on the tone arm"}
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_0, size: not_stated, location: bottom}
+      - {op: flip, note: "On its feet"}
+      - {op: rotate, target: "tone arm: move it toward the middle"}
+      - {op: lift_remove, target: "plastic top", note: "Three speed knobs lie loose under a small cover at the lower right"}
+    verify: "Board and motor visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_147873_s2.jpg]
+    sources: ["IFIXIT-147873#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_tone_arm
+    from: S03_top_off
+    to: S04_end_of_sources
+    requires: [T03_remove_top]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: long, location: "tone arm, from below"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "base of the tone arm"}
+      - {op: lift_remove, target: "rubber plug"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "under the plug"}
+      - {op: release_clips, target: "collar of the audio cable in the case bottom"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "ground wire on the large board"}
+      - {op: lift_remove, target: "tone arm with its cable"}
+    verify: "Tone arm separate"
+    on_failure: "Wire tight: stop"
+    images: [images/ifixit_147873_s3.jpg, images/ifixit_147873_s4.jpg]
+    sources: ["IFIXIT-147873#3-4"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motor, transformer and circuit board removal are not covered."

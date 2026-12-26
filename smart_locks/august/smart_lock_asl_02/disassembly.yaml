@@ -1,0 +1,95 @@
+# Example guide for the device class "smart_locks" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smart_lock
+  manufacturer: august
+  model: "Smart Lock (ASL-02)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "August Smart Lock Pro, Wi-Fi Smart Lock"
+  identification: "Round lock motor, 'MODEL: ASL-02' on the back."
+
+coordinate_frame:
+  description: "Lock is OFF the door and lies on its front, metal plate up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_battery_disconnected
+  bonus: [S03_fully_disassembled]
+  final: S03_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: alkaline, description: "AA or AAA cells can leak", mitigation: "White or brown crust: gloves, human"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_case_open, description: "Back cover loose, speaker wire attached"}
+  - {id: S02_battery_disconnected, description: "Battery and speaker unplugged"}
+  - {id: S03_fully_disassembled, description: "Motherboard and motor out"}
+
+transitions:
+  - id: T01_open_case
+    from: S00_as_received
+    to: S01_case_open
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: inspect, target: door, check: "Somebody can still open it by key"}
+      - {op: rotate, target: "two latches on the sides: swing them out"}
+      - {op: lift_remove, target: "metal plate"}
+      - {op: rotate, target: "two latches: close them again", note: "They cover screws"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "black screws in the back cover", note: "Count read from the photo, not from the text"}
+      - {op: lift_remove, target: "back cover, a few cm only", note: "The speaker in it is wired to the board"}
+    verify: "Gears visible, wire not tight"
+    on_failure: "n/a"
+    images: [images/ifixit_99384_s1.jpg]
+    sources: ["IFIXIT-99384#1", "IFIXIT-98942#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_disconnect_battery
+    from: S01_case_open
+    to: S02_battery_disconnected
+    requires: [T01_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: lift_remove, target: "loose gears"}
+      - {op: disconnect_connector, target: "two battery plugs at the motherboard", method: jst_pull, direction: "straight out", note: "Red and black wires"}
+      - {op: disconnect_connector, target: speaker, method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "back cover"}
+    verify: "Three sockets empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_99384_s2.jpg, images/ifixit_99384_s3.jpg]
+    sources: ["IFIXIT-99384#2-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_motor_board
+    from: S02_battery_disconnected
+    to: S03_fully_disassembled
+    requires: [T02_disconnect_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "silver screws round the motor"}
+      - {op: lift_remove, target: "motherboard with motor"}
+      - {op: disconnect_connector, target: "accelerometer ribbon", method: zif_flip, direction: "straight out", tool: tweezers, note: "Lift the black flap"}
+    verify: "Housing empty"
+    on_failure: "Wire left: stop"
+    images: [images/ifixit_99384_s4.jpg, images/ifixit_99384_s5.jpg]
+    sources: ["IFIXIT-99384#3-6"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source does not say how the battery cells come out. Take them out before step T01 if the front cover opens."
+  - "Taking the lock off the door is not covered."

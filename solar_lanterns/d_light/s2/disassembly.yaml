@@ -1,0 +1,108 @@
+# Example guide for the device class "solar_lanterns" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: solar_lantern
+  manufacturer: d_light
+  model: "Solar Lantern S2"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Small round solar lamp with stand, 'd.light' on the front."
+
+coordinate_frame:
+  description: "Lantern lies on its solar panel, lamp side up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: torx_t15, description: "Torx T15"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off and checked"}
+  - {id: S02_case_open, description: "Lens and back cover off"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_fully_disassembled, description: "Circuit board loose. Panel and lamp wires are soldered"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: place, target: "a dark cloth under the solar panel", note: "It makes power in light"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, no swelling"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_off
+    to: S02_case_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t15, size: "T15 x 12.5 mm", location: lens}
+      - {op: lift_remove, target: lens}
+      - {op: lift_remove, target: "back cover", note: "No screws, no clips"}
+    verify: "Battery visible"
+    on_failure: "n/a"
+    images: [images/ifixit_99606_s1.jpg, images/ifixit_99606_s2.jpg]
+    sources: ["IFIXIT-99606#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_case_open
+    to: S03_battery_out
+    requires: [T02_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "white battery plug", method: jst_pull, direction: "straight out", note: "iFixit takes the battery out first. Unplug first if you can reach it"}
+      - {op: lift_remove, target: battery, note: "Held by friction only"}
+    verify: "Battery out"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_99606_s3.jpg]
+    sources: ["IFIXIT-99606#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_board
+    from: S03_battery_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: release_clips, target: "clips that hold the circuit board", tool: plastic_pry}
+      - {op: lift_remove, target: "circuit board, wires attached", note: "A human separates the soldered wires"}
+    verify: "Board loose"
+    on_failure: "n/a"
+    images: [images/ifixit_100622_s4.jpg, images/ifixit_100622_s5.jpg]
+    sources: ["IFIXIT-100622#4-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Battery type is not in the source: read its label."
+  - "The tool list says TR15 (security), the step says T15."

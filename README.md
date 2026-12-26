@@ -1,7 +1,7 @@
 # Electronics Disassembly Dataset (for robotic disassembly)
 
 This dataset tells a robot how to take electronics apart safely. Each device has one guide file, `disassembly.yaml`.
-It covers 34 device classes, from laptops and phones to drones and power tools. Each class has one example guide (section 6).
+It covers 87 device classes, from laptops and phones to kitchen machines, scooters and toys. Each class has one example guide (section 6).
 This README is a complete work instruction. An AI that reads only this file can use a guide or add a new device the same way the existing ones were made.
 
 > **Any AI reading this, start here**
@@ -31,14 +31,14 @@ Order of importance:
 - Two sources were compared, and every disagreement is written down.
 - `check_guide.py` prints `OK`, and every remaining `TODO` is explained in `open_questions`.
 
-Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/thinkpad_t480`, `laptops/lenovo/thinkpad_t470`, `laptops/lenovo/thinkpad_t14_gen_1`, `laptops/lenovo/thinkbook_14s_yoga_itl`, `laptops/dell/latitude_7400` and `laptops/hp/elitebook_840_g5`. Open one of them before you start. Older hand-made guides and all `DRAFT` guides are below this standard.
+Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/thinkpad_t480`, `laptops/lenovo/thinkpad_t470`, `laptops/lenovo/thinkpad_t14_gen_1`, `laptops/lenovo/thinkbook_14s_yoga_itl`, `laptops/dell/latitude_7400` and `laptops/hp/elitebook_840_g5`. Open one of them before you start. Older hand-made guides (schema `1.0`) are below this standard.
 
 ## 2. Find a guide
 
 1. Search for the model in [DEVICES.md](DEVICES.md). Programs: use `index.json`.
 2. Open `<folder>/disassembly.yaml`. Compare `device.identification` and `not_this_device` with the real device.
 3. Follow `transitions` from top to bottom. `screw_map.svg` shows the positions, if the guide has them.
-4. Not listed: there is no guide. Make one (section 4). Listed as `DRAFT`: upgrade it (also section 4).
+4. Not listed: there is no guide. Make one (section 4). Some ThinkPad folders hold only `manuals/` and `sources.md`: the service manual is ready there, the guide is not made yet.
 
 A guide is a **state machine**. The device is always in one state (`S03_base_cover_off`). A transition (`T04_unplug_battery`) moves it to the next.
 
@@ -58,7 +58,7 @@ Dissasembly_guide/
 │   ├── build_index.py        ← rebuilds DEVICES.md and index.json
 │   ├── check_guide.py        ← checks a guide can be followed start to end, draws screw_map.svg
 │   ├── measure_positions.py  ← photo or drawing pixels to millimetres
-│   ├── ifixit_import.py      ← bulk-creates DRAFT guides from iFixit
+│   ├── ifixit_import.py      ← creates raw DRAFT guides from iFixit (work material only)
 │   └── attach_manuals.py     ← downloads official manuals into guide folders
 ├── laptops/                  ← <type>
 │   ├── dell/                 ← <manufacturer> (lowercase)
@@ -88,7 +88,7 @@ Needed: Python 3 and `pip install pyyaml pymupdf numpy scipy pillow`. Run all co
 ### Step 1. Identify the model
 - Find the exact name, generation, machine type and screen size. "ThinkPad X390" and "ThinkPad X390 Yoga" are different machines.
 - If the user's wording fits more than one model, choose the closest, and say which one you chose.
-- Look in `DEVICES.md`. If a `DRAFT` exists, work in that folder and rewrite its `disassembly.yaml`. Never copy values from the draft: its counts are keyword guesses.
+- Look in `DEVICES.md` and in the folder tree. If the folder exists without a guide, use the manual in it.
 - Otherwise create `laptops/BRAND/MODEL/` with `manuals/` and `images/`.
 
 ### Step 2. Find the sources
@@ -293,8 +293,68 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `calculators` | `calculators/texas_instruments/ti_84_plus` | AAA cells, then backup cell | part |
 | `thermostats` | `thermostats/nest/learning_thermostat_2nd_gen` | Wall wiring, then battery | all main parts |
 | `vr_headsets` | `vr_headsets/valve/index` | No battery in the headset, only its power adapter | part |
+| **Computers and network** | | | |
+| `graphics_cards` | `graphics_cards/msi/rtx_3080_suprim` | No energy source, only small capacitors | all main parts |
+| `network_storage` | `network_storage/synology/ds218_plus` | Drives (personal data) | all main parts |
+| `docking_stations` | `docking_stations/lenovo/thinkpad_ultra_dock_40aj` | No energy source inside, only low-voltage input | all main parts |
+| `scanners` | `scanners/canon/canoscan_n670u` | No energy source inside, only low-voltage input | part |
+| `webcams` | `webcams/logitech/c920` | No energy source inside, only low-voltage input | all main parts |
+| `network_switches` | `network_switches/cisco/catalyst_2960_s` | Mains power supply (stays closed) | part |
+| `mobile_hotspots` | `mobile_hotspots/verizon/jetpack_4g_lte` | Battery | all main parts |
+| `smart_home_hubs` | `smart_home_hubs/philips/hue_bridge_pro` | No energy source inside, only low-voltage input | all main parts |
+| **Sound, picture and music** | | | |
+| `smart_speakers` | `smart_speakers/google/home_mini` | No energy source inside, only low-voltage input | all main parts |
+| `smart_displays` | `smart_displays/amazon/echo_show_5` | No energy source inside, only low-voltage input | part |
+| `soundbars` | `soundbars/polk/magnifi` | Mains power supply | part |
+| `boomboxes` | `boomboxes/sony/cfd_s05` | Batteries and mains | part |
+| `portable_radios` | `portable_radios/majority/eddington` | Battery, soldered: a human finishes | part |
+| `clock_radios` | `clock_radios/impuls/led_alarm_clock` | Mains | all main parts |
+| `turntables` | `turntables/technics/sl_1900` | Mains | part |
+| `set_top_boxes` | `set_top_boxes/tivo/bolt` | Drive (personal data) | part |
+| `photo_frames` | `photo_frames/smartparts/sp800ws` | Coin cell | all main parts |
+| `music_keyboards` | `music_keyboards/yamaha/pss_130` | Batteries | part |
+| `camcorders` | `camcorders/jazz/hdv178` | Battery | part |
+| `racing_wheels` | `racing_wheels/logitech/g29` | No energy source inside, only low-voltage input | part |
+| **Home and security** | | | |
+| `smart_locks` | `smart_locks/august/smart_lock_asl_02` | Batteries | all main parts |
+| `video_doorbells` | `video_doorbells/ring/video_doorbell` | Wall wiring, then battery | all main parts |
+| `baby_monitors` | `baby_monitors/vtech/vm3254` | Battery | all main parts |
+| `air_purifiers` | `air_purifiers/fulminare/h13` | Mains, dust | all main parts |
+| `fans` | `fans/holmes/box_fan` | Mains | all main parts |
+| `cordless_phones` | `cordless_phones/ge/27990g3` | Battery (NiCd) | all main parts |
+| `thermometers` | `thermometers/xiaomi/mijia_bluetooth_2` | Coin cell | part |
+| **Kitchen** | | | |
+| `coffee_makers` | `coffee_makers/mainstays/12_cup_28035441` | Mains, heat | part |
+| `electric_kettles` | `electric_kettles/ovente/ks88` | Mains, heat | all main parts |
+| `toasters` | `toasters/bella/kitchensmith_12082` | Mains, heat | all main parts |
+| `rice_cookers` | `rice_cookers/oster/4722` | Mains, heat | all main parts |
+| `blenders` | `blenders/oster/16_speed` | Mains, blades | part |
+| `food_processors` | `food_processors/cuisinart/fp_14dca` | Mains, blades | part |
+| `kitchen_scales` | `kitchen_scales/amazonbasics/ek3211` | Batteries | all main parts |
+| **Personal care and health** | | | |
+| `electric_toothbrushes` | `electric_toothbrushes/oral_b/pro_1000` | Battery, soldered: a human finishes | part |
+| `electric_shavers` | `electric_shavers/braun/series_4000` | Battery cells | part |
+| `hair_dryers` | `hair_dryers/braun/satin_hair_3` | Mains, heat | all main parts |
+| `massage_guns` | `massage_guns/hyggly/percussive` | Battery | part |
+| `blood_pressure_monitors` | `blood_pressure_monitors/sanitas/sbm67` | Batteries | part |
+| `fitness_trackers` | `fitness_trackers/fitbit/charge_2` | Battery, soldered: a human finishes | part |
+| **On the move** | | | |
+| `electric_scooters` | `electric_scooters/segway/ninebot_max` | Large battery | part |
+| `electric_skateboards` | `electric_skateboards/razor/razorx_dlx` | Large battery | all main parts |
+| `gps_navigators` | `gps_navigators/garmin/nuvi_255w` | Battery | part |
+| `dash_cams` | `dash_cams/garmin/dash_cam_20` | Battery | all main parts |
+| `car_key_fobs` | `car_key_fobs/volkswagen/3g0_959_752` | Coin cell | all main parts |
+| `item_trackers` | `item_trackers/apple/airtag` | Coin cell | part |
+| `solar_lanterns` | `solar_lanterns/d_light/s2` | Battery | all main parts |
+| `flashlights` | `flashlights/anker/lc_90` | Battery cell | part |
+| `walkie_talkies` | `walkie_talkies/kidzlane/walkie_talkie` | Batteries | all main parts |
+| **Tools and toys** | | | |
+| `soldering_irons` | `soldering_irons/ifixit/fixhub` | Heat | all main parts |
+| `multimeters` | `multimeters/ifixit/digital_multimeter` | Batteries | part |
+| `rc_cars` | `rc_cars/geardup/ford_mustang_gt` | Batteries | all main parts |
+| `electronic_toys` | `electronic_toys/hasbro/furby_2012` | Batteries | all main parts |
 
-"part" means that the sources stop before the device is fully apart. The last state is then called `end_of_sources`. `open_questions` in the guide says what is missing.
+"part" means that the sources stop before the device is fully apart, or that a human must take over because the battery is soldered. The last state is then called `end_of_sources`. `open_questions` in the guide says what is missing.
 The examples outside `laptops` are checked against documents only. Most have **one** source (iFixit, `community`) and **no positions in mm**: they say where each screw is in words. They show how a guide for that class is built. The laptop guides in section 1 show the full quality, with positions.
 
 **Add a device of an existing class:** follow section 4, with these changes:
@@ -306,24 +366,28 @@ The examples outside `laptops` are checked against documents only. Most have **o
 
 **Add a new class:** make the folder, write one good example, add a row to the table above, add its dangers to section 7, and check `NO_BATTERY` in `tools/build_index.py`.
 
-**Do not add:** microwave ovens, tube (CRT) televisions and monitors, and other devices whose capacitor can kill after unplugging. A robot guide without a tested discharge step is not acceptable.
+**Do not add:**
+- Microwave ovens, tube (CRT) televisions and monitors, tube guitar amplifiers: their capacitors can kill after unplugging. A robot guide without a tested discharge step is not acceptable.
+- Smoke detectors: many contain a radioactive source. They go back whole.
+- Refrigerators, dehumidifiers, air conditioners: gas under pressure, only for certified people.
+- Hard-wired cooking devices and anything with fuel, gas or oil inside.
 
 **Phones and tablets:** rules 13 to 17. For Apple's official steps (iPhone 12 and later) see `phones/apple/iphone_12`. The outline to measure is the phone with its back up.
 
 **Monitors:** rules 18 to 20. The goal is: mains unplugged, power board out, lamps with mercury kept whole, panel out.
 
-**Many drafts from iFixit:**
+**A raw draft from iFixit (work material only):**
 1. `python tools/ifixit_import.py <iFixit category> <type folder> <manufacturer folder>`, for example `Google_Pixel phones google`.
 2. `python tools/build_index.py`.
 
-This gives `DRAFT` guides for battery removal only. Existing guides are never overwritten. A draft is a starting point, not a guide a robot may use. To upgrade one, do section 4 and delete the line `auto_generated: true`.
+This gives `DRAFT` guides for battery removal only. Existing guides are never overwritten. Their screw counts are keyword guesses: never copy them. **Drafts do not belong in this dataset.** Finish the guide (section 4) and delete the line `auto_generated: true`, or delete the folder before you commit. 1,759 drafts were removed on 2026-12-26 for this reason.
 
 ## 7. Rules
 
 **Using a guide**
 1. Look the model up in `DEVICES.md` or `index.json`. If it is not listed, do not improvise from a similar model unless you mark every step `provisional`.
 2. Confirm the exact model on the unit (label, Settings > About, machine type) against `device.identification`. Look-alikes listed in `not_this_device` are different devices.
-3. Guides with `auto_generated: true` / `review_status: needs_human_review` (status `DRAFT` in `DEVICES.md`) are machine-converted from one iFixit guide. A human must check every action before a robot uses them. Run them only in inspect-first mode.
+3. A guide with `auto_generated: true` (status `DRAFT`) is a raw machine conversion. A robot must not use it.
 4. `provisional` steps: inspect-first mode (camera check before every action). `conflict`: both values are listed; default to the official manual and have the robot detect the real value (e.g. count screws it can see).
 5. Follow `requires` (dependency order). Do not skip a transition's `verify`. On `on_failure` conditions, stop.
 
@@ -369,6 +433,15 @@ This gives `DRAFT` guides for battery removal only. Existing guides are never ov
 36. Old cordless tools and robot vacuums can have NiMH or NiCd packs. Read the label and choose the right waste bin.
 37. Reverse threads exist (drill chuck screw). If a screw gets tighter, stop and check the direction.
 38. Drives, phones, printers and cameras hold personal data. Ask the owner before the part leaves the workplace.
+39. Heating devices (kettle, toaster, coffee maker, hair dryer, rice cooker): cold and empty of water before opening. They need no battery step, but the mains plug must be out of the wall and in view.
+40. Blenders and food processors: take jug, blades and discs off before anything else.
+41. Springs: cover the part before you release it. Count the springs afterwards.
+42. Soldered batteries (trackers, toothbrushes, some radios): the robot stops at the open device. It never cuts or melts a battery wire.
+43. Large batteries (scooter, skateboard): unplug first, never open the pack, never let two contacts touch. Two grippers or a human for the weight.
+44. Coin cells and small toy parts go into a closed container. They can kill a child who swallows them.
+45. Locks, doorbells, keys and trackers: the owner must remove the device from the account, house or car first.
+46. Medical devices and multimeters must not be used again after opening until a professional has checked them.
+47. Unknown plug type (the guide says "look first"): stop in front of it, take a photo, look for a flap, clip or lever, then act.
 
 ## 8. File format (`disassembly.yaml`)
 
@@ -431,7 +504,7 @@ Auto-generated drafts also have `step` (source step number) and `note` (the sour
 Never guess the method: a plug pulled the wrong way breaks. Take the direction from the arrow in the manual figure and write it in `direction` (`+x`, `-y`, `+z`...).
 
 ### 8.3 Screw fields
-`count`, `captive` (true/false/not_stated), `drive` (`phillips_0`, `phillips_00`, `phillips_000`, `phillips_1`, `phillips_2`, `torx_t3`, `torx_t5`, `torx_t6`, `torx_t8`, `torx_t10`, `torx_security`, `torx_security_t8`, `jis_00`, `tri_point_y00`, `nut_5mm`, `pentalobe_p2`, `tri_point_y000`, `trilobe`, `jcis`, `super_screw`, `standoff`, `hex_5mm`…), `size` (ISO style `M2x4` or length `4 mm`, use `not_stated` if unknown), `color`, `torque_nm` (for reassembly; only if the source states it), `location`.
+`count`, `captive` (true/false/not_stated), `drive` (`phillips_0`, `phillips_00`, `phillips_000`, `phillips_1`, `phillips_2`, `torx_t3`, `torx_t5`, `torx_t6`, `torx_t8`, `torx_t10`, `torx_security`, `torx_security_t8`, `jis_00`, `tri_point_y00`, `nut_5mm`, `spanner_4`, `triangle_2`, `hex_4mm`, `torx_security_t15`, `pentalobe_p2`, `tri_point_y000`, `trilobe`, `jcis`, `super_screw`, `standoff`, `hex_5mm`…), `size` (ISO style `M2x4` or length `4 mm`, use `not_stated` if unknown), `color`, `torque_nm` (for reassembly; only if the source states it), `location`.
 
 ### 8.4 Positions (schema 1.1)
 - `coordinate_frame`: laptop with **bottom side up**, hinge edge away from the viewer, origin at the front-left corner, x right, y toward the hinge, z up, in mm. `when_flipped` gives the mirrored x.

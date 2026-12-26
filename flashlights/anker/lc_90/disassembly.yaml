@@ -1,0 +1,72 @@
+# Example guide for the device class "flashlights" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: flashlight
+  manufacturer: anker
+  model: "LC-90"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Metal LED torch, 'ANKER' on the tube, one round lithium cell."
+
+coordinate_frame:
+  description: "Torch lies on its side, cap to the right."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: []
+  final: S02_end_of_sources
+
+tools: []
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Cell out"}
+  - {id: S02_end_of_sources, description: "Lens and reflector out. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: rotate, target: "battery cap: unscrew it", note: "Very tight from the factory: rubber grip"}
+      - {op: slide_out, target: "lithium cell", note: "Do not let it touch metal at both ends"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Tube empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_128244_s1.jpg]
+    sources: ["IFIXIT-128244#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_lens
+    from: S01_battery_out
+    to: S02_end_of_sources
+    requires: [T01_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: rotate, target: "lens ring: unscrew it"}
+      - {op: slide_out, target: "lens housing", direction: "down toward the cap end", note: "Lens and reflector fall out: hold them"}
+    verify: "Lens, reflector, tube separate"
+    on_failure: "n/a"
+    images: [images/ifixit_128244_s2.jpg, images/ifixit_128244_s3.jpg]
+    sources: ["IFIXIT-128244#2-3"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "LED board and switch are not covered."

@@ -1,0 +1,107 @@
+# Example guide for the device class "electric_scooters" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: electric_scooter
+  manufacturer: segway
+  model: "Ninebot Max"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Ninebot E and ES series: battery in the stem"
+  identification: "Folding e-scooter, 'ninebot' on the stem. Battery in the deck."
+
+coordinate_frame:
+  description: "Scooter lies upside down on two padded blocks, handlebar free."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_end_of_sources
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: torx_security_t15, description: "Torx security TR15 (hole in the tip)"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, unplugged, held firmly"}
+  - {id: S02_deck_open, description: "Base plate off"}
+  - {id: S03_battery_disconnected, description: "Battery unplugged"}
+  - {id: S04_end_of_sources, description: "Battery out. As far as the source goes"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: charger}
+      - {op: flip, note: "Upside down. Heavy: two grippers or a human"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Stands firmly, no light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-142867#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_base_plate
+    from: S01_off
+    to: S02_deck_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 18, captive: false, drive: torx_security_t15, size: not_stated, location: "round the base plate"}
+      - {op: lift_remove, target: "base plate", note: "Sealed: it may stick"}
+    verify: "Battery visible"
+    on_failure: "Count 18 screws"
+    images: [images/ifixit_142867_s1.jpg]
+    sources: ["IFIXIT-142867#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_disconnect_battery
+    from: S02_deck_open
+    to: S03_battery_disconnected
+    requires: [T02_remove_base_plate]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "every plug between battery and scooter, one at a time", method: jst_pull, direction: "apart, along the wire", note: "Very high energy. Do not let two contacts touch. Colours and locks are not in the source: look first"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "No wire between battery and scooter"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_142867_s2.jpg]
+    sources: ["IFIXIT-142867#2"]
+    confidence: provisional
+    conflicts:
+      - "iFixit takes the 10 battery screws out first and unplugs afterwards. This guide unplugs first, as rule 7 says. If the plugs are out of reach, follow iFixit."
+
+  - id: T04_remove_battery
+    from: S03_battery_disconnected
+    to: S04_end_of_sources
+    requires: [T03_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 10, captive: false, drive: torx_security_t15, size: not_stated, location: "battery to the frame", note: "The driver for these is not stated"}
+      - {op: lift_remove, target: battery, note: "Heavy, long. Hold it flat with two grippers. Never open the pack"}
+    verify: "Deck empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-142867#2"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motor, controller, display and brakes are not covered."
+  - "Whether the battery is also glued is not in the source."

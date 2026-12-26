@@ -1,6 +1,6 @@
 # Sources – Lenovo ThinkPad T490
 
-Auto-generated 2026-12-17 by tools/ifixit_import.py. No official manufacturer manual stored.
+No guide yet: the automatic draft was removed on 2026-12-26. The official service manual is in `manuals/`.
 
 | ID | URL | What it gave |
 |---|---|---|
