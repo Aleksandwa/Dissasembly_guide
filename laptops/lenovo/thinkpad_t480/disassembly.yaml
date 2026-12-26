@@ -135,7 +135,7 @@ transitions:
     actions:
       - {op: remove_accessory, target: "small connector cover on the underside", tool: plastic_pry, note: "HMM p.72 step 1. Unclip it before the screws"}
       - {op: loosen_screws, count: 6, captive: true, drive: phillips_1, size: not_stated, positions: [[17, 219], [318, 220], [87, 140], [244, 160], [9, 5], [326, 5]], tol_mm: 4, note: "Screws stay in the cover. The two in the middle, (87, 140) and (244, 160), also hold the keyboard. The hole at the middle of the front edge has no screw"}
-      - {op: release_clips, target: "hooks in the battery bay", tool: "thumbs and fingers, or plastic_pry", note: "HMM p.72-73: press the cover down at points a and swing hooks b up at the same time. Then press point c and lift the cover with fingers in the holes d of the empty battery bay"}
+      - {op: release_clips, target: "hooks in the battery bay", grip: "thumbs and fingers, or plastic_pry", note: "HMM p.72-73: press the cover down at points a and swing hooks b up at the same time. Then press point c and lift the cover with fingers in the holes d of the empty battery bay"}
       - {op: pry, tool: plastic_pry, start_at: "the edge of the battery bay that is now loose", path: "both hinge-side ends, then the sides, front edge last", note: "Hold the tool flat"}
       - {op: lift_remove, target: "base cover", direction: "+z", note: "No cable is attached to the cover"}
     verify: "Cover off. Black built-in battery visible at the front, and it is flat"
@@ -151,7 +151,7 @@ transitions:
     requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "built-in battery plug, on the board just behind the battery", method: jst_pull, direction: "-x (flat along the board, toward the left)", tool: "fingers or esd_tweezers on both sides of the plug", positions: [[247, 92]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires"}
+      - {op: disconnect_connector, target: "built-in battery plug, on the board just behind the battery", method: jst_pull, direction: "-x (flat along the board, toward the left)", grip: "fingers or esd_tweezers on both sides of the plug", positions: [[247, 92]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires"}
       - {op: place, target: "plug", note: "Cover it with insulating tape so it cannot touch the board"}
     verify: "Visible gap between plug and socket"
     on_failure: "Will not slide: stop pulling, look for tape. Do not lift, do not use metal"

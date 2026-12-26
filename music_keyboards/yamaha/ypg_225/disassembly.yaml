@@ -1,0 +1,170 @@
+# Example guide for the device class "music_keyboards" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: music_keyboard
+  manufacturer: yamaha
+  model: "YPG-225"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Yamaha YPG-235 and other sizes"
+  identification: "76-key keyboard, 'YAMAHA YPG-225' on the panel."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_batteries_out
+  bonus: [S04_board_out, S05_screen_out]
+  final: S07_disassembled
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+
+hazards:
+  - {id: cells, description: "Loose battery cells: leaking cells are caustic", mitigation: "Take them out first. Leaking: gloves, human"}
+  - {id: motion, description: "Heavy or falling parts", mitigation: "Support the part before the last screw"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off, unplugged, keys down"}
+  - {id: S02_batteries_out, description: "Six batteries out"}
+  - {id: S03_open, description: "Face plate loose, wires still on"}
+  - {id: S04_board_out, description: "Main board out"}
+  - {id: S05_screen_out, description: "Screen out"}
+  - {id: S06_speakers_out, description: "Speakers out"}
+  - {id: S07_disassembled, description: "Keys out"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "power adapter, pedal and music stand"}
+      - {op: flip, note: "Keys down on a soft surface, two grippers"}
+    verify: "No cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_11002_s1.jpg]
+    sources: ["IFIXIT-11002#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_batteries
+    from: S01_safe
+    to: S02_batteries_out
+    requires: [T01_power_off]
+    goal_relevant: primary
+    actions:
+      - {op: release_clips, target: "tabs of the battery cover"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: "one battery", repeat_until: "all six are out"}
+    verify: "Bay empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_11002_s3.jpg]
+    sources: ["IFIXIT-11002#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_case
+    from: S02_batteries_out
+    to: S03_open
+    requires: [T02_remove_batteries]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_2, size: "10 mm", location: "top edge of the back plate"}
+      - {op: remove_screws, count: 7, captive: false, drive: phillips_2, size: "12 mm", location: "middle of the back plate"}
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_2, size: "10 mm", location: "sides and bottom edge of the back plate"}
+      - {op: flip, note: "Right side up. Hold both halves together: nothing joins them now"}
+      - {op: lift_remove, target: "face plate", note: "Front and back edge at the same time, up, then backwards. Wires are attached: lay it down behind the keys"}
+    verify: "Boards on the inside of the face plate visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_11002_s4.jpg, images/ifixit_11002_s5.jpg, images/ifixit_11002_s6.jpg, images/ifixit_11002_s8.jpg]
+    sources: ["IFIXIT-11002#4-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_main_board
+    from: S03_open
+    to: S04_board_out
+    requires: [T03_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: inspect, target: "ribbon cables on the main board", check: "Take a photo: several look the same"}
+      - {op: disconnect_connector, target: "one beige ribbon cable on the main board", method: jst_pull, direction: "straight out of the socket, along the board, small upward lift with the pry tool", note: "Sockets break easily", repeat_until: "no ribbon left on the board"}
+      - {op: disconnect_connector, target: "small ribbon to the other board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 8, captive: false, drive: phillips_2, size: "10 mm", location: "middle of the main board, two rows of four"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "12 mm", location: "two corners of the main board"}
+      - {op: disconnect_connector, target: "last small wire at the corner", method: jst_pull, direction: "straight out, by hand"}
+      - {op: lift_remove, target: "main board", note: "The screen is on its other side"}
+    verify: "Main board with screen out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_11002_s10.jpg, images/ifixit_11002_s10_1.jpg, images/ifixit_11002_s11.jpg, images/ifixit_11002_s12.jpg]
+    sources: ["IFIXIT-11002#9-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_screen
+    from: S04_board_out
+    to: S05_screen_out
+    requires: [T04_remove_main_board]
+    goal_relevant: bonus_display
+    actions:
+      - {op: slide_out, target: "screen", direction: "out of its frame on the main board"}
+    verify: "Frame empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_11102_s14.jpg]
+    sources: ["IFIXIT-11102#14"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_speakers
+    from: S05_screen_out
+    to: S06_speakers_out
+    requires: [T05_remove_screen]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: "10 mm", location: "corners of the speaker, first side"}
+      - {op: disconnect_connector, target: "speaker plug, black and red, on the small board", method: jst_pull, direction: "straight out, hold the plug"}
+      - {op: peel, target: "clear blue tape over the wires"}
+      - {op: lift_remove, target: "speaker, first side"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: "10 mm", location: "corners of the speaker, other side"}
+      - {op: disconnect_connector, target: "speaker plug, other side", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "speaker, other side"}
+    verify: "Both speaker holes empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_10994_s9.jpg, images/ifixit_10994_s10.jpg]
+    sources: ["IFIXIT-10994#9-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_keys
+    from: S06_speakers_out
+    to: S07_disassembled
+    requires: [T06_remove_speakers]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_2, size: "32 mm", location: "three or four behind each block of keys", repeat_until: "no screw left behind the keys"}
+      - {op: slide_out, target: "block of keys", direction: "away from the screws and a little down, until it tips", note: "One block after the other"}
+      - {op: release_clips, target: "tab at the back of the block"}
+      - {op: lift_remove, target: "black keys of the block"}
+      - {op: lift_remove, target: "white keys of the block"}
+    verify: "Key bed empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_10918_s9.jpg, images/ifixit_10918_s10.jpg, images/ifixit_10918_s11.jpg]
+    sources: ["IFIXIT-10918#9-12"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The guide shows one speaker. The step for the other side is the same movement on the mirror side."
+  - "Side boards for buttons and sockets stay on the face plate: screws are visible, no source takes them out."
+  - "The number of key blocks is not in the source."

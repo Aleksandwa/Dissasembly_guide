@@ -1,0 +1,158 @@
+# Example guide for the device class "coffee_makers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: coffee_maker
+  manufacturer: hamilton_beach
+  model: "49980A"
+  aliases: []
+  machine_types: []
+  not_this_device: []
+  identification: "Black two-way coffee maker with a jug side and a single-cup side, 'Hamilton Beach', 49980A on the label."
+
+coordinate_frame:
+  description: "Machine stands upside down, single-cup side to the right."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_safe
+  bonus: [S03_board_free]
+  final: S06_disassembled
+
+tools:
+  - {id: tri_point_y0, description: "Tri-point Y0"}
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: pliers, description: "Needle-nose pliers"}
+  - {id: spudger, description: "Plastic spudger"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, empty, upside down"}
+  - {id: S02_bottom_off, description: "Bottom plate off"}
+  - {id: S03_board_free, description: "Control board free, still on its heater wires"}
+  - {id: S04_large_heater_free, description: "Large heater free from the hot plate"}
+  - {id: S05_housing_off, description: "Main housing off"}
+  - {id: S06_disassembled, description: "Small heater and hoses out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: wait, duration_s: 1800, note: "Heaters cool down"}
+      - {op: lift_remove, target: "jug, filter baskets and water"}
+      - {op: flip, note: "Upside down on a towel"}
+    verify: "No cable, dry"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_safe
+    to: S02_bottom_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 10, captive: false, drive: tri_point_y0, size: "0.46 inch (11.7 mm)", location: "bottom plate, all round, one in the middle of the edge"}
+      - {op: lift_remove, target: "bottom plate"}
+    verify: "Heater, hoses and board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_62502_s1.jpg]
+    sources: ["IFIXIT-62502#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_free_board
+    from: S02_bottom_off
+    to: S03_board_free
+    requires: [T02_remove_bottom]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "0.525 inch (13.3 mm)", location: "bracket of the control board, at the side wall"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "0.425 inch (10.8 mm)", location: "white bracket of the mains cable"}
+      - {op: lift_remove, target: "control board with bracket", note: "A few cm only"}
+      - {op: disconnect_connector, target: "large white plug to the buttons, many wires", method: jst_pull, direction: "straight out of the board"}
+    verify: "Board hangs on the heater and mains wires only"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_62502_s2.jpg, images/ifixit_62502_s3.jpg, images/ifixit_62502_s3_1.jpg]
+    sources: ["IFIXIT-62502#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_large_heater
+    from: S03_board_free
+    to: S04_large_heater_free
+    requires: [T03_free_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "0.374 inch (9.5 mm)", location: "metal brace over the large heater"}
+      - {op: lift_remove, target: "metal brace"}
+      - {op: lift_remove, target: "second brace"}
+      - {op: slide_out, target: "spring clamp of the hose, 1 of 2", direction: "down the hose, squeeze it with pliers"}
+      - {op: slide_out, target: "spring clamp of the hose, 2 of 2", direction: "down the hose"}
+      - {op: slide_out, target: "hose, 1 of 2", direction: "off the heater pipe", note: "Water runs out"}
+      - {op: slide_out, target: "hose, 2 of 2", direction: "off the heater pipe"}
+      - {op: lift_remove, target: "large heater"}
+    verify: "Hot plate empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_62150_s4.jpg, images/ifixit_62150_s6.jpg, images/ifixit_62150_s7.jpg]
+    sources: ["IFIXIT-62150#4-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_housing
+    from: S04_large_heater_free
+    to: S05_housing_off
+    requires: [T04_remove_large_heater]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_1, size: "0.525 inch (13.3 mm)", location: "inner box that holds the spare mains cable", repeat_until: "no screw left in the cable box"}
+      - {op: lift_remove, target: "inner cable box", note: "Needed: else the cable jams in the next move"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: not_stated, location: "deep in the main housing, to the top part. Long screwdriver"}
+      - {op: lift_remove, target: "main housing", note: "Pull it up and guide board, heater and hoses through the hole, one after the other"}
+    verify: "Top part with the small heater stands free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_62503_s4.jpg, images/ifixit_62503_s5.jpg, images/ifixit_62503_s5_2.jpg]
+    sources: ["IFIXIT-62503#4-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_small_heater
+    from: S05_housing_off
+    to: S06_disassembled
+    requires: [T05_remove_housing]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "0.77 inch (19.6 mm)", location: "small heater, with washers"}
+      - {op: slide_out, target: "spring clamp at the top of the hose, 1 of 2", direction: "down the hose, with pliers"}
+      - {op: slide_out, target: "spring clamp at the top of the hose, 2 of 2", direction: "down the hose"}
+      - {op: pry, target: "hose end off the small heater", tool: spudger}
+      - {op: lift_remove, target: "small heater"}
+      - {op: slide_out, target: "spring clamp at the lower end of the hoses", direction: "up the hose, one after the other"}
+      - {op: pry, target: "lower hose ends off the base", tool: spudger}
+      - {op: lift_remove, target: "water hoses", note: "One has a small valve inside: keep it"}
+    verify: "Top part bare. Board, both heaters and mains cable lie beside it as one set"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_62499_s6.jpg, images/ifixit_62499_s7.jpg, images/ifixit_62514_s6.jpg]
+    sources: ["IFIXIT-62499#6-9", "IFIXIT-62514#6-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Both heaters and the mains cable are soldered to the control board. They come out as one set. A human can unsolder them (iFixit 62150, 62499 and 62454)."
+  - "Ten bottom screws and five housing screws were counted in the photos. The number of screws in the cable box is not in the source."
+  - "The button board stays in the top part: no source takes it out."

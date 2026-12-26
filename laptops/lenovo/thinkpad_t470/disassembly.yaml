@@ -149,7 +149,7 @@ transitions:
     requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "built-in battery plug, on the board just behind the battery", method: jst_pull, direction: "-x (flat along the board, toward the left)", tool: "fingers or esd_tweezers on both sides of the plug", positions: [[248, 92]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires"}
+      - {op: disconnect_connector, target: "built-in battery plug, on the board just behind the battery", method: jst_pull, direction: "-x (flat along the board, toward the left)", grip: "fingers or esd_tweezers on both sides of the plug", positions: [[248, 92]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires"}
       - {op: place, target: "plug", note: "Cover it with insulating tape so it cannot touch the board"}
     verify: "Visible gap between plug and socket"
     on_failure: "Will not slide: stop pulling, look for tape. Do not lift, do not use metal"
@@ -396,7 +396,7 @@ transitions:
     on_failure: "n/a"
     images: [images/ifixit_trackpad_screws.jpg]
     sources: ["IFIXIT-141431#48-51"]
-    confidence: single_source
+    confidence: community
     conflicts: []
 
   - id: T18_remove_card_readers

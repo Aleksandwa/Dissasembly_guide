@@ -1,0 +1,156 @@
+# Example guide for the device class "scanners" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: scanner
+  manufacturer: visioneer
+  model: "OneTouch 7400 USB"
+  aliases: []
+  machine_types: []
+  not_this_device: []
+  identification: "Flat scanner, 'Visioneer OneTouch 7400' on the front, row of buttons at the front edge."
+
+coordinate_frame:
+  description: "Scanner lies upside down for the first step, then with the button edge toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S06_disassembled
+  bonus: [S03_board_out]
+  final: S06_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: spudger, description: "Plastic spudger"}
+
+hazards:
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: springs, description: "Strong springs fly out when freed", mitigation: "Hold the spring with pliers. Eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "No cable in the scanner"}
+  - {id: S02_open, description: "Case open, glass half off"}
+  - {id: S03_board_out, description: "Board out"}
+  - {id: S04_belt_off, description: "Belt off"}
+  - {id: S05_bar_out, description: "Scan bar out"}
+  - {id: S06_disassembled, description: "Motor out, base bare"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "power adapter and USB cable"}
+      - {op: flip, note: "Upside down, lid closed: the glass is below"}
+    verify: "No cable, no light"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "bottom, top left corner"}
+      - {op: peel, target: "rubber foot opposite the first screw hole"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "under that rubber foot"}
+      - {op: release_clips, target: "six tabs: one on each long side about 15 cm from the corner, two on each short side about 6 cm from the corners", tool: plastic_pry, note: "Start above the screw hole and work round"}
+      - {op: lift_remove, target: "case half with the glass", note: "Glass: hold the frame"}
+    verify: "Scan bar, motor and board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_20217_s1.jpg, images/ifixit_20217_s3.jpg]
+    sources: ["IFIXIT-20217#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board
+    from: S02_open
+    to: S03_board_out
+    requires: [T02_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "board, one at each end"}
+      - {op: disconnect_connector, target: "motor plug, white", method: jst_pull, direction: "sideways out of the board, toward the motor", note: "Hold the plug, pull slowly"}
+      - {op: flip, target: "board", note: "Carefully: a flat cable is on its other side"}
+      - {op: disconnect_connector, target: "flat cable of the scan bar", method: not_stated, direction: "straight out of its socket"}
+      - {op: lift_remove, target: "board"}
+    verify: "Board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_20217_s5.jpg, images/ifixit_20217_s6.jpg]
+    sources: ["IFIXIT-20217#5-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_free_belt
+    from: S03_board_out
+    to: S04_belt_off
+    requires: [T03_remove_board]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "tension spring of the belt"}
+      - {op: pry, target: "tension spring", tool: plastic_pry, note: "It flies away: hold it"}
+      - {op: lift_remove, target: "belt from the spool", note: "The spool is loose"}
+      - {op: flip, target: "scan bar", note: "Upside down, belt still in it"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "middle of the scan bar"}
+      - {op: lift_remove, target: "small metal plate"}
+      - {op: lift_remove, target: "belt out of the groove in the scan bar"}
+    verify: "Belt free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_20226_s5.jpg, images/ifixit_20226_s9.jpg]
+    sources: ["IFIXIT-20226#5-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_scan_bar
+    from: S04_belt_off
+    to: S05_bar_out
+    requires: [T04_free_belt]
+    goal_relevant: optional
+    actions:
+      - {op: release_latch, target: "metal tab near the middle of the bar"}
+      - {op: slide_out, target: "metal cover on the bar", direction: "to the left"}
+      - {op: pry, target: "cable tab on the inside of the case", tool: spudger}
+      - {op: peel, target: "flat cable off the case", note: "Double-sided tape"}
+      - {op: slide_out, target: "flat cable", direction: "out from under the metal rail"}
+      - {op: lift_remove, target: "scan bar"}
+      - {op: pry, target: "clear plastic piece that holds the cable on the bar", tool: spudger}
+      - {op: peel, target: "flat cable off the bar"}
+      - {op: disconnect_connector, target: "flat cable on the scan bar", method: not_stated, direction: "straight out, slowly"}
+    verify: "Bar out, cable whole"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_20226_s11.jpg, images/ifixit_20226_s15.jpg]
+    sources: ["IFIXIT-20226#11-16"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_motor
+    from: S05_bar_out
+    to: S06_disassembled
+    requires: [T05_remove_scan_bar]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "metal plate of the motor"}
+      - {op: lift_remove, target: "motor"}
+    verify: "Base empty except for the rail"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_20218_s6.jpg]
+    sources: ["IFIXIT-20218#6-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The glass stays in its half of the case: no source takes it out."
+  - "Scan rail and gears next to the motor stay in the base."

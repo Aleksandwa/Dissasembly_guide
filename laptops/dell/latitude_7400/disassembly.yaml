@@ -146,7 +146,7 @@ transitions:
     requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "battery plug with black pull loop, on the board just behind the rear edge of the battery, left half", method: pull_tab, direction: "+z (straight UP by the loop)", tool: "fingers or gripper on the loop", positions: [[88, 117]], tol_mm: 6, note: "This plug lifts UP. That is the opposite of the ThinkPad X390, which slides"}
+      - {op: disconnect_connector, target: "battery plug with black pull loop, on the board just behind the rear edge of the battery, left half", method: pull_tab, direction: "+z (straight UP by the loop)", grip: "fingers or gripper on the loop", positions: [[88, 117]], tol_mm: 6, note: "This plug lifts UP. That is the opposite of the ThinkPad X390, which slides"}
       - {op: place, target: "plug", note: "Fold it back onto the battery and cover it with insulating tape"}
     verify: "Plug clearly above and away from its socket"
     on_failure: "Pull only on the loop, not on the wires. No metal"
@@ -163,7 +163,7 @@ transitions:
     variants: "Read the label: 60 Wh = 4-cell, 42 Wh = 3-cell"
     actions:
       - {op: loosen_screws, count: 2, captive: true, drive: phillips_0, size: not_stated, positions: [[35, 107], [268, 107]], tol_mm: 4, variant: "4-cell battery", note: "Screws stay in the battery"}
-      - {op: loosen_screws, count: 1, captive: true, drive: phillips_0, size: not_stated, variant: "3-cell battery", note: "Position not measured. Look along the rear edge of the battery"}
+      - {op: loosen_screws, count: 1, captive: true, drive: phillips_0, size: not_stated, location: "rear edge of the battery", variant: "3-cell battery", note: "Position not measured"}
       - {op: inspect, target: "middle hole at x 161 y 109", check: "Marked 'Reserved for Base Door'. It belongs to the cover. There is no battery screw here"}
       - {op: lift_remove, target: "battery", direction: "+z", grip: "flat suction or wide padded gripper on both short ends", note: "Not glued"}
       - {op: inspect, target: "battery", check: "no dent, puncture or swelling. Then fire-safe container"}
@@ -303,7 +303,7 @@ transitions:
     actions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x4, positions: [[270, 195]], tol_mm: 4, note: "Printed M2X4 on the board"}
       - {op: lift_remove, target: "long metal bracket over the display plug"}
-      - {op: disconnect_connector, target: "display plug, black", method: jst_pull, direction: "-y, then up", tool: "fingers or esd_tweezers on the pull tab", positions: [[255, 194]], tol_mm: 6}
+      - {op: disconnect_connector, target: "display plug, black", method: jst_pull, direction: "-y, then up", grip: "fingers or esd_tweezers on the pull tab", positions: [[255, 194]], tol_mm: 6}
       - {op: unroute_cable, target: "display cable out of the metal clip on the board, and all antenna cables out of their guides"}
       - {op: rotate, target: "base, away from the lid", angle_deg: 180, note: "Open fully so lid and base both lie flat"}
       - {op: remove_screws, count: 6, captive: false, drive: phillips_0, size: M2.5x4, positions: [[18, 201], [14, 197], [30, 196], [291, 200], [292, 196], [304, 200]], tol_mm: 4, note: "3 per hinge, silver"}
@@ -436,7 +436,7 @@ transitions:
       - {op: disconnect_connector, target: "wide keyboard ribbon (blue end) at the green touchpad module", method: zif_flip, direction: "+y", tool: esd_tweezers}
       - {op: disconnect_connector, target: "narrow black backlight ribbon beside it", method: zif_flip, direction: "+y", tool: esd_tweezers}
       - {op: remove_screws, count: 19, captive: false, drive: phillips_00, size: M1.6x2, positions: [[33, 71], [96, 75], [121, 77], [211, 76], [84, 195], [111, 194], [40, 197], [155, 192], [205, 190], [299, 173], [298, 154], [299, 109], [305, 84], [18, 90], [18, 118], [22, 164]], unlocated: 3, tol_mm: 8, variant: "carbon fibre", note: "Small screws around the edge of the metal keyboard plate. First six positions are good to 3 mm (photo), the rest are from Dell's figure. Find the other 3 with the camera"}
-      - {op: remove_screws, count: 21, captive: false, drive: phillips_00, size: M1.6x2, variant: "aluminium", note: "Same plate edge, 2 more screws. Not located"}
+      - {op: remove_screws, count: 21, captive: false, drive: phillips_00, size: M1.6x2, location: "round the edge of the metal keyboard plate", variant: "aluminium", note: "Same plate edge as carbon fibre, 2 more screws"}
       - {op: lift_remove, target: "keyboard with its metal plate", direction: "+z", note: "Feed both ribbons through"}
       - {op: remove_screws, count: 5, captive: false, drive: phillips_0, size: M2x2, location: "on the key side: 2 at the top edge, 3 between the lower key rows", note: "Only to split the keyboard from the plate"}
     verify: "Keyboard out. Left over: palmrest with touchpad module and USH board. Dell treats this as one part"

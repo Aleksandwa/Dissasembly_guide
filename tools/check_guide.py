@@ -1,12 +1,14 @@
 """Check a disassembly.yaml and draw screw_map.svg from its positions.
 
 Usage (from the Dissasembly_guide folder):  python tools/check_guide.py laptops/lenovo/thinkpad_x390 [more folders]
+                                            python tools/check_guide.py --all        every guide, only problems in full
 Checks: every transition can be reached and `requires` is already done; the final state is reached; screw counts match
 the number of positions; positions lie inside the device; cited source IDs exist in sources.md; images exist; `op` is in the
-vocabulary; every plug has a method. FAIL lines must be fixed. TODO lines are gaps to close or list in open_questions.
+vocabulary; every plug has a method; every tool is in the tool list; every screw has a place; an unknown count has
+`repeat_until`; a device with mains voltage is unplugged in the first step. FAIL lines must be fixed. TODO lines are gaps to close or list in open_questions.
 Exit code 1 if anything fails. Requires PyYAML.
 """
-import os, sys
+import glob, os, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +17,58 @@ COLORS = ['#c0392b', '#2471a3', '#1e8449', '#b9770e', '#7d3c98', '#117a65', '#a0
 OPS = set('''power_off unplug_ac disconnect_peripherals firmware_setting eject_tray remove_accessory flip place heat loosen_screws
 remove_screws pry release_latch release_clips disconnect_connector peel unroute_cable lift_remove slide_out rotate press_hold wait
 inspect'''.split())
+
+METHODS = set('pull_tab fingernail_lever zif_flip lift_vertical coax_snap jst_pull bail_latch not_stated'.split())
+CONFIDENCE = set('verified official community provisional conflict'.split())
+GOALS = set('primary bonus_display bonus_motherboard bonus_battery bonus_hazard prerequisite optional'.split())
+NO_TARGET = set('power_off unplug_ac disconnect_peripherals firmware_setting eject_tray flip wait remove_screws loosen_screws'.split())
+
+
+def rules(y):
+    """Rules from README sections 7 and 8 that do not need the files. Returns (errors, todos)."""
+    err, todo, used = [], [], set()
+    ids, tools = [s['id'] for s in y['states']], {t['id'] for t in y['tools']}
+    reached = {ids[0]} | {t['to'] for t in y['transitions']}
+    err += [f'state {i} is listed twice' for i in sorted({i for i in ids if ids.count(i) > 1})]
+    err += [f'state {i} is never reached' for i in ids if i not in reached]
+    err += [f'goal {g} is never reached' for g in [y['goals'].get('primary'), *(y['goals'].get('bonus') or [])] if g not in reached]
+    if any(h['id'] == 'mains' for h in y['hazards']) and not any(a['op'] == 'unplug_ac' for a in y['transitions'][0]['actions']):
+        err.append('mains voltage inside, but the first step does not unplug it')
+    if any(t['goal_relevant'] == 'primary' and 'batter' in t['id'] for t in y['transitions']) and \
+            not any(w in h['description'].lower() for h in y['hazards'] for w in ('batter', 'cells')):
+        err.append('takes a battery out, but no hazard is about batteries')
+    if 'end_of_sources' in str(y['goals'].get('final')):
+        todo.append('partial: the guide stops before all main parts are out')
+    for t in y['transitions']:
+        i = t['id']
+        err += [f'{i}: no {k}' for k in ('verify', 'on_failure') if not t.get(k)]
+        if t['confidence'] not in CONFIDENCE:
+            err.append(f"{i}: unknown confidence {t['confidence']}")
+        if t['confidence'] == 'conflict' and not t.get('conflicts'):
+            err.append(f'{i}: confidence conflict, but `conflicts` is empty')
+        if t['goal_relevant'] not in GOALS:
+            err.append(f"{i}: unknown goal_relevant {t['goal_relevant']}")
+        for a in t['actions']:
+            op, name = a['op'], f"{i}: {a['op']}"
+            for k in ('drive', 'tool'):
+                v = a.get(k)
+                for v in v if isinstance(v, list) else [v]:
+                    used.add(v)
+                    if v not in tools and v not in (None, 'not_stated'):
+                        err.append(f'{name}: {k} "{v}" is not in `tools`')
+            if op not in NO_TARGET and not (a.get('target') or a.get('start_at')):
+                err.append(f'{name}: no target')
+            if op == 'disconnect_connector' and a.get('method', 'not_stated') not in METHODS:
+                err.append(f"{name}: unknown method {a['method']}")
+            if 'screws' in op:
+                if not (a.get('location') or a.get('positions')):
+                    err.append(f'{name}: no location and no positions')
+                if a.get('count') == 'not_stated' and not a.get('repeat_until'):
+                    err.append(f'{name}: count not stated, so it needs repeat_until')
+                elif a.get('count') != 'not_stated' and not isinstance(a.get('count'), int):
+                    err.append(f"{name}: count must be a number or not_stated, not {a.get('count')}")
+    todo += [f'tool {u} is never used' for u in sorted(tools - used) if u not in str(y['transitions'])]
+    return err, todo
 
 
 def walk(y):
@@ -39,14 +93,16 @@ def walk(y):
     return err, state
 
 
-def check(folder):
+def check(folder, short=False):
     d = os.path.join(ROOT, folder)
     y = yaml.safe_load(open(os.path.join(d, 'disassembly.yaml'), encoding='utf-8'))
     src = open(os.path.join(d, 'sources.md'), encoding='utf-8').read()
     err, final = walk(y)
+    more, todo = rules(y)
+    err += more
     f = y.get('coordinate_frame', {})
     w, h = f.get('width_mm'), f.get('depth_mm')
-    marks, todo = [], []
+    marks, loose = [], 0
     for t in y['transitions']:
         for s in t['sources']:
             if f"| {s.split('#')[0]} |" not in src:
@@ -65,7 +121,7 @@ def check(folder):
                 if 'direction' not in a:
                     todo.append(f"{t['id']}: no direction for plug: {a.get('target')}")
             if 'screws' in a['op'] and ('positions' not in a or a.get('unlocated')):
-                todo.append(f"{t['id']}: {a.get('unlocated', a['count'])} screws not measured")
+                loose += 1
             pos = a.get('positions')
             if pos is None:
                 continue
@@ -83,7 +139,9 @@ def check(folder):
     print(f"{'FAIL' if err else 'OK'}  {folder}: {len(y['transitions'])} steps, ends in {final}, {n} screw positions")
     for e in err:
         print('   -', e)
-    for e in todo:
+    if loose:
+        todo.append(f'{loose} screw actions without measured positions')
+    for e in [] if short else todo:
         print('   TODO', e)
     return not err
 
@@ -115,4 +173,9 @@ def draw(path, model, w, h, marks):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    sys.exit(0 if all([check(f.strip('/\\')) for f in sys.argv[1:]]) else 1)
+    args = sys.argv[1:]
+    if args == ['--all']:
+        args = sorted(os.path.relpath(os.path.dirname(p), ROOT).replace('\\', '/') for p in glob.glob(os.path.join(ROOT, '*', '*', '*', 'disassembly.yaml')))
+    ok = [check(f.strip('/\\'), short=sys.argv[1:] == ['--all']) for f in args]
+    print(f'{sum(ok)} of {len(ok)} guides OK')
+    sys.exit(0 if ok and all(ok) else 1)

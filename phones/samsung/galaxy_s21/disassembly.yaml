@@ -69,10 +69,10 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: wait, note: "heat bottom edge of back cover 2 min", tool: heat}
-      - {op: pry, tool: suction_cup, note: "suction cup centre of bottom edge, lift to gap; insert pick max 5 mm"}
-      - {op: pry, tool: opening_pick, path: "bottom edge; heat left edge 2 min, slice left; heat right edge 2 min, slice right; leave picks in to stop resealing"}
+      - {op: pry, target: "back cover, bottom edge", tool: suction_cup, note: "suction cup centre of bottom edge, lift to gap; insert pick max 5 mm"}
+      - {op: pry, target: "back cover adhesive, bottom, left and right edge", tool: opening_pick, path: "bottom edge; heat left edge 2 min, slice left; heat right edge 2 min, slice right; leave picks in to stop resealing"}
       - {op: wait, note: "heat camera shell 2 min (lots of adhesive)"}
-      - {op: pry, tool: opening_pick, path: "between camera shell and frame, angle pick downward to avoid flash plate; slice adhesive right of camera"}
+      - {op: pry, target: "back cover adhesive round the camera", tool: opening_pick, path: "between camera shell and frame, angle pick downward to avoid flash plate; slice adhesive right of camera"}
       - {op: lift_remove, target: back_cover}
     verify: "Back cover off; motherboard bracket visible"
     on_failure: "Reheat and retry"
@@ -116,8 +116,8 @@ transitions:
       - {op: disconnect_connector, target: "display cable, bottom plug", method: lift_vertical, direction: "straight up", tool: spudger}
       - {op: disconnect_connector, target: "display cable, top plug", method: lift_vertical, direction: "straight up", tool: spudger}
       - {op: lift_remove, target: "display cable (runs over battery)"}
-      - {op: peel, tool: ipa, note: "1-2 drops IPA >90 % into gaps around battery perimeter; wait"}
-      - {op: pry, tool: suction_cup, note: "suction cup at centre of right edge; pick in widest gap, rotate to long edge; steady pull"}
+      - {op: peel, target: "battery adhesive, all round the battery", tool: ipa, note: "1-2 drops IPA >90 % into gaps around battery perimeter; wait"}
+      - {op: pry, target: "battery, right edge. Never bend it", tool: suction_cup, note: "suction cup at centre of right edge; pick in widest gap, rotate to long edge; steady pull"}
       - {op: lift_remove, target: battery, note: "no bending; more IPA if stuck"}
     verify: "Battery out, undeformed"
     on_failure: "Deformed battery -> fire-safe bin"

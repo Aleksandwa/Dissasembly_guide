@@ -1,0 +1,162 @@
+# Example guide for the device class "ups" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: ups
+  manufacturer: apc
+  model: "Back-UPS Pro 1000 S"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "APC Back-UPS ES and Back-UPS 450: other case"
+  identification: "Black upright UPS with a screen on the front and ten outlets on the back, 'APC Back-UPS Pro 1000 S'."
+
+coordinate_frame:
+  description: "UPS lies on its side, battery cover up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S04_front_off, S06_disassembled]
+  final: S06_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: torx_t25, description: "Torx T25"}
+  - {id: spudger, description: "Plastic spudger"}
+
+hazards:
+  - {id: lead_acid, description: "Lead-acid battery: very high current, acid, heavy", mitigation: "Never bridge the two contacts. Keep it upright. Leaking or bulged: STOP, human"}
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: motion, description: "Heavy or falling parts", mitigation: "Support the part before the last screw"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off and unplugged"}
+  - {id: S02_bay_open, description: "Battery cover off"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_front_off, description: "Front plate and screen board off"}
+  - {id: S05_shell_off, description: "Side shell off, back plate loose"}
+  - {id: S06_disassembled, description: "Main board free"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_peripherals, target: "every device on the outlets, network and USB cable"}
+      - {op: press_hold, target: "power button", note: "Until it is off"}
+      - {op: unplug_ac, target: "mains plug"}
+    verify: "Screen dark, no cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["IFIXIT-194060#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_battery_bay
+    from: S01_safe
+    to: S02_bay_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "On its side, see the photo"}
+      - {op: press_hold, target: "both sides of the APC logo on the battery cover", note: "Hard"}
+      - {op: slide_out, target: "battery cover", direction: "toward you"}
+      - {op: inspect, target: "battery", check: "Not bulged, not wet"}
+    verify: "Battery visible"
+    on_failure: "Bulged or leaking battery: STOP, human"
+    images: [images/ifixit_194060_s2.jpg]
+    sources: ["IFIXIT-194060#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_bay_open
+    to: S03_battery_out
+    requires: [T02_open_battery_bay]
+    goal_relevant: primary
+    actions:
+      - {op: slide_out, target: "battery, by its pull tabs", direction: "out as far as the cables allow", note: "Lay it down at an angle"}
+      - {op: disconnect_connector, target: "red battery cable", method: jst_pull, direction: "straight off its flat contact", note: "Red first. Hold the plug"}
+      - {op: disconnect_connector, target: "black battery cable", method: jst_pull, direction: "straight off its flat contact"}
+      - {op: lift_remove, target: "battery", note: "Heavy: two grippers"}
+      - {op: place, target: "insulating tape over the two battery contacts"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "Bay empty"
+    on_failure: "Bulged or leaking battery: STOP, human"
+    images: [images/ifixit_194060_s3.jpg]
+    sources: ["IFIXIT-194060#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_front
+    from: S03_battery_out
+    to: S04_front_off
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: not_stated, location: "battery bay: two in the upper corners, three along the lower edge", note: "The small black part in the bay is a temperature sensor: leave it"}
+      - {op: release_clips, target: "front trim, start at the cut-out", tool: spudger, note: "Firm: go along each edge"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_1, size: not_stated, location: "under the front trim"}
+      - {op: lift_remove, target: "front plate"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "small board on the front plate", note: "Other size: keep apart"}
+      - {op: lift_remove, target: "small board", note: "It pivots at its lower edge"}
+      - {op: disconnect_connector, target: "one plug on the small board", method: jst_pull, direction: "straight out, hold the plug", repeat_until: "no cable on the small board"}
+    verify: "Front open"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_194060_s4.jpg, images/ifixit_194060_s5.jpg, images/ifixit_194060_s6.jpg]
+    sources: ["IFIXIT-194060#4-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_open_shell
+    from: S04_front_off
+    to: S05_shell_off
+    requires: [T04_remove_front]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_1, size: not_stated, location: "back plate, corners and middle"}
+      - {op: slide_out, target: "back plate", direction: "about 1 cm away from the body", note: "Many wires hold it. Do not touch bare metal"}
+      - {op: release_clips, target: "snap in the bottom middle hole of the battery side", tool: spudger}
+      - {op: lift_remove, target: "side shell", note: "Small snaps at the top let go with a firm pull"}
+      - {op: unroute_cable, target: "both battery cables through the hole of the battery bay"}
+    verify: "Transformer and main board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_194060_s7.jpg, images/ifixit_194060_s7_1.jpg, images/ifixit_194060_s8.jpg]
+    sources: ["IFIXIT-194060#7-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_main_board
+    from: S05_shell_off
+    to: S06_disassembled
+    requires: [T05_open_shell]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: inspect, target: "large capacitors and transformer", check: "People: high-voltage gloves. Do not touch bare metal"}
+      - {op: disconnect_connector, target: "one plug on the main board", method: jst_pull, direction: "straight out, hold the plug", note: "Some are very tight", repeat_until: "only the soldered thick black and red wire are left"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t25, size: not_stated, location: "cables on the two metal posts"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "main board, near the corners"}
+      - {op: release_clips, target: "three plastic snaps on the long edge of the board", tool: spudger, note: "Pull the board up a little, so they do not snap back"}
+      - {op: rotate, target: "main board", direction: "up, it pivots at its top edge"}
+      - {op: lift_remove, target: "main board", note: "It stays on the thick black and red wire"}
+    verify: "Board out of its snaps, bare shell with the transformer below"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_194060_s9.jpg, images/ifixit_194060_s10.jpg, images/ifixit_194060_s10_2.jpg]
+    sources: ["IFIXIT-194060#9-10"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The thick black and red wires are soldered to the main board. A human unsolders them."
+  - "The transformer stays in the shell. The source shows it but does not say how it is held."
+  - "The outlets stay in the back plate."
+  - "The source is a teardown, not a repair guide. It warns that the board can kill: transformer and 400 V capacitors."

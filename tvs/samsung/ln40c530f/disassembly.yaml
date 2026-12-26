@@ -63,7 +63,7 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: place, target: "TV on its screen, flat table, soft mat", note: "Two grippers: never lift by one corner"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "back cover: every visible screw round the edge", note: "Take out the stand screws first if the stand is in the way"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "back cover: every visible screw round the edge", note: "Take out the stand screws first if the stand is in the way", repeat_until: "no screw left round the back cover"}
       - {op: lift_remove, target: "back cover", direction: "straight up"}
     verify: "Two boards visible"
     on_failure: "Cover holds: one screw is left. No force"
@@ -80,7 +80,7 @@ transitions:
     actions:
       - {op: inspect, target: "power board", check: "Which plug goes where. No bulging capacitor"}
       - {op: disconnect_connector, target: "one plug on the power board", method: jst_pull, direction: "straight out of the socket", note: "Hold the plug. Do not touch the solder side. The source does not show locks: look first", repeat_until: "no plug left on the power board"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "power board", note: "At least 6 are visible in the photo: three along the top edge, three along the bottom edge. Count them on the board"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "power board", note: "At least 6 are visible in the photo: three along the top edge, three along the bottom edge. Count them on the board", repeat_until: "no screw left in the power board"}
       - {op: lift_remove, target: "power board", note: "By its edges, insulated tray"}
     verify: "Power board out"
     on_failure: "n/a"
@@ -96,7 +96,7 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: disconnect_connector, target: "one plug on the main board", method: jst_pull, direction: "straight out of the socket", note: "The picture cable is thin: look for a latch before pulling", repeat_until: "no plug left on the main board"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "main board"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "main board", repeat_until: "no screw left in the main board"}
       - {op: lift_remove, target: "main board", note: "By its edges"}
       - {op: place, target: "LCD panel with the backlight", note: "Do not open it. Treat it as containing mercury lamps until the label says LED"}
     verify: "Boards out, panel whole"

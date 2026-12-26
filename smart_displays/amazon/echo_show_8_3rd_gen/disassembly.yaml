@@ -1,0 +1,199 @@
+# Example guide for the device class "smart_displays" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smart_display
+  manufacturer: amazon
+  model: "Echo Show 8 (3rd generation)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Echo Show 8, 1st and 2nd generation"
+    - "Echo Show 5"
+  identification: "8-inch smart display with a round body behind the screen. Check 'Echo Show 8 (3rd Gen)' in the device settings or on the label."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S08_disassembled
+  bonus: [S06_board_out, S08_disassembled]
+  final: S08_disassembled
+
+tools:
+  - {id: torx_security_t8, description: "Torx security TR8"}
+  - {id: torx_security_t6, description: "Torx security TR6"}
+  - {id: torx_security_t4, description: "Torx security TR4"}
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: pry_thin, description: "Thin steel pry blade (jimmy)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: spudger, description: "Plastic spudger"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "No cable"}
+  - {id: S02_back_free, description: "Back case free, still on one cable"}
+  - {id: S03_power_board_out, description: "Back case and power board off"}
+  - {id: S04_speaker_out, description: "Speaker unit off"}
+  - {id: S05_speaker_open, description: "Speaker drivers free"}
+  - {id: S06_board_out, description: "Main board out"}
+  - {id: S07_buttons_out, description: "Volume buttons out"}
+  - {id: S08_disassembled, description: "Camera and camera shutter out, only the screen unit is left"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "power adapter"}
+    verify: "Screen dark, no cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_back_free
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "rubber foot at the bottom, glued", tool: plastic_pry}
+      - {op: pry, target: "screw cover under it", tool: plastic_pry}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t8, size: "20 mm", location: "under the foot"}
+      - {op: pry, target: "gap between screen and body, all round", tool: pry_thin, note: "A flat cable runs at the top left of the screen: go in only a little there"}
+      - {op: lift_remove, target: "back case", note: "A few cm only: the power board in it has a cable"}
+    verify: "Back case loose"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_178369_s1.jpg, images/ifixit_178369_s3.jpg]
+    sources: ["IFIXIT-178369#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_power_board
+    from: S02_back_free
+    to: S03_power_board_out
+    requires: [T02_open_case]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t6, size: "5 mm", location: "power board"}
+      - {op: lift_remove, target: "power board", note: "Only as far as the cable allows"}
+      - {op: disconnect_connector, target: "flat cable on the power board", method: zif_flip, direction: "flap up, then straight out"}
+      - {op: lift_remove, target: "power board"}
+      - {op: rotate, target: "back case", direction: "toward the top of the device", note: "Not far: the cable tears"}
+      - {op: disconnect_connector, target: "flat cable on the small board in the case", method: zif_flip, direction: "straight out"}
+      - {op: lift_remove, target: "back case"}
+    verify: "Speaker unit visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_178369_s4.jpg, images/ifixit_179072_s5.jpg]
+    sources: ["IFIXIT-178369#4", "IFIXIT-179072#5"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_speaker
+    from: S03_power_board_out
+    to: S04_speaker_out
+    requires: [T03_remove_power_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: torx_security_t6, size: "7 mm", location: "round the speaker unit"}
+      - {op: rotate, target: "speaker unit", direction: "toward the flat cable", note: "Any other way tears the cable"}
+      - {op: disconnect_connector, target: "flat cable of the speaker unit", method: zif_flip, direction: "open the black flap toward the cable, then straight out", note: "Little force on the flap"}
+      - {op: lift_remove, target: "speaker unit"}
+    verify: "Metal bracket visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_179072_s6.jpg]
+    sources: ["IFIXIT-179072#6"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_split_speaker
+    from: S04_speaker_out
+    to: S05_speaker_open
+    requires: [T04_remove_speaker]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 8, captive: false, drive: torx_security_t6, size: "9 mm", location: "metal bracket"}
+      - {op: lift_remove, target: "metal bracket"}
+      - {op: lift_remove, target: "rubber stopper, 1 of 2"}
+      - {op: lift_remove, target: "rubber stopper, 2 of 2"}
+      - {op: remove_screws, count: 14, captive: false, drive: phillips_1, size: not_stated, location: "plastic plate of the speaker box"}
+      - {op: lift_remove, target: "plastic plate", note: "A few cm, toward the thin antenna cable. That cable is soldered"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "13 mm", location: "round speaker driver, left"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "13 mm", location: "round speaker driver, right"}
+      - {op: pry, target: "speaker driver, left", tool: spudger}
+      - {op: pry, target: "speaker driver, right", tool: spudger}
+    verify: "Both drivers free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_179072_s7.jpg, images/ifixit_179072_s8.jpg, images/ifixit_179072_s9_1.jpg]
+    sources: ["IFIXIT-179072#7-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_main_board
+    from: S05_speaker_open
+    to: S06_board_out
+    requires: [T05_split_speaker]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "one of the four flat cables on the main board", method: zif_flip, direction: "flap up, then straight out with tweezers", note: "Fragile", repeat_until: "all four are out"}
+      - {op: remove_screws, count: 10, captive: false, drive: torx_security_t6, size: "5 mm", location: "main board"}
+      - {op: lift_remove, target: "main board"}
+    verify: "Black screen frame visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_179345_s11.jpg, images/ifixit_179345_s12.jpg, images/ifixit_179248_s13.jpg]
+    sources: ["IFIXIT-179248#11-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_buttons
+    from: S06_board_out
+    to: S07_buttons_out
+    requires: [T06_remove_main_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: torx_security_t4, size: "6 mm", location: "button board at the edge"}
+      - {op: disconnect_connector, target: "flat cable of the button board", method: zif_flip, direction: "flap up, then straight out"}
+      - {op: lift_remove, target: "button board with both buttons", note: "With tweezers"}
+    verify: "Button slot empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_179345_s14_1.jpg, images/ifixit_179344_s15.jpg]
+    sources: ["IFIXIT-179344#14-15"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_camera
+    from: S07_buttons_out
+    to: S08_disassembled
+    requires: [T07_remove_buttons]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: torx_security_t4, size: "6 mm", location: "top button unit"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t6, size: "7 mm", location: "camera"}
+      - {op: lift_remove, target: "plastic cover"}
+      - {op: lift_remove, target: "top button unit"}
+      - {op: lift_remove, target: "camera"}
+    verify: "Screen unit bare"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_179345_s16.jpg, images/ifixit_179345_s17_2.jpg]
+    sources: ["IFIXIT-179345#16-17"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The screen is bonded to its black frame. That is the spare part \"display assembly\" and the end of the source."
+  - "Speaker wires end in spring contacts that are glued with hot glue. The source advises to leave them."
+  - "The antenna cable of the speaker box is soldered."

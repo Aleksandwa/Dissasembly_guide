@@ -1,0 +1,89 @@
+# Example guide for the device class "network_switches" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: network_switch
+  manufacturer: netgear
+  model: "ProSAFE GS105"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "GS105E, GS105PE and newer case shapes: compare the rear panel first"
+  identification: "Small blue metal switch, 'NETGEAR ProSAFE GS105' on top, five network sockets."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_disassembled
+  bonus: [S03_disassembled]
+  final: S03_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+
+hazards:
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "No cable in the switch"}
+  - {id: S02_open, description: "Top and rear panel off"}
+  - {id: S03_disassembled, description: "Board out, case empty"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, note: "Switch at the back. The owner must agree: the network goes down"}
+      - {op: disconnect_peripherals, target: "power adapter plug and all network cables"}
+    verify: "No light, no cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_113672_s1.jpg]
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "4.04 mm", location: "rear panel, one at each end"}
+      - {op: slide_out, target: "top and rear panel, one piece", direction: "backwards, away from the network sockets", note: "Gentle"}
+    verify: "Green board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_113672_s1.jpg, images/ifixit_113672_s2_1.jpg]
+    sources: ["IFIXIT-113672#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_board
+    from: S02_open
+    to: S03_disassembled
+    requires: [T02_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "6.94 mm", location: "board, left and right near the rear edge", note: "Two washers on each screw: keep them together"}
+      - {op: lift_remove, target: "board: lift the rear edge off the posts", note: "By its edges"}
+      - {op: slide_out, target: "board", direction: "backwards, so the network sockets leave the front panel"}
+    verify: "Case empty, two screws and four washers in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_113672_s3.jpg, images/ifixit_113672_s4.jpg]
+    sources: ["IFIXIT-113672#3-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The number of board screws (2) was counted in the photo, the text does not give it."
+  - "The heat sink is glued or clipped on the board and stays there: not in the source."

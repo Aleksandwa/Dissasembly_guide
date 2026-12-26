@@ -1,0 +1,238 @@
+# Example guide for the device class "robot_vacuums" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: robot_vacuum
+  manufacturer: irobot
+  model: "Roomba 980"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Roomba 500, 600 and 700 series"
+  identification: "Round robot vacuum, 'iRobot Roomba' on top, camera window in the middle of the top."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S10_upper_board_out, S11_disassembled]
+  final: S11_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: dust, description: "Dust and dirt inside", mitigation: "Empty the bin first, work over a tray"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off, upside down"}
+  - {id: S02_plate_off, description: "Side brush and bottom plate off"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_bin_out, description: "Dust bin out"}
+  - {id: S05_brush_out, description: "Brush module out"}
+  - {id: S06_wheels_out, description: "Both drive wheels out"}
+  - {id: S07_caster_out, description: "Front wheel out"}
+  - {id: S08_bumper_off, description: "Bottom guard and front sensor panel off"}
+  - {id: S09_top_off, description: "Face plate and top plate off"}
+  - {id: S10_upper_board_out, description: "Upper board and black guard off"}
+  - {id: S11_disassembled, description: "Main board out"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "take it off the dock"}
+      - {op: flip, note: "Upside down"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light, wheels up"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_100170_s1.jpg]
+    sources: ["IFIXIT-100170#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_battery
+    from: S01_safe
+    to: S02_plate_off
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: loosen_screws, count: 1, captive: true, drive: phillips_1, size: not_stated, location: "middle of the yellow side brush"}
+      - {op: lift_remove, target: "side brush with its screw"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "11.5 mm", location: "bottom plate, left and right of the front wheel"}
+      - {op: lift_remove, target: "bottom plate"}
+    verify: "Battery with two black tabs visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s1.jpg, images/ifixit_100170_s6.jpg]
+    sources: ["IFIXIT-100170#1-2", "IFIXIT-99924#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_plate_off
+    to: S03_battery_out
+    requires: [T02_open_battery]
+    goal_relevant: primary
+    actions:
+      - {op: lift_remove, target: "battery, by the black tab on each end", direction: "straight up", note: "The source describes no plug"}
+    verify: "Battery bay empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_100170_s3.jpg]
+    sources: ["IFIXIT-100170#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_bin
+    from: S03_battery_out
+    to: S04_bin_out
+    requires: [T03_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_latch, target: "button at the rear edge"}
+      - {op: slide_out, target: "dust bin", direction: "backwards out of the robot", note: "Empty it over a tray"}
+    verify: "Bin gone"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s4.jpg]
+    sources: ["IFIXIT-100170#4"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_brush_module
+    from: S04_bin_out
+    to: S05_brush_out
+    requires: [T04_remove_bin]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "15.8 mm, gold", location: "round the brush module"}
+      - {op: lift_remove, target: "brush module", note: "With two grippers"}
+    verify: "Two brushes gone"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s8.jpg]
+    sources: ["IFIXIT-100170#8", "IFIXIT-99924#7-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_wheels
+    from: S05_brush_out
+    to: S06_wheels_out
+    requires: [T05_remove_brush_module]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "15.8 mm, gold", location: "left wheel module"}
+      - {op: lift_remove, target: "left wheel module"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "15.8 mm, gold", location: "right wheel module"}
+      - {op: lift_remove, target: "right wheel module"}
+    verify: "Both wheel bays empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s9.jpg]
+    sources: ["IFIXIT-100170#9", "IFIXIT-99923#6"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_front_wheel
+    from: S06_wheels_out
+    to: S07_caster_out
+    requires: [T06_remove_wheels]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "mount of the front wheel", tool: plastic_pry, note: "Pull the mount up"}
+      - {op: lift_remove, target: "front wheel mount"}
+      - {op: press_hold, target: "wheel, from below", note: "Hold the mount: the wheel pops out"}
+    verify: "Front wheel hole empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100164_s1.jpg]
+    sources: ["IFIXIT-100164#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_bumper_sensor
+    from: S07_caster_out
+    to: S08_bumper_off
+    requires: [T07_remove_front_wheel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 10, captive: false, drive: phillips_1, size: "6.1 mm, silver", location: "bottom guard, along the front edge"}
+      - {op: lift_remove, target: "bottom guard"}
+      - {op: lift_remove, target: "rear corner guard, 1 of 2", note: "It pops out"}
+      - {op: lift_remove, target: "rear corner guard, 2 of 2"}
+      - {op: slide_out, target: "front sensor panel", direction: "forward, slowly", note: "A thin cable joins it to the robot"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "3.8 mm, silver", location: "sensors on the back of the panel", note: "Shorter than the 6.1 mm ones: keep them apart"}
+      - {op: lift_remove, target: "front panel", note: "The sensor strip stays on its cable"}
+    verify: "Front panel off, cable whole"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s10.jpg, images/ifixit_100170_s11.jpg, images/ifixit_100170_s12.jpg]
+    sources: ["IFIXIT-100170#10-12"]
+    confidence: community
+    conflicts: []
+
+  - id: T09_remove_top
+    from: S08_bumper_off
+    to: S09_top_off
+    requires: [T08_remove_bumper_sensor]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Right side up"}
+      - {op: pry, target: "face plate: wedge at the back edge", tool: plastic_pry, note: "From back to front only"}
+      - {op: lift_remove, target: "face plate"}
+      - {op: remove_screws, count: 14, captive: false, drive: phillips_1, size: "6.6 mm, black", location: "top plate: twelve on the top, two at the front edge"}
+      - {op: press_hold, target: "lip at the front edge, toward the logo", note: "Two more screws are under it"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "6.6 mm, black", location: "under the lip"}
+      - {op: lift_remove, target: "top plate", note: "Slowly"}
+    verify: "Circuit boards visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s13.jpg, images/ifixit_100170_s13_1.jpg]
+    sources: ["IFIXIT-100170#5", "IFIXIT-100170#13-14"]
+    confidence: community
+    conflicts:
+      - "iFixit takes the face plate off earlier, before it turns the robot over. The order makes no difference for the other parts."
+
+  - id: T10_remove_camera_board
+    from: S09_top_off
+    to: S10_upper_board_out
+    requires: [T09_remove_top]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 9, captive: false, drive: phillips_1, size: "6.4 mm, silver", location: "main board and clear plastic guard"}
+      - {op: lift_remove, target: "clear plastic guard"}
+      - {op: disconnect_connector, target: "one plug on the boards", method: jst_pull, direction: "straight out, hold the plug", note: "About ten, marked in photo 15.1. Some are tight", repeat_until: "no wire left on either board"}
+      - {op: disconnect_connector, target: "upper board with the camera, pin row to the main board", method: lift_vertical, direction: "straight up", note: "Only straight up: the pins bend"}
+      - {op: lift_remove, target: "upper board"}
+      - {op: lift_remove, target: "black plastic guard between the boards"}
+    verify: "Main board visible as a whole"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s15.jpg, images/ifixit_100170_s15_1.jpg, images/ifixit_100170_s16.jpg]
+    sources: ["IFIXIT-100170#15-16"]
+    confidence: community
+    conflicts: []
+
+  - id: T11_remove_main_board
+    from: S10_upper_board_out
+    to: S11_disassembled
+    requires: [T10_remove_camera_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: lift_remove, target: "main board", direction: "straight up", note: "Lift it evenly: the screw posts hold it"}
+    verify: "Robot body empty except for the front sensor strip"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100170_s17.jpg]
+    sources: ["IFIXIT-100170#17"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Whether the wheel and brush modules sit on spring contacts or on plugs is not in the text. Look under each module while you lift it."
+  - "The sensor strip of the bumper stays on its cable in the front."

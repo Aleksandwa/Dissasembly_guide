@@ -151,7 +151,7 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: inspect, target: "battery label", check: "SS03XL, 50 Wh, with 5 screws marked M2.5x4. If it says TT03XL, 56 Wh, with 4 screws, this is another laptop: do not use the positions"}
-      - {op: disconnect_connector, target: "white battery plug with red, black and thin coloured wires, just behind the battery, left of the middle", method: jst_pull, direction: "+x (flat along the board, toward the right, the way the wires leave)", tool: "fingers or esd_tweezers on both sides of the plug", positions: [[79, 83]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires. A picture on the battery label shows the same movement"}
+      - {op: disconnect_connector, target: "white battery plug with red, black and thin coloured wires, just behind the battery, left of the middle", method: jst_pull, direction: "+x (flat along the board, toward the right, the way the wires leave)", grip: "fingers or esd_tweezers on both sides of the plug", positions: [[79, 83]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires. A picture on the battery label shows the same movement"}
       - {op: place, target: "plug", note: "Cover it with insulating tape so it cannot touch the board"}
     verify: "Visible gap between plug and socket"
     on_failure: "Will not slide: stop pulling, look for tape. Do not lift, do not use metal"

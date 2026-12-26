@@ -152,7 +152,7 @@ transitions:
     requires: [T03_remove_lower_case]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "battery plug: metal-topped plug with red, black and thin coloured wires, on the board just behind the battery, in front of the silver memory cover", method: jst_pull, direction: "-y (flat along the board, toward the battery and front edge)", tool: "fingertips or plastic_pry on both ears of the plug", positions: [[209, 104]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it. Pull on the plug, never on the wires (Lenovo)"}
+      - {op: disconnect_connector, target: "battery plug: metal-topped plug with red, black and thin coloured wires, on the board just behind the battery, in front of the silver memory cover", method: jst_pull, direction: "-y (flat along the board, toward the battery and front edge)", grip: "fingertips or plastic_pry on both ears of the plug", positions: [[209, 104]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it. Pull on the plug, never on the wires (Lenovo)"}
       - {op: place, target: "plug", note: "Fold it back onto the battery and cover it with insulating tape so it cannot touch the board"}
     verify: "Visible gap between plug and socket"
     on_failure: "Will not slide: push left and right side in turn, a little at a time. No metal"

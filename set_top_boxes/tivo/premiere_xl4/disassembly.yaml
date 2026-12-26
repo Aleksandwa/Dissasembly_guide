@@ -1,0 +1,175 @@
+# Example guide for the device class "set_top_boxes" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: set_top_box
+  manufacturer: tivo
+  model: "Premiere XL4"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "TiVo Premiere and Premiere XL: other boards"
+    - "TiVo Bolt: curved white case"
+  identification: "Flat black box, 'TiVo' on the front, four-tuner Premiere XL4 on the label."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_drive_out
+  bonus: [S07_disassembled]
+  final: S07_disassembled
+
+tools:
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: torx_t8, description: "Torx T8"}
+  - {id: torx_t15, description: "Torx T15"}
+  - {id: pliers, description: "Needle-nose pliers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and cool"}
+  - {id: S02_open, description: "Cover off"}
+  - {id: S03_drive_out, description: "Hard drive out"}
+  - {id: S04_power_supply_out, description: "Power supply out"}
+  - {id: S05_fan_out, description: "Fan out"}
+  - {id: S06_front_off, description: "Front panel off"}
+  - {id: S07_disassembled, description: "Main board out, box empty"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "antenna, HDMI and network cable"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["IFIXIT-115323#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_cover
+    from: S01_safe
+    to: S02_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: "8.0 mm", location: "back of the box, edge of the cover"}
+      - {op: slide_out, target: "cover", direction: "backwards", note: "Do not scrape the parts inside"}
+      - {op: lift_remove, target: "cover"}
+    verify: "Drive, board and power supply visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115323_s2.jpg, images/ifixit_115323_s3.jpg]
+    sources: ["IFIXIT-115323#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_drive
+    from: S02_open
+    to: S03_drive_out
+    requires: [T02_remove_cover]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "drive power plug: black, red and yellow wires", method: jst_pull, direction: "straight up off the board, pinch it"}
+      - {op: disconnect_connector, target: "flat red data cable", method: jst_pull, direction: "straight up off the board"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "8.0 mm", location: "drive holder, one side"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "8.0 mm", location: "drive holder, other side"}
+      - {op: lift_remove, target: "drive with holder", note: "Contains personal data"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: "drive to its holder, two on each side, with washers"}
+      - {op: disconnect_connector, target: "cable on the drive", method: jst_pull, direction: "straight out"}
+    verify: "Drive alone"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115323_s13.jpg, images/ifixit_115326_s5.jpg, images/ifixit_115326_s7.jpg]
+    sources: ["IFIXIT-115326#4-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_power_supply
+    from: S03_drive_out
+    to: S04_power_supply_out
+    requires: [T03_remove_drive]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_t8, size: "14.0 mm", location: "back panel, at the power socket"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "8.0 mm", location: "power supply board"}
+      - {op: disconnect_connector, target: "power supply plug on the main board", method: jst_pull, direction: "straight up, pinch it"}
+      - {op: release_clips, target: "two plastic posts: pinch and lift the board", tool: pliers}
+      - {op: lift_remove, target: "power supply board", note: "By its edges"}
+    verify: "Power supply out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115325_s4.jpg, images/ifixit_115325_s5.jpg, images/ifixit_115325_s7.jpg]
+    sources: ["IFIXIT-115325#4-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_fan
+    from: S04_power_supply_out
+    to: S05_fan_out
+    requires: [T04_remove_power_supply]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "fan plug, black and red wire", method: jst_pull, direction: "straight up, squeeze it"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t15, size: "10.0 mm", location: "fan, back panel"}
+      - {op: lift_remove, target: "fan"}
+    verify: "Fan bay empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115317_s4.jpg, images/ifixit_115317_s5.jpg]
+    sources: ["IFIXIT-115317#4-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_front
+    from: S05_fan_out
+    to: S06_front_off
+    requires: [T05_remove_fan]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "front panel plug on the main board", method: jst_pull, direction: "straight up, pinch it"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "10.0 mm", location: "front panel to the metal box"}
+      - {op: lift_remove, target: "front panel"}
+    verify: "Front edge of the board free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115323_s8.jpg, images/ifixit_115323_s9.jpg]
+    sources: ["IFIXIT-115323#8-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_board
+    from: S06_front_off
+    to: S07_disassembled
+    requires: [T06_remove_front]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_t10, size: "8.0 mm", location: "back panel, above the HDMI socket"}
+      - {op: rotate, target: "nut of the round antenna socket", tool: pliers, direction: "counter-clockwise"}
+      - {op: lift_remove, target: "nut and washer of the antenna socket"}
+      - {op: remove_screws, count: 2, captive: false, drive: pliers, size: "20.0 mm", location: "two hexagonal posts on the board that held the drive"}
+      - {op: remove_screws, count: 6, captive: false, drive: torx_t10, size: "8.0 mm", location: "main board"}
+      - {op: lift_remove, target: "main board", note: "Move it forward until the sockets leave the back panel"}
+    verify: "Box empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_115323_s11.jpg, images/ifixit_115323_s14.jpg, images/ifixit_115323_s15.jpg]
+    sources: ["IFIXIT-115323#7", "IFIXIT-115323#11", "IFIXIT-115323#14-16"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "iFixit writes the screw lengths as 80, 100, 140 and 200 mm. The photos show screws of about a tenth of that, so this guide writes 8.0, 10.0, 14.0 and 20.0 mm. Measure them."
+  - "A coin cell sits on the main board (seen in the photo). No source tells how it comes out. Look for the latch, and take it out before the board is recycled."
+  - "The cable card slot on the board stays on it."

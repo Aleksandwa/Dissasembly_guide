@@ -19,14 +19,19 @@ coordinate_frame:
 goals:
   primary: S04_battery_out
   bonus: [S05_controller_out]
-  final: S06_end_of_sources
+  final: S08_disassembled
 
 tools:
   - {id: hex_10mm, description: "Hex key 10 mm"}
   - {id: hex_3mm, description: "Hex key 3 mm"}
   - {id: hex_4mm, description: "Hex key 4 mm (the source says M4 hex: check the fit)"}
+  - {id: hex_2_5mm, description: "Hex key 2.5 mm"}
+  - {id: phillips, description: "Phillips, size not stated in the source"}
   - {id: plastic_pry, description: "Plastic pry tool"}
   - {id: socket_15mm, description: "Socket 15 mm"}
+  - {id: torx_t10, description: "Torx T10. Rental scooters often have security Torx TR10"}
+  - {id: torx_security_t25, description: "Torx security TR25"}
+  - {id: wrench, description: "Adjustable wrench"}
   - {id: torx_security_t15, description: "Torx security TR15 (hole in the tip)"}
 
 hazards:
@@ -41,7 +46,9 @@ states:
   - {id: S03_battery_disconnected, description: "Battery unplugged"}
   - {id: S04_battery_out, description: "Battery out"}
   - {id: S05_controller_out, description: "Controller out"}
-  - {id: S06_end_of_sources, description: "Front wheel out. As far as the sources go"}
+  - {id: S06_front_wheel_out, description: "Front wheel out"}
+  - {id: S07_motor_wheel_out, description: "Rear wheel with motor out"}
+  - {id: S08_disassembled, description: "Dashboard out"}
 
 transitions:
   - id: T01_power_off
@@ -98,14 +105,15 @@ transitions:
     requires: [T03_disconnect_battery]
     goal_relevant: primary
     actions:
-      - {op: remove_screws, count: 10, captive: false, drive: torx_security_t15, size: not_stated, location: "battery to the frame", note: "The driver for these is not stated"}
+      - {op: remove_screws, count: 10, captive: false, drive: hex_4mm, size: not_stated, location: "battery to the frame, five on each long side", note: "Look at the head first, see conflicts"}
       - {op: lift_remove, target: battery, note: "Heavy, long. Hold it flat with two grippers. Never open the pack"}
     verify: "Deck empty"
     on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
     images: []
-    sources: ["IFIXIT-142867#2"]
+    sources: ["IFIXIT-142867#2", "BABCOCK-G30-BATT#guide"]
     confidence: community
-    conflicts: []
+    conflicts:
+      - "iFixit does not name the driver for the ten battery screws. The Babcock wiki says M4 hex."
 
   - id: T05_remove_controller
     from: S04_battery_out
@@ -127,7 +135,7 @@ transitions:
 
   - id: T06_remove_front_wheel
     from: S05_controller_out
-    to: S06_end_of_sources
+    to: S06_front_wheel_out
     requires: [T05_remove_controller]
     goal_relevant: optional
     actions:
@@ -146,9 +154,58 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T07_remove_motor_wheel
+    from: S06_front_wheel_out
+    to: S07_motor_wheel_out
+    requires: [T06_remove_front_wheel]
+    goal_relevant: optional
+    actions:
+      - {op: peel, target: "reflective sticker over the bolt guard, left and right of the rear wheel"}
+      - {op: remove_screws, count: 2, captive: false, drive: hex_2_5mm, size: "not_stated", location: "bolt guard, left side, behind the reflective sticker"}
+      - {op: remove_screws, count: 2, captive: false, drive: hex_2_5mm, size: "not_stated", location: "bolt guard, right side"}
+      - {op: lift_remove, target: "bolt guard, left"}
+      - {op: lift_remove, target: "bolt guard, right"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_security_t25, size: "not_stated", location: "plastic wire guard at the back of the motor, black"}
+      - {op: lift_remove, target: "plastic wire guard"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips, size: not_stated, location: "upper wire guard at the motor", precondition: "Rental version only: the folding retail version has none"}
+      - {op: unroute_cable, target: "motor sensor cable (5 pins) and three thick motor wires, back through the hole to the rear wheel"}
+      - {op: remove_screws, count: 1, captive: false, drive: wrench, size: "not_stated", location: "axle bolt, left side", note: "Very tight"}
+      - {op: remove_screws, count: 1, captive: false, drive: wrench, size: "not_stated", location: "axle bolt, right side"}
+      - {op: lift_remove, target: "aluminium lock piece on the axle", note: "By hand, a little force"}
+      - {op: slide_out, target: "rear wheel with motor", direction: "out of the fork, wires last", note: "Heavy: two grippers"}
+    verify: "Rear fork empty, no wire torn"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BABCOCK-G30-MOTOR#guide"]
+    confidence: community
+    conflicts:
+      - "The source opens the axle bolts before the wire guards. Both orders free the wheel. Here the wires come first, so the wheel never hangs on them."
+      - "Bolt guard screws: the text says two on each side, a photo caption says two."
+
+  - id: T08_remove_dashboard
+    from: S07_motor_wheel_out
+    to: S08_disassembled
+    requires: [T07_remove_motor_wheel]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t10, size: "not_stated", location: "top of the dashboard cover on the handlebar"}
+      - {op: lift_remove, target: "dashboard cover"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips, size: not_stated, location: "dashboard module in its plastic pocket, small screws", repeat_until: "the module moves freely"}
+      - {op: remove_screws, count: 6, captive: false, drive: hex_3mm, size: not_stated, location: "handlebar to the pole", precondition: "Only if the plug under the dashboard is out of reach. Rental version: security Torx TR25"}
+      - {op: inspect, target: "plugs for throttle and brake", check: "Take a photo"}
+      - {op: disconnect_connector, target: "dashboard plug", method: jst_pull, direction: "straight apart, hold the plug", repeat_until: "no cable on the dashboard"}
+      - {op: lift_remove, target: "dashboard module"}
+    verify: "Dashboard out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BABCOCK-G30-DASH#guide"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "Whether the battery is also glued is not in the source."
   - "The controller step is for the first version (silver metal case, bullet plugs). Newer versions look different: compare first."
-  - "Rear motor wheel and dashboard are not covered. Segway lists such guides on its support page, but only the titles could be read."
+  - "The motor stays closed inside the rear wheel. Handlebar, stem and brake cables stay on the frame."
+  - "The motor source used a rental scooter. Screw counts can differ on the retail version."

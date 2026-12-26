@@ -50,7 +50,7 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: flip, note: "Upside down"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_0, size: not_stated, location: "battery cover, if it has a screw"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_0, size: not_stated, location: "battery cover, if it has a screw", repeat_until: "no screw left in the battery cover"}
       - {op: lift_remove, target: "battery cover"}
       - {op: lift_remove, target: "AA cells"}
     verify: "Battery bay empty"

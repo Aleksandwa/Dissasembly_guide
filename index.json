@@ -66,19 +66,19 @@
  },
  {
   "category": "blood_pressure_monitors",
-  "manufacturer": "sanitas",
-  "model": "SBM67",
+  "manufacturer": "welch_allyn",
+  "model": "Spot Vital Signs LXi",
   "aliases": [],
-  "path": "blood_pressure_monitors/sanitas/sbm67",
+  "path": "blood_pressure_monitors/welch_allyn/spot_vital_signs_lxi",
   "battery": true,
-  "display": false,
+  "display": true,
   "motherboard": true,
   "confidence": [
-   "community"
+   "official"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "boomboxes",
@@ -114,19 +114,19 @@
  },
  {
   "category": "camcorders",
-  "manufacturer": "jazz",
-  "model": "HDV178",
+  "manufacturer": "canon",
+  "model": "VIXIA HF R62",
   "aliases": [],
-  "path": "camcorders/jazz/hdv178",
+  "path": "camcorders/canon/vixia_hf_r62",
   "battery": true,
-  "display": false,
+  "display": true,
   "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "cameras",
@@ -179,19 +179,19 @@
  },
  {
   "category": "coffee_makers",
-  "manufacturer": "mainstays",
-  "model": "12 Cup Drip Coffee Maker 28035441",
+  "manufacturer": "hamilton_beach",
+  "model": "49980A",
   "aliases": [],
-  "path": "coffee_makers/mainstays/12_cup_28035441",
+  "path": "coffee_makers/hamilton_beach/49980a",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
-   "community"
+   "provisional"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "cordless_phones",
@@ -336,14 +336,14 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "electric_shavers",
-  "manufacturer": "braun",
-  "model": "Series 4000 (for example 4740)",
+  "manufacturer": "panasonic",
+  "model": "ES2207P",
   "aliases": [],
-  "path": "electric_shavers/braun/series_4000",
+  "path": "electric_shavers/panasonic/es2207p",
   "battery": true,
   "display": false,
   "motherboard": false,
@@ -352,7 +352,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "electric_skateboards",
@@ -452,10 +452,10 @@
  },
  {
   "category": "flashlights",
-  "manufacturer": "anker",
-  "model": "LC-90",
+  "manufacturer": "panasonic",
+  "model": "Super Lite",
   "aliases": [],
-  "path": "flashlights/anker/lc_90",
+  "path": "flashlights/panasonic/super_lite",
   "battery": true,
   "display": false,
   "motherboard": false,
@@ -464,23 +464,23 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "food_processors",
-  "manufacturer": "cuisinart",
-  "model": "FP-14DCA",
+  "manufacturer": "hamilton_beach",
+  "model": "70740",
   "aliases": [],
-  "path": "food_processors/cuisinart/fp_14dca",
+  "path": "food_processors/hamilton_beach/70740",
   "battery": false,
   "display": false,
-  "motherboard": true,
+  "motherboard": false,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "game_consoles",
@@ -781,19 +781,19 @@
  },
  {
   "category": "massage_guns",
-  "manufacturer": "hyggly",
-  "model": "Percussive Massage Gun",
+  "manufacturer": "hy_impact",
+  "model": "Muscle Massager 03110",
   "aliases": [],
-  "path": "massage_guns/hyggly/percussive",
+  "path": "massage_guns/hy_impact/03110",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "media_players",
@@ -845,35 +845,35 @@
  },
  {
   "category": "multimeters",
-  "manufacturer": "ifixit",
-  "model": "Digital Multimeter",
+  "manufacturer": "cen_tech",
+  "model": "Seven Function Digital Multimeter",
   "aliases": [],
-  "path": "multimeters/ifixit/digital_multimeter",
+  "path": "multimeters/cen_tech/seven_function",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "music_keyboards",
   "manufacturer": "yamaha",
-  "model": "PSS-130",
+  "model": "YPG-225",
   "aliases": [],
-  "path": "music_keyboards/yamaha/pss_130",
+  "path": "music_keyboards/yamaha/ypg_225",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "music_players",
@@ -909,19 +909,20 @@
  },
  {
   "category": "network_switches",
-  "manufacturer": "cisco",
-  "model": "Catalyst 2960-S",
+  "manufacturer": "netgear",
+  "model": "ProSAFE GS105",
   "aliases": [],
-  "path": "network_switches/cisco/catalyst_2960_s",
+  "path": "network_switches/netgear/gs105",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
-   "community"
+   "community",
+   "provisional"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "phones",
@@ -1036,19 +1037,19 @@
  },
  {
   "category": "portable_radios",
-  "manufacturer": "majority",
-  "model": "Eddington",
+  "manufacturer": "eton",
+  "model": "FRX3",
   "aliases": [],
-  "path": "portable_radios/majority/eddington",
+  "path": "portable_radios/eton/frx3",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "power_banks",
@@ -1068,27 +1069,11 @@
  },
  {
   "category": "power_tools",
-  "manufacturer": "skil",
-  "model": "X-Drive 18V drill (model 2887)",
+  "manufacturer": "ryobi",
+  "model": "P202",
   "aliases": [],
-  "path": "power_tools/skil/x_drive_2887",
+  "path": "power_tools/ryobi/p202",
   "battery": true,
-  "display": false,
-  "motherboard": false,
-  "confidence": [
-   "community"
-  ],
-  "auto_generated": false,
-  "review_status": "checked_against_documents",
-  "readiness": "partial"
- },
- {
-  "category": "printers",
-  "manufacturer": "hp",
-  "model": "LaserJet P1102w",
-  "aliases": [],
-  "path": "printers/hp/laserjet_p1102w",
-  "battery": false,
   "display": false,
   "motherboard": true,
   "confidence": [
@@ -1096,7 +1081,23 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
+ },
+ {
+  "category": "printers",
+  "manufacturer": "hp",
+  "model": "LaserJet 1320",
+  "aliases": [],
+  "path": "printers/hp/laserjet_1320",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "projectors",
@@ -1166,9 +1167,9 @@
  {
   "category": "robot_vacuums",
   "manufacturer": "irobot",
-  "model": "Roomba 650",
+  "model": "Roomba 980",
   "aliases": [],
-  "path": "robot_vacuums/irobot/roomba_650",
+  "path": "robot_vacuums/irobot/roomba_980",
   "battery": true,
   "display": false,
   "motherboard": true,
@@ -1177,7 +1178,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "routers",
@@ -1198,19 +1199,36 @@
  },
  {
   "category": "scanners",
-  "manufacturer": "canon",
-  "model": "CanoScan N670U",
+  "manufacturer": "visioneer",
+  "model": "OneTouch 7400 USB",
   "aliases": [],
-  "path": "scanners/canon/canoscan_n670u",
+  "path": "scanners/visioneer/onetouch_7400_usb",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
+  "confidence": [
+   "community",
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
+ },
+ {
+  "category": "screens",
+  "manufacturer": "acer",
+  "model": "X191",
+  "aliases": [],
+  "path": "screens/acer/x191",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "screens",
@@ -1230,32 +1248,10 @@
  },
  {
   "category": "screens",
-  "manufacturer": "dell",
-  "model": "UltraSharp U2311H",
-  "aliases": [
-   "U2311Hb (model on regulatory label; user wrote 'U2311HB')",
-   "Dell U2311H"
-  ],
-  "path": "screens/dell/u2311h",
-  "battery": false,
-  "display": true,
-  "motherboard": true,
-  "confidence": [
-   "provisional"
-  ],
-  "auto_generated": false,
-  "review_status": "reviewed",
-  "readiness": "partial"
- },
- {
-  "category": "screens",
   "manufacturer": "hp",
-  "model": "ZR2440w",
-  "aliases": [
-   "HP ZR2440w 24-inch LED Backlit IPS Monitor",
-   "XW477A8, XW477A4 (part numbers)"
-  ],
-  "path": "screens/hp/zr2440w",
+  "model": "ZR24w",
+  "aliases": [],
+  "path": "screens/hp/zr24w",
   "battery": false,
   "display": true,
   "motherboard": true,
@@ -1263,8 +1259,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "reviewed",
-  "readiness": "partial"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "security_cameras",
@@ -1285,25 +1281,9 @@
  {
   "category": "set_top_boxes",
   "manufacturer": "tivo",
-  "model": "BOLT",
+  "model": "Premiere XL4",
   "aliases": [],
-  "path": "set_top_boxes/tivo/bolt",
-  "battery": false,
-  "display": false,
-  "motherboard": false,
-  "confidence": [
-   "community"
-  ],
-  "auto_generated": false,
-  "review_status": "checked_against_documents",
-  "readiness": "partial"
- },
- {
-  "category": "smart_displays",
-  "manufacturer": "amazon",
-  "model": "Echo Show 5",
-  "aliases": [],
-  "path": "smart_displays/amazon/echo_show_5",
+  "path": "set_top_boxes/tivo/premiere_xl4",
   "battery": false,
   "display": false,
   "motherboard": true,
@@ -1312,7 +1292,24 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
+ },
+ {
+  "category": "smart_displays",
+  "manufacturer": "amazon",
+  "model": "Echo Show 8 (3rd generation)",
+  "aliases": [],
+  "path": "smart_displays/amazon/echo_show_8_3rd_gen",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community",
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "smart_home_hubs",
@@ -1366,19 +1363,19 @@
  },
  {
   "category": "smartwatches",
-  "manufacturer": "apple",
-  "model": "Watch Series 3",
+  "manufacturer": "samsung",
+  "model": "Galaxy Watch (46 mm)",
   "aliases": [],
-  "path": "smartwatches/apple/watch_series_3",
+  "path": "smartwatches/samsung/galaxy_watch_46mm",
   "battery": true,
   "display": true,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "solar_lanterns",
@@ -1462,19 +1459,19 @@
  },
  {
   "category": "thermometers",
-  "manufacturer": "xiaomi",
-  "model": "Mijia Bluetooth Thermometer 2",
+  "manufacturer": "timex",
+  "model": "TX5020",
   "aliases": [],
-  "path": "thermometers/xiaomi/mijia_bluetooth_2",
+  "path": "thermometers/timex/tx5020",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "thermostats",
@@ -1543,34 +1540,34 @@
  {
   "category": "ups",
   "manufacturer": "apc",
-  "model": "Back-UPS 450",
+  "model": "Back-UPS Pro 1000 S",
   "aliases": [],
-  "path": "ups/apc/back_ups_450",
+  "path": "ups/apc/back_ups_pro_1000_s",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "vacuum_cleaners",
   "manufacturer": "dyson",
-  "model": "V8",
+  "model": "DC56",
   "aliases": [],
-  "path": "vacuum_cleaners/dyson/v8",
+  "path": "vacuum_cleaners/dyson/dc56",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "video_doorbells",

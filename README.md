@@ -43,7 +43,7 @@ Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/think
    - `partial`: the guide stops early. Read `open_questions` before you start.
 2. Open `<folder>/disassembly.yaml`. Compare `device.identification` and `not_this_device` with the real device.
 3. Follow `transitions` from top to bottom. `screw_map.svg` shows the positions, if the guide has them.
-4. Not listed: there is no guide. Make one (section 4). Some ThinkPad folders hold only `manuals/` and `sources.md`: the service manual is ready there, the guide is not made yet.
+4. Not listed: there is no guide. Make one (section 4). Some folders (ThinkPads, two monitors) hold only `manuals/` and `sources.md`: the service manual is ready there, the guide is not made yet.
 
 A guide is a **state machine**. The device is always in one state (`S03_base_cover_off`). A transition (`T04_unplug_battery`) moves it to the next.
 
@@ -58,10 +58,12 @@ Dissasembly_guide/
 ├── _template/
 │   ├── disassembly.yaml      ← copy this to start a new device
 │   ├── sources.md            ← copy this too
+│   ├── test_report.md        ← fill this in after a try on a real device (section 8.6)
 │   └── measure_example.json  ← example job for measure_positions.py
 ├── tools/
 │   ├── build_index.py        ← rebuilds DEVICES.md and index.json
-│   ├── check_guide.py        ← checks a guide can be followed start to end, draws screw_map.svg
+│   ├── check_guide.py        ← checks a guide against the rules in this file, draws screw_map.svg. `--all` checks every guide
+│   ├── test_check_guide.py   ← test of the checker itself
 │   ├── measure_positions.py  ← photo or drawing pixels to millimetres
 │   ├── ifixit_import.py      ← creates raw DRAFT guides from iFixit (work material only)
 │   └── attach_manuals.py     ← downloads official manuals into guide folders
@@ -74,7 +76,7 @@ Dissasembly_guide/
 │   │       ├── manuals/           ← full official manuals (PDF/extract) + sources.md (file → URL, links to blocked downloads)
 │   │       └── images/            ← step photos / manual page captures + sources.md (file → URL)
 │   ├── hp/  └── lenovo/
-├── screens/                  ← computer monitors (dell/173fpb, dell/u2311h, hp/zr2440w)
+├── screens/                  ← computer monitors (dell/173fpb, acer/x191, hp/zr24w)
 ├── phones/
 │   ├── apple/  (iphone_*)  ├── samsung/  (galaxy_*)  └── google/  (pixel_*)
 └── tablets/, desktops/, tvs/, drones/ ...  ← one folder per device class, full list in section 6
@@ -227,6 +229,7 @@ Two sources more than about 8 mm apart: look again. It may be a different hole. 
 python tools/check_guide.py laptops/BRAND/MODEL
 ```
 - `FAIL`: fix it. Typical causes: a step starts in a state the laptop is not in, or the count does not match the positions.
+- Typical causes in new guides: a tool that is not in `tools`, a screw without `location`, `count: not_stated` without `repeat_until`, a device with mains voltage that is not unplugged in the first step.
 - `TODO`: go back to the sources and close it. If it cannot be closed, write it in `open_questions`.
 - Open the new `screw_map.svg` and look at it. Are the screws where the photo shows them? Is anything mirrored?
 
@@ -273,7 +276,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `game_consoles` | `game_consoles/sony/playstation_4` | Mains power supply | all main parts |
 | `handheld_consoles` | `handheld_consoles/nintendo/switch` | Battery | all main parts |
 | `game_controllers` | `game_controllers/sony/dualshock_4` | Battery | all main parts |
-| `smartwatches` | `smartwatches/apple/watch_series_3` | Battery | part |
+| `smartwatches` | `smartwatches/samsung/galaxy_watch_46mm` | Battery (under the main board) | all main parts |
 | `earbuds` | `earbuds/samsung/galaxy_buds` | Battery | all main parts |
 | `headphones` | `headphones/sony/wh_1000xm3` | Battery | all main parts |
 | `speakers` | `speakers/jbl/flip_4` | Battery | all main parts |
@@ -285,16 +288,16 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `drones` | `drones/dji/mavic_pro` | Battery | all main parts |
 | `keyboards` | `keyboards/apple/magic_keyboard_2_a2450` | Battery | all main parts |
 | `mice` | `mice/logitech/mx_master` | Battery | all main parts |
-| `printers` | `printers/hp/laserjet_p1102w` | Mains socket, toner | part |
+| `printers` | `printers/hp/laserjet_1320` | Mains, toner | all main parts |
 | `projectors` | `projectors/benq/ht1075` | Mercury lamp | all main parts |
 | `tvs` | `tvs/samsung/ln40c530f` | Mains power board | all main parts |
 | `routers` | `routers/linksys/wrt54g` | No energy source inside, only low-voltage input | all main parts |
 | `external_drives` | `external_drives/western_digital/elements_desktop` | The drive (personal data) | all main parts |
 | `power_banks` | `power_banks/xiaomi/mi_power_bank_10400` | Battery block, soldered: a human finishes | all main parts |
-| `robot_vacuums` | `robot_vacuums/irobot/roomba_650` | Battery | part |
-| `vacuum_cleaners` | `vacuum_cleaners/dyson/v8` | Battery | part |
-| `power_tools` | `power_tools/skil/x_drive_2887` | Battery | part |
-| `ups` | `ups/apc/back_ups_450` | Lead-acid battery | part |
+| `robot_vacuums` | `robot_vacuums/irobot/roomba_980` | Battery | all main parts |
+| `vacuum_cleaners` | `vacuum_cleaners/dyson/dc56` | Battery | all main parts |
+| `power_tools` | `power_tools/ryobi/p202` | Battery | all main parts |
+| `ups` | `ups/apc/back_ups_pro_1000_s` | Lead-acid battery, capacitors | all main parts |
 | `calculators` | `calculators/texas_instruments/ti_84_plus` | AAA cells, then backup cell | all main parts |
 | `thermostats` | `thermostats/nest/learning_thermostat_2nd_gen` | Wall wiring, then battery | all main parts |
 | `vr_headsets` | `vr_headsets/valve/index` | No battery in the headset, only its power adapter | all main parts |
@@ -302,23 +305,23 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `graphics_cards` | `graphics_cards/msi/rtx_3080_suprim` | No energy source, only small capacitors | all main parts |
 | `network_storage` | `network_storage/synology/ds218_plus` | Drives (personal data) | all main parts |
 | `docking_stations` | `docking_stations/lenovo/thinkpad_ultra_dock_40aj` | No energy source inside, only low-voltage input | all main parts |
-| `scanners` | `scanners/canon/canoscan_n670u` | No energy source inside, only low-voltage input | part |
+| `scanners` | `scanners/visioneer/onetouch_7400_usb` | No energy source inside, only low-voltage input | all main parts |
 | `webcams` | `webcams/logitech/c920` | No energy source inside, only low-voltage input | all main parts |
-| `network_switches` | `network_switches/cisco/catalyst_2960_s` | Mains power supply (stays closed) | part |
+| `network_switches` | `network_switches/netgear/gs105` | No energy source inside, only low-voltage input | all main parts |
 | `mobile_hotspots` | `mobile_hotspots/verizon/jetpack_4g_lte` | Battery | all main parts |
 | `smart_home_hubs` | `smart_home_hubs/philips/hue_bridge_pro` | No energy source inside, only low-voltage input | all main parts |
 | **Sound, picture and music** | | | |
 | `smart_speakers` | `smart_speakers/google/home_mini` | No energy source inside, only low-voltage input | all main parts |
-| `smart_displays` | `smart_displays/amazon/echo_show_5` | No energy source inside, only low-voltage input | part |
+| `smart_displays` | `smart_displays/amazon/echo_show_8_3rd_gen` | No energy source inside, only low-voltage input | all main parts |
 | `soundbars` | `soundbars/polk/magnifi` | Mains power supply | all main parts |
 | `boomboxes` | `boomboxes/sony/cfd_s05` | Batteries and mains | all main parts |
-| `portable_radios` | `portable_radios/majority/eddington` | Battery, soldered: a human finishes | part |
+| `portable_radios` | `portable_radios/eton/frx3` | Battery | all main parts |
 | `clock_radios` | `clock_radios/impuls/led_alarm_clock` | Mains | all main parts |
 | `turntables` | `turntables/technics/sl_1900` | Mains | all main parts |
-| `set_top_boxes` | `set_top_boxes/tivo/bolt` | Drive (personal data) | part |
+| `set_top_boxes` | `set_top_boxes/tivo/premiere_xl4` | Mains power supply, drive (personal data) | all main parts |
 | `photo_frames` | `photo_frames/smartparts/sp800ws` | Coin cell | all main parts |
-| `music_keyboards` | `music_keyboards/yamaha/pss_130` | Batteries | part |
-| `camcorders` | `camcorders/jazz/hdv178` | Battery | part |
+| `music_keyboards` | `music_keyboards/yamaha/ypg_225` | Batteries | all main parts |
+| `camcorders` | `camcorders/canon/vixia_hf_r62` | Battery | all main parts |
 | `racing_wheels` | `racing_wheels/logitech/g29` | No energy source inside, only low-voltage input | all main parts |
 | **Home and security** | | | |
 | `smart_locks` | `smart_locks/august/smart_lock_asl_02` | Batteries | all main parts |
@@ -327,39 +330,39 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `air_purifiers` | `air_purifiers/fulminare/h13` | Mains, dust | all main parts |
 | `fans` | `fans/holmes/box_fan` | Mains | all main parts |
 | `cordless_phones` | `cordless_phones/ge/27990g3` | Battery (NiCd) | all main parts |
-| `thermometers` | `thermometers/xiaomi/mijia_bluetooth_2` | Coin cell | part |
+| `thermometers` | `thermometers/timex/tx5020` | Battery | all main parts |
 | **Kitchen** | | | |
-| `coffee_makers` | `coffee_makers/mainstays/12_cup_28035441` | Mains, heat | part |
+| `coffee_makers` | `coffee_makers/hamilton_beach/49980a` | Mains, heat | all main parts |
 | `electric_kettles` | `electric_kettles/ovente/ks88` | Mains, heat | all main parts |
 | `toasters` | `toasters/bella/kitchensmith_12082` | Mains, heat | all main parts |
 | `rice_cookers` | `rice_cookers/oster/4722` | Mains, heat | all main parts |
 | `blenders` | `blenders/oster/16_speed` | Mains, blades | all main parts |
-| `food_processors` | `food_processors/cuisinart/fp_14dca` | Mains, blades | part |
+| `food_processors` | `food_processors/hamilton_beach/70740` | Mains, blades | all main parts |
 | `kitchen_scales` | `kitchen_scales/amazonbasics/ek3211` | Batteries | all main parts |
 | **Personal care and health** | | | |
 | `electric_toothbrushes` | `electric_toothbrushes/oral_b/pro_1000` | Battery, soldered: a human finishes | all main parts |
-| `electric_shavers` | `electric_shavers/braun/series_4000` | Battery cells | part |
+| `electric_shavers` | `electric_shavers/panasonic/es2207p` | Battery cell | all main parts |
 | `hair_dryers` | `hair_dryers/braun/satin_hair_3` | Mains, heat | all main parts |
-| `massage_guns` | `massage_guns/hyggly/percussive` | Battery | part |
-| `blood_pressure_monitors` | `blood_pressure_monitors/sanitas/sbm67` | Batteries | part |
+| `massage_guns` | `massage_guns/hy_impact/03110` | Battery | all main parts |
+| `blood_pressure_monitors` | `blood_pressure_monitors/welch_allyn/spot_vital_signs_lxi` | Lead-acid battery, mains | all main parts |
 | `fitness_trackers` | `fitness_trackers/fitbit/charge_2` | Battery, soldered: a human finishes | all main parts |
 | **On the move** | | | |
-| `electric_scooters` | `electric_scooters/segway/ninebot_max` | Large battery | part |
+| `electric_scooters` | `electric_scooters/segway/ninebot_max` | Large battery | all main parts |
 | `electric_skateboards` | `electric_skateboards/razor/razorx_dlx` | Large battery | all main parts |
 | `gps_navigators` | `gps_navigators/garmin/nuvi_255w` | Battery | all main parts |
 | `dash_cams` | `dash_cams/garmin/dash_cam_20` | Battery | all main parts |
 | `car_key_fobs` | `car_key_fobs/volkswagen/3g0_959_752` | Coin cell | all main parts |
 | `item_trackers` | `item_trackers/apple/airtag` | Coin cell | all main parts |
 | `solar_lanterns` | `solar_lanterns/d_light/s2` | Battery | all main parts |
-| `flashlights` | `flashlights/anker/lc_90` | Battery cell | part |
+| `flashlights` | `flashlights/panasonic/super_lite` | Batteries | all main parts |
 | `walkie_talkies` | `walkie_talkies/kidzlane/walkie_talkie` | Batteries | all main parts |
 | **Tools and toys** | | | |
 | `soldering_irons` | `soldering_irons/ifixit/fixhub` | Heat | all main parts |
-| `multimeters` | `multimeters/ifixit/digital_multimeter` | Batteries | part |
+| `multimeters` | `multimeters/cen_tech/seven_function` | Battery | all main parts |
 | `rc_cars` | `rc_cars/geardup/ford_mustang_gt` | Batteries | all main parts |
 | `electronic_toys` | `electronic_toys/hasbro/furby_2012` | Batteries | all main parts |
 
-"part" means that the sources stop before all main parts are out. "all main parts" can still end with one soldered block (for example motor, board and battery): the robot hands that block to a human. The last state of a "part" guide is called `end_of_sources`. `open_questions` in the guide says what is missing.
+Every guide in the dataset is full since 2026-12-26. Keep it that way: a device whose sources stop early does not get a guide. "all main parts" can still end with one soldered block (for example motor, board and battery): the robot hands that block to a human. `open_questions` in the guide names what stays joined.
 The examples outside `laptops` are checked against documents only. Most have **one** source (iFixit, `community`) and **no positions in mm**: they say where each screw is in words. They show how a guide for that class is built. The laptop guides in section 1 show the full quality, with positions.
 
 **Add a device of an existing class:** follow section 4, with these changes:
@@ -367,7 +370,7 @@ The examples outside `laptops` are checked against documents only. Most have **o
 2. Replace the laptop order (step 5) with this one: remove outside power, wait if there are capacitors, open, disconnect the battery or take out the power supply, then display, boards and the rest.
 3. Choose the orientation and write it in `coordinate_frame.description`. Every `flip` action must say which side is up afterwards.
 4. No service manual: use iFixit and set `community`. General knowledge gets the source `GENERAL-PRACTICE` and `provisional`.
-5. If the sources stop early, end the guide there. Name the missing parts in `open_questions`. Do not invent the rest.
+5. If the sources stop early, look for more sources first. Still not enough: choose another device of the same class that has a complete source. Do not invent the rest. If the user wants exactly that model, end the last state in `end_of_sources`, name the missing parts in `open_questions`, and tell the user the guide is `partial`.
 
 **Add a new class:** make the folder, write one good example, add a row to the table above, add its dangers to section 7, and check `NO_BATTERY` in `tools/build_index.py`.
 
@@ -503,11 +506,12 @@ Auto-generated drafts also have `step` (source step number) and `note` (the sour
 ### 8.1 Action vocabulary (`op`)
 `power_off`, `unplug_ac`, `disconnect_peripherals`, `firmware_setting` (BIOS/UEFI/OS setting, e.g. disable battery, flashlight discharge), `eject_tray`, `remove_accessory` (pen, SIM, connector cover…), `flip` (turn device over), `place` (position/orientation/fixture), `heat` (soften adhesive; see rule 14), `loosen_screws` (captive screws, stay in part), `remove_screws` (screws come out — robot must store them), `pry` (plastic tool / pick / suction along a seam), `release_latch` / `release_clips`, `disconnect_connector`, `peel` (tape, mylar, film, adhesive strips, adhesive remover), `unroute_cable`, `lift_remove`, `slide_out`, `rotate` (hinge/lid/display/battery), `press_hold` (e.g. power button), `wait`, `inspect`.
 
-`repeat_until` on an action: do it again, one plug or part at a time, until this text is true. Used where the source gives no number.
+`repeat_until` on an action: do it again, one plug or part at a time, until this text is true. Used where the source gives no number. A screw action with `count: not_stated` must have it.
+`tool` is an ID from the `tools` list. `grip` is free text: how to hold the part (fingers, suction, wide gripper).
 `drive` values that end in `_unsized`: the type of head is known (read from a photo), the size is not. Try the bit that fills the head.
 
 ### 8.2 Connector `method` vocabulary
-`pull_tab` (pull tag/loop straight out), `fingernail_lever` (lever plug out with fingernail, never pull wire), `zif_flip` (flip locking flap, then slide ribbon out), `lift_vertical` (press-fit board-to-board / phone flex, lift straight up), `coax_snap` (antenna U.FL, lift straight up with tweezers/spudger), `jst_pull` (grip housing sides, pull parallel to board), `bail_latch` (swing the metal bar up, then slide the plug out parallel to the board).
+`pull_tab` (pull tag/loop straight out), `fingernail_lever` (lever plug out with fingernail, never pull wire), `zif_flip` (flip locking flap, then slide ribbon out), `lift_vertical` (press-fit board-to-board / phone flex, lift straight up), `coax_snap` (antenna U.FL, lift straight up with tweezers/spudger), `jst_pull` (grip housing sides, pull parallel to board), `bail_latch` (swing the metal bar up, then slide the plug out parallel to the board), `not_stated` (the source does not say: camera first, look for a flap, bar or clip).
 
 Never guess the method: a plug pulled the wrong way breaks. Take the direction from the arrow in the manual figure and write it in `direction` (`+x`, `-y`, `+z`...).
 
@@ -527,6 +531,12 @@ Never guess the method: a plug pulled the wrong way breaks. Take the direction f
 - `community` — iFixit/forum/video only.
 - `provisional` — taken from a sibling/related model or general practice. A robot must run these steps in **inspect-first** mode (camera check before acting).
 - `conflict` — sources disagree; both values are written in `conflicts`. Default: trust the official manual.
+
+### 8.6 Test reports
+After a try on a real device, copy `_template/test_report.md` to the model folder as `test_report.md` and fill it in. Then correct the guide:
+- A value measured on the real device beats every document. Add the source `TEST-REPORT` to the step and to `sources.md`, and write the old value in `conflicts`.
+- The whole guide worked from start to end: a human may set `review_status: tested_on_device`.
+- It stopped early: leave `review_status` as it is, and write in `open_questions` what stopped it.
 
 ## 9. Licence and credits
 

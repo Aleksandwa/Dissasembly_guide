@@ -30,6 +30,7 @@ tools:
   - {id: pick, description: "Thin plastic opening picks"}
 
 hazards:
+  - {id: alkaline, description: "AA or AAA cells can leak", mitigation: "White or brown crust: gloves, human"}
   - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
   - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
 

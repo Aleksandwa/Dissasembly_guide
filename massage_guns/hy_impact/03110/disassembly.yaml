@@ -1,0 +1,165 @@
+# Example guide for the device class "massage_guns" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: massage_gun
+  manufacturer: hy_impact
+  model: "Muscle Massager 03110"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Theragun: glued and pressed cover (iFixit 204220)"
+  identification: "Black T-shaped massage gun, 'HY-IMPACT' on the side, item no. 03110 on the bottom label. 7.4 V battery."
+
+coordinate_frame:
+  description: "Gun lies on its side, handle toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_battery_out
+  bonus: [S07_disassembled]
+  final: S07_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off and checked"}
+  - {id: S02_lid_open, description: "Lid with the control board off"}
+  - {id: S03_battery_unplugged, description: "Battery and motor unplugged, control lid off"}
+  - {id: S04_battery_out, description: "Battery out of the handle"}
+  - {id: S05_body_open, description: "Barrel shell off"}
+  - {id: S06_motor_out, description: "Motor with arm out"}
+  - {id: S07_disassembled, description: "Control board out of its lid"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger"}
+      - {op: remove_accessory, target: "massage head"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_197576_s1.jpg]
+    sources: ["IFIXIT-197576#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_control_lid
+    from: S01_safe
+    to: S02_lid_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "side of the round lid at the back"}
+      - {op: rotate, target: "round lid at the back", note: "The arrow in photo 1.2 shows the way"}
+      - {op: lift_remove, target: "lid", note: "Only a few cm: two plugs hold it"}
+    verify: "Board with two white plugs visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_197576_s1_1.jpg, images/ifixit_197576_s2.jpg]
+    sources: ["IFIXIT-197576#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_unplug_battery
+    from: S02_lid_open
+    to: S03_battery_unplugged
+    requires: [T02_open_control_lid]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "battery plug: red and blue wire", method: jst_pull, direction: "straight out, away from the board", note: "Mark plug and socket first"}
+      - {op: disconnect_connector, target: "motor plug: red, blue and yellow wire", method: jst_pull, direction: "straight out, away from the board"}
+      - {op: lift_remove, target: "lid with the control board"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "No wire on the board"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_197576_s2_1.jpg]
+    sources: ["IFIXIT-197576#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_battery
+    from: S03_battery_unplugged
+    to: S04_battery_out
+    requires: [T03_unplug_battery]
+    goal_relevant: primary
+    actions:
+      - {op: flip, note: "Handle end up"}
+      - {op: peel, target: "label on the handle end"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: not_stated, location: "under the label"}
+      - {op: lift_remove, target: "handle end cap"}
+      - {op: lift_remove, target: "sponge beside the battery"}
+      - {op: slide_out, target: "battery", direction: "straight out of the handle, wires last", note: "The two wires run up through the body: guide them"}
+    verify: "Handle empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_197576_s5_1.jpg, images/ifixit_197576_s6.jpg]
+    sources: ["IFIXIT-197576#5-6"]
+    confidence: community
+    conflicts:
+      - "iFixit takes the motor out before the battery. The battery bay opens on its own, so this guide takes the battery first. If the plug does not pass the body, do the next step first."
+
+  - id: T05_split_body
+    from: S04_battery_out
+    to: S05_body_open
+    requires: [T04_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "side of the barrel, near the head end"}
+      - {op: lift_remove, target: "barrel shell"}
+    verify: "Motor and rocker arm visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_197576_s3.jpg, images/ifixit_197576_s3_1.jpg]
+    sources: ["IFIXIT-197576#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_motor
+    from: S05_body_open
+    to: S06_motor_out
+    requires: [T05_split_body]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: not_stated, location: "bearing at the piston end of the arm"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "corners of the motor frame"}
+      - {op: lift_remove, target: "motor with arm"}
+    verify: "Only the piston stays in the barrel"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_197576_s4.jpg, images/ifixit_197576_s4_1.jpg]
+    sources: ["IFIXIT-197576#4"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_control_board
+    from: S06_motor_out
+    to: S07_disassembled
+    requires: [T06_remove_motor]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "control board in the round lid"}
+      - {op: lift_remove, target: "control board"}
+    verify: "Lid empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_197576_s2.jpg]
+    sources: ["IFIXIT-197576#2"]
+    confidence: provisional
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Screw counts of body, handle cap and control board were counted in the photos. The text only gives 1 bearing and 4 motor screws."
+  - "Taking the board out of its lid is not described. The photo shows four screws."
+  - "The source says most guns of this shape are built the same way."

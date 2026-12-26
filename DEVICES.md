@@ -4,7 +4,7 @@
 
 B = battery removal, D = display/screen, M = motherboard. Readiness: `full with positions` = all main parts, screw positions in mm. `full without positions` = all main parts, but the robot finds the screws by camera from a description in words. `partial` = the guide stops early: read `open_questions` first. "Full" = all main parts (battery, main board, screen and the main units the device has) come out as far as possible without soldering or cutting. Parts that stay in are named in `open_questions`. All guides are checked against documents only. No guide has been tested on a real device yet.
 
-full with positions: 7 | full without positions: 68 | partial: 24
+full with positions: 7 | full without positions: 92
 
 ## air_purifiers / fulminare
 
@@ -30,11 +30,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | 16-Speed Blender | `blenders/oster/16_speed` |  |  | x | community | full without positions |
 
-## blood_pressure_monitors / sanitas
+## blood_pressure_monitors / welch_allyn
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| SBM67 | `blood_pressure_monitors/sanitas/sbm67` | x |  | x | community | partial |
+| Spot Vital Signs LXi | `blood_pressure_monitors/welch_allyn/spot_vital_signs_lxi` | x | x | x | official | full without positions |
 
 ## boomboxes / sony
 
@@ -48,11 +48,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | TI-84 Plus | `calculators/texas_instruments/ti_84_plus` | x |  | x | community | full without positions |
 
-## camcorders / jazz
+## camcorders / canon
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| HDV178 | `camcorders/jazz/hdv178` | x |  | x | community | partial |
+| VIXIA HF R62 | `camcorders/canon/vixia_hf_r62` | x | x | x | community | full without positions |
 
 ## cameras / canon
 
@@ -72,11 +72,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | LED Alarm Clock Radio | `clock_radios/impuls/led_alarm_clock` |  |  | x | community, provisional | full without positions |
 
-## coffee_makers / mainstays
+## coffee_makers / hamilton_beach
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| 12 Cup Drip Coffee Maker 28035441 | `coffee_makers/mainstays/12_cup_28035441` |  |  |  | community | partial |
+| 49980A | `coffee_makers/hamilton_beach/49980a` |  |  | x | provisional | full without positions |
 
 ## cordless_phones / ge
 
@@ -130,13 +130,13 @@ full with positions: 7 | full without positions: 68 | partial: 24
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Ninebot Max | `electric_scooters/segway/ninebot_max` | x |  | x | community | partial |
+| Ninebot Max | `electric_scooters/segway/ninebot_max` | x |  | x | community | full without positions |
 
-## electric_shavers / braun
+## electric_shavers / panasonic
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Series 4000 (for example 4740) | `electric_shavers/braun/series_4000` | x |  |  | community | partial |
+| ES2207P | `electric_shavers/panasonic/es2207p` | x |  |  | community | full without positions |
 
 ## electric_skateboards / razor
 
@@ -174,17 +174,17 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | Charge 2 | `fitness_trackers/fitbit/charge_2` | x | x |  | community | full without positions |
 
-## flashlights / anker
+## flashlights / panasonic
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| LC-90 | `flashlights/anker/lc_90` | x |  |  | community | partial |
+| Super Lite | `flashlights/panasonic/super_lite` | x |  |  | community | full without positions |
 
-## food_processors / cuisinart
+## food_processors / hamilton_beach
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| FP-14DCA | `food_processors/cuisinart/fp_14dca` |  |  | x | community | partial |
+| 70740 | `food_processors/hamilton_beach/70740` |  |  |  | community | full without positions |
 
 ## game_consoles / sony
 
@@ -268,11 +268,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 | ThinkPad T480 | `laptops/lenovo/thinkpad_t480` | x | x | x | official, verified | full with positions |
 | ThinkPad X390 | `laptops/lenovo/thinkpad_x390` | x | x | x | verified | full with positions |
 
-## massage_guns / hyggly
+## massage_guns / hy_impact
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Percussive Massage Gun | `massage_guns/hyggly/percussive` | x |  |  | community | partial |
+| Muscle Massager 03110 | `massage_guns/hy_impact/03110` | x |  | x | community | full without positions |
 
 ## media_players / apple
 
@@ -292,17 +292,17 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | Jetpack 4G LTE Mobile Hotspot | `mobile_hotspots/verizon/jetpack_4g_lte` | x |  | x | community | full without positions |
 
-## multimeters / ifixit
+## multimeters / cen_tech
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Digital Multimeter | `multimeters/ifixit/digital_multimeter` | x |  |  | community | partial |
+| Seven Function Digital Multimeter | `multimeters/cen_tech/seven_function` | x | x | x | community | full without positions |
 
 ## music_keyboards / yamaha
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| PSS-130 | `music_keyboards/yamaha/pss_130` | x |  |  | community | partial |
+| YPG-225 | `music_keyboards/yamaha/ypg_225` | x | x | x | community | full without positions |
 
 ## music_players / apple
 
@@ -316,11 +316,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | DiskStation DS218+ | `network_storage/synology/ds218_plus` |  |  | x | community | full without positions |
 
-## network_switches / cisco
+## network_switches / netgear
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Catalyst 2960-S | `network_switches/cisco/catalyst_2960_s` |  |  |  | community | partial |
+| ProSAFE GS105 | `network_switches/netgear/gs105` |  |  | x | community, provisional | full without positions |
 
 ## phones / apple
 
@@ -348,11 +348,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | SP800WS | `photo_frames/smartparts/sp800ws` |  | x | x | community | full without positions |
 
-## portable_radios / majority
+## portable_radios / eton
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Eddington | `portable_radios/majority/eddington` | x |  |  | community | partial |
+| FRX3 | `portable_radios/eton/frx3` | x |  | x | community | full without positions |
 
 ## power_banks / xiaomi
 
@@ -360,17 +360,17 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | Mi Power Bank 10400 mAh | `power_banks/xiaomi/mi_power_bank_10400` | x |  |  | community | full without positions |
 
-## power_tools / skil
+## power_tools / ryobi
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| X-Drive 18V drill (model 2887) | `power_tools/skil/x_drive_2887` | x |  |  | community | partial |
+| P202 | `power_tools/ryobi/p202` | x |  | x | community | full without positions |
 
 ## printers / hp
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| LaserJet P1102w | `printers/hp/laserjet_p1102w` |  |  | x | community | partial |
+| LaserJet 1320 | `printers/hp/laserjet_1320` |  | x | x | provisional | full without positions |
 
 ## projectors / benq
 
@@ -400,7 +400,7 @@ full with positions: 7 | full without positions: 68 | partial: 24
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Roomba 650 | `robot_vacuums/irobot/roomba_650` | x |  | x | community | partial |
+| Roomba 980 | `robot_vacuums/irobot/roomba_980` | x |  | x | community | full without positions |
 
 ## routers / linksys
 
@@ -408,24 +408,29 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | WRT54G | `routers/linksys/wrt54g` |  |  | x | community, provisional | full without positions |
 
-## scanners / canon
+## scanners / visioneer
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| CanoScan N670U | `scanners/canon/canoscan_n670u` |  |  |  | community | partial |
+| OneTouch 7400 USB | `scanners/visioneer/onetouch_7400_usb` |  |  | x | community, provisional | full without positions |
+
+## screens / acer
+
+| Model | Folder | B | D | M | Confidence | Readiness |
+|---|---|---|---|---|---|---|
+| X191 | `screens/acer/x191` |  | x | x | community | full without positions |
 
 ## screens / dell
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
 | 173FPb | `screens/dell/173fpb` |  | x | x | community | full without positions |
-| UltraSharp U2311H | `screens/dell/u2311h` |  | x | x | provisional | partial |
 
 ## screens / hp
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| ZR2440w | `screens/hp/zr2440w` |  | x | x | provisional | partial |
+| ZR24w | `screens/hp/zr24w` |  | x | x | provisional | full without positions |
 
 ## security_cameras / swann
 
@@ -437,13 +442,13 @@ full with positions: 7 | full without positions: 68 | partial: 24
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| BOLT | `set_top_boxes/tivo/bolt` |  |  |  | community | partial |
+| Premiere XL4 | `set_top_boxes/tivo/premiere_xl4` |  |  | x | community | full without positions |
 
 ## smart_displays / amazon
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Echo Show 5 | `smart_displays/amazon/echo_show_5` |  |  | x | community | partial |
+| Echo Show 8 (3rd generation) | `smart_displays/amazon/echo_show_8_3rd_gen` |  | x | x | community, provisional | full without positions |
 
 ## smart_home_hubs / philips
 
@@ -463,11 +468,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | Home Mini | `smart_speakers/google/home_mini` |  |  | x | community, provisional | full without positions |
 
-## smartwatches / apple
+## smartwatches / samsung
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Watch Series 3 | `smartwatches/apple/watch_series_3` | x | x |  | community | partial |
+| Galaxy Watch (46 mm) | `smartwatches/samsung/galaxy_watch_46mm` | x | x | x | community | full without positions |
 
 ## solar_lanterns / d_light
 
@@ -499,11 +504,11 @@ full with positions: 7 | full without positions: 68 | partial: 24
 |---|---|---|---|---|---|---|
 | iPad 6 (Wi-Fi) | `tablets/apple/ipad_6_wi_fi` | x | x | x | community | full without positions |
 
-## thermometers / xiaomi
+## thermometers / timex
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Mijia Bluetooth Thermometer 2 | `thermometers/xiaomi/mijia_bluetooth_2` | x |  |  | community | partial |
+| TX5020 | `thermometers/timex/tx5020` | x | x | x | community | full without positions |
 
 ## thermostats / nest
 
@@ -533,13 +538,13 @@ full with positions: 7 | full without positions: 68 | partial: 24
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Back-UPS 450 | `ups/apc/back_ups_450` | x |  |  | community | partial |
+| Back-UPS Pro 1000 S | `ups/apc/back_ups_pro_1000_s` | x | x | x | community | full without positions |
 
 ## vacuum_cleaners / dyson
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| V8 | `vacuum_cleaners/dyson/v8` | x |  |  | community | partial |
+| DC56 | `vacuum_cleaners/dyson/dc56` | x |  | x | community | full without positions |
 
 ## video_doorbells / ring
 

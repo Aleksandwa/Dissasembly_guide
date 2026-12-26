@@ -65,8 +65,8 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: wait, tool: heat, note: ">= 2 min on back cover"}
-      - {op: pry, tool: suction_cup, note: "suction at right edge, lift, insert pick"}
-      - {op: pry, tool: opening_pick, path: "right edge to top-right corner, then around; third pick at bottom edge; leave picks in"}
+      - {op: pry, target: "back cover, right edge", tool: suction_cup, note: "suction at right edge, lift, insert pick"}
+      - {op: pry, target: "back cover adhesive, all round", tool: opening_pick, path: "right edge to top-right corner, then around; third pick at bottom edge; leave picks in"}
       - {op: lift_remove, target: back_cover}
     verify: "Back cover off"
     on_failure: "Reheat"
@@ -100,8 +100,8 @@ transitions:
     actions:
       - {op: disconnect_connector, target: "interconnect cable", method: lift_vertical, direction: "straight up"}
       - {op: unroute_cable, target: "bend interconnect cable toward charging port (no sharp fold); tape aside"}
-      - {op: peel, tool: ipa, note: "drops into left-edge gap; tilt 45 degrees; wait >= 1 min"}
-      - {op: pry, tool: plastic_card, note: "insert at widest gap, slide under battery"}
+      - {op: peel, target: "battery adhesive, through the left gap", tool: ipa, note: "drops into left-edge gap; tilt 45 degrees; wait >= 1 min"}
+      - {op: pry, target: "battery, widest gap. Never bend it", tool: plastic_card, note: "insert at widest gap, slide under battery"}
       - {op: lift_remove, target: battery}
     verify: "Battery out"
     on_failure: "Repeat IPA; never bend"

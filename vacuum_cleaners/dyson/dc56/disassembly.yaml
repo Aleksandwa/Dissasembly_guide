@@ -1,0 +1,155 @@
+# Example guide for the device class "vacuum_cleaners" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: vacuum_cleaner
+  manufacturer: dyson
+  model: "DC56"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Dyson V6, V7, V8 and later: battery in the handle foot, other screws"
+  identification: "Small white hand-held vacuum, 'dyson' with a purple button on top."
+
+coordinate_frame:
+  description: "Vacuum lies on its side, trigger toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_battery_out
+  bonus: [S03_motor_out]
+  final: S06_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: torx_t8, description: "Torx T8"}
+  - {id: spudger, description: "Plastic spudger"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: dust, description: "Dust and dirt inside", mitigation: "Empty the bin first, work over a tray"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Off, bin half and motor half apart"}
+  - {id: S02_battery_out, description: "Battery out"}
+  - {id: S03_motor_out, description: "Back plate off, motor with its board out"}
+  - {id: S04_bin_off, description: "Dust bin off"}
+  - {id: S05_cyclone_open, description: "Cyclone apart"}
+  - {id: S06_disassembled, description: "Nozzle holder off"}
+
+transitions:
+  - id: T01_split_body
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_peripherals, target: "charger"}
+      - {op: remove_accessory, target: "nozzle"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+      - {op: press_hold, target: "purple button on top", note: "Never touch the red trigger: the motor starts at once"}
+      - {op: lift_remove, target: "bin half", note: "Off the motor half"}
+      - {op: lift_remove, target: "filter"}
+    verify: "Two halves on the table"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_98529_s2.jpg, images/ifixit_98529_s3.jpg]
+    sources: ["IFIXIT-98529#1-4", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_battery
+    from: S01_safe
+    to: S02_battery_out
+    requires: [T01_split_body]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "10 mm", location: "inside, below the filter seat"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "25 mm", location: "back of the handle: the lower of two holes, at the height of the battery post"}
+      - {op: slide_out, target: "battery", direction: "down and away from the body"}
+    verify: "Handle open at the bottom, trigger does nothing"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_98527_s5.jpg, images/ifixit_98527_s6.jpg, images/ifixit_98527_s7.jpg]
+    sources: ["IFIXIT-98527#5-7"]
+    confidence: community
+    conflicts:
+      - "iFixit writes \"#000 25mm\" for the second screw but lists only a Phillips #1 driver."
+      - "Two holes are in the back of the handle. The photo of the battery guide does not show clearly which one it uses. The motor guide opens the upper one for the back plate, so the lower one must be the battery. Battery stays put: check the other hole."
+
+  - id: T03_remove_motor
+    from: S02_battery_out
+    to: S03_motor_out
+    requires: [T02_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "10 mm", location: "back of the handle, upper hole"}
+      - {op: pry, target: "round back plate with the MAX button", tool: spudger, note: "A thin wire joins it to the board: do not pull"}
+      - {op: lift_remove, target: "back plate"}
+      - {op: pry, target: "edge of the motor, all round", tool: spudger, note: "Plastic tool only"}
+      - {op: lift_remove, target: "motor with its circuit board", note: "Guide the red and black wires out of the handle"}
+    verify: "Motor bay empty, no wire torn"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_98529_s8.jpg, images/ifixit_98529_s9.jpg, images/ifixit_98529_s10.jpg]
+    sources: ["IFIXIT-98529#8-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_bin
+    from: S03_motor_out
+    to: S04_bin_off
+    requires: [T03_remove_motor]
+    goal_relevant: optional
+    actions:
+      - {op: release_latch, target: "red lever on the side", note: "Bottom lid opens: hold it over a bin bag"}
+      - {op: release_latch, target: "red lever below"}
+      - {op: lift_remove, target: "cyclone unit", note: "Up and away from the bin"}
+    verify: "Clear bin empty and apart"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_98531_s4.jpg, images/ifixit_98531_s7.jpg]
+    sources: ["IFIXIT-98531#4-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_open_cyclone
+    from: S04_bin_off
+    to: S05_cyclone_open
+    requires: [T04_remove_bin]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: torx_t8, size: "18 mm", location: "back of the cyclone"}
+      - {op: rotate, target: "lower part of the round screen", direction: "to the left"}
+      - {op: slide_out, target: "lower part of the screen", direction: "down"}
+      - {op: slide_out, target: "rest of the screen", direction: "down"}
+      - {op: remove_screws, count: 6, captive: false, drive: torx_t8, size: "26 mm", location: "ring in the middle of the cyclone"}
+      - {op: lift_remove, target: "cyclone body"}
+    verify: "Screen, cones and top lie apart"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_98528_s8.jpg, images/ifixit_98528_s9.jpg, images/ifixit_98528_s11.jpg]
+    sources: ["IFIXIT-98528#8-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_holder
+    from: S05_cyclone_open
+    to: S06_disassembled
+    requires: [T05_open_cyclone]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t8, size: "26 mm", location: "back of the nozzle holder"}
+      - {op: pry, target: "nozzle holder", tool: spudger}
+      - {op: lift_remove, target: "nozzle holder"}
+    verify: "Holder off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_98532_s8.jpg, images/ifixit_98532_s10.jpg]
+    sources: ["IFIXIT-98532#8-11"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "How the motor wires end in the handle is not in the source. If there is a plug, open it; soldered wires stay on."
+  - "The circuit board is fixed to the motor."

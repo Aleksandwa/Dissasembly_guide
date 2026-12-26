@@ -1,0 +1,184 @@
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: screen
+  manufacturer: hp
+  model: "ZR24w"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "HP ZR2440w: LED backlight, other panel"
+    - "HP ZR22w and ZR30w"
+  identification: "24-inch LCD monitor with a silver stand foot, 'HP ZR24w' on the front."
+
+coordinate_frame:
+  description: "Monitor lies on its screen, socket edge toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_safe
+  bonus: [S06_panel_out, S08_disassembled]
+  final: S08_disassembled
+
+tools:
+  - {id: phillips, description: "Phillips, size not stated in the source: match the screw head"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: nut_5mm, description: "Nut driver 5 mm"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_stand_off, description: "Stand off"}
+  - {id: S03_mount_off, description: "Quick-release plate off"}
+  - {id: S04_back_off, description: "Back cover off"}
+  - {id: S05_bezel_off, description: "Front frame, buttons and lens off"}
+  - {id: S06_panel_out, description: "Panel separate from the chassis"}
+  - {id: S07_chassis_open, description: "Socket bracket free"}
+  - {id: S08_disassembled, description: "Main board and power board out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "VGA, DVI, DisplayPort and USB cables"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_stand
+    from: S01_safe
+    to: S02_stand_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_latch, target: "snap at the top of the stand, on the back"}
+      - {op: lift_remove, target: "screen head", direction: "straight up", note: "Off the stand, two grippers"}
+      - {op: flip, note: "Screen down on a soft mat"}
+    verify: "Head without stand"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p3-4"]
+    confidence: official
+    conflicts: []
+
+  - id: T03_remove_mount
+    from: S02_stand_off
+    to: S03_mount_off
+    requires: [T02_remove_stand]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips, size: not_stated, location: "quick-release plate in the middle of the back"}
+      - {op: lift_remove, target: "quick-release plate"}
+    verify: "Back cover free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p4-5"]
+    confidence: official
+    conflicts: []
+
+  - id: T04_remove_back
+    from: S03_mount_off
+    to: S04_back_off
+    requires: [T03_remove_mount]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "the two openings in the bottom edge of the back cover", tool: plastic_pry, note: "HP calls them disassembly holes"}
+      - {op: lift_remove, target: "back cover"}
+    verify: "Metal chassis visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p5"]
+    confidence: official
+    conflicts: []
+
+  - id: T05_remove_bezel
+    from: S04_back_off
+    to: S05_bezel_off
+    requires: [T04_remove_back]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "front frame", note: "The button cable may still be on: look"}
+      - {op: inspect, target: "button cable", check: "Unplug it if it joins frame and chassis. HP does not describe it"}
+      - {op: lift_remove, target: "button strip out of the frame"}
+      - {op: lift_remove, target: "small lens beside the buttons"}
+    verify: "Panel on its chassis"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p6"]
+    confidence: official
+    conflicts: []
+
+  - id: T06_separate_panel
+    from: S05_bezel_off
+    to: S06_panel_out
+    requires: [T05_remove_bezel]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips, size: not_stated, location: "side edges of the chassis, two on each long side"}
+      - {op: rotate, target: "chassis: open it like a book, slowly", note: "Cables join panel and chassis"}
+      - {op: disconnect_connector, target: "one cable between panel and chassis (lamps, picture)", method: not_stated, direction: "straight out, hold the plug", note: "HP does not name the plugs. Look at each one first", repeat_until: "no cable between panel and chassis"}
+      - {op: lift_remove, target: "chassis", note: "The panel holds 6 mercury lamps: keep it whole"}
+    verify: "Panel alone"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p7"]
+    confidence: official
+    conflicts:
+      - "The drawing on page 7 shows four arrows to the front long edge and corners. Count four screws round the chassis."
+
+  - id: T07_open_chassis
+    from: S06_panel_out
+    to: S07_chassis_open
+    requires: [T06_separate_panel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 5, captive: false, drive: phillips, size: not_stated, location: "socket bracket of the chassis: beside the video sockets", note: "The tool list also names a 5 mm hex driver: some of these can be hexagonal posts"}
+      - {op: lift_remove, target: "cover of the chassis"}
+    verify: "Boards visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p7"]
+    confidence: official
+    conflicts: []
+
+  - id: T08_remove_boards
+    from: S07_chassis_open
+    to: S08_disassembled
+    requires: [T07_open_chassis]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: phillips, size: not_stated, location: "two boards: four along the back edge, two at the front edge"}
+      - {op: disconnect_connector, target: "one cable between the boards", method: not_stated, direction: "straight out, hold the plug", repeat_until: "no cable between the boards"}
+      - {op: lift_remove, target: "main board"}
+      - {op: lift_remove, target: "power and lamp driver board", note: "High-voltage capacitors: by the edges only"}
+    verify: "Chassis empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["HP-ZR24W-EOL#p7"]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "HP counts three boards: main board, power board and lamp driver (inverter) board. The drawings do not show where the lamp driver board sits. Look for it before you recycle the chassis."
+  - "HP lists cross-head drivers of 5.5 mm and 3 mm and a hex driver of 5 mm, but does not say which screw needs which."
+  - "HP shows on page 2 how the panel itself is opened. Not included here, because of the 6 mercury lamps."
+  - "Cables between the parts are not described by HP."

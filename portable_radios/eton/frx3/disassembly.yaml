@@ -1,0 +1,196 @@
+# Example guide for the device class "portable_radios" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: portable_radio
+  manufacturer: eton
+  model: "FRX3"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Eton FRX1, FRX2 and FRX5"
+  identification: "Red or black emergency radio with a crank, solar panel on top and an LED lamp, 'eton FRX3'."
+
+coordinate_frame:
+  description: "Radio lies on its front, crank toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: [S07_board_free]
+  final: S08_disassembled
+
+tools:
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery pack out"}
+  - {id: S02_halves_free, description: "Case screws out"}
+  - {id: S03_open, description: "Halves apart"}
+  - {id: S04_solar_out, description: "Solar panel and LED lamp out"}
+  - {id: S05_io_board_free, description: "Socket board and rod antenna free"}
+  - {id: S06_dials_out, description: "Tuning and volume dial out"}
+  - {id: S07_board_free, description: "Main board folded out"}
+  - {id: S08_disassembled, description: "Dynamo out"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "USB cable"}
+      - {op: pry, target: "plastic tab of the battery cover", tool: plastic_pry}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+      - {op: disconnect_connector, target: "battery pack plug", method: jst_pull, direction: "straight out, hold the plug"}
+      - {op: lift_remove, target: "battery pack"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Bay empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_58104_s1.jpg, images/ifixit_58104_s2.jpg]
+    sources: ["IFIXIT-58104#1-2", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_battery_out
+    to: S02_halves_free
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "22 mm", location: "bottom of the front face"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "22 mm", location: "back, upper end"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "10 mm", location: "middle of the back, deep holes: long thin screwdriver"}
+      - {op: pry, target: "rubber foot, 1 of 2", tool: plastic_pry}
+      - {op: pry, target: "rubber foot, 2 of 2", tool: plastic_pry}
+    verify: "Six screws in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60099_s3.jpg, images/ifixit_60099_s4.jpg, images/ifixit_60099_s5.jpg, images/ifixit_60099_s6.jpg]
+    sources: ["IFIXIT-60099#3-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_split_case
+    from: S02_halves_free
+    to: S03_open
+    requires: [T02_open_case]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "back half", note: "A few cm: three cables join the halves"}
+      - {op: disconnect_connector, target: "cable between the halves, 1 of 3", method: jst_pull, direction: "straight out of the main board"}
+      - {op: disconnect_connector, target: "cable between the halves, 2 of 3", method: jst_pull, direction: "straight out of the main board"}
+      - {op: disconnect_connector, target: "cable between the halves, 3 of 3", method: jst_pull, direction: "straight out of the main board"}
+      - {op: lift_remove, target: "back half"}
+    verify: "Main board fully visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60101_s7.jpg]
+    sources: ["IFIXIT-60105#7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_solar_and_lamp
+    from: S03_open
+    to: S04_solar_out
+    requires: [T03_split_case]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "solar panel plug on the main board", method: jst_pull, direction: "straight up"}
+      - {op: lift_remove, target: "solar panel", direction: "straight up", note: "Not glued"}
+      - {op: disconnect_connector, target: "LED lamp plug on the main board", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "LED lamp unit"}
+    verify: "Both slots empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_57620_s8.jpg, images/ifixit_57620_s9.jpg, images/ifixit_60481_s8.jpg]
+    sources: ["IFIXIT-57620#8-9", "IFIXIT-60481#8-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_io_board
+    from: S04_solar_out
+    to: S05_io_board_free
+    requires: [T04_remove_solar_and_lamp]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "small wire clip above the socket board"}
+      - {op: lift_remove, target: "wire clip"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "socket board, one at each end"}
+      - {op: lift_remove, target: "socket board", direction: "straight up", note: "Red and white wire to the spare battery bay are soldered: it stays on them"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "rod antenna"}
+      - {op: slide_out, target: "rod antenna", direction: "out through the back"}
+    verify: "Back half bare except for the battery contacts"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60104_s9.jpg, images/ifixit_60104_s10.jpg, images/ifixit_60103_s8.jpg]
+    sources: ["IFIXIT-60104#9-11", "IFIXIT-60103#8-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_dials
+    from: S05_io_board_free
+    to: S06_dials_out
+    requires: [T05_remove_io_board]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "tuning dial plug on the main board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "10 mm", location: "tuning dial panel"}
+      - {op: lift_remove, target: "tuning dial", direction: "straight up"}
+      - {op: disconnect_connector, target: "volume dial plug on the socket board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "10 mm", location: "volume dial panel"}
+      - {op: lift_remove, target: "volume dial", direction: "straight up"}
+    verify: "Both dials out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60105_s8.jpg, images/ifixit_60105_s9.jpg, images/ifixit_59656_s9.jpg]
+    sources: ["IFIXIT-60105#8-10", "IFIXIT-59656#8-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_free_main_board
+    from: S06_dials_out
+    to: S07_board_free
+    requires: [T06_remove_dials]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "one plug on the main board", method: jst_pull, direction: "straight out", repeat_until: "no plug left on the board"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_0, size: "10 mm", location: "main board"}
+      - {op: rotate, target: "main board", direction: "over the bottom edge of the case", note: "Like a book page. Two wires to the speaker are soldered: do not pull them"}
+      - {op: pry, target: "small black mode switch below the screen, on the back of the board", tool: plastic_pry}
+    verify: "Dynamo and speaker visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60105_s12.jpg, images/ifixit_60099_s12.jpg, images/ifixit_60099_s13.jpg]
+    sources: ["IFIXIT-60099#11-13", "IFIXIT-60105#11-12", "IFIXIT-60483#15"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_dynamo
+    from: S07_board_free
+    to: S08_disassembled
+    requires: [T07_free_main_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: not_stated, location: "dynamo plate"}
+      - {op: lift_remove, target: "dynamo", direction: "straight up", note: "Greasy gears: do not touch them"}
+    verify: "Front case holds only the speaker"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_60097_s15.jpg, images/ifixit_60097_s16.jpg]
+    sources: ["IFIXIT-60097#15-16"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The speaker is soldered to the main board, the spare battery contacts to the socket board, the AM antenna to the main board. A human unsolders them (iFixit 60105, 60104 and 60482)."
+  - "The screen sits on the main board."

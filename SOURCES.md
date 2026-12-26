@@ -394,4 +394,119 @@ Found, but refused automated reading. A person can open them in a browser and sa
 | `speakers/jbl/flip_4` | JBL Flip 4 Service Manual, on https://www.ifixit.com/Device/JBL_Flip_4 |
 | `vacuum_cleaners/dyson/v8` | Motor guide, https://www.espares.co.uk/advice/careandmaintenance/how-to-replace-the-motor-on-a-dyson-v8-handheld-stick-vacuum |
 
-Searched again without a usable source: Dell U2311H, HP ZR2440w (recycling sheet refuses reading), TiVo Bolt, Roomba 650, Dyson V8, Echo Show 5 (two teardowns of the 2nd generation leave the glued screen in), Apple Watch Series 3, Xiaomi LYWSD03MMC, Cisco 2960-S, APC BE450G, Yamaha PSS-130, Cuisinart FP-14, Hyggly massage gun, Braun Series 4, Anker LC90, CanoScan N670U.
+Searched again without a usable source (all replaced, see the next section): Dell U2311H, HP ZR2440w (recycling sheet refuses reading), TiVo Bolt, Roomba 650, Dyson V8, Echo Show 5 (two teardowns of the 2nd generation leave the glued screen in), Apple Watch Series 3, Xiaomi LYWSD03MMC, Cisco 2960-S, APC BE450G, Yamaha PSS-130, Cuisinart FP-14, Hyggly massage gun, Braun Series 4, Anker LC90, CanoScan N670U.
+
+## Update 2026-12-26: no partial guides left
+
+The 24 guides that still stopped early were finished or replaced by another device of the same class with a complete source. `electric_scooters/segway/ninebot_max` was finished with two more pages. The other 23:
+
+| Removed partial guide | Why | Full guide instead |
+|---|---|---|
+| `blood_pressure_monitors/sanitas/sbm67` | only the button was covered | `blood_pressure_monitors/welch_allyn/spot_vital_signs_lxi` |
+| `camcorders/jazz/hdv178` | screen and lens missing | `camcorders/canon/vixia_hf_r62` |
+| `coffee_makers/mainstays/12_cup_28035441` | heater and switch missing | `coffee_makers/hamilton_beach/49980a` |
+| `electric_shavers/braun/series_4000` | motor missing | `electric_shavers/panasonic/es2207p` |
+| `flashlights/anker/lc_90` | glued head | `flashlights/panasonic/super_lite` |
+| `food_processors/cuisinart/fp_14dca` | motor missing | `food_processors/hamilton_beach/70740` |
+| `massage_guns/hyggly/percussive` | motor missing | `massage_guns/hy_impact/03110` |
+| `multimeters/ifixit/digital_multimeter` | board and screen missing | `multimeters/cen_tech/seven_function` |
+| `music_keyboards/yamaha/pss_130` | keys and board missing | `music_keyboards/yamaha/ypg_225` |
+| `network_switches/cisco/catalyst_2960_s` | only the fan was covered | `network_switches/netgear/gs105` |
+| `portable_radios/majority/eddington` | boards missing | `portable_radios/eton/frx3` |
+| `power_tools/skil/x_drive_2887` | motor missing | `power_tools/ryobi/p202` |
+| `printers/hp/laserjet_p1102w` | laser, fuser and motor missing | `printers/hp/laserjet_1320` |
+| `robot_vacuums/irobot/roomba_650` | main board and brush unit missing | `robot_vacuums/irobot/roomba_980` |
+| `scanners/canon/canoscan_n670u` | main board and motor missing | `scanners/visioneer/onetouch_7400_usb` |
+| `screens/dell/u2311h` (sources kept) | no teardown exists, Dell says so | `screens/acer/x191` |
+| `screens/hp/zr2440w` (sources kept) | official sheet refuses automated reading | `screens/hp/zr24w` |
+| `set_top_boxes/tivo/bolt` | main board missing | `set_top_boxes/tivo/premiere_xl4` |
+| `smart_displays/amazon/echo_show_5` | glued screen, board missing | `smart_displays/amazon/echo_show_8_3rd_gen` |
+| `smartwatches/apple/watch_series_3` | board and sensors missing | `smartwatches/samsung/galaxy_watch_46mm` |
+| `thermometers/xiaomi/mijia_bluetooth_2` | only the battery was covered | `thermometers/timex/tx5020` |
+| `ups/apc/back_ups_450` | only the battery was covered | `ups/apc/back_ups_pro_1000_s` |
+| `vacuum_cleaners/dyson/v8` | motor and board missing | `vacuum_cleaners/dyson/dc56` |
+
+The removed guides are in the git history, in commit `f4dc9018`. Restore one with `git checkout f4dc9018 -- CLASS/BRAND/MODEL`.
+
+Sources of the new guides:
+
+| Device | URL | What | Status |
+|---|---|---|---|
+| `blood_pressure_monitors/welch_allyn/spot_vital_signs_lxi` | https://patientmonitors.prescottsmed.com/wp-content/uploads/2021/06/Welch-Allyn_SpotCheck-LXi_DisassemblyGuide.pdf | Welch Allyn Service Manual, Spot Vital Signs LXi, chapter 11 (15 pages). Page numbers are the printed ones, 127 to 141 | read in full, stored in `manuals/` |
+| `camcorders/canon/vixia_hf_r62` | https://www.ifixit.com/Guide/Canon+Vixia+HF+R62+Motherboard+Replacement/126931 | Canon Vixia HF R62 Motherboard Replacement (26 steps) | read in full |
+| `camcorders/canon/vixia_hf_r62` | https://www.ifixit.com/Guide/Canon+Vixia+HF+R62+Display+Panel+Replacement/114710 | Canon Vixia HF R62 Display Panel Replacement (30 steps) | read in full |
+| `coffee_makers/hamilton_beach/49980a` | https://www.ifixit.com/Guide/Hamilton+Beach+49980A+Motherboard+Replacement/62502 | Hamilton Beach 49980A Motherboard Replacement (3 steps) | read in full |
+| `coffee_makers/hamilton_beach/49980a` | https://www.ifixit.com/Guide/Hamilton+Beach+49980A+Large+Heating+Component+Replacement/62150 | Hamilton Beach 49980A Large Heating Component Replacement (11 steps) | read in full |
+| `coffee_makers/hamilton_beach/49980a` | https://www.ifixit.com/Guide/Hamilton+Beach+49980A+Main+Housing+Replacement/62503 | Hamilton Beach 49980A Main Housing Replacement (5 steps) | read in full |
+| `coffee_makers/hamilton_beach/49980a` | https://www.ifixit.com/Guide/Hamilton+Beach+49980A+Small+Heating+Component+Replacement/62499 | Hamilton Beach 49980A Small Heating Component Replacement (13 steps) | read in full |
+| `coffee_makers/hamilton_beach/49980a` | https://www.ifixit.com/Guide/Hamilton+Beach+49980A+Water+Tubes+Replacement/62514 | Hamilton Beach 49980A Water Tubes Replacement (7 steps) | read in full |
+| `electric_shavers/panasonic/es2207p` | https://www.ifixit.com/Guide/Panasonic+ES2207P+Motor+Replacement/100547 | Panasonic ES2207P Motor Replacement (11 steps) | read in full |
+| `flashlights/panasonic/super_lite` | https://www.ifixit.com/Teardown/Panasonic+Super+Lite+Flashlight+Teardown/19499 | Panasonic Super Lite Flashlight Teardown (7 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+70740+Bowl+and+Lid+Replacement/78516 | Hamilton Beach 70740 Bowl and Lid Replacement (1 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+Food+Processor+70740+Motor-Cord+Replacement/52347 | Hamilton Beach Food Processor 70740 Motor/Cord Replacement (9 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+70740+Motor+Replacement/79888 | Hamilton Beach 70740 Motor Replacement (8 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+70740+Gears+Replacement/78524 | Hamilton Beach 70740 Gears Replacement (4 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+70740+Power+Knob+Replacement/80067 | Hamilton Beach 70740 Power Knob Replacement (1 steps) | read in full |
+| `food_processors/hamilton_beach/70740` | https://www.ifixit.com/Guide/Hamilton+Beach+70740+Internal+switch+Replacement/80078 | Hamilton Beach 70740 Internal switch Replacement (6 steps) | read in full |
+| `massage_guns/hy_impact/03110` | https://www.ifixit.com/Guide/Massage+Gun+Battery+Replacement/197576 | Massage Gun Battery Replacement (8 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Fuse+Replacement/103640 | Cen-Tech Seven Function Digital Multimeter Fuse Replacement (6 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Circuit+Board+Replacement/32041 | Cen-Tech Seven Function Digital Multimeter Circuit Board Replacement (5 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Battery+Replacement/32048 | Cen-Tech Seven Function Digital Multimeter Battery Replacement (7 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Screen+Replacement/32066 | Cen-Tech Seven Function Digital Multimeter Screen Replacement (7 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Dial+Replacement/32068 | Cen-Tech Seven Function Digital Multimeter Dial Replacement (7 steps) | read in full |
+| `multimeters/cen_tech/seven_function` | https://www.ifixit.com/Guide/Cen-Tech+Seven+Function+Digital+Multimeter+Ball+Bearings+Replacement/32071 | Cen-Tech Seven Function Digital Multimeter Ball Bearings Replacement (8 steps) | read in full |
+| `music_keyboards/yamaha/ypg_225` | https://www.ifixit.com/Guide/Yamaha+YPG-225+Main+Circuit+Board+Replacement/11002 | Yamaha YPG-225 Main Circuit Board Replacement (13 steps) | read in full |
+| `music_keyboards/yamaha/ypg_225` | https://www.ifixit.com/Guide/Yamaha+YPG-225+Display+Replacement/11102 | Yamaha YPG-225 Display Replacement (14 steps) | read in full |
+| `music_keyboards/yamaha/ypg_225` | https://www.ifixit.com/Guide/Yamaha+YPG-225+Speaker+Replacement/10994 | Yamaha YPG-225 Speaker Replacement (11 steps) | read in full |
+| `music_keyboards/yamaha/ypg_225` | https://www.ifixit.com/Guide/Yamaha+YPG-225+Keys+Replacement/10918 | Yamaha YPG-225 Keys Replacement (12 steps) | read in full |
+| `network_switches/netgear/gs105` | https://www.ifixit.com/Guide/Netgear+ProSAFE+GS105+Gigabit+Switch+Disassembly/113672 | Netgear ProSAFE GS105 Gigabit Switch Disassembly (5 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Rechargeable+Battery+Pack+Replacement/58104 | Eton FRX3 Rechargeable Battery Pack Replacement (2 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Motherboard+Assembly+Replacement/60099 | Eton FRX3 Motherboard Assembly Replacement (13 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Motherboard+Replacement/60105 | Eton FRX3 Motherboard Replacement (14 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Solar+Panel+Replacement/57620 | Eton FRX3 Solar Panel Replacement (9 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+LED+Flashlight+Replacement/60481 | Eton FRX3 LED Flashlight Replacement (9 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+I-O+Board+Replacement/60104 | Eton FRX3 I/O Board Replacement (11 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+FM+Radio+Antenna+Replacement/60103 | Eton FRX3 FM Radio Antenna Replacement (9 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Volume+Dial+Replacement/59656 | Eton FRX3 Volume Dial Replacement (10 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Radio+Mode+Switch+Replacement/60483 | Eton FRX3 Radio Mode Switch Replacement (15 steps) | read in full |
+| `portable_radios/eton/frx3` | https://www.ifixit.com/Guide/Eton+FRX3+Dynamo+Unit+Replacement/60097 | Eton FRX3 Dynamo Unit Replacement (16 steps) | read in full |
+| `power_tools/ryobi/p202` | https://www.ifixit.com/Guide/Ryobi+P202+Motor+Replacement/40618 | Ryobi P202 Motor Replacement (16 steps) | read in full |
+| `power_tools/ryobi/p202` | https://www.ifixit.com/Guide/Ryobi+P202+Trigger+Assembly+Replacement/41096 | Ryobi P202 Trigger Assembly Replacement (6 steps) | read in full |
+| `printers/hp/laserjet_1320` | https://www.ifixit.com/Teardown/HP+LaserJet+1320+Teardown/45671 | HP LaserJet 1320 Teardown (58 steps) | read in full |
+| `printers/hp/laserjet_1320` | https://www.ifixit.com/Guide/HP+LaserJet+1160+or+1320+Main+Board+Replacement/53179 | HP LaserJet 1160 or 1320 Main Board Replacement (28 steps) | read in full |
+| `printers/hp/laserjet_1320` | https://www.ifixit.com/Guide/HP+LaserJet+1160+or+1320+Laser+Assembly+Replacement/53168 | HP LaserJet 1160 or 1320 Laser Assembly Replacement (6 steps) | read in full |
+| `printers/hp/laserjet_1320` | https://www.ifixit.com/Guide/HP+LaserJet+1160+or+1320+Main+Motor+Replacement/53181 | HP LaserJet 1160 or 1320 Main Motor Replacement (29 steps) | read in full |
+| `robot_vacuums/irobot/roomba_980` | https://www.ifixit.com/Guide/iRobot+Roomba+980+Motherboard+Replacement/100170 | iRobot Roomba 980 Motherboard Replacement (17 steps) | read in full |
+| `robot_vacuums/irobot/roomba_980` | https://www.ifixit.com/Guide/iRobot+Roomba+980+Brush+Module+Replacement/99924 | iRobot Roomba 980 Brush Module Replacement (8 steps) | read in full |
+| `robot_vacuums/irobot/roomba_980` | https://www.ifixit.com/Guide/iRobot+Roomba+980+Rear+Wheels/99923 | iRobot Roomba 980 Rear Wheels (6 steps) | read in full |
+| `robot_vacuums/irobot/roomba_980` | https://www.ifixit.com/Guide/iRobot+Roomba+980+Front+Caster+Wheel+Replacement/100164 | iRobot Roomba 980 Front Caster Wheel Replacement (2 steps) | read in full |
+| `scanners/visioneer/onetouch_7400_usb` | https://www.ifixit.com/Guide/Visioneer+OneTouch+7400+USB+Motherboard+Replacement/20217 | Visioneer OneTouch 7400 USB Motherboard Replacement (7 steps) | read in full |
+| `scanners/visioneer/onetouch_7400_usb` | https://www.ifixit.com/Guide/Visioneer+OneTouch+7400+USB+Sensor+Bar+Replacement/20226 | Visioneer OneTouch 7400 USB Sensor Bar Replacement (16 steps) | read in full |
+| `scanners/visioneer/onetouch_7400_usb` | https://www.ifixit.com/Guide/Visioneer+OneTouch+7400+USB+Motor+Replacement/20218 | Visioneer OneTouch 7400 USB Motor Replacement (7 steps) | read in full |
+| `screens/acer/x191` | https://www.ifixit.com/Guide/Acer+X191+monitor+Powerboard+and+Logicboard+shield+Replacement/134128 | Acer X191 monitor Powerboard and Logicboard shield Replacement (19 steps) | read in full |
+| `screens/acer/x191` | https://www.ifixit.com/Guide/Acer+X191+monitor+Display+Assembly+Replacement/134126 | Acer X191 monitor Display Assembly Replacement (14 steps) | read in full |
+| `screens/hp/zr24w` | https://www.documents.philips.com/doclib/enc/10744542/ZR24_Disassembly.pdf | HP Product End-of-Life Disassembly Instructions, ZR24w (7 pages). Page numbers are PDF pages | read in full, stored in `manuals/` |
+| `set_top_boxes/tivo/premiere_xl4` | https://www.ifixit.com/Guide/TiVo+Premiere+XL4+Motherboard+Replacement/115323 | TiVo Premiere XL4 Motherboard Replacement (16 steps) | read in full |
+| `set_top_boxes/tivo/premiere_xl4` | https://www.ifixit.com/Guide/TiVo+Premiere+XL4+Hard+Drive+Replacement/115326 | TiVo Premiere XL4 Hard Drive Replacement (7 steps) | read in full |
+| `set_top_boxes/tivo/premiere_xl4` | https://www.ifixit.com/Guide/TiVo+Premiere+XL4+Power+Supply+Replacement/115325 | TiVo Premiere XL4 Power Supply Replacement (8 steps) | read in full |
+| `set_top_boxes/tivo/premiere_xl4` | https://www.ifixit.com/Guide/TiVo+Premiere+XL4+Fan+Replacement/115317 | TiVo Premiere XL4 Fan Replacement (6 steps) | read in full |
+| `smart_displays/amazon/echo_show_8_3rd_gen` | https://www.ifixit.com/Guide/Amazon+Echo+Show+8+3rd+Gen+Power+Board+Replacement/178369 | Amazon Echo Show 8 3rd Gen Power Board Replacement (4 steps) | read in full |
+| `smart_displays/amazon/echo_show_8_3rd_gen` | https://www.ifixit.com/Guide/Amazon+Echo+Show+8+3rd+Gen+Speaker+Replacement/179072 | Amazon Echo Show 8 3rd Gen Speaker Replacement (10 steps) | read in full |
+| `smart_displays/amazon/echo_show_8_3rd_gen` | https://www.ifixit.com/Guide/Amazon+Echo+Show+8+3rd+Gen+Motherboard+Replacement/179248 | Amazon Echo Show 8 3rd Gen Motherboard Replacement (13 steps) | read in full |
+| `smart_displays/amazon/echo_show_8_3rd_gen` | https://www.ifixit.com/Guide/Amazon+Echo+Show+8+3rd+Gen+Volume+Buttons+Replacement/179344 | Amazon Echo Show 8 3rd Gen Volume Buttons Replacement (15 steps) | read in full |
+| `smart_displays/amazon/echo_show_8_3rd_gen` | https://www.ifixit.com/Guide/Amazon+Echo+Show+8+3rd+Gen+Display+Assembly+Replacement/179345 | Amazon Echo Show 8 3rd Gen Display Assembly Replacement (17 steps) | read in full |
+| `smartwatches/samsung/galaxy_watch_46mm` | https://www.ifixit.com/Teardown/Samsung+Galaxy+Watch+Teardown/117519 | Samsung Galaxy Watch Teardown (20 steps) | read in full |
+| `smartwatches/samsung/galaxy_watch_46mm` | https://www.ifixit.com/Guide/Samsung+Galaxy+Watch+Motherboard+Replacement/125277 | Samsung Galaxy Watch Motherboard Replacement (12 steps) | read in full |
+| `smartwatches/samsung/galaxy_watch_46mm` | https://www.ifixit.com/Guide/Samsung+Galaxy+Watch+Battery+Replacement/125276 | Samsung Galaxy Watch Battery Replacement (13 steps) | read in full |
+| `smartwatches/samsung/galaxy_watch_46mm` | https://www.ifixit.com/Guide/Samsung+Galaxy+Watch+Display+Replacement/136568 | Samsung Galaxy Watch Display Replacement (9 steps) | read in full |
+| `thermometers/timex/tx5020` | https://www.ifixit.com/Teardown/Timex+TX5020+LCD+Electronic+Thermometer+Teardown/34392 | Timex TX5020 LCD Electronic Thermometer Teardown (8 steps) | read in full |
+| `ups/apc/back_ups_pro_1000_s` | https://www.ifixit.com/Teardown/APC+Back-UPS+Pro+1000+S+Teardown/194060 | APC Back-UPS Pro 1000 S Teardown (10 steps) | read in full |
+| `vacuum_cleaners/dyson/dc56` | https://www.ifixit.com/Guide/Dyson+DC56+Motor+Replacement/98529 | Dyson DC56 Motor Replacement (10 steps) | read in full |
+| `vacuum_cleaners/dyson/dc56` | https://www.ifixit.com/Guide/Dyson+DC56+Battery+Replacement/98527 | Dyson DC56 Battery Replacement (7 steps) | read in full |
+| `vacuum_cleaners/dyson/dc56` | https://www.ifixit.com/Guide/Dyson+DC56+Dust+Bin+Replacement/98531 | Dyson DC56 Dust Bin Replacement (7 steps) | read in full |
+| `vacuum_cleaners/dyson/dc56` | https://www.ifixit.com/Guide/Dyson+DC56+Cyclone+Replacement/98528 | Dyson DC56 Cyclone Replacement (11 steps) | read in full |
+| `vacuum_cleaners/dyson/dc56` | https://www.ifixit.com/Guide/Dyson+DC56+Attachments+Replacement/98532 | Dyson DC56 Attachments Replacement (11 steps) | read in full |
+| `electric_scooters/segway/ninebot_max` | https://joeybabcock.me/blog/electric-scooters/ninebot-max-g30-how-to-upgrade-gen-1-motor-to-gen-2/ | Rear wheel with motor | read in full |
+| `electric_scooters/segway/ninebot_max` | https://joeybabcock.me/wiki/Ninebot_Max_G30_Replace_Dashboard | Dashboard | read in full |
+
+Read, not used: goughlui.com teardowns of the A&D UA-651SL and Transtek LS810 and epanorama.net on the Omron M6 (home blood pressure monitors, no steps for board and pump), shareyourrepair.com on the APC ES 500 (alarm only), iFixit 166671 (Toloco EM26, battery not shown), 128135 (Mini Maglite, LED stays in), 153851 (Dyson V10, motor stays closed). Timed out or refused: edn.com, ednasia.com, techrepublic.com.

@@ -151,7 +151,7 @@ transitions:
     requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "battery plug: black plug with black pull-tape, on the board at the rear edge of the battery", method: jst_pull, direction: "-y (flat along the board, toward the battery and front edge)", tool: "fingers or esd_tweezers on the tape", positions: [[182, 118]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it: lifting can break the socket or short a live battery"}
+      - {op: disconnect_connector, target: "battery plug: black plug with black pull-tape, on the board at the rear edge of the battery", method: jst_pull, direction: "-y (flat along the board, toward the battery and front edge)", grip: "fingers or esd_tweezers on the tape", positions: [[182, 118]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it: lifting can break the socket or short a live battery"}
       - {op: place, target: "plug", note: "Fold it back onto the battery and cover it with insulating tape so it cannot touch the board"}
     verify: "Visible gap between plug and socket"
     on_failure: "Will not slide: stop pulling, look for a latch or tape. Do not lift, do not use metal"

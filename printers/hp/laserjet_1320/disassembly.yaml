@@ -1,0 +1,336 @@
+# Example guide for the device class "printers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: printer
+  manufacturer: hp
+  model: "LaserJet 1320"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "LaserJet 1160: no duplex parts, else the same (iFixit 53179 covers both)"
+    - "LaserJet P1102w: other family"
+  identification: "Grey-white laser printer, 'HP LaserJet 1320' on the front."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_safe
+  bonus: [S03_formatter_out, S05_top_off, S12_control_board_out]
+  final: S13_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: spudger, description: "Plastic spudger"}
+  - {id: pliers, description: "Needle-nose pliers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: laser, description: "Laser inside", mitigation: "Never power the device while it is open"}
+  - {id: toner, description: "Toner is a very fine dust", mitigation: "Cartridge out first, level and in the dark. No blowing, no normal vacuum cleaner"}
+  - {id: springs, description: "Strong springs fly out when freed", mitigation: "Hold the spring with pliers. Eye protection for people nearby"}
+  - {id: motion, description: "Heavy or falling parts", mitigation: "Support the part before the last screw"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, cool, toner out"}
+  - {id: S02_sides_off, description: "Left and right cover off"}
+  - {id: S03_formatter_out, description: "Formatter board out"}
+  - {id: S04_back_off, description: "Back cover and duplex tray off"}
+  - {id: S05_top_off, description: "Top cover with control panel off"}
+  - {id: S06_laser_out, description: "Laser unit out"}
+  - {id: S07_fan_out, description: "Fan, cartridge connector and duplex parts out"}
+  - {id: S08_gears_out, description: "Safety switch and main gears out"}
+  - {id: S09_paper_path_out, description: "Front door, pick-up roller and feed bar out"}
+  - {id: S10_fuser_out, description: "Fuser out"}
+  - {id: S11_midframe_off, description: "Metal cross frame and feed plate off"}
+  - {id: S12_control_board_out, description: "Control and power board out"}
+  - {id: S13_disassembled, description: "Main motor out, bare frame"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "USB and network cable"}
+      - {op: wait, duration_s: 1800, note: "Fuser cools down and capacitors discharge"}
+      - {op: remove_accessory, target: "paper tray"}
+      - {op: lift_remove, target: "toner cartridge", note: "Open the front door. Keep it level and dark. Not in the source"}
+    verify: "No cable, no cartridge"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s1.jpg]
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_side_covers
+    from: S01_safe
+    to: S02_sides_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_clips, target: "two tabs of the left cover, at the back"}
+      - {op: rotate, target: "left cover", direction: "toward the front of the printer"}
+      - {op: lift_remove, target: "left cover"}
+      - {op: flip, note: "Printer on its left side, right side up"}
+      - {op: release_clips, target: "three tabs of the right cover", tool: spudger}
+      - {op: lift_remove, target: "right cover"}
+      - {op: flip, note: "Printer upright"}
+    verify: "Metal frame visible on both sides"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s2.jpg, images/ifixit_53179_s2.jpg]
+    sources: ["IFIXIT-45671#2", "IFIXIT-45671#6", "IFIXIT-53179#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_formatter
+    from: S02_sides_off
+    to: S03_formatter_out
+    requires: [T02_remove_side_covers]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "socket cover, on the left rear edge"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_0, size: not_stated, location: "metal cover of the formatter board"}
+      - {op: disconnect_connector, target: "laser unit, cartridge connector and control panel plug, one after the other", method: jst_pull, direction: "straight out", note: "Three plugs in the top row", repeat_until: "all three are out"}
+      - {op: disconnect_connector, target: "flat cable of the laser unit", method: zif_flip, direction: "straight out"}
+      - {op: disconnect_connector, target: "flat cable of the control board", method: zif_flip, direction: "straight out", note: "Do not fold it"}
+      - {op: lift_remove, target: "formatter board"}
+    verify: "Formatter out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_53179_s12.jpg]
+    sources: ["IFIXIT-45671#3", "IFIXIT-53179#12"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_back
+    from: S03_formatter_out
+    to: S04_back_off
+    requires: [T03_remove_formatter]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "back cover"}
+      - {op: lift_remove, target: "back cover"}
+      - {op: slide_out, target: "duplex tray, by its blue-green tab", direction: "outward", note: "Magnets hold it"}
+    verify: "Back open"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s7.jpg, images/ifixit_45671_s8.jpg]
+    sources: ["IFIXIT-45671#7-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_top
+    from: S04_back_off
+    to: S05_top_off
+    requires: [T04_remove_back]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "top cover, at the back"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "top cover, left side"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "top cover, front"}
+      - {op: disconnect_connector, target: "control panel plug", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "top cover"}
+      - {op: pry, target: "control panel with its board, out of the top cover", tool: spudger}
+    verify: "Laser unit visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s9.jpg, images/ifixit_45671_s11.jpg]
+    sources: ["IFIXIT-45671#9-11", "IFIXIT-53179#4-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_laser
+    from: S05_top_off
+    to: S06_laser_out
+    requires: [T05_remove_top]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "cable on the top of the laser unit", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "cable on the right side of the laser unit", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "corners of the laser unit"}
+      - {op: unroute_cable, target: "cables in the clip on its side"}
+      - {op: lift_remove, target: "laser unit", note: "Do not open it"}
+    verify: "Laser unit out, closed"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_53168_s6.jpg]
+    sources: ["IFIXIT-45671#12", "IFIXIT-53168#6"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_fan_and_connector
+    from: S06_laser_out
+    to: S07_fan_out
+    requires: [T06_remove_laser]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "fan plug on the control board", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "spring clip of the fan"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "fan"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "cartridge connector, top"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "cartridge connector, front"}
+      - {op: lift_remove, target: "cartridge connector"}
+      - {op: lift_remove, target: "cable clip of the laser cable"}
+      - {op: disconnect_connector, target: "duplex cable on the control board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "duplex magnet cable on the small board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "small duplex board"}
+      - {op: lift_remove, target: "small duplex board"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "duplex gear unit"}
+      - {op: lift_remove, target: "duplex gear unit"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "duplex magnet"}
+      - {op: lift_remove, target: "duplex magnet"}
+      - {op: unroute_cable, target: "fan cable"}
+      - {op: lift_remove, target: "fan"}
+    verify: "Fan bay and duplex gears empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s15_1.jpg, images/ifixit_45671_s18.jpg, images/ifixit_45671_s19.jpg]
+    sources: ["IFIXIT-45671#15-19", "IFIXIT-45671#21", "IFIXIT-53179#6-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_interlock_and_gears
+    from: S07_fan_out
+    to: S08_gears_out
+    requires: [T07_remove_fan_and_connector]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "safety switch unit, one of them on top"}
+      - {op: lift_remove, target: "safety switch unit"}
+      - {op: disconnect_connector, target: "flat spade contact, 1 of 2, on the small switch", method: jst_pull, direction: "straight off"}
+      - {op: disconnect_connector, target: "flat spade contact, 2 of 2", method: jst_pull, direction: "straight off"}
+      - {op: disconnect_connector, target: "gear unit cable, 1 of 2, on the control board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "gear unit cable, 2 of 2", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "gear on the fuser shaft"}
+      - {op: unroute_cable, target: "cables in the guide"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "main gear unit"}
+      - {op: lift_remove, target: "main gear unit"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "third magnet"}
+      - {op: lift_remove, target: "third magnet"}
+    verify: "Gear side of the frame bare"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s20.jpg, images/ifixit_45671_s23.jpg, images/ifixit_45671_s24.jpg]
+    sources: ["IFIXIT-45671#20", "IFIXIT-45671#23-24"]
+    confidence: community
+    conflicts: []
+
+  - id: T09_remove_paper_path
+    from: S08_gears_out
+    to: S09_paper_path_out
+    requires: [T08_remove_interlock_and_gears]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "cartridge door at the front, one on each side"}
+      - {op: lift_remove, target: "cartridge door"}
+      - {op: rotate, target: "white tabs of the pick-up roller", direction: "upward"}
+      - {op: lift_remove, target: "pick-up roller"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "paper feed bar"}
+      - {op: lift_remove, target: "paper feed bar"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "registration unit, hidden"}
+      - {op: lift_remove, target: "registration unit"}
+    verify: "Paper path open"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s25.jpg, images/ifixit_45671_s26.jpg, images/ifixit_45671_s27.jpg]
+    sources: ["IFIXIT-45671#25-27"]
+    confidence: community
+    conflicts: []
+
+  - id: T10_remove_fuser
+    from: S09_paper_path_out
+    to: S10_fuser_out
+    requires: [T09_remove_paper_path]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "gear on the fuser output shaft: push its tab in", tool: spudger}
+      - {op: disconnect_connector, target: "tray connector cable", method: jst_pull, direction: "straight out"}
+      - {op: unroute_cable, target: "tray cable through the hole in the frame"}
+      - {op: disconnect_connector, target: "fuser cable, 1 of 2, on the control board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "fuser cable, 2 of 2", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "cable guide on this side of the frame"}
+      - {op: lift_remove, target: "cable guide on the other side"}
+      - {op: disconnect_connector, target: "plug, 1 of 2, on the control board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "plug, 2 of 2", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "high-voltage wire on the fuser", method: jst_pull, direction: "straight off, with pliers"}
+      - {op: unroute_cable, target: "tray cable out of its guide"}
+      - {op: disconnect_connector, target: "main motor cable", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "fuser, from the right side"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "fuser, from the left side"}
+      - {op: lift_remove, target: "fuser", note: "Do not take it apart: its two large springs fly out"}
+    verify: "Fuser out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s29.jpg, images/ifixit_45671_s34.jpg, images/ifixit_53179_s20.jpg, images/ifixit_53179_s20_1.jpg]
+    sources: ["IFIXIT-45671#28-36", "IFIXIT-53179#13-20"]
+    confidence: community
+    conflicts: []
+
+  - id: T11_remove_midframe
+    from: S10_fuser_out
+    to: S11_midframe_off
+    requires: [T10_remove_fuser]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "cross frame, right side"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "cross frame, left side"}
+      - {op: lift_remove, target: "cross frame", note: "It holds the two sides together: support them"}
+      - {op: lift_remove, target: "metal feed plate"}
+    verify: "Large control board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s47.jpg, images/ifixit_45671_s48.jpg]
+    sources: ["IFIXIT-45671#47-48", "IFIXIT-53179#21", "IFIXIT-53179#23"]
+    confidence: community
+    conflicts: []
+
+  - id: T12_remove_control_board
+    from: S11_midframe_off
+    to: S12_control_board_out
+    requires: [T11_remove_midframe]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: unroute_cable, target: "tray and motor cables"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "cable guide of the tray connector"}
+      - {op: lift_remove, target: "cable guide"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "frame, beside it"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: not_stated, location: "left side of the frame"}
+      - {op: unroute_cable, target: "formatter and safety switch cables through the hole in the frame"}
+      - {op: place, target: "bend the frame side a little outward", note: "Only until the board comes free"}
+      - {op: disconnect_connector, target: "paper feed cable, 1 of 2", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "paper feed cable, 2 of 2", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "control board on its metal plate", note: "High-voltage parts: by the plate only"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: not_stated, location: "board to the metal plate"}
+      - {op: lift_remove, target: "control board"}
+    verify: "Board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s50.jpg, images/ifixit_45671_s51.jpg, images/ifixit_45671_s53.jpg]
+    sources: ["IFIXIT-45671#49-53", "IFIXIT-53179#24-28"]
+    confidence: community
+    conflicts: []
+
+  - id: T13_remove_motor
+    from: S12_control_board_out
+    to: S13_disassembled
+    requires: [T12_remove_control_board]
+    goal_relevant: optional
+    actions:
+      - {op: lift_remove, target: "cable guide"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: not_stated, location: "main motor"}
+      - {op: lift_remove, target: "main motor"}
+    verify: "Only the metal frame and the paper feed unit are left"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_45671_s56.jpg]
+    sources: ["IFIXIT-45671#56-57", "IFIXIT-53181#29"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The author used PoziDriv tips, because Phillips tips slipped on these screws. The service manual says not to use PoziDriv."
+  - "Opening the fuser (iFixit 45671, steps 37 to 46) is left out: strong springs and thin film. Send the fuser away as one part."
+  - "The paper feed unit stays in the frame."
+  - "The step that takes the toner out is common practice, not in the source."

@@ -1,0 +1,243 @@
+# Example guide for the device class "blood_pressure_monitors" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: blood_pressure_monitor
+  manufacturer: welch_allyn
+  model: "Spot Vital Signs LXi"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Welch Allyn Spot Vital Signs (without LXi): other case"
+    - "Connex ProBP and home monitors"
+  identification: "Clinic blood pressure and vital signs monitor with a carry handle, 'Welch Allyn Spot Vital Signs LXi' on the front."
+
+coordinate_frame:
+  description: "Device lies on its back, handle away from the viewer, unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_battery_out
+  bonus: [S04_board_out, S06_screen_out]
+  final: S09_disassembled
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: cutters, description: "Side cutters, for cable ties only"}
+
+hazards:
+  - {id: lead_acid, description: "Lead-acid battery: very high current, acid, heavy", mitigation: "Never bridge the two contacts. Keep it upright. Leaking or bulged: STOP, human"}
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: bio, description: "Medical device: may be contaminated", mitigation: "Clean the outside first. Gloves for people"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Power and all accessories off"}
+  - {id: S02_battery_out, description: "Battery out"}
+  - {id: S03_open, description: "Front housing off"}
+  - {id: S04_board_out, description: "Main board with screen out"}
+  - {id: S05_small_boards_off, description: "Blood pressure board and finger sensor board off the main board"}
+  - {id: S06_screen_out, description: "Screen and lamp driver board off"}
+  - {id: S07_pump_out, description: "Pump out"}
+  - {id: S08_rear_boards_out, description: "Data board, fan and power board out of the back housing"}
+  - {id: S09_disassembled, description: "Thermometer unit out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "cuff hose, finger sensor, thermometer probe and data cables"}
+    verify: "No cable, no hose"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p128"]
+    confidence: official
+    conflicts: []
+
+  - id: T02_remove_battery
+    from: S01_safe
+    to: S02_battery_out
+    requires: [T01_unplug]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "battery door on the back"}
+      - {op: lift_remove, target: "battery door"}
+      - {op: rotate, target: "device: tip it backward"}
+      - {op: slide_out, target: "battery", direction: "out of the bay", note: "Lead-acid, heavy"}
+      - {op: disconnect_connector, target: "battery plug, fits one way only", method: jst_pull, direction: "straight apart, hold the plug"}
+    verify: "Bay empty"
+    on_failure: "Bulged or leaking battery: STOP, human"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p128-129"]
+    confidence: official
+    conflicts: []
+
+  - id: T03_open_case
+    from: S02_battery_out
+    to: S03_open
+    requires: [T02_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "inside the battery bay, marked with arrows in the plastic"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "top of the upper back housing"}
+      - {op: place, target: "device on its back, both halves held together"}
+      - {op: lift_remove, target: "front housing", note: "Carefully: cables and hoses are inside"}
+    verify: "Main board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p129"]
+    confidence: official
+    conflicts: []
+
+  - id: T04_remove_main_board
+    from: S03_open
+    to: S04_board_out
+    requires: [T03_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: not_stated, location: "main board"}
+      - {op: lift_remove, target: "right side of the main board", note: "Only a little"}
+      - {op: disconnect_connector, target: "flat cable J103", method: not_stated, direction: "straight out"}
+      - {op: inspect, target: "two air hoses", check: "Take a photo of which hose goes where"}
+      - {op: disconnect_connector, target: "wire plug J104, 6 wires", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "wire plug J80, 2 wires, on the small blood pressure board", method: jst_pull, direction: "straight out"}
+      - {op: slide_out, target: "air hose, 1 of 2", direction: "off its nozzle"}
+      - {op: slide_out, target: "air hose, 2 of 2", direction: "off its nozzle"}
+      - {op: disconnect_connector, target: "red plug on the main board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "gold flat cable on the main board", method: not_stated, direction: "straight out"}
+      - {op: release_latch, target: "tab of the white cable holder", note: "Lift it, slide the cable out"}
+      - {op: disconnect_connector, target: "large flat cable J108, beige socket", method: zif_flip, direction: "flap up, then straight out"}
+      - {op: lift_remove, target: "main board with the screen"}
+    verify: "Main board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p129-130"]
+    confidence: official
+    conflicts: []
+
+  - id: T05_remove_small_boards
+    from: S04_board_out
+    to: S05_small_boards_off
+    requires: [T04_remove_main_board]
+    goal_relevant: optional
+    actions:
+      - {op: place, target: "main board on a static-safe mat, screen down"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "blood pressure board"}
+      - {op: lift_remove, target: "blood pressure board", direction: "straight up", note: "One fixed connector is below it"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "corners of the double board (finger sensor)", precondition: "Masimo version only"}
+      - {op: lift_remove, target: "upper board of the double board", direction: "straight up", precondition: "Masimo version only"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_2, size: not_stated, location: "finger sensor board behind the screen"}
+      - {op: lift_remove, target: "finger sensor board", direction: "straight up", note: "Rock it a little"}
+    verify: "Two small boards in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p133-136"]
+    confidence: official
+    conflicts: []
+
+  - id: T06_remove_screen
+    from: S05_small_boards_off
+    to: S06_screen_out
+    requires: [T05_remove_small_boards]
+    goal_relevant: bonus_display
+    actions:
+      - {op: disconnect_connector, target: "lamp plug on the narrow board near the lower edge, pink", method: jst_pull, direction: "straight out, sideways"}
+      - {op: disconnect_connector, target: "plug at the other end of the narrow board", method: jst_pull, direction: "straight out, sideways"}
+      - {op: lift_remove, target: "narrow lamp driver board", direction: "straight up", note: "Strong double-sided tape: pull evenly"}
+      - {op: disconnect_connector, target: "screen flat cable at the top", method: zif_flip, direction: "pull the brown tabs forward, then straight out"}
+      - {op: flip, target: "main board", note: "Screen up"}
+      - {op: release_clips, target: "soft rubber holders round the screen"}
+      - {op: disconnect_connector, target: "ground strap", method: jst_pull, direction: "off its lug"}
+      - {op: lift_remove, target: "screen", note: "Lamp contains mercury: keep it whole"}
+    verify: "Screen out, whole"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p137"]
+    confidence: official
+    conflicts: []
+
+  - id: T07_remove_pump
+    from: S06_screen_out
+    to: S07_pump_out
+    requires: [T06_remove_screen]
+    goal_relevant: optional
+    actions:
+      - {op: lift_remove, target: "cable tie on the pump, 1 of 2", tool: cutters, note: "Cut the tie only, not the hose or the wire"}
+      - {op: lift_remove, target: "cable tie on the pump, 2 of 2", tool: cutters}
+      - {op: slide_out, target: "air hoses", direction: "off the pump"}
+      - {op: unroute_cable, target: "pump wires"}
+      - {op: lift_remove, target: "pump"}
+    verify: "Pump out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p138"]
+    confidence: official
+    conflicts: []
+
+  - id: T08_remove_rear_boards
+    from: S07_pump_out
+    to: S08_rear_boards_out
+    requires: [T07_remove_pump]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "back housing, air hose connector"}
+      - {op: lift_remove, target: "air hose connector with hoses"}
+      - {op: release_latch, target: "catch of the handle cover"}
+      - {op: lift_remove, target: "handle cover and inner handle"}
+      - {op: lift_remove, target: "socket panel"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "data board (RS232), inside the back housing"}
+      - {op: disconnect_connector, target: "flat cable of the data board", method: not_stated, direction: "straight out", note: "Breaks easily"}
+      - {op: slide_out, target: "data board", direction: "straight out"}
+      - {op: disconnect_connector, target: "wire plug of the data board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: not_stated, location: "fan and power board"}
+      - {op: disconnect_connector, target: "plug of the fan and power board", method: jst_pull, direction: "straight out", note: "After the screw"}
+      - {op: lift_remove, target: "fan and power board", note: "Double-sided tape"}
+    verify: "Back housing bare"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p138-139"]
+    confidence: official
+    conflicts: []
+
+  - id: T09_remove_thermometer
+    from: S08_rear_boards_out
+    to: S09_disassembled
+    requires: [T08_remove_rear_boards]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: not_stated, location: "thermometer housing"}
+      - {op: lift_remove, target: "insulating paper (Nomex)"}
+      - {op: slide_out, target: "thermometer housing", direction: "up and out along the notched tabs"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: not_stated, location: "mounting plate"}
+      - {op: lift_remove, target: "mounting plate and insulating paper"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t10, size: not_stated, location: "board: one at the bottom, one on each side of the probe well"}
+      - {op: lift_remove, target: "thermometer board"}
+      - {op: disconnect_connector, target: "one plug on the thermometer board", method: jst_pull, direction: "straight out", repeat_until: "no cable on the board"}
+      - {op: flip, target: "front housing"}
+      - {op: lift_remove, target: "button strip out of the front housing", note: "Pull gently"}
+    verify: "Both housings bare"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["WELCHALLYN-LXI-SM#p139-140", "WELCHALLYN-LXI-SM#p132"]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The thermometer step is for the SureTemp Plus version. The Braun version has 4 screws on a metal shield, and springs and posts under it (manual page 141)."
+  - "Welch Allyn says: only trained people may service this device. After this guide it must not be used on patients again."
+  - "Screw types are only partly in the text: the tool list has a #2 Phillips and a T10 Torx. Where the text does not name one, this guide says Phillips #2."
+  - "Page 131 (cutting jumper JP2) is for replacement boards only and is left out."
+  - "It is a clinic device. No complete source was found for a home blood pressure monitor."

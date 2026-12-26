@@ -61,7 +61,7 @@ transitions:
     requires: [T01_unplug]
     goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: "two lengths", location: "back plate", note: "Short ones are marked in the photo. Keep them apart"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: "two lengths", location: "back plate", note: "Short ones are marked in the photo. Keep them apart", repeat_until: "no screw left in the back plate"}
       - {op: lift_remove, target: "back plate", note: "Thermal pads stick: straight up, slowly"}
     verify: "Circuit board visible"
     on_failure: "Look for a missed screw"
@@ -76,10 +76,10 @@ transitions:
     requires: [T02_remove_back_plate]
     goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "both long edges", note: "Torx heads, size not stated"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "both long edges", note: "Torx heads, size not stated", repeat_until: "no screw left on the long edges"}
       - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "cross bracket behind the chip", note: "Crosswise, half a turn each. Count read from the photo, not from the text"}
       - {op: lift_remove, target: "cross bracket"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "long side bracket"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "long side bracket", repeat_until: "no screw left in the bracket"}
       - {op: slide_out, target: "side bracket", note: "One thermal pad on it"}
     verify: "Only the cooler holds the board"
     on_failure: "n/a"
@@ -97,7 +97,7 @@ transitions:
       - {op: disconnect_connector, target: "red plug at the board edge, SUPRIM side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
       - {op: disconnect_connector, target: "black plug at the board edge, SUPRIM side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
       - {op: disconnect_connector, target: "one plug on the other long side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug", repeat_until: "no wire between cooler and board"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "fan frame: beside the fans"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "fan frame: beside the fans", repeat_until: "no screw left in the fan frame"}
       - {op: lift_remove, target: "fan frame"}
       - {op: rotate, target: "circuit board: twist it a few degrees to loosen the paste", note: "Never pry at the chip"}
       - {op: lift_remove, target: "circuit board", direction: "straight up, very slowly"}

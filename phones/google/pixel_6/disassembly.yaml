@@ -76,8 +76,8 @@ transitions:
     note: "On Pixel 6 the battery is removed from the front, so the screen must come off first."
     actions:
       - {op: wait, tool: heat, note: "heat screen >= 3 min (bottom edge first)"}
-      - {op: pry, tool: suction_cup, note: "suction at bottom edge, lift, insert pick (tip only)"}
-      - {op: pry, tool: opening_pick, path: "bottom -> bottom-left corner -> left edge -> top (2-3 mm near camera) -> right edge; leave picks in; reheat 1-2 min if adhesive cools"}
+      - {op: pry, target: "screen, bottom edge", tool: suction_cup, note: "suction at bottom edge, lift, insert pick (tip only)"}
+      - {op: pry, target: "screen adhesive, all round", tool: opening_pick, path: "bottom -> bottom-left corner -> left edge -> top (2-3 mm near camera) -> right edge; leave picks in; reheat 1-2 min if adhesive cools"}
       - {op: rotate, target: screen, note: "open right side to the left like a book; do not strain display cable"}
       - {op: lift_remove, target: "metal bracket over display connector", tool: tweezers}
       - {op: disconnect_connector, target: "display flex cable", method: lift_vertical, direction: "straight up", tool: spudger}
@@ -114,9 +114,9 @@ transitions:
     requires: [T02_disconnect_battery]
     goal_relevant: primary
     actions:
-      - {op: peel, tool: ipa, note: "adhesive only at top and bottom of battery; tilt phone ~45 degrees, apply IPA, wait"}
-      - {op: pry, tool: opening_pick, note: "gap between battery top edge and motherboard, tilt pick down to make room"}
-      - {op: pry, tool: plastic_card, path: "under top-right corner, slide along right edge to bottom edge"}
+      - {op: peel, target: "battery adhesive at the top and bottom of the battery", tool: ipa, note: "adhesive only at top and bottom of battery; tilt phone ~45 degrees, apply IPA, wait"}
+      - {op: pry, target: "battery, top edge. Never bend it", tool: opening_pick, note: "gap between battery top edge and motherboard, tilt pick down to make room"}
+      - {op: pry, target: "battery, right edge. Never bend it", tool: plastic_card, path: "under top-right corner, slide along right edge to bottom edge"}
       - {op: lift_remove, target: battery}
     verify: "Battery out, undeformed"
     on_failure: "If stuck: IPA + 2 min heat on rear glass; never force"
@@ -200,7 +200,7 @@ transitions:
     requires: [T07_remove_logic_board]
     goal_relevant: optional
     actions:
-      - {op: remove_screws, count: not_stated, drive: torx_3ip, size: not_stated, location: "top speaker", note: "Google gives no number: count them"}
+      - {op: remove_screws, count: not_stated, drive: torx_3ip, size: not_stated, location: "top speaker", note: "Google gives no number: count them", repeat_until: "no screw left on the top speaker"}
       - {op: pry, target: "top speaker", tool: spudger}
       - {op: lift_remove, target: "top speaker"}
       - {op: pry, target: "microphone bracket", tool: spudger}

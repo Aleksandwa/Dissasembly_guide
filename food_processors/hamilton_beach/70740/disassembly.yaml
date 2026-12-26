@@ -1,0 +1,135 @@
+# Example guide for the device class "food_processors" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: food_processor
+  manufacturer: hamilton_beach
+  model: "70740"
+  aliases: []
+  machine_types: []
+  not_this_device: []
+  identification: "Black food processor, 'Hamilton Beach' on the front, one round knob, grey base plate."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_safe
+  bonus: []
+  final: S05_disassembled
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: spudger, description: "Plastic spudger"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: blades, description: "Sharp blades or thin sheet-metal edges", mitigation: "Take blades off first. Cut-proof gripper pads"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged, bowl and blades off"}
+  - {id: S02_base_off, description: "Grey base plate off"}
+  - {id: S03_gears_visible, description: "Drive shaft off, gears out"}
+  - {id: S04_motor_out, description: "Motor out of the housing"}
+  - {id: S05_disassembled, description: "Knob, switch block and cable clamp off"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: remove_accessory, target: "lid, blade and discs", note: "Sharp"}
+      - {op: rotate, target: "bowl", direction: "counter-clockwise"}
+      - {op: lift_remove, target: "bowl"}
+      - {op: flip, note: "Upside down"}
+    verify: "No cable in the wall, no blade"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_78516_s1.jpg]
+    sources: ["IFIXIT-78516#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_base
+    from: S01_safe
+    to: S02_base_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "11 mm", location: "inside the two suction cups"}
+      - {op: lift_remove, target: "suction cup, 1 of 2"}
+      - {op: lift_remove, target: "suction cup, 2 of 2"}
+      - {op: pry, target: "rubber pad in each of the four corners", tool: spudger}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: "11 mm", location: "under the four rubber pads"}
+      - {op: lift_remove, target: "grey base plate"}
+    verify: "Motor fan and switch visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_52347_s1.jpg, images/ifixit_52347_s3.jpg]
+    sources: ["IFIXIT-52347#1-3", "IFIXIT-79888#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_shaft
+    from: S02_base_off
+    to: S03_gears_visible
+    requires: [T02_remove_base]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Right side up"}
+      - {op: pry, target: "four round plastic caps on the top, glued", tool: spudger, note: "At the edge of the cap only"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: "10 mm", location: "under the four caps"}
+      - {op: lift_remove, target: "drive shaft", direction: "straight up"}
+      - {op: lift_remove, target: "gears in the middle", direction: "straight up", note: "Greasy"}
+    verify: "Four screws round a small gear visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_52347_s7.jpg, images/ifixit_78524_s4.jpg]
+    sources: ["IFIXIT-78524#2-4", "IFIXIT-52347#6-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motor
+    from: S03_gears_visible
+    to: S04_motor_out
+    requires: [T03_remove_shaft]
+    goal_relevant: optional
+    actions:
+      - {op: place, target: "hand or gripper under the motor", note: "It drops when the last screw is out"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_2, size: "9 mm", location: "round the small gear in the middle"}
+      - {op: lift_remove, target: "motor", direction: "down", note: "Out through the open bottom. Its wires stay on"}
+    verify: "Motor lies beside the housing"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_79888_s7.jpg, images/ifixit_79888_s7_2.jpg]
+    sources: ["IFIXIT-79888#7", "IFIXIT-52347#9"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_switch
+    from: S04_motor_out
+    to: S05_disassembled
+    requires: [T04_remove_motor]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "knob on the front", tool: spudger}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: "11 mm", location: "behind the knob"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_2, size: not_stated, location: "inside, in the white switch block"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "inside, clamp of the mains cable"}
+      - {op: lift_remove, target: "switch block, motor and mains cable, as one set"}
+    verify: "Housing empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_52347_s4.jpg, images/ifixit_52347_s5.jpg]
+    sources: ["IFIXIT-80067#1", "IFIXIT-80078#5", "IFIXIT-52347#4-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motor, switch and mains cable are joined by crimped wires: red, black and white. They come out as one set. Separating them means cutting, a human does that."
+  - "The five inner screws were counted in the photo of step 4 of iFixit 52347."
+  - "There is no circuit board."

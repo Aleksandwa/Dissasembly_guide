@@ -1,0 +1,125 @@
+# Example guide for the device class "flashlights" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: flashlight
+  manufacturer: panasonic
+  model: "Super Lite"
+  aliases: []
+  machine_types: []
+  not_this_device: []
+  identification: "Black plastic flashlight, 'Panasonic SUPER LITE' on the side, FF-205F inside the head."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_batteries_out
+  bonus: []
+  final: S05_disassembled
+
+tools:
+  - {id: flat_small, description: "Flat screwdriver, 2.5 mm"}
+  - {id: pliers, description: "Needle-nose pliers"}
+
+hazards:
+  - {id: cells, description: "Loose battery cells: leaking cells are caustic", mitigation: "Take them out first. Leaking: gloves, human"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_head_off, description: "Head off"}
+  - {id: S02_batteries_out, description: "Batteries out"}
+  - {id: S03_bulb_out, description: "Bulb out"}
+  - {id: S04_reflector_out, description: "Rubber ring, reflector and lens out"}
+  - {id: S05_disassembled, description: "Switch out, body bare"}
+
+transitions:
+  - id: T01_unscrew_head
+    from: S00_as_received
+    to: S01_head_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: rotate, target: "head, above the rubber ring", direction: "counter-clockwise"}
+    verify: "Two batteries visible in the body"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19499_s1.jpg]
+    sources: ["IFIXIT-19499#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_batteries
+    from: S01_head_off
+    to: S02_batteries_out
+    requires: [T01_unscrew_head]
+    goal_relevant: primary
+    actions:
+      - {op: lift_remove, target: "battery, 1 of 2", note: "Tip the body: they slide out"}
+      - {op: lift_remove, target: "battery, 2 of 2"}
+    verify: "Body empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19499_s5.jpg]
+    sources: ["IFIXIT-19499#5"]
+    confidence: community
+    conflicts:
+      - "iFixit takes the bulb out first. This guide takes the batteries out first, as the README asks."
+
+  - id: T03_remove_bulb
+    from: S02_batteries_out
+    to: S03_bulb_out
+    requires: [T02_remove_batteries]
+    goal_relevant: optional
+    actions:
+      - {op: place, target: "head with the lens down", note: "So the bulb cannot fall"}
+      - {op: rotate, target: "bulb base", direction: "counter-clockwise"}
+      - {op: lift_remove, target: "bulb", note: "Thin glass"}
+    verify: "Bulb whole, in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19499_s2.jpg]
+    sources: ["IFIXIT-19499#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_reflector
+    from: S03_bulb_out
+    to: S04_reflector_out
+    requires: [T03_remove_bulb]
+    goal_relevant: optional
+    actions:
+      - {op: peel, target: "rubber ring round the head"}
+      - {op: pry, target: "one of the two plastic tabs at the rim", tool: flat_small, note: "Pull the reflector gently at the same time: it pops out"}
+      - {op: lift_remove, target: "reflector"}
+      - {op: lift_remove, target: "lens"}
+    verify: "Head ring empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19499_s4_1.jpg, images/ifixit_19499_s4_2.jpg]
+    sources: ["IFIXIT-19499#3-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_switch
+    from: S04_reflector_out
+    to: S05_disassembled
+    requires: [T04_remove_reflector]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "yellow plastic piece in the switch: blade upright under it, between the metal contact and the grey slider", tool: flat_small}
+      - {op: lift_remove, target: "metal contact and yellow piece", note: "With pliers"}
+      - {op: release_clips, target: "two grey tabs of the slider", tool: pliers, note: "Pinch them together"}
+      - {op: slide_out, target: "switch slider", direction: "outward through the body"}
+    verify: "Body bare"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19499_s6.jpg, images/ifixit_19499_s7.jpg]
+    sources: ["IFIXIT-19499#6-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "No circuit board and no LED: the lamp is a bulb. For an LED flashlight follow the same order and expect a board behind the reflector."
+  - "Two C-size cells are seen in the photo. The text does not name the size."

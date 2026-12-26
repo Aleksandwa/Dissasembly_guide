@@ -90,10 +90,10 @@ transitions:
       - {op: place, target: "heated display pocket, display up, Lightning connector to pocket bottom; clamp down"}
       - {op: wait, duration_s: 120, note: "fixture heats; wait for beep / green screen"}
       - {op: place, target: "suction cup aligned with bottom edge of display, lower and lock"}
-      - {op: pry, note: "turn knob counter-clockwise until gap appears (wait 30 s if not)"}
-      - {op: pry, tool: adhesive_cutter, path: "bottom edge right and left", note: "max 5 degree tilt"}
+      - {op: pry, target: "display, lower edge", note: "turn knob counter-clockwise until gap appears (wait 30 s if not)"}
+      - {op: pry, target: "display adhesive, bottom edge", tool: adhesive_cutter, path: "bottom edge right and left", note: "max 5 degree tilt"}
       - {op: place, target: "release suction cup; eject pocket; move phone to repair tray"}
-      - {op: pry, tool: adhesive_cutter, path: "top and sides at 45 degrees, starting middle top", note: "slide display slightly toward bottom first"}
+      - {op: pry, target: "display adhesive, top and sides", tool: adhesive_cutter, path: "top and sides at 45 degrees, starting middle top", note: "slide display slightly toward bottom first"}
       - {op: rotate, target: display, note: "tilt up onto repair-tray suction cups after internal clips release"}
     verify: "Display free on all edges, held up by suction cups"
     on_failure: "Battery dented/punctured visible -> STOP"
@@ -170,7 +170,7 @@ transitions:
       - {op: rotate, target: repair_tray}
       - {op: peel, target: "top adhesive strip, 1 of 2; keep tweezers in channel between battery and camera cowling"}
       - {op: peel, target: "top adhesive strip, 2 of 2; keep tweezers in channel between battery and camera cowling"}
-      - {op: inspect, note: "if all 4 strips came out -> lift battery. If >=1 strip out -> lift with black stick only at an insertion point whose strip is fully removed. If all 4 broke -> STOP, do not pry."}
+      - {op: inspect, target: "four battery adhesive strips", note: "if all 4 strips came out -> lift battery. If >=1 strip out -> lift with black stick only at an insertion point whose strip is fully removed. If all 4 broke -> STOP, do not pry."}
       - {op: lift_remove, target: battery, tool: black_stick, note: "lift just enough to grip; never lever on enclosure edge"}
       - {op: inspect, target: "enclosure damage"}
     verify: "Battery out intact (no dents, bends, swelling)"
