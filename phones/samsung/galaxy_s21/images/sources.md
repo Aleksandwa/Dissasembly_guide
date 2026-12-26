@@ -5,6 +5,14 @@
 | `ifixit_148649_s*.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Back+Cover+Replacement/148649 |
 | `ifixit_148741_s*.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Battery+Replacement/148741 |
 | `ifixit_148811_s*.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Motherboard+Replacement/148811 |
+| `ifixit_148783_s43.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+and+Battery+Assembly+Replacement/148783 (step 43, https://guide-images.cdn.ifixit.com/igi/xdtP1osen5tYvC4m.large) |
+| `ifixit_148783_s45.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+and+Battery+Assembly+Replacement/148783 (step 45, https://guide-images.cdn.ifixit.com/igi/QZWGlFTek3troCmB.large) |
+| `ifixit_148688_s33.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Daughterboard+Replacement/148688 (step 33, https://guide-images.cdn.ifixit.com/igi/SIREiFYjMHsqtDth.large) |
+| `ifixit_148688_s34.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Daughterboard+Replacement/148688 (step 34, https://guide-images.cdn.ifixit.com/igi/QRBDMDOEyewWoF5V.large) |
+| `ifixit_148724_s38.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Vibrator+Replacement/148724 (step 38, https://guide-images.cdn.ifixit.com/igi/nKxNLWOAUY6CDOtE.large) |
+| `ifixit_148742_s31.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+Replacement/148742 (step 31, https://guide-images.cdn.ifixit.com/igi/YOEx4RgBvqMKIYUQ.large) |
+| `ifixit_148742_s35.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+Replacement/148742 (step 35, https://guide-images.cdn.ifixit.com/igi/hRD6APiN4WDEaX6c.large) |
+| `ifixit_148742_s36.jpg` | https://www.ifixit.com/Guide/Samsung+Galaxy+S21+Screen+Replacement/148742 (step 36, https://guide-images.cdn.ifixit.com/igi/YTOEkkbncUI2TuJZ.large) |
 
 iFixit images CC BY-NC-SA 3.0 (credit iFixit).
 

@@ -20,9 +20,12 @@ coordinate_frame:
 goals:
   primary: S01_battery_out
   bonus: []
-  final: S04_end_of_sources
+  final: S08_disassembled
 
 tools:
+  - {id: jis_0, description: "JIS #0"}
+  - {id: jis_00, description: "JIS #00"}
+  - {id: jis_000, description: "JIS #000"}
   - {id: phillips_000, description: "Phillips #000"}
   - {id: phillips_00, description: "Phillips #00"}
   - {id: hex_1_5mm, description: "Hex 1.5 mm"}
@@ -40,7 +43,11 @@ states:
   - {id: S01_battery_out, description: "Battery out"}
   - {id: S02_shell_free, description: "All screws of the upper shell out"}
   - {id: S03_shell_off, description: "Upper shell off"}
-  - {id: S04_end_of_sources, description: "Wi-Fi board out. As far as the sources go"}
+  - {id: S04_wifi_out, description: "Wi-Fi board out"}
+  - {id: S05_gimbal_out, description: "Camera with gimbal out"}
+  - {id: S06_vision_out, description: "Front vision unit out"}
+  - {id: S07_gps_out, description: "GPS module out of the upper shell"}
+  - {id: S08_disassembled, description: "Bottom heat plate off. Arms and flight board are one soldered set"}
 
 transitions:
   - id: T01_remove_battery
@@ -99,7 +106,7 @@ transitions:
 
   - id: T04_remove_wifi_board
     from: S03_shell_off
-    to: S04_end_of_sources
+    to: S04_wifi_out
     requires: [T03_remove_upper_shell]
     goal_relevant: optional
     actions:
@@ -114,7 +121,90 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_gimbal
+    from: S04_wifi_out
+    to: S05_gimbal_out
+    requires: [T04_remove_wifi_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: jis_0, size: "5 mm", location: "small controller board at the nose"}
+      - {op: lift_remove, target: "controller board with its cord, to the side", tool: tweezers}
+      - {op: peel, target: "plastic covers over the two front plugs"}
+      - {op: disconnect_connector, target: "front plug, left", method: lift_vertical, direction: "straight up", note: "The source says ZIF. The photo shows press plugs: look first"}
+      - {op: disconnect_connector, target: "front plug, right", method: lift_vertical, direction: "straight up"}
+      - {op: remove_screws, count: 2, drive: jis_00, size: "6 mm", location: "plastic board cover at the nose, left and right"}
+      - {op: peel, target: "foam and plastic over the next two plugs, behind the first ones"}
+      - {op: disconnect_connector, target: "second plug, left", method: lift_vertical, direction: "straight up"}
+      - {op: disconnect_connector, target: "second plug, right", method: lift_vertical, direction: "straight up"}
+      - {op: disconnect_connector, target: "power cable plug left behind the gimbal board", method: jst_pull, direction: "straight up", note: "Hold the white base"}
+      - {op: peel, target: "glue over the two screws of the gimbal board"}
+      - {op: remove_screws, count: 2, drive: jis_000, size: "5 mm", location: "gimbal board"}
+      - {op: place, target: "one gripper under the camera: it can drop now"}
+      - {op: remove_screws, count: 2, drive: jis_00, size: "7 mm", location: "very front of the nose"}
+      - {op: flip}
+      - {op: lift_remove, target: "gimbal with camera", direction: "up and out"}
+    verify: "Camera and gimbal out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_114214_s8.jpg, images/ifixit_114214_s10.jpg, images/ifixit_114214_s13.jpg, images/ifixit_114214_s16.jpg]
+    sources: ["IFIXIT-114214#8-17"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_front_vision
+    from: S05_gimbal_out
+    to: S06_vision_out
+    requires: [T05_remove_gimbal]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, drive: jis_0, size: "6 mm", location: "front vision unit"}
+      - {op: lift_remove, target: "front vision unit", direction: "up and away from the body"}
+    verify: "Front vision unit out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_114387_s18.jpg]
+    sources: ["IFIXIT-114387#18-19"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_gps
+    from: S06_vision_out
+    to: S07_gps_out
+    requires: [T06_remove_front_vision]
+    goal_relevant: optional
+    actions:
+      - {op: flip, target: "upper shell: metal plate up"}
+      - {op: remove_screws, count: 2, drive: jis_00, size: "5 mm", location: "metal plate", note: "If the head slips, try JIS #0"}
+      - {op: pry, target: "metal plate", tool: plastic_pry, note: "A popping sound is normal"}
+      - {op: lift_remove, target: "metal plate"}
+      - {op: lift_remove, target: "GPS module", tool: tweezers}
+    verify: "GPS module out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_114388_s8.jpg]
+    sources: ["IFIXIT-114388#8-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_bottom_plate
+    from: S07_gps_out
+    to: S08_disassembled
+    requires: [T07_remove_gps]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: flip, target: "body: bottom up"}
+      - {op: remove_screws, count: 6, drive: hex_1_5mm, size: not_stated, location: "bottom heat plate: four at the nose end, two at the tail"}
+      - {op: remove_screws, count: 2, drive: hex_1_5mm, size: "not_stated, longer posts", location: "bottom heat plate, middle, left and right"}
+      - {op: pry, target: "bottom heat plate: heat paste holds it", tool: plastic_pry}
+      - {op: lift_remove, target: "bottom heat plate"}
+      - {op: disconnect_connector, target: "white antenna plug, right front arm", method: lift_vertical, direction: "straight up"}
+      - {op: disconnect_connector, target: "black antenna plug, left front arm", method: lift_vertical, direction: "straight up"}
+      - {op: place, target: "body with arms and flight board in the tray", note: "Soldered. The robot stops here. A human desolders or cuts it: five wires at each arm (three motor wires, two LED wires). After that each front arm has one Phillips screw and a spring hinge"}
+    verify: "Heat plate off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_140586_s7.jpg, images/ifixit_140586_s11.jpg]
+    sources: ["IFIXIT-140586#6-13"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Flight board, motors, arms and gimbal are not covered."
+  - "Arms and flight board cannot be parted without desoldering. The source shows the front arms only."

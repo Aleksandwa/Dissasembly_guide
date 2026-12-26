@@ -17,5 +17,18 @@
 | `ifixit_113058_s19.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Fan+Replacement/113058 (step 19, https://guide-images.cdn.ifixit.com/igi/rQZ4MFUYvvtPYQ5y.large) |
 | `ifixit_113058_s22.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Fan+Replacement/113058 (step 22, https://guide-images.cdn.ifixit.com/igi/YXxIDPKltgyQotMZ.large) |
 | `ifixit_113058_s27.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Fan+Replacement/113058 (step 27, https://guide-images.cdn.ifixit.com/igi/BYdbjZSrr1YqorF4.large) |
+| `ifixit_113292_s25.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Motherboard+Replacement/113292 (step 25, https://guide-images.cdn.ifixit.com/igi/VGRWYWYbVafLRqHb.large) |
+| `ifixit_113292_s35.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Motherboard+Replacement/113292 (step 35, https://guide-images.cdn.ifixit.com/igi/QApTf5tXUCsaSkAJ.large) |
+| `ifixit_113292_s41.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Motherboard+Replacement/113292 (step 41, https://guide-images.cdn.ifixit.com/igi/IwUM4IkG1tycaMVk.large) |
+| `ifixit_113292_s42.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Motherboard+Replacement/113292 (step 42, https://guide-images.cdn.ifixit.com/igi/HGyRKb3AdBCkyUOJ.large) |
+| `ifixit_148652_s50.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 50, https://guide-images.cdn.ifixit.com/igi/CRjCBoKwqcAGfRgG.large) |
+| `ifixit_148652_s54.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 54, https://guide-images.cdn.ifixit.com/igi/55tgFOFjqvwULU2d.large) |
+| `ifixit_148652_s63.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 63, https://guide-images.cdn.ifixit.com/igi/rjADLcliOFfcrCLL.large) |
+| `ifixit_148652_s65.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 65, https://guide-images.cdn.ifixit.com/igi/FilLZLiURJF4hNWT.large) |
+| `ifixit_148652_s74.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 74, https://guide-images.cdn.ifixit.com/igi/g2C2sMsNX6j2WiiI.large) |
+| `ifixit_148652_s75.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 75, https://guide-images.cdn.ifixit.com/igi/QEt4yHSOYq1HAuxn.large) |
+| `ifixit_148652_s76.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+Midframe+Replacement/148652 (step 76, https://guide-images.cdn.ifixit.com/igi/NEH1sNoZoUD4ZxZC.large) |
+| `ifixit_117395_s42.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+LCD+Replacement/117395 (step 42, https://guide-images.cdn.ifixit.com/igi/iOQi1PpKRiZxWgiG.large) |
+| `ifixit_117395_s51.jpg` | https://www.ifixit.com/Guide/Nintendo+Switch+LCD+Replacement/117395 (step 51, https://guide-images.cdn.ifixit.com/igi/nmv1RCA6FkpnbyjR.large) |
 
 iFixit images: CC BY-NC-SA 3.0, credit iFixit.

@@ -19,3 +19,6 @@ IDs are used in `disassembly.yaml`. Accessed 2026-12-17.
 | IFIXIT-140588 | https://www.ifixit.com/Guide/iPhone+12+Battery+Replacement/140588 | Community path: pentalobe P2 6.75 mm, heat + suction, pick depth 3 mm / 2 mm left edge, 2x Y000 cover screws, battery connector first, removes Taptic Engine, 4 pull-tabs | agrees on order |
 | IFIXIT-152903 | https://www.ifixit.com/Guide/iPhone+12++Teardown/152903 | Full teardown (logic board) | listed |
 | IFIXIT-140571 | https://www.ifixit.com/Guide/iPhone+12+Display+Assembly+Replacement/140571 | Display | listed |
+| IFIXIT-140582 | https://www.ifixit.com/Guide/iPhone+12+Front-Facing+Cameras+Replacement/140582 | iPhone 12 Front-Facing Cameras Replacement (34 steps) | read in full |
+| IFIXIT-140583 | https://www.ifixit.com/Guide/iPhone+12+Rear-Facing+Cameras+Replacement/140583 | iPhone 12 Rear-Facing Cameras Replacement (33 steps) | read in full |
+| IFIXIT-140585 | https://www.ifixit.com/Guide/iPhone+12+Taptic+Engine+Replacement/140585 | iPhone 12 Taptic Engine Replacement (42 steps) | read in full |

@@ -20,9 +20,13 @@ coordinate_frame:
 goals:
   primary: S05_battery_out
   bonus: []
-  final: S08_end_of_sources
+  final: S12_disassembled
 
 tools:
+  - {id: heat_pad, description: "Heat pad for glue"}
+  - {id: pick, description: "Opening pick"}
+  - {id: spudger, description: "Plastic spudger"}
+  - {id: suction_cup, description: "Suction cup"}
   - {id: tri_point_y00, description: "Tri-point Y00"}
   - {id: jis_00, description: "JIS 00 (Japanese cross-head)"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -44,7 +48,11 @@ states:
   - {id: S05_battery_out, description: "Battery out"}
   - {id: S06_heat_sink_out, description: "Heat sink out"}
   - {id: S07_game_card_board_out, description: "Headphone and game card board out"}
-  - {id: S08_end_of_sources, description: "Fan out. As far as the sources go"}
+  - {id: S08_fan_out, description: "Fan out"}
+  - {id: S09_board_out, description: "Motherboard out"}
+  - {id: S10_frame_stripped, description: "Speakers, rails, buttons and antenna out"}
+  - {id: S11_screen_off, description: "Screen off"}
+  - {id: S12_disassembled, description: "Front frame off, LCD parted from the touch glass"}
 
 transitions:
   - id: T01_power_off
@@ -175,7 +183,7 @@ transitions:
 
   - id: T08_remove_fan
     from: S07_game_card_board_out
-    to: S08_end_of_sources
+    to: S08_fan_out
     requires: [T07_remove_game_card_board]
     goal_relevant: optional
     actions:
@@ -189,9 +197,102 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T09_remove_motherboard
+    from: S08_fan_out
+    to: S09_board_out
+    requires: [T08_remove_fan]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "screen ribbon, the wide one", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: disconnect_connector, target: "power and volume button ribbon", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: disconnect_connector, target: "second, smaller screen ribbon", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: disconnect_connector, target: "Joy-Con rail ribbon, 1 of 2", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: disconnect_connector, target: "black antenna plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "white antenna plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "right speaker plug", method: jst_pull, direction: "straight out", note: "Hold the plug, never the thin wires"}
+      - {op: disconnect_connector, target: "left speaker plug", method: jst_pull, direction: "straight out", note: "Hold the plug, never the thin wires"}
+      - {op: disconnect_connector, target: "Joy-Con rail ribbon, 2 of 2", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: remove_screws, count: 4, drive: jis_00, size: "2.5 mm", location: motherboard}
+      - {op: remove_screws, count: 2, drive: jis_00, size: "3.1 mm", location: motherboard}
+      - {op: pry, target: "motherboard, at a gap to the frame", tool: spudger}
+      - {op: lift_remove, target: motherboard}
+    verify: "No plug attached, board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_113292_s25.jpg, images/ifixit_113292_s35.jpg, images/ifixit_113292_s41.jpg, images/ifixit_113292_s42.jpg]
+    sources: ["IFIXIT-113292#25-42"]
+    confidence: community
+    conflicts: []
+
+  - id: T10_strip_frame
+    from: S09_board_out
+    to: S10_frame_stripped
+    requires: [T09_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "right speaker: light glue", tool: spudger}
+      - {op: lift_remove, target: "right speaker"}
+      - {op: pry, target: "left speaker: light glue", tool: spudger}
+      - {op: lift_remove, target: "left speaker"}
+      - {op: remove_screws, count: 4, drive: jis_00, size: "3.7 mm", location: "right Joy-Con rail", note: "Very tight: firm pressure, turn slowly"}
+      - {op: lift_remove, target: "right Joy-Con rail with its ribbon"}
+      - {op: remove_screws, count: 4, drive: jis_00, size: "3.7 mm", location: "left Joy-Con rail", note: "Very tight: firm pressure, turn slowly"}
+      - {op: lift_remove, target: "left Joy-Con rail with its ribbon"}
+      - {op: pry, target: "taped power and volume ribbon", tool: spudger}
+      - {op: lift_remove, target: "power and volume board", tool: tweezers}
+      - {op: lift_remove, target: "rubber pad", tool: tweezers}
+      - {op: lift_remove, target: "power and volume buttons", tool: tweezers}
+      - {op: unroute_cable, target: "black antenna cable along the frame"}
+      - {op: pry, target: "metal sleeve on the antenna cable"}
+      - {op: lift_remove, target: "Wi-Fi antenna", direction: "straight up", tool: tweezers}
+    verify: "Frame empty except the screen"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148652_s50.jpg, images/ifixit_148652_s54.jpg, images/ifixit_148652_s63.jpg]
+    sources: ["IFIXIT-148652#43-63"]
+    confidence: community
+    conflicts: []
+
+  - id: T11_remove_screen
+    from: S10_frame_stripped
+    to: S11_screen_off
+    requires: [T10_strip_frame]
+    goal_relevant: bonus_display
+    actions:
+      - {op: flip, target: "console: screen up"}
+      - {op: heat, target: "bottom edge of the screen", duration_s: 120, tool: heat_pad}
+      - {op: place, target: "suction cup at the bottom left corner: strong, steady pull", tool: suction_cup}
+      - {op: pry, target: "gap at the bottom left", tool: pick, path: "bottom edge, then left edge, then top edge. 5 mm deep", note: "Heat every edge for 120 s before you cut it"}
+      - {op: heat, target: "right edge of the screen", duration_s: 120, tool: heat_pad}
+      - {op: rotate, target: "screen: lift its left edge like a book"}
+      - {op: lift_remove, target: "screen, guiding both ribbons through the slot"}
+    verify: "Screen off, ribbons whole"
+    on_failure: "Glue holds: heat again. Glass cracks: stop, gloves and eye protection"
+    images: [images/ifixit_148652_s65.jpg, images/ifixit_148652_s74.jpg, images/ifixit_148652_s75.jpg]
+    sources: ["IFIXIT-148652#64-75"]
+    confidence: community
+    conflicts: []
+
+  - id: T12_split_screen
+    from: S11_screen_off
+    to: S12_disassembled
+    requires: [T11_remove_screen]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 4, drive: not_stated, size: not_stated, location: "front frame to middle frame: two at the top, two at the bottom"}
+      - {op: slide_out, target: "front frame", direction: "lift the front edge, then toward the top of the console"}
+      - {op: peel, target: "antenna on the middle frame"}
+      - {op: heat, target: "screen, edge by edge", duration_s: 120, tool: heat_pad}
+      - {op: pry, target: "gap between LCD and touch glass, from the top left corner", tool: pick, path: "top, left, bottom. 5 mm deep"}
+      - {op: rotate, target: "LCD: lift its left edge like a book", tool: spudger}
+      - {op: lift_remove, target: LCD, note: "Its ribbon is lightly glued to the glass"}
+    verify: "LCD, touch glass and frames apart"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148652_s76.jpg, images/ifixit_117395_s42.jpg, images/ifixit_117395_s51.jpg]
+    sources: ["IFIXIT-148652#76-81", "IFIXIT-117395#41-52"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motherboard and screen removal are not in the sources read."
   - "The Joy-Con batteries need their own guides."
   - "The model code HAC-001 is from memory. Later units may be HAC-001(-01): check."

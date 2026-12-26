@@ -19,7 +19,7 @@ coordinate_frame:
 goals:
   primary: S01_battery_out
   bonus: []
-  final: S06_end_of_sources
+  final: S07_end_of_sources
 
 tools:
   - {id: phillips_2, description: "Phillips #2"}
@@ -39,7 +39,8 @@ states:
   - {id: S03_chuck_off, description: "Chuck off"}
   - {id: S04_clutch_off, description: "Clutch ring off"}
   - {id: S05_case_open, description: "Case open"}
-  - {id: S06_end_of_sources, description: "Trigger out. As far as the source goes"}
+  - {id: S06_trigger_out, description: "Trigger out"}
+  - {id: S07_end_of_sources, description: "Direction switch out. As far as the sources go"}
 
 transitions:
   - id: T01_remove_battery
@@ -128,7 +129,7 @@ transitions:
 
   - id: T06_remove_trigger
     from: S05_case_open
-    to: S06_end_of_sources
+    to: S06_trigger_out
     requires: [T05_open_case]
     goal_relevant: optional
     actions:
@@ -142,8 +143,22 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T07_remove_direction_switch
+    from: S06_trigger_out
+    to: S07_end_of_sources
+    requires: [T06_remove_trigger]
+    goal_relevant: optional
+    actions:
+      - {op: lift_remove, target: "direction switch"}
+    verify: "Direction switch out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_30970_s13.jpg]
+    sources: ["IFIXIT-30970#13"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "The battery type is not in the source. An older pack can be NiCd (cadmium: hazardous waste). Read the label."
-  - "Motor and gear box are not covered."
+  - "Motor and gear box lie in the open half of the case. No source shows how they come out: hand over to a human."

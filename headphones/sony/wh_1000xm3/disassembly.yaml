@@ -17,9 +17,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S05_end_of_sources
+  primary: S05_battery_out
   bonus: []
-  final: S05_end_of_sources
+  final: S06_end_of_sources
 
 tools:
   - {id: phillips_00, description: "Phillips #00"}
@@ -39,7 +39,8 @@ states:
   - {id: S02_cushion_off, description: "Right cushion and foam off"}
   - {id: S03_cup_open, description: "Outer cover folded open and unplugged"}
   - {id: S04_battery_disconnected, description: "Battery unplugged"}
-  - {id: S05_end_of_sources, description: "Battery out. As far as the sources go"}
+  - {id: S05_battery_out, description: "Battery out"}
+  - {id: S06_end_of_sources, description: "Left cup open, main board visible. As far as the sources go"}
 
 transitions:
   - id: T01_power_off
@@ -113,7 +114,7 @@ transitions:
 
   - id: T05_remove_battery
     from: S04_battery_disconnected
-    to: S05_end_of_sources
+    to: S05_battery_out
     requires: [T04_disconnect_battery]
     goal_relevant: primary
     actions:
@@ -126,7 +127,25 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T06_open_left_cup
+    from: S05_battery_out
+    to: S06_end_of_sources
+    requires: [T05_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: pry, target: "left cushion", tool: plastic_pry, path: "all round"}
+      - {op: lift_remove, target: "left cushion"}
+      - {op: remove_screws, count: 5, drive: phillips_00, size: "short, not_stated", location: "left cup, upper row", note: "Driver taken from the right cup: check the fit"}
+      - {op: remove_screws, count: 4, drive: phillips_00, size: "long, not_stated", location: "left cup, lower row"}
+      - {op: rotate, target: "left cover: open it carefully", note: "The NFC antenna ties it to the main board"}
+    verify: "Main board visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_128715_s2.jpg]
+    sources: ["IFIXIT-128715#1-2"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Main board (left cup) and speakers are not covered. iFixit teardown 128715 counts 5 short and 4 long screws in the left cup."
+  - "Main board and speakers stay in: no source shows this model. iFixit 167572 shows the newer WH-1000XM4 only."

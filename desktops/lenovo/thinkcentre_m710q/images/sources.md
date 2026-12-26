@@ -13,3 +13,5 @@
 | `hmm_p46_processor.jpg` | rendered from the PDF in `../manuals/` (page number in the name) |
 | `hmm_p48_coin_cell.jpg` | rendered from the PDF in `../manuals/` (page number in the name) |
 | `hmm_p51_system_board.jpg` | rendered from the PDF in `../manuals/` (page number in the name) |
+
+Manual pages: © Lenovo, for reference.

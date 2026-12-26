@@ -366,3 +366,25 @@ Guide removed, official service manual kept, ready for a real guide:
 - `laptops/lenovo/thinkpad_t490`
 - `laptops/lenovo/thinkpad_t495`
 - `laptops/lenovo/thinkpad_x280`
+
+## Update 2026-12-26: partial guides completed
+
+48 guides stopped early. 19 now cover all main parts, 29 are still `partial`. The iFixit guides that were added are listed in the `sources.md` of each device. Other new sources:
+
+| Device | URL | What it gave |
+|---|---|---|
+| `phones/google/pixel_6` | https://storage.googleapis.com/support-kms-prod/iBH0RBq9GRNNP5BOkHF3WCiGXwDl7lUOybEs | Official Google Pixel 6 Repair Manual v2. Linked, not stored |
+| `phones/samsung/galaxy_a52` | https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-a52-sm-a525 | Lower board and motherboard |
+| `cameras/canon/eos_rebel_t3i` | https://kolarivision.com/diy-infrared-conversion/canon-eos-rebel-t3i-top-casing-replacement/ | Order, image sensor |
+| `calculators/texas_instruments/ti_84_plus` | https://elektrotricks.blogspot.com/2018/05/texas-instruments-ti-84-plus-silver.html | Sister model, used as `provisional` |
+| `speakers/jbl/flip_4` | https://hackaday.io/project/162337-reverse-engineering-jbl-flip-4/details | Main board is soldered to the speakers |
+
+Found, but refused automated reading. A person can open them in a browser and save the file in the `manuals` folder of the device:
+
+| Device | Where |
+|---|---|
+| `printers/hp/laserjet_p1102w` | HP LaserJet Professional P1100 Series Service Manual, on https://www.ifixit.com/Device/HP_LaserJet_P1102w |
+| `boomboxes/sony/cfd_s05` | Sony CFD-S05 Service Manual, on https://www.ifixit.com/Device/Sony_Radio_CD_player_and_cassette_player_CFD-S05 |
+| `turntables/technics/sl_1900` | Technics SL-1900 Service Manual, on https://www.ifixit.com/Device/Technics_SL-1900 |
+| `speakers/jbl/flip_4` | JBL Flip 4 Service Manual, on https://www.ifixit.com/Device/JBL_Flip_4 |
+| `vacuum_cleaners/dyson/v8` | Motor guide, https://www.espares.co.uk/advice/careandmaintenance/how-to-replace-the-motor-on-a-dyson-v8-handheld-stick-vacuum |

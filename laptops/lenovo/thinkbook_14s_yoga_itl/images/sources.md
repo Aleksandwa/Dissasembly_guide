@@ -7,3 +7,5 @@
 `hmm_p53_bottom_drawing.png` is the printed page 53 (PDF page 59).
 
 Photos of the inside (not stored, copyrighted): https://laptopmedia.com/highlights/inside-lenovo-thinkbook-14s-yoga-disassembly-and-upgrade-options/
+
+Manual pages: © Lenovo, for reference.

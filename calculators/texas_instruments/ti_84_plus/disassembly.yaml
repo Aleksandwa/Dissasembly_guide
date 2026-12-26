@@ -20,9 +20,10 @@ coordinate_frame:
 goals:
   primary: S01_batteries_out
   bonus: [S02_backup_cell_out]
-  final: S03_end_of_sources
+  final: S04_disassembled
 
 tools:
+  - {id: phillips_00, description: "Phillips #00"}
   - {id: phillips_0, description: "Phillips #0"}
   - {id: torx_t6, description: "Torx T6"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -36,7 +37,8 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_batteries_out, description: "Four AAA cells out"}
   - {id: S02_backup_cell_out, description: "Backup cell out. No energy left"}
-  - {id: S03_end_of_sources, description: "Case open. As far as the source goes"}
+  - {id: S03_case_open, description: "Case open"}
+  - {id: S04_disassembled, description: "Board with screen out"}
 
 transitions:
   - id: T01_remove_batteries
@@ -75,7 +77,7 @@ transitions:
 
   - id: T03_open_case
     from: S02_backup_cell_out
-    to: S03_end_of_sources
+    to: S03_case_open
     requires: [T02_remove_backup_cell]
     goal_relevant: optional
     actions:
@@ -89,9 +91,27 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_board
+    from: S03_case_open
+    to: S04_disassembled
+    requires: [T03_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, drive: phillips_00, size: "5 mm", location: "bottom of the silver sheet"}
+      - {op: lift_remove, target: "silver sheet"}
+      - {op: remove_screws, count: 4, drive: phillips_00, size: "5 mm", location: "left and right edge of the board"}
+      - {op: pry, target: "board, from the bottom of the front case", tool: plastic_pry}
+      - {op: lift_remove, target: "board with screen", note: "The rubber key mat can stick to it and the keys can fall out"}
+    verify: "Front case holds only keys"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["ELEKTROTRICKS-TI84SE"]
+    confidence: provisional
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Board and screen removal are not covered."
   - "The source text does not give the screw count of the backup plate. One screw was counted in the photo of step 4."
   - "The iFixit tool list names TR6, the step says T6."
+  - "T04 comes from the sister model TI-84 Plus Silver Edition. Count and compare every screw before you turn it."

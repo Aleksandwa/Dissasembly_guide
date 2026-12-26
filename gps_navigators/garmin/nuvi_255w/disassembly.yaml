@@ -17,9 +17,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S04_end_of_sources
+  primary: S04_battery_out
   bonus: []
-  final: S04_end_of_sources
+  final: S06_disassembled
 
 tools:
   - {id: phillips_0, description: "Phillips #0"}
@@ -39,7 +39,9 @@ states:
   - {id: S01_off, description: "Off and checked"}
   - {id: S02_case_open, description: "Case open"}
   - {id: S03_battery_disconnected, description: "Battery unplugged, motherboard loose"}
-  - {id: S04_end_of_sources, description: "Battery out. As far as the source goes"}
+  - {id: S04_battery_out, description: "Battery out"}
+  - {id: S05_board_out, description: "Motherboard out"}
+  - {id: S06_disassembled, description: "Screen and speaker out"}
 
 transitions:
   - id: T01_power_off
@@ -94,7 +96,7 @@ transitions:
 
   - id: T04_remove_battery
     from: S03_battery_disconnected
-    to: S04_end_of_sources
+    to: S04_battery_out
     requires: [T03_disconnect_battery]
     goal_relevant: primary
     actions:
@@ -108,8 +110,42 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_board
+    from: S04_battery_out
+    to: S05_board_out
+    requires: [T04_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: peel, target: "tape over the gold screen ribbon", note: Slowly}
+      - {op: disconnect_connector, target: "screen ribbon at the motherboard", method: zif_flip, direction: "flat, straight out, after the latch is up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "speaker plug at the motherboard", method: jst_pull, direction: "straight out", note: "Wiggle it"}
+      - {op: lift_remove, target: motherboard}
+    verify: "Motherboard out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_2672_s4.jpg, images/ifixit_2672_s5.jpg]
+    sources: ["IFIXIT-2672#4-7", "IFIXIT-7677#8"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_screen
+    from: S05_board_out
+    to: S06_disassembled
+    requires: [T05_remove_board]
+    goal_relevant: bonus_display
+    actions:
+      - {op: pry, target: "touch screen, from the side tab", tool: plastic_pry}
+      - {op: lift_remove, target: "touch screen"}
+      - {op: pry, target: "speaker: glued to the case", tool: plastic_pry}
+      - {op: lift_remove, target: speaker}
+    verify: "Case empty"
+    on_failure: "Glass cracks: stop, gloves and eye protection for people nearby"
+    images: [images/ifixit_7676_s5.jpg, images/ifixit_7677_s9.jpg]
+    sources: ["IFIXIT-7676#5-7", "IFIXIT-7677#9"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "Tool list says Phillips #00, the step says #0. Check the fit."
-  - "Screen removal is not covered."
+  - "Guide 2672 counts three motherboard screws with #00, guide 7673 counts four with #0. Look before you turn."

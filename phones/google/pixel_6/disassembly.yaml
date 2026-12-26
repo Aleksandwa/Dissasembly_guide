@@ -14,8 +14,10 @@ device:
 goals:
   primary: S4_battery_removed
   bonus: [S2_screen_removed]
+  final: S9_disassembled
 
 tools:
+  - {id: torx_3ip, description: "Torx Plus 3IP. Torx T3 also fits"}
   - {id: heat, description: "iOpener (3 min on screen), or Anti-Clamp + iOpener"}
   - {id: suction_cup, description: "Suction handle"}
   - {id: opening_pick, description: "Opening picks (tip only, 3-4 mm; 2-3 mm near front camera)"}
@@ -42,6 +44,11 @@ states:
   - {id: S2_screen_removed, description: "Screen removed (BONUS - also required for battery)"}
   - {id: S3_battery_disconnected, description: "Motherboard cover off, battery disconnected"}
   - {id: S4_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S5_5g_out, description: "5G bracket out"}
+  - {id: S6_cameras_out, description: "Front and rear cameras out"}
+  - {id: S7_speaker_out, description: "Bottom speaker out"}
+  - {id: S8_logic_board_out, description: "Logic board out"}
+  - {id: S9_disassembled, description: "Top speaker, microphone bracket and fingerprint reader out"}
 
 transitions:
   - id: T00_prepare
@@ -118,5 +125,97 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_5g
+    from: S4_battery_removed
+    to: S5_5g_out
+    requires: [T03_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "5G plug at the logic board", method: lift_vertical, direction: "straight up", tool: spudger, variant: "models with mmWave 5G"}
+      - {op: remove_screws, count: 1, drive: torx_3ip, size: not_stated, location: "5G bracket"}
+      - {op: pry, target: "5G bracket", tool: spudger}
+      - {op: lift_remove, target: "5G cable with its module", variant: "models with mmWave 5G"}
+    verify: "Bracket out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GOOGLE-P6-RM#p74-77"]
+    confidence: official
+    conflicts: []
+
+  - id: T05_remove_cameras
+    from: S5_5g_out
+    to: S6_cameras_out
+    requires: [T04_remove_5g]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "front camera plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "front camera", tool: tweezers}
+      - {op: remove_screws, count: 2, drive: torx_3ip, size: "4.8 mm", location: "rear camera"}
+      - {op: disconnect_connector, target: "rear camera plug, 1 of 2", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "rear camera plug, 2 of 2", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "rear camera", tool: tweezers}
+    verify: "Both cameras out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148959_s23.jpg, images/ifixit_148959_s24.jpg, images/ifixit_148960_s23.jpg]
+    sources: ["GOOGLE-P6-RM#p83-89", "IFIXIT-148959#23-25", "IFIXIT-148960#23-24"]
+    confidence: verified
+    conflicts: []
+
+  - id: T06_remove_bottom_speaker
+    from: S6_cameras_out
+    to: S7_speaker_out
+    requires: [T05_remove_cameras]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 5, drive: torx_3ip, size: "4.8 mm", location: "bottom speaker"}
+      - {op: pry, target: "bottom speaker", tool: opening_pick, start_at: "gap beside the battery bay"}
+      - {op: lift_remove, target: "bottom speaker", tool: tweezers}
+    verify: "Speaker out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148961_s23.jpg, images/ifixit_148961_s24.jpg]
+    sources: ["GOOGLE-P6-RM#p96-97", "IFIXIT-148961#23-25"]
+    confidence: verified
+    conflicts: []
+
+  - id: T07_remove_logic_board
+    from: S7_speaker_out
+    to: S8_logic_board_out
+    requires: [T06_remove_bottom_speaker]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, drive: torx_3ip, size: not_stated, location: "logic board"}
+      - {op: disconnect_connector, target: "side key plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "logic board, one edge a little", note: "Hold it only by its bare edges"}
+      - {op: slide_out, target: "logic board", direction: "toward the top edge of the phone"}
+    verify: "Logic board out, USB socket free of the frame"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["GOOGLE-P6-RM#p114-117"]
+    confidence: official
+    conflicts: []
+
+  - id: T08_remove_small_parts
+    from: S8_logic_board_out
+    to: S9_disassembled
+    requires: [T07_remove_logic_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: not_stated, drive: torx_3ip, size: not_stated, location: "top speaker", note: "Google gives no number: count them"}
+      - {op: pry, target: "top speaker", tool: spudger}
+      - {op: lift_remove, target: "top speaker"}
+      - {op: pry, target: "microphone bracket", tool: spudger}
+      - {op: lift_remove, target: "microphone bracket"}
+      - {op: disconnect_connector, target: "fingerprint reader ribbon, on the back of the loose screen", method: zif_flip, direction: "flat, straight out, after the latch is up", tool: tweezers}
+      - {op: heat, target: "screen at the fingerprint reader", duration_s: 180}
+      - {op: pry, target: "fingerprint reader", tool: opening_pick, note: "Under its ribbon first"}
+      - {op: lift_remove, target: "fingerprint reader", tool: tweezers}
+    verify: "Frame empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148965_s16.jpg, images/ifixit_148965_s19.jpg]
+    sources: ["GOOGLE-P6-RM#p127-134", "IFIXIT-148965#16-20"]
+    confidence: official
+    conflicts: []
+
 open_questions:
-  - "Motherboard removal not modelled. Google publishes Pixel repair manuals via iFixit partnership - add the official Google document if found."
+  - "Vibration motor, wireless charging coil and flash LED stay in the frame: the manual has no steps for them."
+  - "Google frees the battery another way (manual p102-108): 10 minutes at 70 °C from below, camera side not heated, then pull its own jacket straight up. No solvent, no prying."

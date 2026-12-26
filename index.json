@@ -56,13 +56,13 @@
   "path": "blenders/oster/16_speed",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "blood_pressure_monitors",
@@ -104,13 +104,13 @@
   "path": "calculators/texas_instruments/ti_84_plus",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "camcorders",
@@ -142,7 +142,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "car_key_fobs",
@@ -266,13 +266,13 @@
   "path": "drones/dji/mavic_pro",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "e_readers",
@@ -384,7 +384,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "electronic_toys",
@@ -448,7 +448,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "flashlights",
@@ -521,14 +521,14 @@
   "aliases": [],
   "path": "gps_navigators/garmin/nuvi_255w",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "graphics_cards",
@@ -570,14 +570,14 @@
   "aliases": [],
   "path": "handheld_consoles/nintendo/switch",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "headphones",
@@ -587,7 +587,7 @@
   "path": "headphones/sony/wh_1000xm3",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
@@ -819,13 +819,13 @@
   "path": "mice/logitech/mx_master",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "mobile_hotspots",
@@ -949,7 +949,7 @@
   "path": "phones/apple/iphone_12",
   "battery": true,
   "display": true,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "conflict",
    "official",
@@ -957,7 +957,7 @@
   ],
   "auto_generated": false,
   "review_status": "reviewed",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "phones",
@@ -971,13 +971,13 @@
   "path": "phones/google/pixel_6",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "reviewed",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "phones",
@@ -989,14 +989,14 @@
   ],
   "path": "phones/samsung/galaxy_a52",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "reviewed",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "phones",
@@ -1009,14 +1009,14 @@
   ],
   "path": "phones/samsung/galaxy_s21",
   "battery": true,
-  "display": false,
+  "display": true,
   "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "reviewed",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "photo_frames",
@@ -1064,7 +1064,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "power_tools",
@@ -1129,7 +1129,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "rc_cars",
@@ -1171,7 +1171,7 @@
   "path": "robot_vacuums/irobot/roomba_650",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
@@ -1274,13 +1274,13 @@
   "path": "security_cameras/swann/wifi_indoor",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "set_top_boxes",
@@ -1371,7 +1371,7 @@
   "aliases": [],
   "path": "smartwatches/apple/watch_series_3",
   "battery": true,
-  "display": false,
+  "display": true,
   "motherboard": false,
   "confidence": [
    "community"
@@ -1426,7 +1426,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "speakers",
@@ -1436,13 +1436,13 @@
   "path": "speakers/jbl/flip_4",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "tablets",
@@ -1595,7 +1595,7 @@
   "aliases": [],
   "path": "vr_headsets/valve/index",
   "battery": false,
-  "display": false,
+  "display": true,
   "motherboard": true,
   "confidence": [
    "community",
@@ -1603,7 +1603,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "walkie_talkies",

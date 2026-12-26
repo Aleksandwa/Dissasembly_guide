@@ -10,5 +10,7 @@
 | `ifixit_5004_s11.jpg` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Motherboard+Replacement/5004 (step 11, https://guide-images.cdn.ifixit.com/igi/elpGVHPRyw4Xq2Wn.large) |
 | `ifixit_5004_s13.jpg` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Motherboard+Replacement/5004 (step 13, https://guide-images.cdn.ifixit.com/igi/TtefjFfAKdJbNP4k.large) |
 | `ifixit_5004_s14.jpg` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Motherboard+Replacement/5004 (step 14, https://guide-images.cdn.ifixit.com/igi/3hGAQ3ycXQbuonvt.large) |
+| `ifixit_5003_s12.jpg` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Lens+Replacement/5003 (step 12, https://guide-images.cdn.ifixit.com/igi/YR5pnq3nADoEZVCW.large) |
+| `ifixit_4950_s14.jpg` | https://www.ifixit.com/Guide/Jazz+HDV178+Camcorder+Power+Button+Replacement/4950 (step 14, https://guide-images.cdn.ifixit.com/igi/Z6dWpxcuXLX5HSUw.large) |
 
 iFixit images: CC BY-NC-SA 3.0, credit iFixit.

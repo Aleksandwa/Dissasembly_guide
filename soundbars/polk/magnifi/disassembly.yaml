@@ -18,10 +18,12 @@ coordinate_frame:
 
 goals:
   primary: S03_power_supply_out
-  bonus: [S04_end_of_sources]
-  final: S04_end_of_sources
+  bonus: [S04_board_out]
+  final: S06_disassembled
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
+  - {id: plastic_pry, description: "Plastic pry tool"}
   - {id: phillips_1, description: "Phillips #1"}
 
 hazards:
@@ -35,7 +37,9 @@ states:
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_back_open, description: "Back open, inner panels loose"}
   - {id: S03_power_supply_out, description: "Inner power adapter out: main hazard gone"}
-  - {id: S04_end_of_sources, description: "Motherboard out. Speakers stay in the bar. As far as the source goes"}
+  - {id: S04_board_out, description: "Motherboard out. Speakers stay in the bar"}
+  - {id: S05_control_board_out, description: "Control buttons out"}
+  - {id: S06_disassembled, description: "Front cover and speaker panel off"}
 
 transitions:
   - id: T01_unplug
@@ -88,7 +92,7 @@ transitions:
 
   - id: T04_remove_motherboard
     from: S03_power_supply_out
-    to: S04_end_of_sources
+    to: S04_board_out
     requires: [T03_remove_power_supply]
     goal_relevant: bonus_motherboard
     actions:
@@ -106,6 +110,45 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_control_board
+    from: S04_board_out
+    to: S05_control_board_out
+    requires: [T04_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "cover behind the control buttons", tool: plastic_pry, path: "along its edge"}
+      - {op: disconnect_connector, target: "wire set at the black control panel, 1 of 2", method: jst_pull, direction: "straight up", note: "Breaks easily: hold it close to the plug"}
+      - {op: disconnect_connector, target: "wire set at the black control panel, 2 of 2", method: jst_pull, direction: "straight up"}
+      - {op: remove_screws, count: 6, drive: phillips_unsized, size: "5 mm", location: "control panel", note: "Head type not in the source: look first"}
+      - {op: lift_remove, target: "control panel"}
+      - {op: lift_remove, target: buttons}
+    verify: "Control panel out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_116737_s3.jpg, images/ifixit_116737_s4.jpg]
+    sources: ["IFIXIT-116737#2-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_speaker_panel
+    from: S05_control_board_out
+    to: S06_disassembled
+    requires: [T05_remove_control_board]
+    goal_relevant: optional
+    actions:
+      - {op: flip, target: "bar: front up"}
+      - {op: pry, target: "front cover", tool: plastic_pry, path: "along the edge", note: "It bends: keep it straight"}
+      - {op: lift_remove, target: "front cover"}
+      - {op: remove_screws, count: 16, drive: phillips_unsized, size: "15 mm", location: "front, in eight pairs along the bar", note: "Head type not in the source: look first"}
+      - {op: lift_remove, target: "front panel with the speakers", note: "Look for speaker wires before you pull"}
+    verify: "Speaker panel off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_116745_s1.jpg]
+    sources: ["IFIXIT-116745#1"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "How the single speakers leave the panel is not in the sources."
+  - "The sources take the front cover off before the control buttons. Here the bar is already empty, so the order does not matter."

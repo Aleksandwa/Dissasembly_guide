@@ -20,7 +20,7 @@ coordinate_frame:
 goals:
   primary: S04_mains_socket_out
   bonus: [S05_board_out]
-  final: S06_end_of_sources
+  final: S08_end_of_sources
 
 tools:
   - {id: phillips_1, description: "Phillips #1"}
@@ -41,7 +41,9 @@ states:
   - {id: S03_side_off, description: "Side panel on the board side off"}
   - {id: S04_mains_socket_out, description: "Mains socket out: no mains part can be plugged in again"}
   - {id: S05_board_out, description: "Main board out"}
-  - {id: S06_end_of_sources, description: "Gears and drive belt out. As far as the sources go"}
+  - {id: S06_gears_out, description: "Gears and drive belt out"}
+  - {id: S07_top_off, description: "Back and top cover off"}
+  - {id: S08_end_of_sources, description: "Paper path with pick-up roller out. As far as the sources go"}
 
 transitions:
   - id: T01_unplug
@@ -133,7 +135,7 @@ transitions:
 
   - id: T06_remove_drive_gears
     from: S05_board_out
-    to: S06_end_of_sources
+    to: S06_gears_out
     requires: [T05_remove_board]
     goal_relevant: optional
     actions:
@@ -152,8 +154,47 @@ transitions:
     conflicts:
       - "iFixit writes 60 mm for these screws. That is probably 6.0 mm, so the size is left out."
 
+  - id: T07_remove_back_and_top
+    from: S06_gears_out
+    to: S07_top_off
+    requires: [T06_remove_drive_gears]
+    goal_relevant: optional
+    actions:
+      - {op: slide_out, target: "J-shaped plastic at the top of the back", direction: "to the right, seen from the back"}
+      - {op: remove_screws, count: 1, drive: phillips_1, size: "not_stated, with toothed washer", location: "back plate, beside the star mark"}
+      - {op: rotate, target: "back plate: swing it up"}
+      - {op: lift_remove, target: "back plate"}
+      - {op: release_clips, target: "other clips of the top cover, if any"}
+      - {op: rotate, target: "top cover: swing it up"}
+      - {op: lift_remove, target: "top cover"}
+    verify: "Paper path visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_254644_s3.jpg, images/ifixit_254644_s4.jpg]
+    sources: ["IFIXIT-254644#2-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_paper_path
+    from: S07_top_off
+    to: S08_end_of_sources
+    requires: [T07_remove_back_and_top]
+    goal_relevant: optional
+    actions:
+      - {op: press_hold, target: "tab of the white lock on the paper pick-up: lift it"}
+      - {op: rotate, target: "white lock: counter-clockwise"}
+      - {op: lift_remove, target: "white lock"}
+      - {op: remove_screws, count: 4, drive: phillips_1, size: not_stated, location: "paper path: one at the left end, one at the right end, two at the bottom edge", note: "Count read from the photo"}
+      - {op: unroute_cable, target: "cables of the top plastic"}
+      - {op: lift_remove, target: "paper path", note: "Two sensor boards hang on it by their cables"}
+    verify: "Paper path out, rollers free"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_254644_s5.jpg, images/ifixit_254644_s6.jpg]
+    sources: ["IFIXIT-254644#4-6"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Laser unit, fuser, rollers and motor are not covered by the sources."
   - "The high-voltage power board is not covered. Do not touch it."
+  - "Laser unit, fuser and motor are not covered. The fuser hangs on the power board by a plug with two grey wires. HP describes all of it in the \"LaserJet Professional P1100 Series Service Manual\": it is on the iFixit device page and must be downloaded by hand."

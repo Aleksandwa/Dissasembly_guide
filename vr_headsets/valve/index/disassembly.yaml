@@ -18,11 +18,15 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S04_end_of_sources
+  primary: S04_board_out
   bonus: []
-  final: S04_end_of_sources
+  final: S07_disassembled
 
 tools:
+  - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
+  - {id: spudger, description: "Plastic spudger"}
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
   - {id: torx_t5, description: "Torx T5"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
   - {id: pick, description: "Thin plastic opening picks"}
@@ -37,7 +41,10 @@ states:
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_motherboard_visible, description: "Front plate and inner cover off"}
   - {id: S03_fascia_off, description: "Front frame off"}
-  - {id: S04_end_of_sources, description: "Motherboard out. As far as the source goes"}
+  - {id: S04_board_out, description: "Motherboard out"}
+  - {id: S05_face_side_off, description: "Face pad, cable and bezel off"}
+  - {id: S06_strap_off, description: "Speakers and head strap off"}
+  - {id: S07_disassembled, description: "Both eye tubes with lens and display out"}
 
 transitions:
   - id: T01_unplug
@@ -95,7 +102,7 @@ transitions:
 
   - id: T04_remove_motherboard
     from: S03_fascia_off
-    to: S04_end_of_sources
+    to: S04_board_out
     requires: [T03_remove_fascia]
     goal_relevant: bonus_motherboard
     actions:
@@ -115,8 +122,83 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_face_side
+    from: S04_board_out
+    to: S05_face_side_off
+    requires: [T04_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: rotate, target: "eye relief knob: clockwise to the end"}
+      - {op: lift_remove, target: "face pad: four magnets hold it", direction: "straight off"}
+      - {op: pry, target: "clip on the head strap", tool: plastic_pry, start_at: "bottom of the clip"}
+      - {op: unroute_cable, target: "headset cable out of the guide on the strap"}
+      - {op: slide_out, target: "headset cable", direction: "straight back out of the headset"}
+      - {op: remove_screws, count: 4, drive: torx_t5, size: "6.0 mm", location: "face bezel"}
+      - {op: slide_out, target: "left edge of the face bezel", direction: "sideways, off the headset", note: "Do not pry"}
+      - {op: slide_out, target: "right edge of the face bezel", direction: "sideways, off the headset", note: "Do not pry"}
+      - {op: lift_remove, target: "face bezel"}
+      - {op: peel, target: "gasket round the lenses, left edge first", tool: tweezers, note: "Never touch the lenses"}
+    verify: "Lenses visible and clean"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_150426_s3.jpg, images/ifixit_150426_s6.jpg, images/ifixit_150426_s9.jpg]
+    sources: ["IFIXIT-150426#1-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_head_strap
+    from: S05_face_side_off
+    to: S06_strap_off
+    requires: [T05_remove_face_side]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: torx_t6, size: "8.1 mm", location: "left speaker"}
+      - {op: lift_remove, target: "left speaker"}
+      - {op: remove_screws, count: 1, drive: torx_t6, size: "8.1 mm", location: "right speaker"}
+      - {op: lift_remove, target: "right speaker"}
+      - {op: pry, target: "eye relief knob", tool: pick}
+      - {op: lift_remove, target: "eye relief knob"}
+      - {op: remove_screws, count: 2, drive: torx_t6, size: "6.6 mm", location: "under the eye relief knob"}
+      - {op: slide_out, target: "right end of the strap", direction: "straight off the headset"}
+      - {op: loosen_screws, count: 1, drive: torx_t6, size: not_stated, location: "left end of the strap", note: "This screw is NOT captive: do not let it fall inside"}
+      - {op: slide_out, target: "left end of the strap", direction: "straight off the headset"}
+      - {op: lift_remove, target: "head strap"}
+    verify: "Strap off, left screw in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_150309_s1.jpg, images/ifixit_150345_s12.jpg, images/ifixit_150345_s14.jpg]
+    sources: ["IFIXIT-150309#1-2", "IFIXIT-150310#1-2", "IFIXIT-150345#2-16"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_eye_tubes
+    from: S06_strap_off
+    to: S07_disassembled
+    requires: [T06_remove_head_strap]
+    goal_relevant: bonus_display
+    actions:
+      - {op: lift_remove, target: "motherboard shield off its two cross-shaped pegs"}
+      - {op: lift_remove, target: "rubber boot over the eye distance screw", tool: tweezers}
+      - {op: remove_screws, count: 1, drive: flat_2_5mm, size: "6.5 mm", location: "eye distance screw"}
+      - {op: remove_screws, count: 5, drive: torx_t5, size: "4.5 mm", location: "middle frame: two at the top, three at the bottom"}
+      - {op: slide_out, target: case, direction: "toward the back of the headset, until the rails are free"}
+      - {op: rotate, target: "eye relief gear until its screw points outward"}
+      - {op: remove_screws, count: 1, drive: torx_t5, size: "4.4 mm", location: "left end gear on the upper rail"}
+      - {op: lift_remove, target: "left end gear"}
+      - {op: slide_out, target: "upper rail by its other gear", direction: sideways, note: "Two plastic sleeves fall out, two metal springs can fall out"}
+      - {op: release_clips, target: "clip on the lower rail, 1 of 3", tool: spudger, note: "Hold it with a second finger: it can fly off"}
+      - {op: release_clips, target: "clip on the lower rail, 2 of 3", tool: spudger, note: "Hold it with a second finger: it can fly off"}
+      - {op: release_clips, target: "clip on the lower rail, 3 of 3", tool: spudger, note: "Hold it with a second finger: it can fly off"}
+      - {op: slide_out, target: "lower rail", direction: sideways, note: "Hold every spring"}
+      - {op: lift_remove, target: "left eye tube", note: "Tight. Turn it, never force it"}
+      - {op: lift_remove, target: "right eye tube"}
+    verify: "Both eye tubes out, lenses whole"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_150426_s35.jpg, images/ifixit_150426_s37.jpg, images/ifixit_150426_s40.jpg, images/ifixit_150426_s43.jpg]
+    sources: ["IFIXIT-150426#32-43"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "The headset itself has no battery in the source. The controllers have one each and are not covered."
-  - "Displays, lenses and speakers are not covered. Keep the lenses out of sunlight."
+  - "The displays sit inside the eye tubes. No source opens the tubes."

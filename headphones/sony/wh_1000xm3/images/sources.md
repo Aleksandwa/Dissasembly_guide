@@ -11,5 +11,6 @@
 | `ifixit_147364_s13.jpg` | https://www.ifixit.com/Guide/Sony+WH-1000XM3+Battery+Replacement/147364 (step 13, https://guide-images.cdn.ifixit.com/igi/HqpIuWuVBSiaVJSc.large) |
 | `ifixit_147364_s14.jpg` | https://www.ifixit.com/Guide/Sony+WH-1000XM3+Battery+Replacement/147364 (step 14, https://guide-images.cdn.ifixit.com/igi/YHSfCIREBDMVXETT.large) |
 | `ifixit_147364_s15.jpg` | https://www.ifixit.com/Guide/Sony+WH-1000XM3+Battery+Replacement/147364 (step 15, https://guide-images.cdn.ifixit.com/igi/QPhhRw61FAeoHPNS.large) |
+| `ifixit_128715_s2.jpg` | https://www.ifixit.com/Teardown/SONY+WH-1000XM3+Teardown/128715 (step 2, https://guide-images.cdn.ifixit.com/igi/lxUV3if1WfhPUjtW.large) |
 
 iFixit images: CC BY-NC-SA 3.0, credit iFixit.

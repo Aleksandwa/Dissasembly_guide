@@ -19,9 +19,12 @@ coordinate_frame:
 goals:
   primary: S03_battery_out
   bonus: []
-  final: S05_end_of_sources
+  final: S08_end_of_sources
 
 tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: plastic_pry, description: "Plastic pry tool"}
   - {id: phillips_00, description: "Phillips #00"}
   - {id: phillips_0, description: "Phillips #0"}
   - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
@@ -38,7 +41,10 @@ states:
   - {id: S02_bottom_open, description: "Side brush and bottom panel off"}
   - {id: S03_battery_out, description: "Battery out"}
   - {id: S04_wheels_out, description: "Both wheel modules out"}
-  - {id: S05_end_of_sources, description: "Side brush motor out. As far as the sources go"}
+  - {id: S05_side_motor_out, description: "Side brush motor out"}
+  - {id: S06_top_off, description: "Bumper loose, top covers off"}
+  - {id: S07_board_out, description: "Main board and bumper out"}
+  - {id: S08_end_of_sources, description: "Front wheel out. As far as the sources go"}
 
 transitions:
   - id: T01_power_off
@@ -106,7 +112,7 @@ transitions:
 
   - id: T05_remove_side_brush_motor
     from: S04_wheels_out
-    to: S05_end_of_sources
+    to: S05_side_motor_out
     requires: [T04_remove_wheels]
     goal_relevant: optional
     actions:
@@ -122,8 +128,70 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T06_remove_top
+    from: S05_side_motor_out
+    to: S06_top_off
+    requires: [T05_remove_side_brush_motor]
+    goal_relevant: optional
+    actions:
+      - {op: flip, target: "robot: top up"}
+      - {op: pry, target: "front bumper: it snaps off", tool: plastic_pry, note: "It still hangs on wires"}
+      - {op: pry, target: "top cover, all round, then lift it from the back", tool: plastic_pry}
+      - {op: lift_remove, target: "top cover"}
+      - {op: remove_screws, count: 10, drive: phillips_1, size: "5 mm", location: "panel under the top cover"}
+      - {op: remove_screws, count: 2, drive: phillips_2, size: "5.5 mm", location: "panel under the top cover"}
+      - {op: remove_screws, count: 1, drive: phillips_1, size: "7.5 mm", location: "panel under the top cover"}
+      - {op: lift_remove, target: panel}
+      - {op: lift_remove, target: "yellow ring"}
+      - {op: lift_remove, target: "two plastic covers of the control panel"}
+    verify: "Control panel visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_37497_s4.jpg, images/ifixit_37497_s7.jpg, images/ifixit_37497_s8.jpg]
+    sources: ["IFIXIT-37497#4-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_motherboard
+    from: S06_top_off
+    to: S07_board_out
+    requires: [T06_remove_top]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, drive: phillips_1, size: "7.5 mm", location: "control panel to the main board"}
+      - {op: lift_remove, target: "control panel"}
+      - {op: lift_remove, target: "clear plastic sheet"}
+      - {op: remove_screws, count: 5, drive: phillips_1, size: "5.5 mm", location: "main board"}
+      - {op: lift_remove, target: "main board, about 1 cm"}
+      - {op: peel, target: "round belt of the cliff sensors off the front edge"}
+      - {op: disconnect_connector, target: "cable between main board and front of the robot, 1 of 3", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "cable between main board and front of the robot, 2 of 3", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "cable between main board and front of the robot, 3 of 3", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "main board with sensor belt and bumper"}
+    verify: "Main board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_37497_s9.jpg, images/ifixit_37497_s10.jpg, images/ifixit_37497_s12.jpg]
+    sources: ["IFIXIT-37497#9-12"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_caster
+    from: S07_board_out
+    to: S08_end_of_sources
+    requires: [T07_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: flip}
+      - {op: pry, target: "front caster wheel: it pops out", tool: plastic_pry}
+      - {op: press_hold, target: "wheel: push it out of its fork"}
+    verify: "Caster out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_37496_s3.jpg]
+    sources: ["IFIXIT-37496#3-4"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "The original battery may be NiMH and not lithium. Read its label and choose the right waste bin."
-  - "Main board, bumper and vacuum motor are not covered."
+  - "The brush unit with its motor is not covered: no source found."

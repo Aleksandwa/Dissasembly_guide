@@ -17,11 +17,15 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S04_end_of_sources
+  primary: S04_battery_out
   bonus: []
-  final: S04_end_of_sources
+  final: S05_end_of_sources
 
 tools:
+  - {id: hex_10mm, description: "Hex key 10 mm"}
+  - {id: hex_3mm, description: "Hex key 3 mm"}
+  - {id: plastic_pry, description: "Plastic pry tool"}
+  - {id: socket_15mm, description: "Socket 15 mm"}
   - {id: torx_security_t15, description: "Torx security TR15 (hole in the tip)"}
 
 hazards:
@@ -34,7 +38,8 @@ states:
   - {id: S01_off, description: "Off, unplugged, held firmly"}
   - {id: S02_deck_open, description: "Base plate off"}
   - {id: S03_battery_disconnected, description: "Battery unplugged"}
-  - {id: S04_end_of_sources, description: "Battery out. As far as the source goes"}
+  - {id: S04_battery_out, description: "Battery out"}
+  - {id: S05_end_of_sources, description: "Front wheel out. As far as the sources go"}
 
 transitions:
   - id: T01_power_off
@@ -87,7 +92,7 @@ transitions:
 
   - id: T04_remove_battery
     from: S03_battery_disconnected
-    to: S04_end_of_sources
+    to: S04_battery_out
     requires: [T03_disconnect_battery]
     goal_relevant: primary
     actions:
@@ -100,8 +105,29 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_front_wheel
+    from: S04_battery_out
+    to: S05_end_of_sources
+    requires: [T04_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: place, target: "scooter on a stand, front wheel free"}
+      - {op: pry, target: "cap with reflector on both sides of the front wheel", tool: plastic_pry}
+      - {op: remove_screws, count: 6, drive: hex_3mm, size: not_stated, location: "wheel covers, three on each side"}
+      - {op: lift_remove, target: "wheel cover, left"}
+      - {op: lift_remove, target: "wheel cover, right"}
+      - {op: remove_screws, count: 1, drive: hex_10mm, size: not_stated, location: "bolt that ties the brake to the wheel"}
+      - {op: remove_screws, count: 2, drive: socket_15mm, size: not_stated, location: "axle, one on each side"}
+      - {op: slide_out, target: "front wheel", direction: "down, out of the fork"}
+    verify: "Front wheel out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_142871_s2.jpg, images/ifixit_142871_s4.jpg, images/ifixit_142871_s5.jpg]
+    sources: ["IFIXIT-142871#1-6"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motor, controller, display and brakes are not covered."
   - "Whether the battery is also glued is not in the source."
+  - "Rear motor wheel, controller and dashboard are not covered. Segway lists such guides on its support page, but only the titles could be read."

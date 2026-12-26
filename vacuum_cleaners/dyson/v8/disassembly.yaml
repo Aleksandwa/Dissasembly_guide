@@ -18,9 +18,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_battery_out
   bonus: []
-  final: S03_end_of_sources
+  final: S04_end_of_sources
 
 tools:
   - {id: phillips_2, description: "Phillips #2"}
@@ -34,7 +34,8 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_off, description: "Off, cool, identified"}
   - {id: S02_bin_off, description: "Dust bin off"}
-  - {id: S03_end_of_sources, description: "Battery out. As far as the source goes"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_end_of_sources, description: "Cyclone and pre-filter off. As far as the sources go"}
 
 transitions:
   - id: T01_power_off
@@ -72,7 +73,7 @@ transitions:
 
   - id: T03_remove_battery
     from: S02_bin_off
-    to: S03_end_of_sources
+    to: S03_battery_out
     requires: [T02_remove_bin]
     goal_relevant: primary
     actions:
@@ -86,8 +87,25 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_cyclone
+    from: S03_battery_out
+    to: S04_end_of_sources
+    requires: [T03_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: press_hold, target: "bin release tab, together with the red button inside"}
+      - {op: slide_out, target: cyclone, direction: "straight up"}
+      - {op: lift_remove, target: "pre-filter by its knob", direction: "straight up"}
+    verify: "Cyclone separate from the motor body"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_100041_s2.jpg, images/ifixit_100041_s3.jpg]
+    sources: ["IFIXIT-100041#1-3"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motor, cyclone, filters and circuit board are not covered."
   - "Never open the battery pack."
+  - "The cyclone source is for the V8 Absolute. That the body is the same is assumed, not proven: compare first."
+  - "Motor and circuit board are not covered: the one guide found (eSpares) refuses automated reading."

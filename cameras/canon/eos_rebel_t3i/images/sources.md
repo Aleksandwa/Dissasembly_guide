@@ -11,5 +11,11 @@
 | `ifixit_50560_s9.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Motherboard+Replacement/50560 (step 9, https://guide-images.cdn.ifixit.com/igi/IgPjhoxsIU3cSbZP.large) |
 | `ifixit_50560_s12.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Motherboard+Replacement/50560 (step 12, https://guide-images.cdn.ifixit.com/igi/JkqFLMVHeFOXMy6P.large) |
 | `ifixit_50560_s13.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Motherboard+Replacement/50560 (step 13, https://guide-images.cdn.ifixit.com/igi/TwRiMN3tAJAZYK5m.large) |
+| `ifixit_50558_s12.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 12, https://guide-images.cdn.ifixit.com/igi/qJBZchjwwAK2E2Qc.large) |
+| `ifixit_50558_s13.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 13, https://guide-images.cdn.ifixit.com/igi/QCKxhgqCVyY3RwYQ.large) |
+| `ifixit_50558_s15.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 15, https://guide-images.cdn.ifixit.com/igi/W1egCREKWYuNbCil.large) |
+| `ifixit_50558_s16.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 16, https://guide-images.cdn.ifixit.com/igi/h4P3HTvCVPX3hKGZ.large) |
+| `ifixit_50558_s18.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 18, https://guide-images.cdn.ifixit.com/igi/fLNV6QKlHFNLIexX.large) |
+| `ifixit_50558_s20.jpg` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Top+Cover+Replacement/50558 (step 20, https://guide-images.cdn.ifixit.com/igi/eYasckPiGmVZiXuM.large) |
 
 iFixit images: CC BY-NC-SA 3.0, credit iFixit.

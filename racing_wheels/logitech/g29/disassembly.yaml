@@ -17,11 +17,15 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_button_boards_out
   bonus: []
-  final: S03_end_of_sources
+  final: S07_disassembled
 
 tools:
+  - {id: hex_1_8in, description: "Hex key 1/8 inch"}
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: pliers, description: "Small pliers"}
   - {id: phillips_00, description: "Phillips #00"}
   - {id: hex_4mm, description: "Hex key 4 mm"}
 
@@ -33,7 +37,11 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_wheel_off, description: "Steering wheel off its column"}
-  - {id: S03_end_of_sources, description: "Button boards out. As far as the source goes"}
+  - {id: S03_button_boards_out, description: "Button boards out"}
+  - {id: S04_paddles_off, description: "Shift paddles off"}
+  - {id: S05_base_open, description: "Base open"}
+  - {id: S06_motors_out, description: "Main board and both motors out"}
+  - {id: S07_disassembled, description: "Pedals apart"}
 
 transitions:
   - id: T01_unplug
@@ -71,7 +79,7 @@ transitions:
 
   - id: T03_remove_boards
     from: S02_wheel_off
-    to: S03_end_of_sources
+    to: S03_button_boards_out
     requires: [T02_remove_wheel]
     goal_relevant: bonus_motherboard
     actions:
@@ -85,7 +93,89 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_paddles
+    from: S03_button_boards_out
+    to: S04_paddles_off
+    requires: [T03_remove_boards]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, drive: phillips_2, size: "30 mm", location: "behind the steering wheel", note: "Guide 155148 names #1 for the same screws: check the fit"}
+      - {op: lift_remove, target: "paddle unit", note: "Guide the cable plug through the hole in the middle"}
+    verify: "Paddles off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_155706_s4.jpg]
+    sources: ["IFIXIT-155706#4", "IFIXIT-155148#4-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_open_base
+    from: S04_paddles_off
+    to: S05_base_open
+    requires: [T04_remove_paddles]
+    goal_relevant: optional
+    actions:
+      - {op: flip, target: "base: bottom up"}
+      - {op: remove_screws, count: 8, drive: phillips_1, size: "15.9 mm, silver", location: "bottom of the base", note: "The clamps hide two of them"}
+      - {op: lift_remove, target: "bottom of the base"}
+    verify: "Main board and both motors visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_155706_s5.jpg]
+    sources: ["IFIXIT-155706#5"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_motor_unit
+    from: S05_base_open
+    to: S06_motors_out
+    requires: [T05_open_base]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, drive: phillips_2, size: "7.3 mm, silver", location: "corners of the main board"}
+      - {op: disconnect_connector, target: "white plug at the main board, 1 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 2 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 3 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 4 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 5 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 6 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: disconnect_connector, target: "white plug at the main board, 7 of 7", method: jst_pull, direction: "straight out", note: "Hold the plastic, never the wires"}
+      - {op: lift_remove, target: "main board"}
+      - {op: remove_screws, count: 2, drive: phillips_2, size: "not_stated, black", location: "metal bracket beside the board, between the motors"}
+      - {op: remove_screws, count: 4, drive: phillips_1, size: "12 mm", location: "motor unit to the base"}
+      - {op: lift_remove, target: "unit with both motors", direction: "up and back", note: "A cable runs through its middle. A small spring under the steering rack can fall out"}
+    verify: "Base empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_155706_s6.jpg, images/ifixit_155706_s7.jpg, images/ifixit_155706_s8.jpg]
+    sources: ["IFIXIT-155706#6-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_pedals
+    from: S06_motors_out
+    to: S07_disassembled
+    requires: [T06_remove_motor_unit]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, drive: hex_1_8in, size: "30 mm", location: "plates of the left and middle pedal, two each"}
+      - {op: remove_screws, count: 2, drive: hex_1_8in, size: "16.3 mm", location: "plate of the right pedal"}
+      - {op: lift_remove, target: "three silver pedal plates"}
+      - {op: flip, target: "pedal set: bottom up"}
+      - {op: remove_screws, count: 12, drive: phillips_1, size: "15.8 mm", location: bottom}
+      - {op: remove_screws, count: 2, drive: phillips_1, size: "15.8 mm", location: "hidden behind the carpet grip"}
+      - {op: lift_remove, target: "top housing, a few cm only: a cable holds it"}
+      - {op: remove_screws, count: 2, drive: phillips_1, size: "7.4 mm", location: "cable to the top housing"}
+      - {op: lift_remove, target: "top housing"}
+      - {op: remove_screws, count: 12, drive: phillips_1, size: "15.8 mm", location: "pedals, four each"}
+      - {op: remove_screws, count: 3, drive: phillips_1, size: "6.2 mm", location: "ground ring, one at each pedal"}
+      - {op: disconnect_connector, target: "one wire connection at a pedal sensor", method: jst_pull, direction: "straight out", tool: pliers, repeat_until: "no wire left on the three pedals (three each)"}
+      - {op: lift_remove, target: "three pedals"}
+    verify: "Three pedals separate"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148265_s1.jpg, images/ifixit_148265_s2.jpg, images/ifixit_148265_s5.jpg, images/ifixit_148265_s6.jpg]
+    sources: ["IFIXIT-148265#1-6"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motors, gears and pedals are not covered."
+  - "The pedal source shows one pedal and says that the others are the same. Guide 155701 describes a pedal set with other screws (12 + 12 and 2 Allen screws): check which one you have."

@@ -17,11 +17,12 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S05_end_of_sources
+  primary: S05_battery_out
   bonus: []
-  final: S05_end_of_sources
+  final: S06_disassembled
 
 tools:
+  - {id: phillips_0, description: "Phillips #0"}
   - {id: phillips_1, description: "Phillips #1"}
   - {id: torx_t5, description: "Torx T5"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -41,7 +42,8 @@ states:
   - {id: S02_feet_off, description: "Sliding feet off, screws visible"}
   - {id: S03_shell_open, description: "Upper shell off"}
   - {id: S04_battery_disconnected, description: "Battery unplugged"}
-  - {id: S05_end_of_sources, description: "Battery out. As far as the sources go"}
+  - {id: S05_battery_out, description: "Battery out"}
+  - {id: S06_disassembled, description: "All boards and the scroll wheel out"}
 
 transitions:
   - id: T01_power_off
@@ -116,7 +118,7 @@ transitions:
 
   - id: T05_remove_battery
     from: S04_battery_disconnected
-    to: S05_end_of_sources
+    to: S05_battery_out
     requires: [T04_disconnect_battery]
     goal_relevant: primary
     actions:
@@ -130,7 +132,28 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T06_remove_boards
+    from: S05_battery_out
+    to: S06_disassembled
+    requires: [T05_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "ribbon of the board with the left and right click switches", method: zif_flip, direction: "flat, straight out, after the latch is up"}
+      - {op: remove_screws, count: 4, drive: phillips_0, size: not_stated, location: "board with the click switches"}
+      - {op: lift_remove, target: "board with the click switches"}
+      - {op: disconnect_connector, target: "motor plug of the scroll wheel, under the ribbon you just freed", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 2, drive: phillips_0, size: not_stated, location: "front of the scroll wheel unit"}
+      - {op: lift_remove, target: "scroll wheel unit", note: "A small spring on its underside can fall off"}
+      - {op: remove_screws, count: 3, drive: phillips_0, size: not_stated, location: "main board"}
+      - {op: lift_remove, target: "main board with the USB socket", note: "A small loose part sits on the red wire: keep it"}
+    verify: "Bottom shell empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_113126_s7.jpg, images/ifixit_113126_s8.jpg, images/ifixit_113126_s9.jpg]
+    sources: ["IFIXIT-113126#7-9"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Main board, scroll wheel and sensor are not covered."
+  - "The source says that some of these screws are not visible in its photos: find them by camera."

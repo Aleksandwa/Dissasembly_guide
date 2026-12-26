@@ -99,6 +99,12 @@ transitions:
     requires: [T03_split_case]
     goal_relevant: bonus_motherboard
     actions:
+      - {op: remove_screws, count: 1, drive: phillips_0, size: "3.5 mm", location: "big-headed screw that holds the lens"}
+      - {op: lift_remove, target: "plastic part over the lens: wiggle it gently", tool: tweezers}
+      - {op: remove_screws, count: 2, drive: phillips_00, size: "4 mm", location: "round blue speaker, left and right", note: "Count read from the photo. Driver #00 or #0: check the fit"}
+      - {op: lift_remove, target: "speaker, still on its wires"}
+      - {op: remove_screws, count: 2, drive: phillips_00, size: "4 mm, silver", location: "connection block of the screen wires", note: "Count read from the photo. Without this step the screen wires hold the motherboard"}
+      - {op: lift_remove, target: "connection block of the screen wires"}
       - {op: lift_remove, target: "rubber button mat", tool: tweezers}
       - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: not_stated, location: "corners of the motherboard"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "4 mm", location: "under the top button"}
@@ -106,12 +112,12 @@ transitions:
       - {op: lift_remove, target: motherboard}
     verify: "Board out"
     on_failure: "Wire tight: stop"
-    images: [images/ifixit_5004_s13.jpg, images/ifixit_5004_s14.jpg]
-    sources: ["IFIXIT-5004#12-15"]
+    images: [images/ifixit_5003_s12.jpg, images/ifixit_4950_s14.jpg, images/ifixit_5004_s13.jpg, images/ifixit_5004_s14.jpg]
+    sources: ["IFIXIT-5003#12-13", "IFIXIT-4950#14", "IFIXIT-5004#12-15"]
     confidence: community
     conflicts: []
 
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Screen and lens are not covered."
+  - "The screen stays in its half of the case: its wires are free, but no source shows how the panel comes out."

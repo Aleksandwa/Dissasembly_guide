@@ -6,3 +6,7 @@ Accessed 2026-12-26.
 |---|---|---|---|
 | IFIXIT-19918 | https://www.ifixit.com/Guide/Sony+Radio+CD+player+and+cassette+player+CFD-S05+Circuit+Board+Replacement/19918 | Sony Radio CD player and cassette player CFD-S05 Circuit Board Replacement (10 steps) | read in full |
 | GENERAL-PRACTICE | (no document) | Switching off, unplugging and checking the battery before opening. Waiting 5 minutes after unplugging so capacitors can discharge | not from a manual |
+| IFIXIT-19874 | https://www.ifixit.com/Guide/Sony+Radio+Model+CFD+S05+Replacing+the+Antenna+Replacement/19874 | Sony Radio Model CFD S05 Replacing the Antenna Replacement (3 steps) | read in full |
+| IFIXIT-19919 | https://www.ifixit.com/Guide/Sony+Radio+CD+player+and+cassette+player+CFD-S05+Optical+Pickup+Unit+Replacement/19919 | Sony Radio CD player and cassette player CFD-S05 Optical Pickup Unit Replacement (8 steps) | read in full |
+| IFIXIT-19976 | https://www.ifixit.com/Guide/Sony+Radio+CD+player+and+cassette+player+CFD-S05+Audio+in+Jack+Replacement/19976 | Sony Radio CD player and cassette player CFD-S05 Audio in Jack Replacement (11 steps) | read in full |
+| IFIXIT-19978 | https://www.ifixit.com/Guide/Sony+Radio+CD+player+and+cassette+player+CFD-S05+Belt+for+the+Tape+Motor+Replacement/19978 | Sony Radio CD player and cassette player CFD-S05 Belt for the Tape Motor Replacement (11 steps) | read in full |

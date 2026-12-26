@@ -9,6 +9,7 @@ This README is a complete work instruction. An AI that reads only this file can 
 > - Asked to **add or improve** a laptop: read everything, then do section 4 step by step. Do not skip a step because you think you know the laptop.
 > - Asked for a phone, a monitor or any device that is not a laptop: read section 4, then section 6. Open the example of that class before you write.
 > - **Never write from memory.** Every screw count, size, plug direction and position must come from a source you opened in this session. Not in a source: write `not_stated`.
+> - Want to **copy or publish** something from here: read section 9 first.
 > - No web access? Ask the user for the service manual as a PDF. No manual and no web: stop and say so.
 
 ## 1. The goal
@@ -36,6 +37,7 @@ Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/think
 ## 2. Find a guide
 
 1. Search for the model in [DEVICES.md](DEVICES.md). Programs: use `index.json`. The column **Readiness** (`readiness` in `index.json`) says how far the guide goes:
+   - "Full" means: all main parts (battery, main board, screen and the main units the device has) come out as far as possible without soldering or cutting. Parts that stay in are named in `open_questions`.
    - `full with positions`: all main parts, screw positions in mm.
    - `full without positions`: all main parts, but the robot must find the screws by camera from a description in words.
    - `partial`: the guide stops early. Read `open_questions` before you start.
@@ -269,33 +271,33 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `desktops` | `desktops/lenovo/thinkcentre_m710q` | Coin cell | all main parts |
 | `all_in_ones` | `all_in_ones/apple/imac_21_5_4k_2017` | Mains power supply | all main parts |
 | `game_consoles` | `game_consoles/sony/playstation_4` | Mains power supply | all main parts |
-| `handheld_consoles` | `handheld_consoles/nintendo/switch` | Battery | part |
+| `handheld_consoles` | `handheld_consoles/nintendo/switch` | Battery | all main parts |
 | `game_controllers` | `game_controllers/sony/dualshock_4` | Battery | all main parts |
 | `smartwatches` | `smartwatches/apple/watch_series_3` | Battery | part |
 | `earbuds` | `earbuds/samsung/galaxy_buds` | Battery | all main parts |
 | `headphones` | `headphones/sony/wh_1000xm3` | Battery | part |
-| `speakers` | `speakers/jbl/flip_4` | Battery | part |
+| `speakers` | `speakers/jbl/flip_4` | Battery | all main parts |
 | `music_players` | `music_players/apple/ipod_classic` | Battery | all main parts |
 | `media_players` | `media_players/apple/apple_tv_4k` | Mains power supply | all main parts |
 | `e_readers` | `e_readers/amazon/kindle_paperwhite_3` | Battery | all main parts |
-| `cameras` | `cameras/canon/eos_rebel_t3i` | Battery, then flash capacitor | part |
-| `security_cameras` | `security_cameras/swann/wifi_indoor` | No energy source inside, only low-voltage input | part |
-| `drones` | `drones/dji/mavic_pro` | Battery | part |
+| `cameras` | `cameras/canon/eos_rebel_t3i` | Battery, then flash capacitor | all main parts |
+| `security_cameras` | `security_cameras/swann/wifi_indoor` | No energy source inside, only low-voltage input | all main parts |
+| `drones` | `drones/dji/mavic_pro` | Battery | all main parts |
 | `keyboards` | `keyboards/apple/magic_keyboard_2_a2450` | Battery | all main parts |
-| `mice` | `mice/logitech/mx_master` | Battery | part |
+| `mice` | `mice/logitech/mx_master` | Battery | all main parts |
 | `printers` | `printers/hp/laserjet_p1102w` | Mains socket, toner | part |
 | `projectors` | `projectors/benq/ht1075` | Mercury lamp | part |
 | `tvs` | `tvs/samsung/ln40c530f` | Mains power board | all main parts |
 | `routers` | `routers/linksys/wrt54g` | No energy source inside, only low-voltage input | all main parts |
 | `external_drives` | `external_drives/western_digital/elements_desktop` | The drive (personal data) | all main parts |
-| `power_banks` | `power_banks/xiaomi/mi_power_bank_10400` | Battery block, soldered: a human finishes | part |
+| `power_banks` | `power_banks/xiaomi/mi_power_bank_10400` | Battery block, soldered: a human finishes | all main parts |
 | `robot_vacuums` | `robot_vacuums/irobot/roomba_650` | Battery | part |
 | `vacuum_cleaners` | `vacuum_cleaners/dyson/v8` | Battery | part |
 | `power_tools` | `power_tools/skil/x_drive_2887` | Battery | part |
 | `ups` | `ups/apc/back_ups_450` | Lead-acid battery | part |
-| `calculators` | `calculators/texas_instruments/ti_84_plus` | AAA cells, then backup cell | part |
+| `calculators` | `calculators/texas_instruments/ti_84_plus` | AAA cells, then backup cell | all main parts |
 | `thermostats` | `thermostats/nest/learning_thermostat_2nd_gen` | Wall wiring, then battery | all main parts |
-| `vr_headsets` | `vr_headsets/valve/index` | No battery in the headset, only its power adapter | part |
+| `vr_headsets` | `vr_headsets/valve/index` | No battery in the headset, only its power adapter | all main parts |
 | **Computers and network** | | | |
 | `graphics_cards` | `graphics_cards/msi/rtx_3080_suprim` | No energy source, only small capacitors | all main parts |
 | `network_storage` | `network_storage/synology/ds218_plus` | Drives (personal data) | all main parts |
@@ -308,7 +310,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | **Sound, picture and music** | | | |
 | `smart_speakers` | `smart_speakers/google/home_mini` | No energy source inside, only low-voltage input | all main parts |
 | `smart_displays` | `smart_displays/amazon/echo_show_5` | No energy source inside, only low-voltage input | part |
-| `soundbars` | `soundbars/polk/magnifi` | Mains power supply | part |
+| `soundbars` | `soundbars/polk/magnifi` | Mains power supply | all main parts |
 | `boomboxes` | `boomboxes/sony/cfd_s05` | Batteries and mains | part |
 | `portable_radios` | `portable_radios/majority/eddington` | Battery, soldered: a human finishes | part |
 | `clock_radios` | `clock_radios/impuls/led_alarm_clock` | Mains | all main parts |
@@ -317,7 +319,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `photo_frames` | `photo_frames/smartparts/sp800ws` | Coin cell | all main parts |
 | `music_keyboards` | `music_keyboards/yamaha/pss_130` | Batteries | part |
 | `camcorders` | `camcorders/jazz/hdv178` | Battery | part |
-| `racing_wheels` | `racing_wheels/logitech/g29` | No energy source inside, only low-voltage input | part |
+| `racing_wheels` | `racing_wheels/logitech/g29` | No energy source inside, only low-voltage input | all main parts |
 | **Home and security** | | | |
 | `smart_locks` | `smart_locks/august/smart_lock_asl_02` | Batteries | all main parts |
 | `video_doorbells` | `video_doorbells/ring/video_doorbell` | Wall wiring, then battery | all main parts |
@@ -331,20 +333,20 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `electric_kettles` | `electric_kettles/ovente/ks88` | Mains, heat | all main parts |
 | `toasters` | `toasters/bella/kitchensmith_12082` | Mains, heat | all main parts |
 | `rice_cookers` | `rice_cookers/oster/4722` | Mains, heat | all main parts |
-| `blenders` | `blenders/oster/16_speed` | Mains, blades | part |
+| `blenders` | `blenders/oster/16_speed` | Mains, blades | all main parts |
 | `food_processors` | `food_processors/cuisinart/fp_14dca` | Mains, blades | part |
 | `kitchen_scales` | `kitchen_scales/amazonbasics/ek3211` | Batteries | all main parts |
 | **Personal care and health** | | | |
-| `electric_toothbrushes` | `electric_toothbrushes/oral_b/pro_1000` | Battery, soldered: a human finishes | part |
+| `electric_toothbrushes` | `electric_toothbrushes/oral_b/pro_1000` | Battery, soldered: a human finishes | all main parts |
 | `electric_shavers` | `electric_shavers/braun/series_4000` | Battery cells | part |
 | `hair_dryers` | `hair_dryers/braun/satin_hair_3` | Mains, heat | all main parts |
 | `massage_guns` | `massage_guns/hyggly/percussive` | Battery | part |
 | `blood_pressure_monitors` | `blood_pressure_monitors/sanitas/sbm67` | Batteries | part |
-| `fitness_trackers` | `fitness_trackers/fitbit/charge_2` | Battery, soldered: a human finishes | part |
+| `fitness_trackers` | `fitness_trackers/fitbit/charge_2` | Battery, soldered: a human finishes | all main parts |
 | **On the move** | | | |
 | `electric_scooters` | `electric_scooters/segway/ninebot_max` | Large battery | part |
 | `electric_skateboards` | `electric_skateboards/razor/razorx_dlx` | Large battery | all main parts |
-| `gps_navigators` | `gps_navigators/garmin/nuvi_255w` | Battery | part |
+| `gps_navigators` | `gps_navigators/garmin/nuvi_255w` | Battery | all main parts |
 | `dash_cams` | `dash_cams/garmin/dash_cam_20` | Battery | all main parts |
 | `car_key_fobs` | `car_key_fobs/volkswagen/3g0_959_752` | Coin cell | all main parts |
 | `item_trackers` | `item_trackers/apple/airtag` | Coin cell | part |
@@ -357,7 +359,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `rc_cars` | `rc_cars/geardup/ford_mustang_gt` | Batteries | all main parts |
 | `electronic_toys` | `electronic_toys/hasbro/furby_2012` | Batteries | all main parts |
 
-"part" means that the sources stop before the device is fully apart, or that a human must take over because the battery is soldered. The last state is then called `end_of_sources`. `open_questions` in the guide says what is missing.
+"part" means that the sources stop before all main parts are out. "all main parts" can still end with one soldered block (for example motor, board and battery): the robot hands that block to a human. The last state of a "part" guide is called `end_of_sources`. `open_questions` in the guide says what is missing.
 The examples outside `laptops` are checked against documents only. Most have **one** source (iFixit, `community`) and **no positions in mm**: they say where each screw is in words. They show how a guide for that class is built. The laptop guides in section 1 show the full quality, with positions.
 
 **Add a device of an existing class:** follow section 4, with these changes:
@@ -525,3 +527,27 @@ Never guess the method: a plug pulled the wrong way breaks. Take the direction f
 - `community` — iFixit/forum/video only.
 - `provisional` — taken from a sibling/related model or general practice. A robot must run these steps in **inspect-first** mode (camera check before acting).
 - `conflict` — sources disagree; both values are written in `conflicts`. Default: trust the official manual.
+
+## 9. Licence and credits
+
+This is a private, non-commercial research project. It is not made, checked or approved by any of the companies named here. All product names and trademarks belong to their owners.
+
+**There is no single licence for the whole repository.** Each part has its own owner:
+
+| Part | Owner | What you may do |
+|---|---|---|
+| Photos `images/ifixit_*` | [iFixit](https://www.ifixit.com) and its guide authors | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): credit iFixit, no commercial use, share changed versions under the same licence |
+| Guides `disassembly.yaml` that cite an `IFIXIT-...` source (almost all) | Adapted from iFixit guides: shortened, reordered, turned into steps for a robot, and combined with other sources | The same: CC BY-NC-SA 3.0, credit iFixit |
+| Manuals and manual pages from Lenovo (`manuals/*.pdf`, `images/hmm_*`) | © Lenovo | No permission from the owner. Stored for reference only. Do not republish |
+| Manuals and manual pages from HP (`manuals/*.pdf`, `images/msg_*`) | © HP | As above |
+| Extract and pictures from Apple (`images/apple_*`, `manuals/apple_*`) | © Apple | As above |
+| Extract and page captures from Dell (`images/userguide_*`, `manuals/dell_*`) | © Dell | As above |
+| Everything else: this README, the scripts in `tools/`, `_template/` | The author of this repository | No licence chosen yet. Ask first |
+
+**Where the credit is:** `sources.md` in each device folder links every guide that was used. `images/sources.md` links every photo to its page. The authors of an iFixit guide are named on that page. `SOURCES.md` lists all sources.
+
+**When you add something:** write the owner and the licence in `images/sources.md` or `manuals/sources.md` on the same day. Not sure that a file may be shared? Store the link, not the file.
+
+**Do you own something here and want it removed or credited differently?** Open an issue in this repository.
+
+**No warranty.** The guides are checked against documents only and can be wrong. Batteries, mains voltage and capacitors can injure or kill. You use the guides at your own risk.

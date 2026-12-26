@@ -19,9 +19,11 @@ coordinate_frame:
 goals:
   primary: S05_battery_out
   bonus: []
-  final: S06_end_of_sources
+  final: S08_disassembled
 
 tools:
+  - {id: jis_1, description: "JIS #1"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
   - {id: phillips_1, description: "Phillips #1"}
   - {id: jis_0, description: "JIS 0 (Japanese cross-head)"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -39,7 +41,9 @@ states:
   - {id: S03_spine_off, description: "Rubber strip off"}
   - {id: S04_end_cap_off, description: "End cap and battery cover off"}
   - {id: S05_battery_out, description: "Battery out"}
-  - {id: S06_end_of_sources, description: "Button board out. As far as the sources go"}
+  - {id: S06_button_board_out, description: "Button board out"}
+  - {id: S07_usb_out, description: "USB unit out"}
+  - {id: S08_disassembled, description: "Speakers loose. Speakers and main board are one soldered set"}
 
 transitions:
   - id: T01_power_off
@@ -125,7 +129,7 @@ transitions:
 
   - id: T06_remove_button_board
     from: S05_battery_out
-    to: S06_end_of_sources
+    to: S06_button_board_out
     requires: [T05_remove_battery]
     goal_relevant: optional
     actions:
@@ -139,8 +143,43 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T07_remove_usb_port
+    from: S06_button_board_out
+    to: S07_usb_out
+    requires: [T06_remove_button_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, drive: phillips_1, size: "9 mm", location: "grey USB frame, four corners"}
+      - {op: rotate, target: "grey USB frame: loosen it, wires still attached"}
+      - {op: unroute_cable, target: "wire with grey foam: move it aside"}
+      - {op: disconnect_connector, target: "white plug on the small board of the USB frame, front", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: disconnect_connector, target: "smaller white plug behind it", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: disconnect_connector, target: "small white plug of the USB unit at the main board", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: lift_remove, target: "USB unit"}
+    verify: "USB unit out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_114459_s3.jpg, images/ifixit_114459_s6.jpg, images/ifixit_114459_s9.jpg]
+    sources: ["IFIXIT-114459#3-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_loosen_speakers
+    from: S07_usb_out
+    to: S08_disassembled
+    requires: [T07_remove_usb_port]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, drive: jis_1, size: "10 mm", location: "round the speaker", note: "Strong magnets: hold steel tools away from the cone", repeat_until: "every front speaker is loose, four screws each"}
+      - {op: pry, target: "speaker, under its edge", tool: plastic_pry}
+      - {op: lift_remove, target: "speaker, only as far as its wires allow", note: "Soldered. The robot stops here. A human desolders or cuts it: red, white and black wire. The main board comes out only after that"}
+    verify: "Speakers loose"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_114321_s2.jpg, images/ifixit_114321_s4.jpg]
+    sources: ["IFIXIT-114321#2-4", "HACKADAY-162337"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Main board and speaker drivers are not covered."
   - "iFixit describes pushing a swollen battery out with a pencil. This guide forbids that for a robot."

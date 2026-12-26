@@ -18,10 +18,11 @@ coordinate_frame:
 
 goals:
   primary: S02_lamp_out
-  bonus: [S05_end_of_sources]
-  final: S05_end_of_sources
+  bonus: [S05_board_out]
+  final: S06_end_of_sources
 
 tools:
+  - {id: phillips_2, description: "Phillips #2"}
   - {id: phillips_1, description: "Phillips #1"}
   - {id: nut_5mm, description: "Nut driver 5 mm"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -40,7 +41,8 @@ states:
   - {id: S02_lamp_out, description: "Lamp out, whole"}
   - {id: S03_top_off, description: "Top and front cover off"}
   - {id: S04_fan_out, description: "Main fan out"}
-  - {id: S05_end_of_sources, description: "Circuit board out. As far as the sources go"}
+  - {id: S05_board_out, description: "Circuit board out"}
+  - {id: S06_end_of_sources, description: "Blower out. As far as the sources go"}
 
 transitions:
   - id: T01_unplug
@@ -117,7 +119,7 @@ transitions:
 
   - id: T05_remove_board
     from: S04_fan_out
-    to: S05_end_of_sources
+    to: S05_board_out
     requires: [T04_remove_fan]
     goal_relevant: bonus_motherboard
     actions:
@@ -135,6 +137,26 @@ transitions:
     on_failure: "n/a"
     images: [images/ifixit_98302_s10.jpg, images/ifixit_98302_s12.jpg]
     sources: ["IFIXIT-98302#9-12"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_blower
+    from: S05_board_out
+    to: S06_end_of_sources
+    requires: [T05_remove_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: phillips_1, size: not_stated, location: "green wire, bottom left of the metal case"}
+      - {op: remove_screws, count: 1, drive: phillips_1, size: not_stated, location: "top of the metal case, near the back of the lens"}
+      - {op: remove_screws, count: 3, drive: phillips_2, size: not_stated, location: "metal case to the base"}
+      - {op: lift_remove, target: "metal case", direction: "straight up"}
+      - {op: remove_screws, count: 2, drive: phillips_2, size: not_stated, location: "black blower, top middle"}
+      - {op: remove_screws, count: 3, drive: phillips_1, size: not_stated, location: "blower to the metal cover"}
+      - {op: lift_remove, target: blower, direction: "straight up"}
+    verify: "Blower out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_98303_s13.jpg, images/ifixit_98303_s14.jpg, images/ifixit_98303_s16.jpg]
+    sources: ["IFIXIT-98303#13-16"]
     confidence: community
     conflicts: []
 

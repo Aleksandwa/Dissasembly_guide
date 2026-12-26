@@ -13,5 +13,6 @@
 | `ifixit_31098_s10.jpg` | https://www.ifixit.com/Guide/Skil+X-Drive+18V+Cordless+Drill+Model+No.+2887+Trigger+Replacement/31098 (step 10, https://guide-images.cdn.ifixit.com/igi/IaxeMxERyZnsJZnY.large) |
 | `ifixit_31098_s11.jpg` | https://www.ifixit.com/Guide/Skil+X-Drive+18V+Cordless+Drill+Model+No.+2887+Trigger+Replacement/31098 (step 11, https://guide-images.cdn.ifixit.com/igi/QVeAnGJhdeSQPGJU.large) |
 | `ifixit_31098_s13.jpg` | https://www.ifixit.com/Guide/Skil+X-Drive+18V+Cordless+Drill+Model+No.+2887+Trigger+Replacement/31098 (step 13, https://guide-images.cdn.ifixit.com/igi/4Mc3aIj1nyfi4JCu.large) |
+| `ifixit_30970_s13.jpg` | https://www.ifixit.com/Guide/Skil+X-Drive+18V+Cordless+Drill+Model+No.+2887+Directional+Switch+Replacement/30970 (step 13, https://guide-images.cdn.ifixit.com/igi/UOF1165d4rrLyEWJ.large) |
 
 iFixit images: CC BY-NC-SA 3.0, credit iFixit.

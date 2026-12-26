@@ -56,6 +56,7 @@ def main():
              'Readiness: `full with positions` = all main parts, screw positions in mm. '
              '`full without positions` = all main parts, but the robot finds the screws by camera from a description in words. '
              '`partial` = the guide stops early: read `open_questions` first. '
+             '"Full" = all main parts (battery, main board, screen and the main units the device has) come out as far as possible without soldering or cutting. Parts that stay in are named in `open_questions`. '
              'All guides are checked against documents only. No guide has been tested on a real device yet.', '',
              ' | '.join(f"{k}: {sum(r['readiness'] == k for r in rows)}" for k in ('full with positions', 'full without positions', 'partial', 'DRAFT') if any(r['readiness'] == k for r in rows))]
     cur = None

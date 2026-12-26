@@ -14,8 +14,13 @@ device:
 goals:
   primary: S4_battery_removed
   bonus: [S3_display_removed]
+  final: S8_disassembled
 
 tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: spudger, description: "Plastic spudger"}
+  - {id: standoff, description: "Standoff bit for iPhone, or a small flat bit"}
+  - {id: tri_point_y000, description: "Tri-point Y000"}
   - {id: torx_security, description: "Torx security bit (bottom screws next to Lightning port; iFixit calls them pentalobe P2, 6.75 mm)"}
   - {id: micro_stix, description: "Micro stix (trilobe) bit - cowling screws"}
   - {id: jcis, description: "JCIS (crosshead) bit - speaker screws"}
@@ -50,6 +55,10 @@ states:
   - {id: S3_display_removed, description: "Display fully removed (BONUS)"}
   - {id: S3b_speaker_removed, description: "Speaker and Taptic super screw removed"}
   - {id: S4_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S5_cameras_out, description: "Rear and front cameras out"}
+  - {id: S6_taptic_out, description: "SIM reader and Taptic Engine out"}
+  - {id: S7_logic_board_out, description: "Logic board out"}
+  - {id: S8_disassembled, description: "Charging port out"}
 
 transitions:
   - id: T00_discharge_and_prepare
@@ -171,5 +180,101 @@ transitions:
     confidence: verified
     conflicts: []
 
+  - id: T06_remove_cameras
+    from: S4_battery_removed
+    to: S5_cameras_out
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: phillips_00, size: "1.7 mm", location: "rear camera cover"}
+      - {op: remove_screws, count: 4, drive: tri_point_y000, size: "1.6 mm", location: "rear camera cover"}
+      - {op: lift_remove, target: "camera cover, from the edge nearest the logic board"}
+      - {op: disconnect_connector, target: "rear camera plug, 1 of 2", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "rear camera plug, 2 of 2", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "rear cameras", tool: spudger}
+      - {op: remove_screws, count: 1, drive: tri_point_y000, size: "1 mm", location: "front camera bracket"}
+      - {op: lift_remove, target: "front camera bracket"}
+      - {op: disconnect_connector, target: "Face ID dot projector plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "Face ID sensor plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "front camera plug, under the two Face ID cables", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "front camera unit"}
+    verify: "Both camera units out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_140583_s29.jpg, images/ifixit_140583_s32.jpg, images/ifixit_140582_s29.jpg, images/ifixit_140582_s33.jpg]
+    sources: ["IFIXIT-140583#29-33", "IFIXIT-140582#29-34"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_taptic
+    from: S5_cameras_out
+    to: S6_taptic_out
+    requires: [T06_remove_cameras]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, drive: tri_point_y000, size: "1.4 mm", location: "cover over the SIM reader plug"}
+      - {op: lift_remove, target: "cover over the SIM reader plug"}
+      - {op: disconnect_connector, target: "SIM reader plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: remove_screws, count: 2, drive: tri_point_y000, size: "1.4 mm", location: "SIM reader"}
+      - {op: remove_screws, count: 1, drive: tri_point_y000, size: "1.1 mm", location: "SIM reader"}
+      - {op: lift_remove, target: "bracket over the Taptic Engine plug"}
+      - {op: remove_screws, count: 1, drive: standoff, size: "2.82 mm", location: "SIM reader"}
+      - {op: lift_remove, target: "SIM reader"}
+      - {op: disconnect_connector, target: "Taptic Engine plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: remove_screws, count: 2, drive: standoff, size: "2.8 mm", location: "Taptic Engine", note: "One of the three Taptic screws can already be out: T04 removes the \"super screw\""}
+      - {op: remove_screws, count: 1, drive: phillips_00, size: "1.8 mm", location: "Taptic Engine"}
+      - {op: lift_remove, target: "Taptic Engine"}
+    verify: "SIM reader and Taptic Engine out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_140588_s33.jpg, images/ifixit_140588_s36.jpg, images/ifixit_140588_s38.jpg, images/ifixit_140588_s41.jpg]
+    sources: ["IFIXIT-140585#33-42"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_logic_board
+    from: S6_taptic_out
+    to: S7_logic_board_out
+    requires: [T07_remove_taptic]
+    goal_relevant: bonus_motherboard
+    note: "Some heads that this source calls Phillips are tri-point Y000 in the other guides: look at each head first."
+    actions:
+      - {op: disconnect_connector, target: "plug at the logic board of the part beside the rear cameras", method: lift_vertical, direction: "straight up", tool: spudger, note: "The source calls this part \"battery holder\". It is not the battery"}
+      - {op: remove_screws, count: 3, drive: phillips_00, size: not_stated, location: "that part, along the edge of the phone"}
+      - {op: lift_remove, target: "that part"}
+      - {op: disconnect_connector, target: "rear flash plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: remove_screws, count: 3, drive: phillips_00, size: not_stated, location: "flash bracket beside the rear cameras"}
+      - {op: remove_screws, count: 2, drive: phillips_00, size: not_stated, location: "flash bracket, top edge"}
+      - {op: lift_remove, target: "rear flash"}
+      - {op: remove_screws, count: 2, drive: phillips_00, size: not_stated, location: "logic board, one at each end"}
+      - {op: remove_screws, count: 1, drive: standoff, size: not_stated, location: "logic board, top corner at the edge"}
+      - {op: disconnect_connector, target: "last plug on the logic board, 1 of 3", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "last plug on the logic board, 2 of 3", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "last plug on the logic board, 3 of 3", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: peel, target: "black film over the logic board", note: "Without this the board does not come out"}
+      - {op: lift_remove, target: "logic board"}
+    verify: "No plug attached, logic board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_152903_s7.jpg, images/ifixit_152903_s8.jpg, images/ifixit_152903_s10.jpg]
+    sources: ["IFIXIT-152903#7-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T09_remove_charging_port
+    from: S7_logic_board_out
+    to: S8_disassembled
+    requires: [T08_remove_logic_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 6, drive: phillips_00, size: not_stated, location: "charging port unit, along the bottom edge"}
+      - {op: remove_screws, count: 4, drive: standoff, size: not_stated, location: "charging port unit"}
+      - {op: peel, target: "film over the charging port unit", note: "Glued: slowly"}
+      - {op: lift_remove, target: "charging port unit"}
+    verify: "Charging port out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_152903_s14.jpg]
+    sources: ["IFIXIT-152903#14"]
+    confidence: community
+    conflicts: []
+
 open_questions:
-  - "Logic board removal not covered (Apple manual has no logic-board section for iPhone 12). See iFixit teardown 152903."
+  - "Logic board and charging port come from one iFixit user teardown (152903), without screw lengths. Apple has no public section for them."
+  - "The back glass is glued on. The only source (iFixit 138893) uses a laser machine: not modelled."

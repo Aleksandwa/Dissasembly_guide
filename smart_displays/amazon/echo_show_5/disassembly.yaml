@@ -20,7 +20,7 @@ coordinate_frame:
 goals:
   primary: S03_board_out
   bonus: []
-  final: S04_end_of_sources
+  final: S06_end_of_sources
 
 tools:
   - {id: phillips_000, description: "Phillips #000"}
@@ -38,7 +38,9 @@ states:
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_case_open, description: "Body folded open at the camera edge"}
   - {id: S03_board_out, description: "Motherboard out"}
-  - {id: S04_end_of_sources, description: "Microphone board and camera out. As far as the source goes"}
+  - {id: S04_camera_out, description: "Microphone board and camera out"}
+  - {id: S05_speaker_out, description: "Speaker out"}
+  - {id: S06_end_of_sources, description: "I/O board out. As far as the sources go"}
 
 transitions:
   - id: T01_unplug
@@ -95,7 +97,7 @@ transitions:
 
   - id: T04_remove_microphone_camera
     from: S03_board_out
-    to: S04_end_of_sources
+    to: S04_camera_out
     requires: [T03_remove_motherboard]
     goal_relevant: optional
     actions:
@@ -109,6 +111,40 @@ transitions:
     on_failure: "n/a"
     images: [images/ifixit_155900_s9.jpg, images/ifixit_155900_s11.jpg, images/ifixit_155900_s13.jpg]
     sources: ["IFIXIT-155900#9-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_speaker
+    from: S04_camera_out
+    to: S05_speaker_out
+    requires: [T04_remove_microphone_camera]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, drive: torx_t6, size: not_stated, location: speaker}
+      - {op: peel, target: "silver tape", tool: tweezers}
+      - {op: lift_remove, target: "speaker housing off the black ledge"}
+    verify: "Speaker out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_155788_s7.jpg, images/ifixit_155788_s9.jpg]
+    sources: ["IFIXIT-155788#7-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_io_board
+    from: S05_speaker_out
+    to: S06_end_of_sources
+    requires: [T05_remove_speaker]
+    goal_relevant: optional
+    actions:
+      - {op: peel, target: "metal tape on the I/O board", tool: tweezers}
+      - {op: remove_screws, count: 2, drive: torx_t6, size: not_stated, location: "I/O board"}
+      - {op: lift_remove, target: "I/O board, a little", note: "Its ribbon is short"}
+      - {op: disconnect_connector, target: "ribbon of the I/O board", method: zif_flip, direction: "flat, straight out, after the latch is up", note: "The source shows no latch: look first"}
+      - {op: lift_remove, target: "I/O board"}
+    verify: "I/O board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_155839_s11.jpg, images/ifixit_155839_s12.jpg]
+    sources: ["IFIXIT-155839#10-13"]
     confidence: community
     conflicts: []
 

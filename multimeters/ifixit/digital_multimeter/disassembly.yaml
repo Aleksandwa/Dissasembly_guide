@@ -17,11 +17,13 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S01_end_of_sources
+  primary: S01_batteries_out
   bonus: []
-  final: S01_end_of_sources
+  final: S03_end_of_sources
 
 tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: spudger, description: "Plastic spudger"}
   - {id: phillips_2, description: "Phillips #2"}
 
 hazards:
@@ -29,12 +31,14 @@ hazards:
 
 states:
   - {id: S00_as_received, description: "As received"}
-  - {id: S01_end_of_sources, description: "AAA cells out. As far as the source goes"}
+  - {id: S01_batteries_out, description: "AAA cells out"}
+  - {id: S02_cover_off, description: "Rubber cover off"}
+  - {id: S03_end_of_sources, description: "Case open, fuse out. As far as the sources go"}
 
 transitions:
   - id: T01_remove_batteries
     from: S00_as_received
-    to: S01_end_of_sources
+    to: S01_batteries_out
     requires: []
     goal_relevant: primary
     actions:
@@ -53,8 +57,41 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T02_remove_cover
+    from: S01_batteries_out
+    to: S02_cover_off
+    requires: [T01_remove_batteries]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "lip of the cover, bottom right corner, then right edge", tool: spudger}
+      - {op: pry, target: "lip of the cover, left edge", tool: spudger}
+      - {op: slide_out, target: multimeter, direction: "bottom first, at a flat angle out of the cover"}
+    verify: "Cover off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_163239_s2.jpg, images/ifixit_163239_s5.jpg]
+    sources: ["IFIXIT-163239#2-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_fuse
+    from: S02_cover_off
+    to: S03_end_of_sources
+    requires: [T02_remove_cover]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, drive: phillips_1, size: "9.6 mm", location: "back of the case"}
+      - {op: lift_remove, target: "back half of the case"}
+      - {op: pry, target: "fuse out of its holder", tool: spudger}
+      - {op: lift_remove, target: fuse}
+    verify: "Fuse out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_163239_s6.jpg, images/ifixit_163239_s8.jpg]
+    sources: ["IFIXIT-163239#6-8"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Fuse (iFixit 163239) and circuit board are not converted."
   - "After repair a multimeter must be checked by a human before it is used on mains."
+  - "Circuit board and screen are not covered: no source found."

@@ -17,9 +17,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_led_ring_out
   bonus: []
-  final: S03_end_of_sources
+  final: S05_disassembled
 
 tools:
   - {id: phillips_0, description: "Phillips #0"}
@@ -32,7 +32,9 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_case_open, description: "Back of the case off"}
-  - {id: S03_end_of_sources, description: "Infrared LED ring out. As far as the sources go"}
+  - {id: S03_led_ring_out, description: "Infrared LED ring out"}
+  - {id: S04_board_out, description: "Motherboard and camera out"}
+  - {id: S05_disassembled, description: "Motion sensor board out"}
 
 transitions:
   - id: T01_unplug
@@ -69,7 +71,7 @@ transitions:
 
   - id: T03_remove_led_ring
     from: S02_case_open
-    to: S03_end_of_sources
+    to: S03_led_ring_out
     requires: [T02_open_case]
     goal_relevant: primary
     actions:
@@ -83,8 +85,43 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_motherboard
+    from: S03_led_ring_out
+    to: S04_board_out
+    requires: [T03_remove_led_ring]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "white ribbon to the small sensor board", method: zif_flip, direction: "flat, straight out, after the latch is up", note: "Pull the black bar of the socket first"}
+      - {op: disconnect_connector, target: "one small white plug on the motherboard", method: jst_pull, direction: "straight out", repeat_until: "no wire left on the motherboard (four plugs in total, LED ring included)"}
+      - {op: remove_screws, count: 4, drive: phillips_0, size: "2.0 mm, black", location: "motherboard, four corners"}
+      - {op: lift_remove, target: "motherboard with camera"}
+      - {op: remove_screws, count: 2, drive: phillips_0, size: "2.0 mm", location: "camera, on the back of the motherboard"}
+      - {op: lift_remove, target: camera}
+      - {op: lift_remove, target: "microphone out of its holder"}
+    verify: "Motherboard and camera separate"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_127805_s4.jpg, images/ifixit_127805_s5.jpg, images/ifixit_127811_s4.jpg]
+    sources: ["IFIXIT-127805#4-5", "IFIXIT-127811#4", "IFIXIT-127809#4"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_sensor_board
+    from: S04_board_out
+    to: S05_disassembled
+    requires: [T04_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, drive: phillips_0, size: "2.0 mm, black", location: "small board"}
+      - {op: lift_remove, target: "small board", note: "The motion sensor is soldered on at three points: leave it there"}
+    verify: "Small board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_127811_s5.jpg]
+    sources: ["IFIXIT-127811#5-6"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motherboard, lens and speaker removal are in other iFixit guides (127805, 127809, 127811) that were not converted."
   - "The exact model number is not in the source."
+  - "The speaker stays in the back of the case: its fixing is not in the sources."

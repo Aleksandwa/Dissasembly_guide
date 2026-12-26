@@ -17,9 +17,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_disassembled
   bonus: []
-  final: S03_end_of_sources
+  final: S03_disassembled
 
 tools:
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
@@ -35,7 +35,7 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_off, description: "Off, empty, dry"}
   - {id: S02_inside_out, description: "Inside unit out of the handle"}
-  - {id: S03_end_of_sources, description: "Button plate off. Motor, board and battery stay one block. End of the robot work"}
+  - {id: S03_disassembled, description: "Handle empty. Motor, board and battery are one soldered block"}
 
 transitions:
   - id: T01_prepare
@@ -73,7 +73,7 @@ transitions:
 
   - id: T03_hand_over_block
     from: S02_inside_out
-    to: S03_end_of_sources
+    to: S03_disassembled
     requires: [T02_open_handle]
     goal_relevant: primary
     actions:

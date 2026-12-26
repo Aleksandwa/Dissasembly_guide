@@ -14,8 +14,10 @@ device:
 goals:
   primary: S3_battery_removed
   bonus: []
+  final: S7_disassembled
 
 tools:
+  - {id: phillips_000, description: "Phillips #000"}
   - {id: heat, description: "iOpener >= 2 min on back cover"}
   - {id: suction_cup, description: "Suction handle"}
   - {id: opening_pick, description: "Opening picks"}
@@ -35,6 +37,10 @@ states:
   - {id: S2_back_off, description: "Back cover off"}
   - {id: S2b_battery_disconnected, description: "Battery disconnected"}
   - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
+  - {id: S4_speaker_out, description: "Loudspeaker out"}
+  - {id: S5_sub_board_out, description: "Lower board out"}
+  - {id: S6_motherboard_out, description: "Motherboard and cameras out"}
+  - {id: S7_disassembled, description: "Screen off"}
 
 transitions:
   - id: T00_prepare
@@ -104,5 +110,85 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T04_remove_loudspeaker
+    from: S3_battery_removed
+    to: S4_speaker_out
+    requires: [T03_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 6, drive: phillips_00, size: "4.4 mm", location: loudspeaker}
+      - {op: pry, target: "loudspeaker, at the gap on its right edge", tool: spudger}
+      - {op: lift_remove, target: loudspeaker}
+    verify: "Loudspeaker out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148636_s12.jpg, images/ifixit_148636_s13.jpg]
+    sources: ["IFIXIT-148636#12-14", "VRM24-A525#7-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_sub_board
+    from: S4_speaker_out
+    to: S5_sub_board_out
+    requires: [T04_remove_loudspeaker]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "other end of the interconnect cable, on the lower board", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "interconnect cable"}
+      - {op: pry, target: "screen plug on the lower board: mild glue", tool: opening_pick}
+      - {op: disconnect_connector, target: "screen plug on the lower board", method: lift_vertical, direction: "straight up"}
+      - {op: remove_screws, count: 1, drive: phillips_000, size: not_stated, location: "lower board"}
+      - {op: disconnect_connector, target: "antenna plug on the lower board, 1 of 2", method: lift_vertical, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug on the lower board, 2 of 2", method: lift_vertical, direction: "straight up"}
+      - {op: heat, target: "frame under the lower board", duration_s: 120}
+      - {op: lift_remove, target: "lower board", note: "Metal tape holds it. Do not push a tool under it"}
+    verify: "Lower board out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148635_s12.jpg, images/ifixit_148635_s13.jpg]
+    sources: ["VRM24-A525#9-12", "IFIXIT-148635#12-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_motherboard
+    from: S5_sub_board_out
+    to: S6_motherboard_out
+    requires: [T05_remove_sub_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "front camera plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "front camera"}
+      - {op: disconnect_connector, target: "one rear camera plug", method: lift_vertical, direction: "straight up", tool: spudger, repeat_until: "no camera plug left on the motherboard"}
+      - {op: lift_remove, target: "one rear camera", repeat_until: "no camera left"}
+      - {op: remove_screws, count: 1, drive: phillips_000, size: not_stated, location: motherboard}
+      - {op: disconnect_connector, target: "antenna plug on the motherboard, 1 of 2", method: lift_vertical, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug on the motherboard, 2 of 2", method: lift_vertical, direction: "straight up"}
+      - {op: lift_remove, target: motherboard, note: "Do not bend it and do not pry under it"}
+    verify: "Motherboard out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["VRM24-A525#13-17"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_screen
+    from: S6_motherboard_out
+    to: S7_disassembled
+    requires: [T06_remove_motherboard]
+    goal_relevant: bonus_display
+    actions:
+      - {op: flip, target: "phone: screen up"}
+      - {op: heat, target: screen, duration_s: 120}
+      - {op: place, target: "suction cup at the right edge: pull until a gap opens", tool: suction_cup}
+      - {op: pry, target: "gap at the right edge", tool: opening_pick, path: "right, bottom, left, top. Only 3 mm deep near the front camera", note: "Leave a pick in every corner. Heat again when the glue gets hard"}
+      - {op: heat, target: screen, duration_s: 120}
+      - {op: pry, target: "glue under the middle of the screen, from the right edge", tool: plastic_card, note: "Slide the card in and out until it moves freely"}
+      - {op: lift_remove, target: "screen, guiding its cable through the frame"}
+    verify: "Screen off"
+    on_failure: "Glue holds: heat again. Glass cracks: stop, gloves and eye protection"
+    images: [images/ifixit_148635_s15.jpg, images/ifixit_148635_s21.jpg, images/ifixit_148635_s22.jpg]
+    sources: ["IFIXIT-148635#14-22"]
+    confidence: community
+    conflicts: []
+
 open_questions:
-  - "Only one (community) source. Find Samsung service documentation to verify."
+  - "No official Samsung document was found. The lower board and the motherboard come from VRM24 (SM-A525) alone, which names a #000 driver."
+  - "VRM24 speaks of two rear cameras. The phone has four rear lenses: count the plugs."

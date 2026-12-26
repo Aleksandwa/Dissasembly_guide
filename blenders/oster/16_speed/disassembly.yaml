@@ -17,11 +17,12 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_motor_loose
   bonus: []
-  final: S03_end_of_sources
+  final: S04_board_free
 
 tools:
+  - {id: phillips_1, description: "Phillips #1"}
   - {id: phillips_2, description: "Phillips #2"}
   - {id: pliers, description: "Small pliers"}
 
@@ -35,7 +36,8 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_safe, description: "Unplugged, jug and blades off"}
   - {id: S02_bottom_open, description: "Bottom plate off"}
-  - {id: S03_end_of_sources, description: "Motor loose, one soldered wire left. As far as the source goes"}
+  - {id: S03_motor_loose, description: "Motor loose, one soldered wire left"}
+  - {id: S04_board_free, description: "Circuit board unscrewed. Motor, board and cord are one soldered set"}
 
 transitions:
   - id: T01_unplug
@@ -71,7 +73,7 @@ transitions:
 
   - id: T03_remove_motor
     from: S02_bottom_open
-    to: S03_end_of_sources
+    to: S03_motor_loose
     requires: [T02_remove_bottom]
     goal_relevant: primary
     actions:
@@ -85,6 +87,21 @@ transitions:
     on_failure: "Spring lost: search before going on"
     images: [images/ifixit_25417_s5.jpg, images/ifixit_25417_s7.jpg, images/ifixit_25417_s8.jpg]
     sources: ["IFIXIT-25417#5-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_free_board
+    from: S03_motor_loose
+    to: S04_board_free
+    requires: [T03_remove_motor]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, drive: phillips_1, size: "11 mm", location: "circuit board"}
+      - {op: lift_remove, target: "circuit board, only as far as its wires allow", note: "Soldered. The robot stops here. A human desolders or cuts it: the yellow wire to the motor, one point to the base, one red and one black wire"}
+    verify: "Four screws in the tray, board loose"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_25420_s10.jpg, images/ifixit_25420_s12.jpg]
+    sources: ["IFIXIT-25420#9-12"]
     confidence: community
     conflicts: []
 

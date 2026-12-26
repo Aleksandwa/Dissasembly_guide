@@ -19,8 +19,8 @@ coordinate_frame:
 
 goals:
   primary: S01_battery_out
-  bonus: [S03_screen_out, S05_end_of_sources]
-  final: S05_end_of_sources
+  bonus: [S03_screen_out, S05_board_out]
+  final: S08_disassembled
 
 tools:
   - {id: jis_000, description: "JIS 000 (Japanese cross-head)"}
@@ -39,7 +39,10 @@ states:
   - {id: S02_flash_waited, description: "Waited for the flash capacitor"}
   - {id: S03_screen_out, description: "Screen out"}
   - {id: S04_back_off, description: "Back of the camera off"}
-  - {id: S05_end_of_sources, description: "Motherboard out. As far as the sources go"}
+  - {id: S05_board_out, description: "Motherboard out"}
+  - {id: S06_front_off, description: "Front cover off"}
+  - {id: S07_top_off, description: "Top cover off"}
+  - {id: S08_disassembled, description: "Image sensor out"}
 
 transitions:
   - id: T01_remove_battery
@@ -116,7 +119,7 @@ transitions:
 
   - id: T05_remove_motherboard
     from: S04_back_off
-    to: S05_end_of_sources
+    to: S05_board_out
     requires: [T04_remove_back]
     goal_relevant: bonus_motherboard
     actions:
@@ -132,8 +135,66 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T06_remove_front_cover
+    from: S05_board_out
+    to: S06_front_off
+    requires: [T05_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, drive: jis_000, size: "6 mm", location: "front, above the lens mount, left and right"}
+      - {op: remove_screws, count: 1, drive: jis_000, size: "6 mm", location: bottom, note: "One of these three is 6 mm, two are 3 mm. The source does not say which: sort them by length"}
+      - {op: remove_screws, count: 2, drive: jis_000, size: "3 mm", location: "bottom: one below the lens mount, others near the battery door"}
+      - {op: remove_screws, count: 1, drive: jis_000, size: not_stated, location: "top of the grip, below the shutter button, under the leather", note: "From the Kolari guide"}
+      - {op: pry, target: "plastic under the tripod mount", tool: plastic_pry}
+      - {op: lift_remove, target: "front cover"}
+    verify: "Front cover off, lens mount visible"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_50558_s12.jpg, images/ifixit_50558_s13.jpg, images/ifixit_50558_s15.jpg]
+    sources: ["IFIXIT-50558#12-15", "KOLARI-T3I#15-17"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_top_cover
+    from: S06_front_off
+    to: S07_top_off
+    requires: [T06_remove_front_cover]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: jis_000, size: "4 mm", location: "beside the strap mount"}
+      - {op: remove_screws, count: 1, drive: jis_000, size: not_stated, location: "other end, beside the power switch"}
+      - {op: remove_screws, count: 2, drive: jis_000, size: "5 mm", location: "back, below the viewfinder, left and right"}
+      - {op: disconnect_connector, target: "flat cable of the top cover", method: zif_flip, direction: "flat, straight out, after the latch is up", note: "Skip it if it is already loose. The source shows no latch: look first"}
+      - {op: disconnect_connector, target: "tiny white plug of the top cover", method: jst_pull, direction: "straight out", note: "Hold the white plastic only. Skip it if it is already loose"}
+      - {op: remove_screws, count: 1, drive: jis_000, size: "11 mm", location: "middle of the dioptre knob"}
+      - {op: disconnect_connector, target: "yellow wire at the body", method: jst_pull, direction: "straight out", note: "Some versions are soldered: then Soldered. The robot stops here. A human desolders or cuts it"}
+      - {op: disconnect_connector, target: "red wire at the body", method: jst_pull, direction: "straight out", note: "Some versions are soldered: then Soldered. The robot stops here. A human desolders or cuts it"}
+      - {op: lift_remove, target: "top cover", note: "It carries the flash. Keep metal away from the flash parts: the capacitor can hold a dangerous voltage"}
+    verify: "Top cover off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_50558_s16.jpg, images/ifixit_50558_s18.jpg, images/ifixit_50558_s20.jpg]
+    sources: ["IFIXIT-50558#16-23", "KOLARI-T3I#18-20"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_sensor
+    from: S07_top_off
+    to: S08_disassembled
+    requires: [T07_remove_top_cover]
+    goal_relevant: optional
+    actions:
+      - {op: inspect, target: sensor, check: "Measure and note its height above the frame, only needed if it goes back"}
+      - {op: remove_screws, count: 5, drive: not_stated, size: not_stated, location: "image sensor"}
+      - {op: lift_remove, target: "image sensor", note: "It sits on springs round its screws: collect them. Hold the edges only"}
+    verify: "Sensor and its springs in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["KOLARI-T3I#21-23"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Flash, sensor, mirror box and lens are not covered."
   - "iFixit does not warn about the flash capacitor in these guides. The warning here is general practice for cameras with a built-in flash."
+  - "Steps T06-T08 combine two sources (iFixit 50558 and Kolari Vision). The Kolari guide removes the board first, as here."
+  - "Mirror box, shutter and lens mount stay in the frame: no source found."

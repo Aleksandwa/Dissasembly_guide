@@ -17,9 +17,9 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S03_end_of_sources
+  primary: S03_disassembled
   bonus: [S02_screen_open]
-  final: S03_end_of_sources
+  final: S03_disassembled
 
 tools:
   - {id: phillips_00, description: "Phillips #00"}
@@ -38,7 +38,7 @@ states:
   - {id: S00_as_received, description: "As received"}
   - {id: S01_off, description: "Off, bands removed"}
   - {id: S02_screen_open, description: "Screen folded open and unplugged"}
-  - {id: S03_end_of_sources, description: "Motherboard and battery out as one block. End of the robot work"}
+  - {id: S03_disassembled, description: "Case empty. Motherboard and battery are one soldered block"}
 
 transitions:
   - id: T01_power_off
@@ -80,7 +80,7 @@ transitions:
 
   - id: T03_remove_board_with_battery
     from: S02_screen_open
-    to: S03_end_of_sources
+    to: S03_disassembled
     requires: [T02_open_screen]
     goal_relevant: primary
     actions:

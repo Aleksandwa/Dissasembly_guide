@@ -18,8 +18,8 @@ coordinate_frame:
 
 goals:
   primary: S01_safe
-  bonus: [S04_end_of_sources]
-  final: S04_end_of_sources
+  bonus: [S04_board_out]
+  final: S06_end_of_sources
 
 tools:
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
@@ -37,7 +37,9 @@ states:
   - {id: S01_safe, description: "Without mains and batteries"}
   - {id: S02_top_loose, description: "All ten cover screws out"}
   - {id: S03_top_off, description: "Top off"}
-  - {id: S04_end_of_sources, description: "Circuit board out. As far as the source goes"}
+  - {id: S04_board_out, description: "Circuit board out"}
+  - {id: S05_top_stripped, description: "Laser unit, tape motor and audio-in socket out of the top"}
+  - {id: S06_end_of_sources, description: "Antenna off. As far as the sources go"}
 
 transitions:
   - id: T01_unplug
@@ -103,7 +105,7 @@ transitions:
 
   - id: T04_remove_board
     from: S03_top_off
-    to: S04_end_of_sources
+    to: S04_board_out
     requires: [T03_remove_top]
     goal_relevant: bonus_motherboard
     actions:
@@ -117,8 +119,46 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_strip_top
+    from: S04_board_out
+    to: S05_top_stripped
+    requires: [T04_remove_board]
+    goal_relevant: optional
+    actions:
+      - {op: flip, target: "top: inside up"}
+      - {op: remove_screws, count: 3, drive: not_stated, size: not_stated, location: "optical pick-up unit, under the CD player"}
+      - {op: lift_remove, target: "optical pick-up unit", note: "Do not touch the lens"}
+      - {op: remove_screws, count: 1, drive: not_stated, size: not_stated, location: "tape motor"}
+      - {op: rotate, target: "tape motor: lift it only a little", note: "Lifted too high, its stand breaks"}
+      - {op: peel, target: "larger belt from under the motor"}
+      - {op: lift_remove, target: belt}
+      - {op: remove_screws, count: 2, drive: not_stated, size: not_stated, location: "button unit, top left and top right on its inside"}
+      - {op: lift_remove, target: "button unit, from the inside"}
+      - {op: lift_remove, target: "audio-in socket on the right side, below the buttons"}
+    verify: "Laser unit, belt and buttons lie in the tray"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19919_s6.jpg, images/ifixit_19978_s7.jpg, images/ifixit_19976_s6.jpg]
+    sources: ["IFIXIT-19919#6", "IFIXIT-19978#6-9", "IFIXIT-19976#6-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_antenna
+    from: S05_top_stripped
+    to: S06_end_of_sources
+    requires: [T05_strip_top]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, drive: not_stated, size: not_stated, location: "back of the radio, right corner"}
+      - {op: slide_out, target: antenna, direction: "straight up"}
+    verify: "Antenna off"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_19874_s1.jpg]
+    sources: ["IFIXIT-19874#1-2"]
+    confidence: community
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "The source names no driver."
-  - "CD drive, cassette drive and speakers stay in the top."
+  - "Speakers and the rest of the cassette drive stay in the top: no source shows their screws. A Sony service manual exists on the iFixit device page, but it must be downloaded by hand."

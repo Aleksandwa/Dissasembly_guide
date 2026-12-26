@@ -14,8 +14,10 @@ device:
 goals:
   primary: S3_battery_removed
   bonus: [S20_motherboard_removed]
+  final: S23_disassembled
 
 tools:
+  - {id: plastic_card, description: "Thin plastic card"}
   - {id: heat, description: "iOpener / controlled heat (2 min per edge)"}
   - {id: suction_cup, description: "Suction cup / handle"}
   - {id: opening_pick, description: "Opening picks (insert max 5 mm)"}
@@ -39,6 +41,9 @@ states:
   - {id: S2b_battery_disconnected, description: "Battery press connector lifted"}
   - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
   - {id: S20_motherboard_removed, description: "Motherboard removed (BONUS)"}
+  - {id: S21_front_camera_out, description: "Front camera and 5G antennas out"}
+  - {id: S22_daughterboard_out, description: "Lower board and vibration motor out"}
+  - {id: S23_disassembled, description: "Screen off"}
 
 transitions:
   - id: T00_prepare
@@ -155,6 +160,66 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T21_remove_front_camera
+    from: S20_motherboard_removed
+    to: S21_front_camera_out
+    requires: [T20_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: heat, target: "front camera", duration_s: 90}
+      - {op: pry, target: "front camera, at the gap to the frame", tool: spudger}
+      - {op: lift_remove, target: "front camera", tool: tweezers}
+      - {op: remove_screws, count: 3, drive: phillips_00, size: "3.5 mm", location: "brackets of the two 5G antennas"}
+      - {op: pry, target: "right 5G antenna, at its lower screw tab", tool: spudger}
+      - {op: lift_remove, target: "right 5G antenna", tool: tweezers}
+      - {op: pry, target: "left 5G antenna, at its top edge", tool: spudger}
+      - {op: lift_remove, target: "left 5G antenna", tool: tweezers}
+    verify: "Camera and both antennas out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148783_s43.jpg, images/ifixit_148783_s45.jpg]
+    sources: ["IFIXIT-148783#42-47"]
+    confidence: community
+    conflicts: []
+
+  - id: T22_remove_daughterboard
+    from: S21_front_camera_out
+    to: S22_daughterboard_out
+    requires: [T21_remove_front_camera]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, drive: phillips_00, size: "3.5 mm", location: "lower board"}
+      - {op: pry, target: "lower board", tool: spudger}
+      - {op: lift_remove, target: "lower board", direction: "up and away from the bottom edge", note: "The USB socket can stick in its groove: wiggle"}
+      - {op: place, target: "a few drops of alcohol round the vibration motor", tool: ipa}
+      - {op: wait, duration_s: 120}
+      - {op: pry, target: "vibration motor", tool: spudger}
+      - {op: lift_remove, target: "vibration motor", tool: tweezers}
+    verify: "Lower board and motor out"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: [images/ifixit_148688_s33.jpg, images/ifixit_148688_s34.jpg, images/ifixit_148724_s38.jpg]
+    sources: ["IFIXIT-148688#33-34", "IFIXIT-148724#37-38"]
+    confidence: community
+    conflicts: []
+
+  - id: T23_remove_screen
+    from: S22_daughterboard_out
+    to: S23_disassembled
+    requires: [T22_remove_daughterboard]
+    goal_relevant: bonus_display
+    actions:
+      - {op: flip, target: "phone: screen up"}
+      - {op: heat, target: screen, duration_s: 300}
+      - {op: place, target: "suction cup at the left edge: pull until a gap opens", tool: suction_cup}
+      - {op: pry, target: "gap at the left edge", tool: opening_pick, path: "left, top (2-3 mm deep near the camera), right, bottom. Elsewhere 4-5 mm deep", note: "Leave the picks in. Very strong glue: heat again 1-2 minutes when it gets hard"}
+      - {op: pry, target: "glue under the middle of the screen, from a long edge", tool: plastic_card}
+      - {op: lift_remove, target: screen}
+    verify: "Screen off"
+    on_failure: "The screen often breaks here. Glass cracks: gloves and eye protection, then go on"
+    images: [images/ifixit_148742_s31.jpg, images/ifixit_148742_s35.jpg, images/ifixit_148742_s36.jpg]
+    sources: ["IFIXIT-148742#29-37"]
+    confidence: community
+    conflicts: []
+
 open_questions:
-  - "Screen removal from the front is destructive on this model (iFixit sells screen+battery as one part, guide 148783). Not modelled."
   - "Find Samsung's own self-repair guide for S21 to raise confidence."
+  - "The screen glue is very strong: expect that the screen breaks (T23)."
