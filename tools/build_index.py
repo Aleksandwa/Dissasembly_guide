@@ -8,6 +8,9 @@ import glob, json, os, re
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Classes whose primary goal is not a main battery (mains power supply, lamp, coin cell ...)
+NO_BATTERY = {'screens', 'tvs', 'desktops', 'all_in_ones', 'game_consoles', 'media_players', 'routers', 'printers', 'projectors',
+              'external_drives', 'security_cameras', 'vr_headsets'}
 
 
 def summarize(path):
@@ -15,11 +18,11 @@ def summarize(path):
     d, tr = y.get('device', {}), y.get('transitions', [])
     rel = os.path.relpath(os.path.dirname(path), ROOT).replace('\\', '/')
     goals = {t.get('goal_relevant') for t in tr}
-    conf = sorted({t.get('confidence', '?') for t in tr if t.get('goal_relevant') == 'primary'} or {'?'})
+    conf = sorted({t.get('confidence', '?') for t in tr if t.get('goal_relevant') == 'primary'} or {t.get('confidence', '?') for t in tr})
     return {
         'category': rel.split('/')[0], 'manufacturer': d.get('manufacturer', rel.split('/')[1]),
         'model': d.get('model', rel.split('/')[-1]), 'aliases': d.get('aliases', []), 'path': rel,
-        'battery': 'primary' in goals and rel.split('/')[0] != 'screens',
+        'battery': 'primary' in goals and rel.split('/')[0] not in NO_BATTERY,
         'display': 'bonus_display' in goals, 'motherboard': 'bonus_motherboard' in goals,
         'confidence': conf, 'auto_generated': bool(y.get('auto_generated')),
         'review_status': y.get('review_status', 'reviewed'),

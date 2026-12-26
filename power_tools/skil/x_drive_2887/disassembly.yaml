@@ -1,0 +1,149 @@
+# Example guide for the device class "power_tools" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: power_tool
+  manufacturer: skil
+  model: "X-Drive 18V drill (model 2887)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other Skil 18 V drills"
+  identification: "'2887' on the label, 18 V battery at the bottom of the handle."
+
+coordinate_frame:
+  description: "Drill lies on its side, chuck to the left, unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: []
+  final: S06_end_of_sources
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: torx_t40, description: "Torx T40 key"}
+  - {id: pliers, description: "Small pliers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: dust, description: "Dust falls out when the device is opened", mitigation: "Work over a tray with extraction"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery out"}
+  - {id: S02_handle_off, description: "Side handle and gauge off"}
+  - {id: S03_chuck_off, description: "Chuck off"}
+  - {id: S04_clutch_off, description: "Clutch ring off"}
+  - {id: S05_case_open, description: "Case open"}
+  - {id: S06_end_of_sources, description: "Trigger out. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off, note: "Trigger free, direction switch in the middle"}
+      - {op: remove_accessory, target: "drill bit"}
+      - {op: press_hold, target: "red locking switch on the back of the battery"}
+      - {op: slide_out, target: battery, direction: "toward the back of the drill"}
+      - {op: press_hold, target: trigger, duration_s: 3, note: "Nothing may move"}
+    verify: "Trigger does nothing"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_31098_s1.jpg, images/ifixit_31098_s2.jpg]
+    sources: ["IFIXIT-31098#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_attachments
+    from: S01_battery_out
+    to: S02_handle_off
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: rotate, target: "side handle: counter-clockwise until it comes off"}
+      - {op: slide_out, target: "depth gauge", direction: backwards}
+    verify: "Bare drill"
+    on_failure: "n/a"
+    images: [images/ifixit_31098_s3.jpg]
+    sources: ["IFIXIT-31098#3-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_chuck
+    from: S02_handle_off
+    to: S03_chuck_off
+    requires: [T02_remove_attachments]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: "20 mm", location: "centre of the open chuck", note: "REVERSE thread: turn CLOCKWISE to loosen"}
+      - {op: rotate, target: "chuck: T40 key in the star-shaped hole", tool: torx_t40, note: "iFixit says clockwise. Check on the first try which way it gives"}
+    verify: "Chuck off"
+    on_failure: "It gets tighter: turn the other way"
+    images: [images/ifixit_31098_s5.jpg, images/ifixit_31098_s6.jpg]
+    sources: ["IFIXIT-31098#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_clutch
+    from: S03_chuck_off
+    to: S04_clutch_off
+    requires: [T03_remove_chuck]
+    goal_relevant: prerequisite
+    actions:
+      - {op: rotate, target: "clutch ring to '1'"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t10, size: "20 mm", location: "clutch ring"}
+      - {op: rotate, target: "drill: point its nose slightly up", note: "12 small steel balls and a washer sit behind the ring"}
+      - {op: slide_out, target: "clutch ring", direction: forward}
+    verify: "Washer and 12 balls in the tray"
+    on_failure: "n/a"
+    images: [images/ifixit_31098_s7.jpg, images/ifixit_31098_s8.jpg]
+    sources: ["IFIXIT-31098#7-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_open_case
+    from: S04_clutch_off
+    to: S05_case_open
+    requires: [T04_remove_clutch]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: front}
+      - {op: lift_remove, target: "front piece"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: back}
+      - {op: lift_remove, target: "back piece"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: side}
+      - {op: lift_remove, target: "upper half of the case", direction: "straight up"}
+    verify: "Motor, trigger and board visible"
+    on_failure: "Look for a missed screw (12)"
+    images: [images/ifixit_31098_s9.jpg, images/ifixit_31098_s10.jpg, images/ifixit_31098_s11.jpg]
+    sources: ["IFIXIT-31098#9-12"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_trigger
+    from: S05_case_open
+    to: S06_end_of_sources
+    requires: [T05_open_case]
+    goal_relevant: optional
+    actions:
+      - {op: inspect, target: wires, check: "Photo of every wire"}
+      - {op: disconnect_connector, target: "all wires on the trigger", method: jst_pull, direction: "straight off", tool: pliers}
+      - {op: lift_remove, target: trigger}
+    verify: "Trigger out"
+    on_failure: "n/a"
+    images: [images/ifixit_31098_s13.jpg]
+    sources: ["IFIXIT-31098#13"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The battery type is not in the source. An older pack can be NiCd (cadmium: hazardous waste). Read the label."
+  - "Motor and gear box are not covered."

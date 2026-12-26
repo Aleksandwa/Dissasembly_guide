@@ -1,0 +1,129 @@
+# Example guide for the device class "e_readers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: e_reader
+  manufacturer: amazon
+  model: "Kindle Paperwhite (3rd generation)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Paperwhite 1 and 2"
+    - "Paperwhite 4 (waterproof, 2018)"
+  identification: "6-inch Paperwhite of 2015. Settings > Device Info; serial number under the text on the back."
+
+coordinate_frame:
+  description: "Kindle lies on its back, screen up, power button edge toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_battery_out
+  bonus: [S05_fully_disassembled]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: phillips_000, description: "Phillips #000"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off"}
+  - {id: S02_bezel_off, description: "Front frame off"}
+  - {id: S03_inside_out, description: "Mid-frame with display out of the case"}
+  - {id: S04_battery_out, description: "Battery out"}
+  - {id: S05_fully_disassembled, description: "Motherboard out. The display stays in its frame"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Screen does not react"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-61550#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_bezel
+    from: S01_off
+    to: S02_bezel_off
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "frame round the screen", tool: plastic_pry, start_at: "a corner", path: "all round", note: "Tool must go OVER the display, through both glue layers. Under it breaks the touch layer for good"}
+    verify: "Frame off, screen whole"
+    on_failure: "No force. Warm the glue again and go slower"
+    images: [images/ifixit_61550_s1.jpg, images/ifixit_61550_s2.jpg]
+    sources: ["IFIXIT-61550#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_lift_midframe
+    from: S02_bezel_off
+    to: S03_inside_out
+    requires: [T02_remove_bezel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 11, captive: false, drive: phillips_000, size: "3.2 mm", location: "round the frame"}
+      - {op: lift_remove, target: "mid-frame", note: "First the side opposite the power button"}
+      - {op: flip, target: "mid-frame", note: "Display down on a soft cloth"}
+    verify: "Battery visible"
+    on_failure: "Count 11 screws"
+    images: [images/ifixit_61550_s3.jpg, images/ifixit_61550_s4.jpg]
+    sources: ["IFIXIT-61550#3-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_battery
+    from: S03_inside_out
+    to: S04_battery_out
+    requires: [T03_lift_midframe]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_000, size: "3.0 mm", location: battery}
+      - {op: lift_remove, target: battery, note: "Lift slowly: the source does not say if it has a plug or only contacts"}
+    verify: "Battery out"
+    on_failure: "It holds: look for a plug. Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_61550_s5.jpg, images/ifixit_61550_s6.jpg]
+    sources: ["IFIXIT-61550#5-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_motherboard
+    from: S04_battery_out
+    to: S05_fully_disassembled
+    requires: [T04_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "orange ribbon with the black latch", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: disconnect_connector, target: "orange ribbon with the small off-white latch", method: zif_flip, direction: "straight out", tool: tweezers, note: "The latch opens toward the battery place"}
+      - {op: disconnect_connector, target: "orange ribbon near the battery place", method: zif_flip, direction: "straight out", tool: tweezers, note: "The small black latch opens toward the nearest edge"}
+      - {op: peel, target: "white connector"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_000, size: "3.0 mm", location: "round the motherboard", note: "Four have washers"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_000, size: "2.5 mm", location: "motherboard, with a small metal plate under it"}
+      - {op: lift_remove, target: motherboard, tool: plastic_pry, direction: "straight up"}
+    verify: "Board out"
+    on_failure: "Ribbon still in: stop"
+    images: [images/ifixit_61696_s7.jpg, images/ifixit_61696_s9.jpg, images/ifixit_61696_s11.jpg]
+    sources: ["IFIXIT-61696#7-12"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Taking the E-Ink display out of the frame is not covered."

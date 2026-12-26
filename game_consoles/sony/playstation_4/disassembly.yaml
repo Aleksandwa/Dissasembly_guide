@@ -1,0 +1,229 @@
+# Example guide for the device class "game_consoles" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: game_console
+  manufacturer: sony
+  model: "PlayStation 4"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "PlayStation 4 CUH-12xx: two back screws and TR9, other inside (iFixit 52475)"
+    - "PlayStation 4 Slim and Pro"
+  identification: "Label on the back: CUH-10xx or CUH-11xx. Four screws at the back, a glossy hard-drive cover on top."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up. Back = side with the sockets."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_power_supply_out
+  bonus: [S09_board_out]
+  final: S10_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: torx_security_t8, description: "Torx security TR8 (hole in the tip)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: laser, description: "Laser inside", mitigation: "Never power the device while it is open"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_drive_out, description: "Hard drive out"}
+  - {id: S03_lower_case_off, description: "Lower case off, power supply visible"}
+  - {id: S04_power_supply_out, description: "Power supply out: main hazard gone"}
+  - {id: S05_antenna_out, description: "Wi-Fi antenna out"}
+  - {id: S06_disc_drive_out, description: "Disc drive out"}
+  - {id: S07_upper_case_off, description: "Upper case off"}
+  - {id: S08_shield_off, description: "Upper metal shield off"}
+  - {id: S09_board_out, description: "Motherboard out"}
+  - {id: S10_fully_disassembled, description: "Heat sink and fan out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: eject_tray, target: "disc, if there is one"}
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "HDMI, USB, network cables"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_hard_drive
+    from: S01_safe
+    to: S02_drive_out
+    requires: [T01_unplug]
+    goal_relevant: optional
+    actions:
+      - {op: place, target: "console top side up"}
+      - {op: slide_out, target: "glossy half of the top cover", direction: "outward to the side", note: "Push with both thumbs until it pops"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "6.5 mm", location: "hard drive bracket"}
+      - {op: slide_out, target: "hard drive with bracket", direction: "out of the case", note: "Do not drop it"}
+    verify: "Drive bay empty"
+    on_failure: "n/a"
+    images: [images/ifixit_24722_s1.jpg, images/ifixit_24722_s2.jpg]
+    sources: ["IFIXIT-24722#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_lower_case
+    from: S02_drive_out
+    to: S03_lower_case_off
+    requires: [T02_remove_hard_drive]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Upside down, back side toward the viewer"}
+      - {op: peel, target: "two stickers in the middle of the back", tool: tweezers}
+      - {op: lift_remove, target: "plastic screw covers at the two rear corners", tool: tweezers}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_security_t8, size: "7.2 mm", location: "back side"}
+      - {op: release_clips, target: "lower case", note: "Needs strong thumb force"}
+      - {op: lift_remove, target: "lower case", direction: "straight up"}
+    verify: "Power supply visible"
+    on_failure: "Check the four screws again"
+    images: [images/ifixit_24722_s5.jpg, images/ifixit_24722_s7.jpg]
+    sources: ["IFIXIT-24722#4-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_power_supply
+    from: S03_lower_case_off
+    to: S04_power_supply_out
+    requires: [T03_remove_lower_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "power supply cable at the motherboard", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug on the wire side. The socket can tear off the board"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_security_t8, size: "9.7 mm", location: "power supply"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "41 mm", location: "power supply, with brackets"}
+      - {op: lift_remove, target: "power supply", direction: "straight up", note: "Prongs hold it on the left side. Rock it. It is a closed box: never open it"}
+    verify: "Power supply out"
+    on_failure: "Do not lever on the motherboard"
+    images: [images/ifixit_24722_s9.jpg, images/ifixit_24722_s10.jpg]
+    sources: ["IFIXIT-24722#9-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_antenna
+    from: S04_power_supply_out
+    to: S05_antenna_out
+    requires: [T04_remove_power_supply]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "antenna cable at the motherboard", method: coax_snap, direction: "straight up", tool: plastic_pry}
+      - {op: unroute_cable, target: "antenna cable out of its guides and from under the disc drive ribbon"}
+      - {op: remove_screws, count: 1, captive: false, drive: torx_security_t8, size: "9.7 mm", location: antenna}
+      - {op: lift_remove, target: antenna}
+    verify: "Antenna out"
+    on_failure: "n/a"
+    images: [images/ifixit_24722_s12.jpg]
+    sources: ["IFIXIT-24722#12-16"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_disc_drive
+    from: S05_antenna_out
+    to: S06_disc_drive_out
+    requires: [T05_remove_antenna]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "ribbon on top of the disc drive", method: pull_tab, direction: "out by its black tab", note: "Press the metal lever down first"}
+      - {op: disconnect_connector, target: "the other end of the ribbon at the motherboard", method: pull_tab, direction: "out by its black tab", note: "Press the metal lever down first"}
+      - {op: disconnect_connector, target: "disc drive power cable at the motherboard", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: unroute_cable, target: "power cable out of its guides"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_security_t8, size: "9.7 mm", location: "disc drive"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "6.2 mm", location: "disc drive"}
+      - {op: lift_remove, target: "disc drive", direction: "straight up"}
+    verify: "Disc drive out"
+    on_failure: "n/a"
+    images: [images/ifixit_24722_s17.jpg, images/ifixit_24722_s21.jpg]
+    sources: ["IFIXIT-24722#17-22"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_upper_case
+    from: S06_disc_drive_out
+    to: S07_upper_case_off
+    requires: [T06_remove_disc_drive]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t8, size: "9.7 mm", location: "upper case"}
+      - {op: lift_remove, target: "upper case", direction: "up and back", note: "Plastic tabs at the front hold hard"}
+    verify: "Metal shield visible all over"
+    on_failure: "n/a"
+    images: [images/ifixit_24722_s23.jpg]
+    sources: ["IFIXIT-24722#23-24"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_upper_shield
+    from: S07_upper_case_off
+    to: S08_shield_off
+    requires: [T07_remove_upper_case]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 12, captive: false, drive: torx_security_t8, size: "9.7 mm", location: "round the upper shield"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "15.6 mm", location: "pressure plate over the processor", note: "Half a turn each, in turn. Uneven pressure can break the processor"}
+      - {op: lift_remove, target: "pressure plate"}
+      - {op: lift_remove, target: "upper shield"}
+    verify: "Motherboard visible"
+    on_failure: "Count: 12 + 2"
+    images: [images/ifixit_24722_s25.jpg, images/ifixit_24722_s26.jpg]
+    sources: ["IFIXIT-24722#25-28"]
+    confidence: community
+    conflicts: []
+
+  - id: T09_remove_motherboard
+    from: S08_shield_off
+    to: S09_board_out
+    requires: [T08_remove_upper_shield]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "fan cable", method: lift_vertical, direction: "straight up", tool: plastic_pry, note: "Put a flat tool between cable and board and twist it"}
+      - {op: rotate, target: "motherboard: lift the front edge until the USB sockets are clear"}
+      - {op: lift_remove, target: motherboard, direction: "front edge first, then up", note: "Hold by the edges"}
+    verify: "Motherboard out"
+    on_failure: "Fan cable still in?"
+    images: [images/ifixit_24722_s29.jpg, images/ifixit_24722_s30.jpg]
+    sources: ["IFIXIT-24722#29-31"]
+    confidence: community
+    conflicts: []
+
+  - id: T10_remove_cooling
+    from: S09_board_out
+    to: S10_fully_disassembled
+    requires: [T09_remove_motherboard]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: "6.2 mm", location: "lower shield"}
+      - {op: lift_remove, target: "lower shield with heat sink", direction: "straight up"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "6.2 mm", location: fan}
+      - {op: lift_remove, target: fan, direction: "straight up"}
+    verify: "Only the case is left"
+    on_failure: "n/a"
+    images: [images/ifixit_24722_s32.jpg, images/ifixit_24722_s34.jpg]
+    sources: ["IFIXIT-24722#32-35"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The sources do not mention a coin cell on the motherboard. Look for one after step T09 and take it out before the board goes to waste."
+  - "The CUH-xx numbers in `identification` come from comparing iFixit 24722 with 52475. Count the back screws: four means this guide."

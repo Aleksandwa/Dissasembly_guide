@@ -1,0 +1,131 @@
+# Example guide for the device class "headphones" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: headphones
+  manufacturer: sony
+  model: "WH-1000XM3"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "WH-1000XM2, WH-1000XM4"
+  identification: "'WH-1000XM3' inside the headband."
+
+coordinate_frame:
+  description: "Headphones lie with the RIGHT ear cup open side up. The battery is in the right cup."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_end_of_sources
+  bonus: []
+  final: S05_end_of_sources
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off"}
+  - {id: S02_cushion_off, description: "Right cushion and foam off"}
+  - {id: S03_cup_open, description: "Outer cover folded open and unplugged"}
+  - {id: S04_battery_disconnected, description: "Battery unplugged"}
+  - {id: S05_end_of_sources, description: "Battery out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-147364#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_cushion
+    from: S01_off
+    to: S02_cushion_off
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "gap between cushion and frame", tool: plastic_pry, path: "all round", note: "Plastic clips"}
+      - {op: lift_remove, target: cushion}
+      - {op: peel, target: "foam over the speaker", note: "Two glue spots. Keep the foam layers together"}
+    verify: "Four screws visible"
+    on_failure: "n/a"
+    images: [images/ifixit_147364_s1.jpg, images/ifixit_147364_s3.jpg]
+    sources: ["IFIXIT-147364#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_cup
+    from: S02_cushion_off
+    to: S03_cup_open
+    requires: [T02_remove_cushion]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: "10.4 mm", location: "round the speaker frame"}
+      - {op: flip, note: "Outside of the cup up"}
+      - {op: pry, target: "outer cover", tool: pick, note: "Not off yet: touch cable inside"}
+      - {op: rotate, target: "cover: fold it to the left like a book"}
+      - {op: disconnect_connector, target: "touch control ribbon", method: jst_pull, direction: "straight out", tool: tweezers}
+    verify: "Battery visible, ribbon whole"
+    on_failure: "n/a"
+    images: [images/ifixit_147364_s4.jpg, images/ifixit_147364_s6.jpg, images/ifixit_147364_s7.jpg]
+    sources: ["IFIXIT-147364#4-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_disconnect_battery
+    from: S03_cup_open
+    to: S04_battery_disconnected
+    requires: [T03_open_cup]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "foam sticker, then cloth sticker", tool: tweezers}
+      - {op: rotate, target: "heat sensor: bend it aside", tool: tweezers}
+      - {op: unroute_cable, target: "black and red battery wires out from under the hook", tool: tweezers}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "up and out, rocking gently", tool: tweezers, note: "Hold the plug, not the wires"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Socket empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_147364_s11.jpg, images/ifixit_147364_s13.jpg]
+    sources: ["IFIXIT-147364#8-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_battery_disconnected
+    to: S05_end_of_sources
+    requires: [T04_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: "battery glue", tool: pick, start_at: "right edge of the battery", path: "under the battery, a little at a time"}
+      - {op: lift_remove, target: battery, note: "Never use it again"}
+    verify: "Battery flat and whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_147364_s14.jpg, images/ifixit_147364_s15.jpg]
+    sources: ["IFIXIT-147364#14-16"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Main board (left cup) and speakers are not covered. iFixit teardown 128715 counts 5 short and 4 long screws in the left cup."

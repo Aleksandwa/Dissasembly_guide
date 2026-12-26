@@ -1,0 +1,117 @@
+# Example guide for the device class "smartwatches" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: smartwatch
+  manufacturer: apple
+  model: "Watch Series 3"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Watch Series 2"
+    - "Watch Series 4 and later: other size and opening"
+  identification: "Text on the back: 'Series 3'."
+
+coordinate_frame:
+  description: "Watch lies on its back, screen up, digital crown on the right."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_end_of_sources
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: tri_point_y000, description: "Tri-point Y000"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: heat_pad, description: "Heat pad (iOpener) or controlled warm air"}
+  - {id: blade, description: "Curved blade held in a fixture"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: heat, description: "Glue has to be warmed", mitigation: "Warm, not hot. Never heat the battery directly"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, bands removed"}
+  - {id: S02_display_open, description: "Display tilted open, cables attached"}
+  - {id: S03_battery_disconnected, description: "Battery unplugged"}
+  - {id: S04_end_of_sources, description: "Battery out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: remove_accessory, target: "both watch bands"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Screen dark"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-115763#1", "IFIXIT-115763#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_display
+    from: S01_off
+    to: S02_display_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: heat, target: screen, tool: heat_pad, duration_s: 60, note: "A bit too warm to touch"}
+      - {op: pry, target: "gap between glass and case", tool: blade, start_at: "short side nearest the digital crown", note: "Max 2 mm deep. Press straight down, then tilt. Blade in a fixture: a hand slip cuts"}
+      - {op: pry, target: "widen the gap", tool: plastic_pry}
+      - {op: pry, target: "glue between display and Force Touch gasket", tool: pick, path: "all round", note: "Max 2 mm deep"}
+      - {op: rotate, target: "display: open to about 45 degrees", note: "Not further: cables"}
+    verify: "Display open, cables not tight"
+    on_failure: "Glass cracks: eye protection, collect the splinters"
+    images: [images/ifixit_115763_s4.jpg, images/ifixit_115763_s6.jpg, images/ifixit_115763_s7.jpg]
+    sources: ["IFIXIT-115763#2-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_disconnect_battery
+    from: S02_display_open
+    to: S03_battery_disconnected
+    requires: [T02_open_display]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: tri_point_y000, size: not_stated, location: "metal cover plate"}
+      - {op: lift_remove, target: "cover plate", tool: tweezers, note: "Open it fully to unhook two flaps, close it halfway, lift it out"}
+      - {op: disconnect_connector, target: "Force Touch gasket plug, then fold it away", method: lift_vertical, direction: "straight up", variant: "GPS + Cellular"}
+      - {op: disconnect_connector, target: battery, method: lift_vertical, direction: "straight up", tool: plastic_pry, note: "Bend it slightly up so it cannot touch"}
+    verify: "Plug clear of the socket"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_115763_s8.jpg, images/ifixit_115763_s9.jpg]
+    sources: ["IFIXIT-115763#8-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_battery
+    from: S03_battery_disconnected
+    to: S04_end_of_sources
+    requires: [T03_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: pry, target: battery, tool: pick, start_at: "side opposite the digital crown", note: "Pick cut to battery width, no sharp corners. Steady pressure. Mind the display cables"}
+      - {op: lift_remove, target: battery, note: "Fire-safe bin"}
+    verify: "Battery flat and whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_115763_s10.jpg, images/ifixit_115763_s11.jpg]
+    sources: ["IFIXIT-115763#10-11"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Display removal, Taptic Engine and system board are not covered: the sources read stop at the battery."

@@ -1,6 +1,6 @@
 # Sources – Lenovo ThinkPad T480
 
-IDs are used in `disassembly.yaml`. Accessed 2026-12-17. HMM printed page = PDF page − 6.
+IDs are used in `disassembly.yaml`. Accessed 2026-12-17 and 2026-12-26. HMM printed page = PDF page − 6.
 
 | ID | URL | What it gave | Status |
 |---|---|---|---|
@@ -13,3 +13,13 @@ IDs are used in `disassembly.yaml`. Accessed 2026-12-17. HMM printed page = PDF 
 | IFIXIT-140579 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+LCD+Assembly+Replacement/140579 | LCD assembly | listed |
 | IFIXIT-140250 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Motherboard+Replacement/140250 | motherboard | listed |
 | IFIXIT-API | https://www.ifixit.com/api/2.0/wikis/CATEGORY/Lenovo_ThinkPad_T480 | guide list (used to find the guides above) | ok |
+| IFIXIT-140277 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Trackpad+Replacement/140277 | trackpad: 4 screws 3.1 mm, falls out of the top | ok |
+| IFIXIT-140283 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Fingerprint+Reader+Replacement/140283 | fingerprint reader photo | ok |
+| IFIXIT-140589 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+LCD+Screen+Replacement/140589 | lid panel screw photo | ok |
+| GENERAL-PRACTICE | (no document) | Holding the power button about 10 s to force a laptop off. Only used in step T01b | not from a manual |
+
+## How the screw positions were made (2026-12-26)
+
+High-resolution iFixit photos were corrected for camera perspective with `tools/measure_positions.py` and the official outer size (336.6 x 232.5 mm, user guide PDF p.31). Photos used: iFixit images Dp4ruFSV1XShvJHA, yLYpnoF2u2hFcwq5 and KJpyBZAgiD3nTQYh. They were compared with the drawings in the HMM.
+
+They are measurements from pictures, not manufacturer data. Always confirm with a camera inside `tol_mm`. `tools/check_guide.py` draws them in `screw_map.svg`.

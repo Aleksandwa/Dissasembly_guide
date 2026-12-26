@@ -1,158 +1,503 @@
-schema_version: "1.0"
+# Complete teardown, whole laptop to bare chassis and bare lid. Follow transitions top to bottom.
+# Page references are PDF page numbers of the HP guide (printed page = PDF page - 10).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
 
 device:
   category: laptop
   manufacturer: hp
   model: EliteBook 840 G5
-  aliases: ["HP EliteBook 840 G5 Notebook PC", "EliteBook 846 G5 (same guide)"]
+  aliases: ["HP EliteBook 840 G5 Notebook PC", "HP EliteBook 840 G5 Healthcare Edition", "EliteBook 846 G5 (same HP guide)"]
   machine_types: []
   not_this_device:
-    - "EliteBook 830 G5 / 850 G5 (13.3 / 15.6 inch siblings)"
-    - "EliteBook 840 G6 (similar chassis, different guide)"
-  identification: "Service label on bottom: 'HP EliteBook 840 G5'. 14-inch."
-  source_caveat: "Official HP guide used here is the 840 G5 / 846 G5 *Healthcare Edition* Maintenance and Service Guide. The standard 840 G5 guide could not be downloaded. Healthcare Edition uses the same platform; iFixit (standard 840 G5) agrees on main steps."
+    - "EliteBook 830 G5 (13.3 inch) and 850 G5 (15.6 inch) - same look and same board parts, other size, other battery, other positions"
+    - "EliteBook 840 G6 - similar chassis, different guide"
+  identification: "Service label on the bottom: 'HP EliteBook 840 G5'. 14-inch, 326 x 234 mm. MEASURE the width first: if it is about 370 mm the laptop is an 850 G5 and no position here fits."
+  source_caveat: "The official guide used here is for the 840 G5 / 846 G5 Healthcare Edition. The standard 840 G5 guide could not be downloaded."
+
+coordinate_frame:
+  description: "Lid closed, BOTTOM SIDE UP, hinge edge away from the viewer. Origin = front-left corner of the outline. x to the right, y toward the hinge, z up out of the table."
+  width_mm: 326.0
+  depth_mm: 234.0
+  landmarks: "Fan at the rear right. SSD along the left edge, coin cell at the front left. Two memory slots side by side in the middle. Battery across the front."
+  when_flipped: "Keyboard side up with the hinge still away from the viewer: x_new = 326 - x, y unchanged."
+  how_measured: "One iFixit photo (keyboard guide, 50 Wh battery) corrected for camera perspective using the official outer size (error 3.0 px), compared with HP's drawings. Positions with tol_mm 10 or more come from drawings only."
+  use: "Move to the position, then find the screw head with the camera inside tol_mm. Never drive a screw from coordinates alone."
 
 goals:
-  primary: S3_battery_removed
-  bonus: [S10_display_removed, S20_system_board_removed]
+  primary: S05_battery_removed
+  bonus: [S06_coin_cell_removed, S10_display_removed, S16_system_board_removed]
+  final: S22_fully_disassembled
 
 tools:
-  - {id: phillips_1, description: "Phillips #1 (iFixit)"}
-  - {id: torx_t8, description: "Torx T8 (HP MSG: battery screws T8 2.0x4.0). iFixit used T9 - check fit"}
-  - {id: plastic_pry, description: "Plastic opening tool"}
+  - {id: phillips_1, description: "Phillips #1, magnetic tip"}
+  - {id: torx_t8, description: "Torx T8, magnetic tip, for the battery screws (HP)"}
+  - {id: thin_rod, description: "Thin blunt rod, about 3 mm, to push the keyboard out through its release hole"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: esd_tweezers, description: "ESD-safe plastic or coated tweezers for plugs, latches and antenna connectors"}
+  - {id: rim_fixture, description: "Padded support that holds the base by its outer rim only, so nothing presses on exposed parts"}
 
 hazards:
   - id: li_ion
-    description: "3-cell 50 Wh Li-ion battery (spare 933321-855)"
-    mitigation: "Disconnect cable first; HP has no BIOS battery-disable step in this guide"
-  - id: rtc
-    description: "RTC coin cell on cable"
-    mitigation: "Remove in bonus path"
+    description: "3-cell lithium-ion battery SS03XL, 11.55 V, 50 Wh. It is LIVE until its plug is out: the HP guide has no step that disables it in firmware."
+    mitigation: "Unplug it before touching anything else inside. No metal tools near it. Never pry under, bend or press it."
+  - id: swollen_battery
+    description: "Bottom cover bulges, laptop rocks on a flat table, or a pouch is rounded or lifts off."
+    mitigation: "STOP. Hand over to a human. No force, no heat."
+  - {id: coin_cell, description: "Small lithium coin cell (HP: RTC battery) on a red/black wire", mitigation: "Do not short it. Store separately from the main battery."}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: heat_pipe, description: "The heat pipe is very fragile and bends easily (HP)", mitigation: "Lift at the CPU plate and at the fins at the same time"}
+  - {id: glass, description: "LCD panel can crack", mitigation: "Hold by the edges, no point pressure"}
 
 states:
-  - {id: S0_intact, description: "As received"}
-  - {id: S1_safe_off, description: "Shut down, AC + devices unplugged"}
-  - {id: S2_base_cover_off, description: "Bottom cover removed"}
-  - {id: S3_battery_removed, description: "Battery removed (PRIMARY GOAL)"}
-  - {id: S10_display_removed, description: "Display assembly removed (BONUS)"}
-  - {id: S15_board_prereqs_done, description: "Keyboard, RJ-45 board, fan removed"}
-  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+  - {id: S00_as_received, description: "Closed laptop"}
+  - {id: S01_powered_off, description: "Off. Battery still live"}
+  - {id: S02_ready_to_open, description: "No cables, bottom side up"}
+  - {id: S03_base_cover_off, description: "Battery visible across the front"}
+  - {id: S04_battery_unplugged, description: "Battery plug out of its socket"}
+  - {id: S05_battery_removed, description: "PRIMARY GOAL"}
+  - {id: S06_coin_cell_removed, description: "No energy source left inside"}
+  - {id: S07_storage_memory_removed, description: "SSD and memory out"}
+  - {id: S08_wireless_removed, description: "WLAN card and, if fitted, WWAN card out"}
+  - {id: S09_heat_sink_removed, description: "Heat sink out"}
+  - {id: S10_display_removed, description: "Lid separate from base"}
+  - {id: S11_keyboard_removed, description: "Keyboard out"}
+  - {id: S12_fan_removed, description: "Fan out"}
+  - {id: S13_rj45_removed, description: "RJ-45 board with bracket out"}
+  - {id: S14_usb_board_removed, description: "USB board out"}
+  - {id: S15_power_board_removed, description: "Power-button board out"}
+  - {id: S16_system_board_removed, description: "Motherboard out"}
+  - {id: S17_speakers_removed, description: "Speaker bar out"}
+  - {id: S18_touchpad_removed, description: "TouchPad and its button board out"}
+  - {id: S19_card_readers_removed, description: "Smart-card reader, fingerprint reader and NFC out. Base is a bare chassis"}
+  - {id: S20_bezel_removed, description: "Lid: hinge cover and bezel out"}
+  - {id: S21_panel_removed, description: "Lid: camera and display panel out"}
+  - {id: S22_fully_disassembled, description: "Lid: hinges, cables and antennas out. Only bare housings remain"}
 
 transitions:
-  - id: T00_prepare
-    from: S0_intact
-    to: S1_safe_off
+  - id: T01_shut_down
+    from: S00_as_received
+    to: S01_powered_off
     requires: []
     goal_relevant: prerequisite
+    precondition: "Laptop starts. Otherwise use T01b."
     actions:
-      - {op: power_off, note: "shut down through OS (not hibernate)"}
+      - {op: inspect, target: "whole case", check: "flat, no bulge, no liquid, no smell, width about 326 mm. See hazard swollen_battery"}
+      - {op: power_off, note: "If it may be asleep or hibernating, turn it on first, then shut down through the operating system"}
+    verify: "Screen dark, no light, no fan noise"
+    on_failure: "Use T01b"
+    images: []
+    sources: ["HP-840G5HC-MSG#p42"]
+    confidence: official
+    conflicts: []
+
+  - id: T01b_cannot_boot
+    alternative_to: T01_shut_down
+    from: S00_as_received
+    to: S01_powered_off
+    requires: []
+    goal_relevant: prerequisite
+    precondition: "Laptop is dead, locked or has no working screen"
+    actions:
+      - {op: inspect, target: "whole case", check: "as in T01"}
+      - {op: unplug_ac}
+      - {op: press_hold, target: "power button", duration_s: 10, note: "Normal forced power-off. Not from the manual"}
+    verify: "No light, no fan noise"
+    on_failure: "If it will not turn off: STOP, human"
+    images: []
+    sources: [GENERAL-PRACTICE]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_prepare
+    from: S01_powered_off
+    to: S02_ready_to_open
+    requires: [T01_shut_down]
+    goal_relevant: prerequisite
+    actions:
       - {op: unplug_ac}
       - {op: disconnect_peripherals}
-      - {op: flip, note: "upside down on flat surface"}
-    verify: "Off"
+      - {op: remove_accessory, target: "any smart card or plastic insert in the card slot at the side", note: "HP p.70: nothing may be left in the reader"}
+      - {op: flip, note: "Lid closed, bottom side up, hinge away. Matches coordinate_frame"}
+    verify: "Nothing plugged in"
     on_failure: "n/a"
     images: []
-    sources: [HP-840G5HC-MSG#p42]
+    sources: ["HP-840G5HC-MSG#p42", "HP-840G5HC-MSG#p70"]
     confidence: official
     conflicts: []
 
-  - id: T01_remove_bottom_cover
-    from: S1_safe_off
-    to: S2_base_cover_off
-    requires: [T00_prepare]
+  - id: T03_remove_base_cover
+    from: S02_ready_to_open
+    to: S03_base_cover_off
+    requires: [T02_prepare]
     goal_relevant: primary
     actions:
-      - {op: loosen_screws, count: 5, captive: true, drive: phillips_1, note: "HP (1)"}
-      - {op: loosen_screws, count: 2, captive: true, drive: phillips_1, location: "inset", note: "HP (2)"}
-      - {op: pry, tool: plastic_pry, start_at: "under the display, upper left corner", path: "around edges; two middle points release with lift"}
-      - {op: lift_remove, target: bottom_cover, note: "no cables attached to cover"}
-    verify: "Battery visible"
-    on_failure: "Re-check screws"
-    images: [images/msg_p43_bottom_cover.jpg, images/ifixit_109893_s1.jpg, images/ifixit_109893_s2.jpg, images/ifixit_109893_s3.jpg]
-    sources: [HP-840G5HC-MSG#p42-43, IFIXIT-109893]
+      - {op: loosen_screws, count: 5, captive: true, drive: phillips_1, size: not_stated, positions: [[18, 222], [301, 222], [162, 86], [18, 14], [302, 13]], tol_mm: 7, note: "Screws stay in the cover"}
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_1, size: not_stated, positions: [[33, 208], [254, 206]], tol_mm: 6, note: "Deep in two holes near the hinge edge. Easy to miss. Needs a shaft of 10 mm or more"}
+      - {op: pry, tool: plastic_pry, start_at: "hinge edge, at the rear RIGHT corner (HP calls it upper left, seen from the front of the open laptop)", path: "hinge edge first, then both sides, front edge last", note: "Hold the tool flat; the battery lies under the front"}
+      - {op: lift_remove, target: "base cover", direction: "+z", note: "No cable is attached to the cover"}
+    verify: "Cover off. Black battery visible across the front, and it is flat"
+    on_failure: "Will not lift: re-check the two inset screws. Some covers have more screws: loosen every screw you see except those with a keyboard symbol"
+    images: [images/msg_p43_bottom_cover.jpg, images/ifixit_109893_s2.jpg]
+    sources: ["HP-840G5HC-MSG#p42-43", "IFIXIT-109893#1-3"]
     confidence: conflict
     conflicts:
-      - "Screw count: HP 5 + 2 inset = 7 captive; iFixit 5 + 3 (8), 'some models differ'. Robot: loosen all visible screws."
+      - "Count: HP 5 + 2 inset. iFixit 5 loose + 3 captive, but its photos seem to show the larger 850 G5 (see sources.md). HP is used."
 
-  - id: T02_remove_battery
-    from: S2_base_cover_off
-    to: S3_battery_removed
-    requires: [T01_remove_bottom_cover]
+  - id: T04_unplug_battery
+    from: S03_base_cover_off
+    to: S04_battery_unplugged
+    requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "battery cable at system board", method: jst_pull, note: "grip connector head sides, not wires. FIRST."}
-      - {op: remove_screws, count: 5, size: "2.0x4.0", drive: torx_t8}
-      - {op: rotate, target: battery, note: "rotate top edge upward"}
-      - {op: lift_remove, target: battery, note: "tabs on bottom edge sit in chassis clips"}
-    verify: "Battery out"
-    on_failure: "Swollen -> STOP"
-    images: [images/msg_p55_battery.jpg, images/msg_p56_battery.jpg, images/ifixit_109791_s4.jpg, images/ifixit_109791_s5.jpg, images/ifixit_109791_s6.jpg]
-    sources: [HP-840G5HC-MSG#p55-56, IFIXIT-109791#4-6]
+      - {op: inspect, target: "battery label", check: "SS03XL, 50 Wh, with 5 screws marked M2.5x4. If it says TT03XL, 56 Wh, with 4 screws, this is another laptop: do not use the positions"}
+      - {op: disconnect_connector, target: "white battery plug with red, black and thin coloured wires, just behind the battery, left of the middle", method: jst_pull, direction: "+x (flat along the board, toward the right, the way the wires leave)", tool: "fingers or esd_tweezers on both sides of the plug", positions: [[79, 83]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires. A picture on the battery label shows the same movement"}
+      - {op: place, target: "plug", note: "Cover it with insulating tape so it cannot touch the board"}
+    verify: "Visible gap between plug and socket"
+    on_failure: "Will not slide: stop pulling, look for tape. Do not lift, do not use metal"
+    images: [images/msg_p55_battery.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p55", "IFIXIT-109791#5"]
+    confidence: verified
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_battery_unplugged
+    to: S05_battery_removed
+    requires: [T04_unplug_battery]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 5, captive: false, drive: torx_t8, size: "4 mm long, M2.0 (HP) or M2.5 (battery label)", positions: [[20, 40], [68, 78], [128, 86], [231, 89], [298, 82]], tol_mm: 4, note: "Each one is marked with an arrow and M2.5x4 on the battery. Bin: battery"}
+      - {op: rotate, target: "battery", direction: "raise the REAR edge (hinge side)", note: "Tabs on the front edge stay in their clips"}
+      - {op: lift_remove, target: "battery", direction: "+y and +z, so the front tabs leave their clips", grip: "wide padded gripper"}
+      - {op: inspect, target: "battery", check: "no dent, puncture or swelling. Then fire-safe container"}
+    verify: "Battery out, 5 screws in the bin"
+    on_failure: "Does not lift with light force: count screws again. Swollen or stuck: STOP, human"
+    images: [images/msg_p55_battery.jpg, images/msg_p56_battery.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p55-56"]
     confidence: conflict
     conflicts:
-      - "Driver: HP Torx T8; iFixit Torx T9. Order: iFixit removes screws before connector; use HP order."
+      - "Driver: HP says Torx T8, iFixit says T9. iFixit's laptop has another battery. Try T8 first and check that it does not turn loosely in the head."
+      - "Thread: HP text says 2.0x4.0, the battery label says M2.5x4."
+      - "Order: iFixit takes the screws out before unplugging. Unplug first, it is safer."
+
+  - id: T06_remove_coin_cell
+    from: S05_battery_removed
+    to: S06_coin_cell_removed
+    requires: [T05_remove_battery]
+    goal_relevant: bonus_battery
+    actions:
+      - {op: disconnect_connector, target: "coin-cell plug, white, red/black wire, left edge", method: jst_pull, direction: "-y", tool: esd_tweezers, positions: [[13, 49]], tol_mm: 5, note: "Hold the plug, not the wire"}
+      - {op: pry, tool: plastic_pry, target: "coin cell out of its holder, centre near x 12 y 32", start_at: "left edge of the cell"}
+      - {op: lift_remove, target: "coin cell", direction: "+z"}
+    verify: "Cell and wire out"
+    on_failure: "Do not cut the wire"
+    images: [images/msg_p60_rtc_battery.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p60"]
+    confidence: official
+    conflicts: []
+
+  - id: T07_remove_ssd_and_memory
+    from: S06_coin_cell_removed
+    to: S07_storage_memory_removed
+    requires: [T06_remove_coin_cell]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x2.0, positions: [[29, 166]], tol_mm: 4, note: "Rear end of the SSD. Bin: SSD"}
+      - {op: slide_out, target: "SSD", direction: "+y", note: "The free end springs up a little. Pull straight out of the socket"}
+      - {op: release_latch, target: "two metal latches on the short ends of each memory module", direction: "outward, -x and +x", note: "Module tilts up by itself at its rear edge"}
+      - {op: slide_out, target: "both memory modules, one after the other", direction: "+y, at the tilt angle"}
+    verify: "Three sockets empty"
+    on_failure: "Module stays flat: one latch is still closed"
+    images: [images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p44-46", "IFIXIT-109792#4-5"]
+    confidence: verified
+    conflicts: []
+
+  - id: T08_remove_wireless_cards
+    from: S07_storage_memory_removed
+    to: S08_wireless_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "WLAN antenna plugs, marked 1 (main) and 2 (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x2.0, positions: [[89, 198]], tol_mm: 6, note: "Rear end of the WLAN card. The antenna plugs hide it in the photo"}
+      - {op: slide_out, target: "WLAN card", direction: "+y", note: "The free end springs up a little"}
+      - {op: disconnect_connector, target: "WWAN antenna plugs: red (main) and blue (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x2.0, positions: [[61, 200]], tol_mm: 6, variant: "WWAN card fitted"}
+      - {op: slide_out, target: "WWAN card", direction: "+y", variant: "WWAN card fitted"}
+    verify: "Both sockets empty"
+    on_failure: "Do not twist the cards"
+    images: [images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p47-50"]
+    confidence: official
+    conflicts: []
+
+  - id: T09_remove_heat_sink
+    from: S08_wireless_removed
+    to: S09_heat_sink_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: loosen_screws, count: 4, captive: true, drive: phillips_1, size: not_stated, positions: [[102, 174], [160, 174], [103, 140], [160, 139]], tol_mm: 4, note: "Around the CPU. Follow the numbers stamped on the heat sink. Turn each a little at a time"}
+      - {op: loosen_screws, count: 2, unlocated: 2, captive: true, drive: phillips_1, size: not_stated, variant: "models with a separate graphics chip (6 screws in total)", location: "around the graphics chip, to the right of the CPU. Also numbered: follow the stamped order for all six"}
+      - {op: lift_remove, target: "heat sink", direction: "+z", note: "Heat pipe is VERY fragile. Lift both ends together. Thermal paste sticks: rock gently a few degrees"}
+    verify: "Bare CPU visible"
+    on_failure: "Still stuck: check screws. Never pry against the CPU"
+    images: [images/msg_p57_heat_sink.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p57-59"]
+    confidence: official
+    conflicts: []
 
   - id: T10_remove_display
-    from: S3_battery_removed
+    from: S09_heat_sink_removed
     to: S10_display_removed
-    requires: [T02_remove_battery]
+    requires: [T08_remove_wireless_cards]
     goal_relevant: bonus_display
     actions:
-      - {op: disconnect_connector, target: "WWAN antenna cables (1) and WLAN antenna cables (2)", method: coax_snap}
-      - {op: unroute_cable, target: "antenna cables from clips (3)"}
-      - {op: disconnect_connector, target: "display cable (4) and camera cable (5)", method: pull_tab}
-      - {op: unroute_cable, target: "display/camera cables from clips (6)"}
-      - {op: place, note: "upside down, open display, display hanging off table edge"}
-      - {op: remove_screws, count: 5, size: "M2.5x5.0", drive: phillips_1, location: "display hinges"}
-      - {op: lift_remove, target: display_assembly, note: "lift straight up"}
-    verify: "Display separate"
-    on_failure: "n/a"
-    images: [images/msg_p77_display.jpg, images/msg_p78_display.jpg]
-    sources: [HP-840G5HC-MSG#p77-78]
+      - {op: unroute_cable, target: "antenna cables out of the clips at the rear left", note: "No tension on the wires"}
+      - {op: disconnect_connector, target: "display cable (left) and camera cable (right), side by side at the hinge edge", method: pull_tab, tool: esd_tweezers, positions: [[130, 197], [154, 197]], tol_mm: 6, note: "HP does not show latch or direction. Look for a metal bar first: if there is one, swing it up. Then slide the plug out flat, never up"}
+      - {op: unroute_cable, target: "both cables out of the clips along the hinge edge, past the fan to the rear right corner"}
+      - {op: place, target: "base", note: "Bottom side still up. Open the lid so that it hangs down over the table edge, and support it"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: M2.5x5.0, positions: [[23, 209], [33, 217], [36, 211], [317, 222], [319, 209]], tol_mm: 4, note: "3 on the left hinge, 2 on the right. HOLD the lid now, it is loose after the last screw"}
+      - {op: lift_remove, target: "lid", direction: "+z, straight up", note: "Put it on foam, screen up"}
+    verify: "Lid separate, no cable between lid and base"
+    on_failure: "Resistance means a cable is still attached. Stop and look"
+    images: [images/msg_p77_display.jpg, images/msg_p78_display.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p77-78"]
     confidence: official
     conflicts: []
 
-  - id: T15_remove_board_prerequisites
-    from: S3_battery_removed
-    to: S15_board_prereqs_done
-    requires: [T02_remove_battery]
-    goal_relevant: bonus_motherboard
+  - id: T11_remove_keyboard
+    from: S10_display_removed
+    to: S11_keyboard_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: 2, size: "M2.0x3.0", location: "keyboard (marked with keyboard symbol)"}
-      - {op: press_hold, target: "keyboard back through release hole near fan (thin tool)"}
-      - {op: flip, note: "upright, open fully"}
-      - {op: rotate, target: keyboard, note: "lift top edge, rotate onto palm rest"}
-      - {op: disconnect_connector, target: "keyboard, pointing stick, backlight ZIF cables", method: zif_flip}
-      - {op: lift_remove, target: keyboard}
-      - {op: inspect, target: "RJ-45 board and bracket (MSG p.52) - not transcribed"}
-      - {op: remove_screws, count: 5, size: "M2.0x3.0", location: "fan, top side under keyboard"}
-      - {op: disconnect_connector, target: "fan cable (bottom side)", method: jst_pull}
-      - {op: loosen_screws, count: 2, captive: true, location: "fan, bottom side"}
-      - {op: lift_remove, target: fan}
-    verify: "Keyboard, RJ-45 board, fan removed"
-    on_failure: "n/a"
-    images: []
-    sources: [HP-840G5HC-MSG#p51-53, HP-840G5HC-MSG#p71-72]
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2.0x3.0, positions: [[103, 131], [223, 168]], tol_mm: 4, note: "Marked KB or with a keyboard symbol. Bin: keyboard"}
+      - {op: press_hold, target: "back of the keyboard, through the release hole at the hinge side of the fan, about x 250 y 195", tool: thin_rod, note: "Press toward the table until the keyboard clicks free. The position is a rough reading of the drawing. Ribbons are still attached: only a few mm"}
+      - {op: flip, tool: rim_fixture, note: "Keyboard side up, hinge edge away. Coordinates: see when_flipped"}
+      - {op: rotate, target: "keyboard: raise its REAR edge, then turn it over onto the palm rest", note: "RIBBONS are still attached underneath"}
+      - {op: disconnect_connector, target: "keyboard ribbon, pointing-stick ribbon and, if fitted, backlight ribbon", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat by its blue tab, away from its socket. One is lightly glued to the frame in two places"}
+      - {op: lift_remove, target: "keyboard", direction: "+z"}
+    verify: "Keyboard out, no ribbon torn"
+    on_failure: "Keyboard does not come up: run a plastic pick along the left, right and rear edge. There are no clips at the front edge (iFixit)"
+    images: [images/msg_p52_keyboard.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p51-53", "IFIXIT-123530#4-10"]
+    confidence: verified
+    conflicts: ["iFixit pries around the edge from the top. HP pushes it out from below, which is gentler."]
+
+  - id: T12_remove_fan
+    from: S11_keyboard_removed
+    to: S12_fan_removed
+    requires: [T09_remove_heat_sink, T11_remove_keyboard]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 5, unlocated: 5, captive: false, drive: phillips_1, size: M2.0x3.0, location: "keyboard side still up: around the round fan opening, at the rear LEFT in this view. See the drawing"}
+      - {op: flip, tool: rim_fixture, note: "Bottom side up again. Matches coordinate_frame"}
+      - {op: disconnect_connector, target: "fan plug, left of the fan", method: jst_pull, direction: "+x", tool: esd_tweezers, positions: [[224, 182]], tol_mm: 5}
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_1, size: not_stated, positions: [[225, 146], [288, 191]], tol_mm: 4}
+      - {op: lift_remove, target: "fan", direction: "+z"}
+    verify: "Fan opening empty"
+    on_failure: "Fan held: a screw on the keyboard side is left"
+    images: [images/msg_p71_fan.jpg, images/msg_p72_fan.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p71-72", "IFIXIT-132519#13-14"]
+    confidence: conflict
+    conflicts: ["Screws on the keyboard side: HP 5, iFixit 4. iFixit's photo may show the 850 G5. Remove every fan screw you see."]
+
+  - id: T13_remove_rj45_board
+    from: S12_fan_removed
+    to: S13_rj45_removed
+    requires: [T07_remove_ssd_and_memory]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_1, size: M2.5x5.0, positions: [[8, 231], [9, 198], [6, 160], [11, 136], [12, 115], [10, 91]], tol_mm: 5, note: "Black plastic bracket along the left edge"}
+      - {op: rotate, target: "bracket with the RJ-45 board", direction: "raise the inner (right) side, then out toward +x"}
+      - {op: lift_remove, target: "bracket with the RJ-45 board", direction: "+z"}
+    verify: "Left edge clear"
+    on_failure: "Look for a missed screw beside the ports"
+    images: [images/msg_p62_rj45_board.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p62"]
     confidence: official
     conflicts: []
 
-  - id: T20_remove_system_board
-    from: S15_board_prereqs_done
-    to: S20_system_board_removed
-    requires: [T15_remove_board_prerequisites]
+  - id: T14_remove_usb_board
+    from: S13_rj45_removed
+    to: S14_usb_board_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "ribbon at the USB board, right edge", method: zif_flip, direction: "-x", tool: esd_tweezers, positions: [[303, 99]], tol_mm: 5, note: "Latch up, then pull the ribbon out flat"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2.0x3.0, positions: [[315, 119], [323, 96]], tol_mm: 5}
+      - {op: lift_remove, target: "metal bracket on top of the board", direction: "+z"}
+      - {op: lift_remove, target: "USB board", direction: "-x until the socket leaves the side wall, then +z"}
+    verify: "Board out"
+    on_failure: "Socket caught in the case wall: move further in -x first"
+    images: [images/msg_p61_usb_board.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p61"]
+    confidence: official
+    conflicts: []
+
+  - id: T15_remove_power_board
+    from: S14_usb_board_removed
+    to: S15_power_board_removed
+    requires: [T10_remove_display]
+    goal_relevant: optional
+    note: "HP folds the right hinge up for this step. Here the whole lid is already off."
+    actions:
+      - {op: disconnect_connector, target: "ribbon at the power-button board, rear right", method: zif_flip, tool: esd_tweezers, positions: [[285, 209]], tol_mm: 5, note: "Latch up, pull out flat, away from the socket"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x3.0, positions: [[298, 209]], tol_mm: 5}
+      - {op: lift_remove, target: "power-button board", direction: "+z"}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/msg_p63_power_button_board.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p63"]
+    confidence: official
+    conflicts: []
+
+  - id: T16_remove_system_board
+    from: S15_power_board_removed
+    to: S16_system_board_removed
+    requires: [T05_remove_battery, T06_remove_coin_cell, T09_remove_heat_sink, T10_remove_display, T11_remove_keyboard, T12_remove_fan, T13_remove_rj45_board]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: remove_screws, count: 3, size: "M2.5x3.0", location: "top side (computer upright, open)"}
-      - {op: flip, note: "close, upside down"}
-      - {op: disconnect_connector, target: "RTC battery, fingerprint, NFC, speaker, display, camera, power-button board, USB, smart-card reader cables", method: zif_flip}
-      - {op: remove_screws, count: 4, size: "M2.5x3.0", location: "bottom side"}
-      - {op: lift_remove, target: system_board, note: "lift right side at angle, pull up and right to free left-side ports"}
-    verify: "Board out (heat sink, SSD, RAM, WLAN may stay on board)"
+      - {op: flip, tool: rim_fixture, note: "Keyboard side up"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: M2.5x3.0, positions: [[271, 104], [208, 131], [92, 155]], tol_mm: 12, note: "From the KEYBOARD side. Positions are in the normal bottom-up frame: use x_new = 326 - x here, which gives 55, 118 and 234. Read from a drawing only"}
+      - {op: flip, tool: rim_fixture, note: "Bottom side up again. Matches coordinate_frame"}
+      - {op: disconnect_connector, target: "speaker plug, white, rear left", method: jst_pull, direction: "+x", tool: esd_tweezers, positions: [[34, 194]], tol_mm: 5}
+      - {op: disconnect_connector, target: "fingerprint ribbon, front left, marked FGP", method: zif_flip, direction: "+x", tool: esd_tweezers, positions: [[16, 69]], tol_mm: 6}
+      - {op: disconnect_connector, target: "NFC ribbon, marked NFC, if fitted", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[57, 79]], tol_mm: 6}
+      - {op: disconnect_connector, target: "smart-card ribbon, marked SC, front edge right", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[261, 89]], tol_mm: 6}
+      - {op: disconnect_connector, target: "power-button ribbon, marked PWR, rear, left of the fan", method: zif_flip, direction: "+y", tool: esd_tweezers, positions: [[234, 191]], tol_mm: 6}
+      - {op: disconnect_connector, target: "USB ribbon, front right, marked MB14", method: zif_flip, direction: "+x", tool: esd_tweezers, note: "Between the smart-card socket and the USB board"}
+      - {op: inspect, target: "whole board edge", check: "Everything loose: coin cell, fingerprint, NFC, speaker, display, camera, power button, USB, smart card, battery"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2.5x3.0, positions: [[6, 49], [105, 200]], tol_mm: 5, note: "Copper rings on the board. Bin: board"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2.5x3.0, positions: [[89, 88], [167, 206]], tol_mm: 12, note: "Read from the drawing only. Look for screws in copper rings"}
+      - {op: rotate, target: "system board: raise its RIGHT side"}
+      - {op: lift_remove, target: "system board", direction: "up and +x, so the sockets leave the left wall", note: "Hold by the edges. Padded ESD mat"}
+    verify: "Board out, 3 + 4 screws in the bin"
+    on_failure: "Board flexes: a screw or ribbon is left. Stop"
+    images: [images/msg_p74_system_board.jpg, images/msg_p75_system_board.jpg, images/msg_p76_system_board.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p73-76"]
+    confidence: official
+    conflicts: ["Screw near (89, 88): the photo has a copper ring at (68, 78), but the battery uses that one. The drawing is 20 mm away from it, so it may be another screw. Check with the camera."]
+
+  - id: T17_remove_speakers
+    from: S16_system_board_removed
+    to: S17_speakers_removed
+    requires: [T10_remove_display]
+    goal_relevant: optional
+    actions:
+      - {op: unroute_cable, target: "speaker cable out of its clip, rear left"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2.0x2.5, positions: [[59, 212], [243, 211]], tol_mm: 4}
+      - {op: lift_remove, target: "speaker bar with its cable", direction: "+z"}
+    verify: "Speaker bar out"
     on_failure: "n/a"
-    images: [images/msg_p73_system_board.jpg, images/msg_p74_system_board.jpg, images/msg_p75_system_board.jpg]
-    sources: [HP-840G5HC-MSG#p73-76]
+    images: [images/msg_p64_speakers.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["HP-840G5HC-MSG#p64"]
+    confidence: official
+    conflicts: []
+
+  - id: T18_remove_touchpad
+    from: S17_speakers_removed
+    to: S18_touchpad_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "ribbon at the NFC module, if fitted", method: zif_flip, tool: esd_tweezers, note: "Latch up, pull out flat, away from the socket"}
+      - {op: disconnect_connector, target: "button-board ribbon at the TouchPad", method: zif_flip, tool: esd_tweezers, note: "As above"}
+      - {op: disconnect_connector, target: "card-reader ribbon at the TouchPad", method: zif_flip, tool: esd_tweezers, note: "As above"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: M2.0x2.5, positions: [[136, 5], [185, 5], [235, 5]], unlocated: 2, tol_mm: 6, location: "the other two at the two rear corners of the TouchPad"}
+      - {op: lift_remove, target: "TouchPad", direction: "+z"}
+      - {op: remove_screws, count: 4, unlocated: 4, captive: false, drive: phillips_1, size: M2.0x3.0, location: "metal strip just behind the TouchPad opening: the button board"}
+      - {op: lift_remove, target: "button board", direction: "+z"}
+    verify: "TouchPad and button board out"
+    on_failure: "n/a"
+    images: [images/msg_p67_touchpad.jpg, images/msg_p68_touchpad_button_board.jpg]
+    sources: ["HP-840G5HC-MSG#p66-68"]
+    confidence: official
+    conflicts: []
+
+  - id: T19_remove_card_readers
+    from: S18_touchpad_removed
+    to: S19_card_readers_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, unlocated: 3, captive: false, drive: phillips_1, size: M2.0x2.5, location: "smart-card reader, grey plate at the front right: one at its rear left corner, two at its right end"}
+      - {op: lift_remove, target: "smart-card reader", direction: "+z"}
+      - {op: remove_screws, count: 1, unlocated: 1, captive: false, drive: phillips_1, size: M2.0x3.0, location: "fingerprint bracket at the front left, beside the coin-cell holder"}
+      - {op: lift_remove, target: "fingerprint bracket", direction: "+z"}
+      - {op: pry, tool: plastic_pry, target: "fingerprint reader board, glued", start_at: "its edge on the coin-cell side"}
+      - {op: lift_remove, target: "fingerprint reader", direction: "+z"}
+      - {op: pry, tool: plastic_pry, target: "NFC module, glued", start_at: "rear edge of the module", note: "Models with NFC"}
+    verify: "Base holds no more electronics"
+    on_failure: "n/a"
+    images: [images/msg_p65_fingerprint_reader.jpg, images/msg_p69_nfc_module.jpg, images/msg_p70_smart_card_reader.jpg]
+    sources: ["HP-840G5HC-MSG#p65", "HP-840G5HC-MSG#p69-70"]
+    confidence: official
+    conflicts: []
+
+  - id: T20_remove_bezel
+    from: S19_card_readers_removed
+    to: S20_bezel_removed
+    requires: [T10_remove_display]
+    goal_relevant: bonus_display
+    note: "Works on the lid from T10. Lid lies flat, screen up, hinges toward you."
+    actions:
+      - {op: rotate, target: "long hinge cover: turn its top away from the lid", note: "This frees its tabs"}
+      - {op: lift_remove, target: "hinge cover"}
+      - {op: release_clips, target: "bezel around the screen", tool: plastic_pry, note: "Flex the top edge, then the inner edges left and right, then the bottom"}
+      - {op: lift_remove, target: "bezel"}
+    verify: "Panel edges and camera module visible"
+    on_failure: "Do not lever against the glass"
+    images: [images/msg_p79_display_hinge_cover.jpg, images/msg_p80_display_bezel_camera.jpg]
+    sources: ["HP-840G5HC-MSG#p79-80"]
+    confidence: official
+    conflicts: []
+
+  - id: T21_remove_panel
+    from: S20_bezel_removed
+    to: S21_panel_removed
+    requires: [T20_remove_bezel]
+    goal_relevant: bonus_display
+    actions:
+      - {op: peel, target: "tape on the camera module, top middle"}
+      - {op: pry, tool: plastic_pry, target: "camera module, glued", start_at: "upper edge"}
+      - {op: disconnect_connector, target: "camera cables at both ends of the module", method: jst_pull, direction: "outward: left plug to the left, right plug to the right", tool: esd_tweezers}
+      - {op: lift_remove, target: "camera module"}
+      - {op: disconnect_connector, target: "cable at the ambient light sensor board, if fitted", method: not_stated, tool: esd_tweezers, note: "Then lift the glued board off"}
+      - {op: pry, tool: plastic_pry, target: "display panel, glued", start_at: "top left corner", path: "top edge, then left and right sides", note: "Flat tool. Go slowly, the panel is glass"}
+      - {op: rotate, target: "panel: turn it over toward you", note: "Cables are still attached at its lower edge"}
+      - {op: disconnect_connector, target: "2 ribbons and the touch cable at the touch control board", method: zif_flip, tool: esd_tweezers, variant: "touch models", note: "Turn the small board over and lift the clear film first"}
+      - {op: disconnect_connector, target: "display cable at the panel", method: bail_latch, tool: esd_tweezers, note: "Lift the clear film first. HP does not show the latch: look for a metal bar. Slide the plug out flat"}
+      - {op: lift_remove, target: "display panel"}
+    verify: "Panel out, glass whole"
+    on_failure: "Glass cracks: stop, gloves, collect all pieces"
+    images: [images/msg_p80_display_bezel_camera.jpg, images/msg_p81_display_panel.jpg, images/msg_p82_touch_board.jpg]
+    sources: ["HP-840G5HC-MSG#p80-82"]
+    confidence: official
+    conflicts: []
+
+  - id: T22_strip_lid
+    from: S21_panel_removed
+    to: S22_fully_disassembled
+    requires: [T21_remove_panel]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 6, unlocated: 6, captive: false, drive: phillips_1, size: M2.5x11.0, location: "3 per hinge, in the two lower corners of the lid"}
+      - {op: lift_remove, target: "both hinges"}
+      - {op: unroute_cable, target: "display cable and camera cable out of the lid"}
+      - {op: peel, target: "4 antenna foils at the top edge (2 WLAN, 2 WWAN), then their cables along the sides and the bottom"}
+    verify: "Only the bare lid cover is left"
+    on_failure: "n/a"
+    images: [images/msg_p83_display_hinges.jpg]
+    sources: ["HP-840G5HC-MSG#p83-85"]
     confidence: official
     conflicts: []
 
 open_questions:
-  - "Get the standard (non-Healthcare) 840 G5 Maintenance and Service Guide from support.hp.com and diff screw counts."
+  - "Nobody has run this guide on a real 840 G5 yet. First run: human supervised, camera check before every action."
+  - "Force limits, pry depth and torque are in no source. HP gives no tightening torque either."
+  - "Photos came from only one 840 G5. Positions could not be checked against a second photo."
+  - "Not measured: 5 fan screws on the keyboard side, 2 TouchPad, 4 button-board, 3 smart-card, 1 fingerprint, 2 graphics heat-sink and 6 lid hinge screws. HP's drawings are in images/."
+  - "Get the standard (non-Healthcare) 840 G5 guide from support.hp.com and compare screw counts."

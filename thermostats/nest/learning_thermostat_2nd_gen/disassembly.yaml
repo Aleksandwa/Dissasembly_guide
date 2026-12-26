@@ -1,0 +1,154 @@
+# Example guide for the device class "thermostats" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: thermostat
+  manufacturer: nest
+  model: "Nest Learning Thermostat (2nd generation)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Nest 1st and 3rd generation"
+    - "Nest Thermostat E"
+  identification: "Round steel ring with a round screen on a wall base. Display about 80 mm wide."
+
+coordinate_frame:
+  description: "After step T02 the display lies on its glass, back side up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S01_hvac_off, S04_display_board_out]
+  final: S06_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_hvac_off, description: "Heating system without power"}
+  - {id: S02_display_off_wall, description: "Display off the wall base"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_display_board_out, description: "Screen, sensor and board apart"}
+  - {id: S05_base_off_wall, description: "Base off the wall"}
+  - {id: S06_fully_disassembled, description: "Base board out"}
+
+transitions:
+  - id: T01_power_off_hvac
+    from: S00_as_received
+    to: S01_hvac_off
+    requires: []
+    goal_relevant: bonus_hazard
+    actions:
+      - {op: unplug_ac, target: "breaker or main switch of the heating and cooling system", note: "Done and locked by a HUMAN. Some systems carry mains voltage in the wall wires"}
+      - {op: inspect, target: "wall wires", check: "A human measured: no voltage"}
+    verify: "Human says: safe"
+    on_failure: "Not measured: STOP"
+    images: []
+    sources: ["IFIXIT-30864#1-2", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_display
+    from: S01_hvac_off
+    to: S02_display_off_wall
+    requires: [T01_power_off_hvac]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "display by its metal ring", direction: "straight away from the wall"}
+      - {op: flip, target: display}
+    verify: "Back of the display visible"
+    on_failure: "n/a"
+    images: [images/ifixit_30626_s1.jpg]
+    sources: ["IFIXIT-30626#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_display_off_wall
+    to: S03_battery_out
+    requires: [T02_remove_display]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: "6 mm", location: "back of the display"}
+      - {op: lift_remove, target: "back panel by its grey 20-pin plug, only a little", note: "Ribbon behind it"}
+      - {op: disconnect_connector, target: "ribbon with the blue tab '1. Pull'", method: pull_tab, direction: "straight away from the board"}
+      - {op: lift_remove, target: "battery by the blue tab '2. Pull'", tool: tweezers, note: "Only a little: still plugged in"}
+      - {op: disconnect_connector, target: "battery, at the tab '3 unplug'", method: pull_tab, direction: "straight away from the display"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_30626_s3.jpg, images/ifixit_30626_s4.jpg, images/ifixit_30626_s6.jpg]
+    sources: ["IFIXIT-30626#2-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_display_board
+    from: S03_battery_out
+    to: S04_display_board_out
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: "3 mm", location: "auto-away sensor"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "4 mm", location: "edge of the auto-away sensor"}
+      - {op: lift_remove, target: "auto-away sensor", tool: tweezers, note: "Peel the copper foil gently off the shield"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "4 mm", location: motherboard}
+      - {op: pry, target: "metal shield on the motherboard", tool: plastic_pry}
+      - {op: disconnect_connector, target: "screen ribbon", method: lift_vertical, direction: "straight up", tool: tweezers}
+      - {op: release_clips, target: "black tabs that hold the screen", direction: "away from the motherboard", tool: plastic_pry}
+      - {op: lift_remove, target: screen}
+      - {op: lift_remove, target: "motherboard out of the steel ring"}
+    verify: "Ring empty"
+    on_failure: "n/a"
+    images: [images/ifixit_31037_s9.jpg, images/ifixit_31037_s13.jpg, images/ifixit_31037_s14.jpg]
+    sources: ["IFIXIT-31037#8-16"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_wall_base
+    from: S04_display_board_out
+    to: S05_base_off_wall
+    requires: [T04_remove_display_board]
+    goal_relevant: optional
+    actions:
+      - {op: inspect, target: wires, check: "Photo of every wire and its letter"}
+      - {op: disconnect_connector, target: "all wall wires, one at a time", method: jst_pull, direction: "out of the grey spring clamp", note: "Press the clamp first"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "40 mm", location: base}
+      - {op: pry, target: "base off the trim plate, if used", tool: plastic_pry}
+    verify: "Base in the gripper, wire ends apart"
+    on_failure: "n/a"
+    images: [images/ifixit_30864_s2.jpg, images/ifixit_30864_s3.jpg]
+    sources: ["IFIXIT-30864#2-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_open_wall_base
+    from: S05_base_off_wall
+    to: S06_fully_disassembled
+    requires: [T05_remove_wall_base]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_0, size: "6 mm", location: "back of the base"}
+      - {op: pry, target: "base, from the side", tool: plastic_pry}
+      - {op: pry, target: "base board", tool: plastic_pry, start_at: bottom, note: "Light glue"}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/ifixit_30864_s5.jpg, images/ifixit_30864_s7.jpg]
+    sources: ["IFIXIT-30864#5-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Display width is from memory. Compare with the iFixit photos."

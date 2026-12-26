@@ -1,0 +1,8 @@
+# Sources: Watch Series 3
+
+Accessed 2026-12-26.
+
+| ID | URL | What it gave | Status |
+|---|---|---|---|
+| IFIXIT-115763 | https://www.ifixit.com/Guide/Apple+Watch+Series+3+Battery+Replacement/115763 | Apple Watch Series 3 Battery Replacement (11 steps) | read in full |
+| GENERAL-PRACTICE | (no document) | Switching off, unplugging and checking the battery before opening. Stop rules for damaged batteries, and separate waste streams (README section 7) | not from a manual |

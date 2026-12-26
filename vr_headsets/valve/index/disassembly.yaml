@@ -1,0 +1,122 @@
+# Example guide for the device class "vr_headsets" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: vr_headset
+  manufacturer: valve
+  model: "Index (headset)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Index controllers: they have batteries"
+    - "HTC Vive"
+  identification: "Black headset with 'VALVE INDEX' on the front."
+
+coordinate_frame:
+  description: "Headset stands on its face pad, front plate up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_end_of_sources
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: torx_t5, description: "Torx T5"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_motherboard_visible, description: "Front plate and inner cover off"}
+  - {id: S03_fascia_off, description: "Front frame off"}
+  - {id: S04_end_of_sources, description: "Motherboard out. As far as the source goes"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, target: "PC program SteamVR"}
+      - {op: unplug_ac, target: "headset power adapter"}
+      - {op: disconnect_peripherals, target: "break-away cable plug"}
+    verify: "No cable to the PC"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_covers
+    from: S01_safe
+    to: S02_motherboard_visible
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "front plate", direction: "straight off", note: "Four magnets"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t5, size: "5.4 mm", location: "inner cover"}
+      - {op: lift_remove, target: "inner cover"}
+    verify: "Motherboard visible"
+    on_failure: "n/a"
+    images: [images/ifixit_150320_s1.jpg, images/ifixit_150320_s2.jpg]
+    sources: ["IFIXIT-150320#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_fascia
+    from: S02_motherboard_visible
+    to: S03_fascia_off
+    requires: [T02_remove_covers]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t5, size: "6.3 mm, fine thread", location: "front frame"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t5, size: "6.0 mm, coarse thread", location: "front frame", note: "Keep the two types apart"}
+      - {op: disconnect_connector, target: "ribbon, top left corner", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: disconnect_connector, target: "ribbon, top right corner", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: disconnect_connector, target: "plug, bottom left corner", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "plug, bottom right corner", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: pry, target: "front frame", tool: pick, path: "all round"}
+      - {op: lift_remove, target: "front frame"}
+    verify: "Frame off"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_150320_s4.jpg, images/ifixit_150320_s5.jpg, images/ifixit_150320_s9.jpg]
+    sources: ["IFIXIT-150320#4-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_fascia_off
+    to: S04_end_of_sources
+    requires: [T03_remove_fascia]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "wide ribbon, left side", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: disconnect_connector, target: "plug near the bottom left edge", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "display cable, top", method: zif_flip, direction: "straight out", note: "Unlock it first"}
+      - {op: disconnect_connector, target: "bundled cable, top right corner", method: jst_pull, direction: "straight out", tool: plastic_pry, note: "Gently, with a pointed plastic tool"}
+      - {op: disconnect_connector, target: "ribbon next to the USB port", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: disconnect_connector, target: "plug below the USB port", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "wide ribbon, right edge", method: zif_flip, direction: "straight out", tool: plastic_pry}
+      - {op: remove_screws, count: 5, captive: false, drive: torx_t5, size: "6.0 mm", location: motherboard}
+      - {op: lift_remove, target: "motherboard, held at the USB port"}
+    verify: "Board out"
+    on_failure: "Count: 7 cables off"
+    images: [images/ifixit_150320_s12.jpg, images/ifixit_150320_s15.jpg, images/ifixit_150320_s20.jpg]
+    sources: ["IFIXIT-150320#12-21"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The headset itself has no battery in the source. The controllers have one each and are not covered."
+  - "Displays, lenses and speakers are not covered. Keep the lenses out of sunlight."

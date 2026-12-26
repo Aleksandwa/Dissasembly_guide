@@ -1,0 +1,114 @@
+# Example guide for the device class "tvs" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: tv
+  manufacturer: samsung
+  model: LN40C530F
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other 40-inch Samsung TVs: other board layout"
+  identification: "Label on the back: 'LN40C530F'. 40-inch LCD television."
+
+coordinate_frame:
+  description: "TV lies on its screen on a flat soft table, back side up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_power_board_out
+  bonus: [S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_3, description: "Phillips #3"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and waited"}
+  - {id: S02_back_open, description: "Back cover off"}
+  - {id: S03_power_board_out, description: "Power supply board out: main hazard gone"}
+  - {id: S04_fully_disassembled, description: "Main board out. The panel stays whole"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "all cables"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-112347#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_back_cover
+    from: S01_safe
+    to: S02_back_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: place, target: "TV on its screen, flat table, soft mat", note: "Two grippers: never lift by one corner"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "back cover: every visible screw round the edge", note: "Take out the stand screws first if the stand is in the way"}
+      - {op: lift_remove, target: "back cover", direction: "straight up"}
+    verify: "Two boards visible"
+    on_failure: "Cover holds: one screw is left. No force"
+    images: []
+    sources: ["IFIXIT-112347#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_power_board
+    from: S02_back_open
+    to: S03_power_board_out
+    requires: [T02_remove_back_cover]
+    goal_relevant: primary
+    actions:
+      - {op: inspect, target: "power board", check: "Which plug goes where. No bulging capacitor"}
+      - {op: disconnect_connector, target: "every plug on the power board, one at a time", method: jst_pull, direction: "straight out of the socket", note: "Hold the plug. Do not touch the solder side. The source does not show locks: look first"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "power board"}
+      - {op: lift_remove, target: "power board", note: "By its edges, insulated tray"}
+    verify: "Power board out"
+    on_failure: "n/a"
+    images: [images/ifixit_112347_s2.jpg]
+    sources: ["IFIXIT-112347#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_main_board
+    from: S03_power_board_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_power_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "every plug on the main board, one at a time", method: jst_pull, direction: "straight out of the socket", note: "The picture cable is thin: look for a latch before pulling"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_3, size: not_stated, location: "main board"}
+      - {op: lift_remove, target: "main board", note: "By its edges"}
+      - {op: place, target: "LCD panel with the backlight", note: "Do not open it. Treat it as containing mercury lamps until the label says LED"}
+    verify: "Boards out, panel whole"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-112347#4"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The source gives no screw counts and no sizes. The robot must count the heads it sees."
+  - "The backlight type is not in the source."
+  - "This is a thin guide with one source. A Samsung service manual would improve it."

@@ -1,0 +1,185 @@
+# Example guide for the device class "screens" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: screen
+  manufacturer: dell
+  model: "173FPb"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Dell 1703FP, E173FP: other 17-inch Dell monitors, other cover"
+  identification: "Label on the back: 'Dell 173FPb'. 17-inch LCD monitor with a CCFL backlight."
+
+coordinate_frame:
+  description: "Monitor lies on its screen on a soft mat, stand edge toward the viewer unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S07_boards_out
+  bonus: [S06_panel_out]
+  final: S08_fully_disassembled
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: nut_5mm, description: "Nut driver 5 mm"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pliers, description: "Small pliers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and waited"}
+  - {id: S02_stand_off, description: "Stand removed"}
+  - {id: S03_back_open, description: "Back cover off, metal chassis visible"}
+  - {id: S04_panel_unplugged, description: "Buttons, lamps and picture cable unplugged"}
+  - {id: S05_bezel_off, description: "Front frame off"}
+  - {id: S06_panel_out, description: "LCD panel separate. It contains the mercury lamps"}
+  - {id: S07_boards_out, description: "Both boards out of the chassis"}
+  - {id: S08_fully_disassembled, description: "Power board and main board separate"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "video cable"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable in the monitor"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_stand
+    from: S01_safe
+    to: S02_stand_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: place, target: "monitor, screen down on a soft clean mat"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M4x10, location: "stand plate on the back", note: "Driver size is not stated in the source: check the head"}
+      - {op: slide_out, target: stand, direction: "down and out", note: "Tilt its front end slightly up first"}
+    verify: "Stand off, 4 screws in the bin"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_158112_s2.jpg]
+    sources: ["IFIXIT-158112#2-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_back_cover
+    from: S02_stand_off
+    to: S03_back_open
+    requires: [T02_remove_stand]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, tool: plastic_pry, start_at: "just below the Dell badge", path: "all tabs along the bottom first, then up both sides", note: "Twist the tool. The tabs release by twisting, not by sliding"}
+      - {op: lift_remove, target: "back cover", direction: "straight up"}
+    verify: "Metal chassis visible"
+    on_failure: "A tab still holds: go back along the seam. No force"
+    images: [images/ifixit_158112_s3.jpg, images/ifixit_158112_s4.jpg]
+    sources: ["IFIXIT-158112#3-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_disconnect_panel
+    from: S03_back_open
+    to: S04_panel_unplugged
+    requires: [T03_remove_back_cover]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "front button cable", method: jst_pull, direction: "straight out of the socket", note: "No lock"}
+      - {op: slide_out, target: "metal cover over the lamp plugs", direction: "against the arrow stamped on it"}
+      - {op: disconnect_connector, target: "lamp (CCFL) plugs, one at a time", method: jst_pull, direction: "straight out of the socket", note: "Hold the plug, not the wire. No lock, tight fit. High voltage when powered"}
+      - {op: slide_out, target: "thin metal cover over the picture (LVDS) cable", direction: "against the arrow stamped on it", note: "Bends easily"}
+      - {op: disconnect_connector, target: "picture (LVDS) cable", method: lift_vertical, direction: "straight up", note: "Hold the plug, never the wires. No lock"}
+    verify: "Button, lamp and picture sockets are empty"
+    on_failure: "Do not pull harder on a wire. Change the grip"
+    images: [images/ifixit_158112_s8.jpg, images/ifixit_158112_s10.jpg]
+    sources: ["IFIXIT-158112#6-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_bezel
+    from: S04_panel_unplugged
+    to: S05_bezel_off
+    requires: [T04_disconnect_panel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: release_clips, target: "front bezel, on both sides of the panel", note: "Press it lightly downward. It is only clipped on"}
+      - {op: lift_remove, target: "front bezel with the button bar"}
+    verify: "Panel edge free all round"
+    on_failure: "Clip holds: press next to it"
+    images: [images/ifixit_158112_s11.jpg]
+    sources: ["IFIXIT-158112#11"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_separate_panel
+    from: S05_bezel_off
+    to: S06_panel_out
+    requires: [T05_remove_bezel]
+    goal_relevant: bonus_display
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M3x5, location: "two on the left side and two on the right side of the panel", note: "Hold the chassis: it is loose after the last screw"}
+      - {op: lift_remove, target: "metal chassis with both boards, away from the panel"}
+      - {op: place, target: "LCD panel", note: "Keep it whole. Mercury-lamp waste stream"}
+    verify: "Panel whole, chassis separate"
+    on_failure: "Panel cracked: STOP, ventilate, human"
+    images: [images/ifixit_158112_s12.jpg, images/ifixit_158112_s13.jpg]
+    sources: ["IFIXIT-158112#12-13"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_boards
+    from: S06_panel_out
+    to: S07_boards_out
+    requires: [T06_separate_panel]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: nut_5mm, size: not_stated, location: "two standoffs beside the VGA socket"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: not_stated, location: "power board"}
+      - {op: slide_out, target: "stopper of the mains socket", direction: "up, then over the edge", note: "It slides on the sheet metal. Do not pry it out"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "ground screw"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "main board"}
+      - {op: release_clips, target: "one plastic standoff on the board", tool: pliers, note: "Squeeze it and push the board over it"}
+      - {op: lift_remove, target: "both boards together, one corner first", direction: "straight up", note: "Guide the mains socket out of its opening. Hold by the edges"}
+    verify: "Chassis empty, 8 screws and 2 standoffs in the bin"
+    on_failure: "Board flexes: a screw or the standoff still holds"
+    images: [images/ifixit_158112_s14.jpg, images/ifixit_158112_s16.jpg]
+    sources: ["IFIXIT-158112#6", "IFIXIT-158112#14-17"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_split_boards
+    from: S07_boards_out
+    to: S08_fully_disassembled
+    requires: [T07_remove_boards]
+    goal_relevant: primary
+    actions:
+      - {op: slide_out, target: "power board, away from the main board", direction: "flat, apart"}
+    verify: "Two separate boards"
+    on_failure: "Look for a plug between them"
+    images: [images/ifixit_158112_s18.jpg]
+    sources: ["IFIXIT-158112#18"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The iFixit guide calls the monitor both 173FPb (title) and 174FPb (step 1). Check the label."
+  - "The source does not say how to take the lamps out of the panel. Keep the panel whole."
+  - "Driver sizes: the source lists only a \"6mm Philips Screwdriver\"."

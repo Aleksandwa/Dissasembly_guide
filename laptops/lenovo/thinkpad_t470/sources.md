@@ -1,6 +1,6 @@
 # Sources – Lenovo ThinkPad T470
 
-IDs are used in `disassembly.yaml`. Accessed 2026-12-17. HMM printed page = PDF page − 6.
+IDs are used in `disassembly.yaml`. Accessed 2026-12-17 and 2026-12-26. HMM printed page = PDF page − 6.
 
 | ID | URL | What it gave | Status |
 |---|---|---|---|
@@ -11,3 +11,13 @@ IDs are used in `disassembly.yaml`. Accessed 2026-12-17. HMM printed page = PDF 
 | IFIXIT-141430 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Display+Assembly+Replacement/141430 | display assembly | listed |
 | IFIXIT-141261 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Motherboard+Replacement/141261 | motherboard | listed |
 | IFIXIT-140858 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Coin+Cell+Battery+Replacement/140858 | coin cell | listed |
+| IFIXIT-141431 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+TrackPad+Replacement/141431 | trackpad: 4 screws 4 mm, taken out through the top | ok |
+| IFIXIT-141428 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Power+Button+Board+Replacement/141428 | power-button card photo | ok |
+| IFIXIT-141288 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Fingerprint+Reader+Replacement/141288 | fingerprint reader photo | ok |
+| GENERAL-PRACTICE | (no document) | Holding the power button about 10 s to force a laptop off. Only used in step T01b | not from a manual |
+
+## How the screw positions were made (2026-12-26)
+
+High-resolution iFixit photos were corrected for camera perspective with `tools/measure_positions.py` and the official outer size (336.6 x 232.5 mm, user guide PDF p.29). Photos used: iFixit images 6HAC32Qsg6aKhlkG, IMQKns5rIi2mIjQg and raBnBJANgpmYoREp. The smart-card reader was not visible, so its two screws are the T480 values.
+
+They are measurements from pictures, not manufacturer data. Always confirm with a camera inside `tol_mm`. `tools/check_guide.py` draws them in `screw_map.svg`.

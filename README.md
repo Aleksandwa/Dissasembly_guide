@@ -1,12 +1,13 @@
 # Electronics Disassembly Dataset (for robotic disassembly)
 
 This dataset tells a robot how to take electronics apart safely. Each device has one guide file, `disassembly.yaml`.
-This README is a complete work instruction. An AI that reads only this file can use a guide or add a new laptop the same way the existing ones were made.
+It covers 34 device classes, from laptops and phones to drones and power tools. Each class has one example guide (section 6).
+This README is a complete work instruction. An AI that reads only this file can use a guide or add a new device the same way the existing ones were made.
 
 > **Any AI reading this, start here**
 > - Asked to **use** a guide: read sections 2, 7 and 8.
 > - Asked to **add or improve** a laptop: read everything, then do section 4 step by step. Do not skip a step because you think you know the laptop.
-> - Asked for a phone, a monitor or many devices at once: read section 4 first, then section 6.
+> - Asked for a phone, a monitor or any device that is not a laptop: read section 4, then section 6. Open the example of that class before you write.
 > - **Never write from memory.** Every screw count, size, plug direction and position must come from a source you opened in this session. Not in a source: write `not_stated`.
 > - No web access? Ask the user for the service manual as a PDF. No manual and no web: stop and say so.
 
@@ -30,7 +31,7 @@ Order of importance:
 - Two sources were compared, and every disagreement is written down.
 - `check_guide.py` prints `OK`, and every remaining `TODO` is explained in `open_questions`.
 
-Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/dell/latitude_7400` and `laptops/lenovo/thinkbook_14s_yoga_itl`. Open one of them before you start. Older hand-made guides and all `DRAFT` guides are below this standard.
+Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/thinkpad_t480`, `laptops/lenovo/thinkpad_t470`, `laptops/lenovo/thinkpad_t14_gen_1`, `laptops/lenovo/thinkbook_14s_yoga_itl`, `laptops/dell/latitude_7400` and `laptops/hp/elitebook_840_g5`. Open one of them before you start. Older hand-made guides and all `DRAFT` guides are below this standard.
 
 ## 2. Find a guide
 
@@ -68,14 +69,14 @@ Dissasembly_guide/
 │   │       ├── manuals/           ← full official manuals (PDF/extract) + sources.md (file → URL, links to blocked downloads)
 │   │       └── images/            ← step photos / manual page captures + sources.md (file → URL)
 │   ├── hp/  └── lenovo/
-├── screens/
-│   ├── hp/zr2440w/  └── dell/u2311h/
-└── phones/
-    ├── apple/  (iphone_*)  ├── samsung/  (galaxy_*)  └── google/  (pixel_*)
+├── screens/                  ← computer monitors (dell/173fpb, dell/u2311h, hp/zr2440w)
+├── phones/
+│   ├── apple/  (iphone_*)  ├── samsung/  (galaxy_*)  └── google/  (pixel_*)
+└── tablets/, desktops/, tvs/, drones/ ...  ← one folder per device class, full list in section 6
 ```
 
 Naming rules:
-- type folders: `laptops`, `screens`, `phones`, `tablets`, `desktops`, … (plural, lowercase)
+- type folders: plural, lowercase, one word or underscores. Use a class from the table in section 6. Make a new class only if none fits
 - manufacturer: lowercase brand (`dell`, `lenovo`, `hp`, `apple`, `samsung`, `google`)
 - model: lowercase, underscores, brand prefix dropped, include generation/size suffix (`thinkbook_14s_yoga_itl`, `iphone_13_pro_max`, `galaxy_s21`)
 - image names: `<source>_<step>_<what>.jpg`, e.g. `ifixit_s2_battery_connector.jpg`, `hmm_p80_1080_builtin_battery_x390.jpg`, `ifixit_<guideid>_s<step>.jpg`, `apple_b03_lower_peel.jpg`
@@ -240,6 +241,7 @@ Say plainly: which model you chose, what is complete, what is missing or uncerta
 
 | Mistake | What to do |
 |---|---|
+| iFixit photos titled "840 G5" seem to show the larger 850 G5: other battery, 4 screws instead of 5, all distances 11 % off | Compare battery name, capacity and screw count in the photo with the manual before you measure. Measure one distance in two photos: if they differ by more than 5 %, one photo shows another model |
 | Battery plug written as "lift up" by guessing. The drawing showed "slide sideways". Could have shorted a live battery | Take the direction from the arrow. The Latitude 7400 plug lifts, the X390 plug slides |
 | Only the text of the manual was read | Look at every drawing |
 | Two steps started from the same state, so the robot could never reach the end | One line of states. Run `check_guide.py` |
@@ -253,9 +255,62 @@ Say plainly: which model you chose, what is complete, what is missing or uncerta
 
 ## 6. Other devices, and many at once
 
-**Phones:** same steps, plus rules 13 to 17. The outline to measure is the phone with its back up. Sources: Apple's repair manuals, iFixit. Example: `phones/apple/iphone_12`.
+Every device class has one example guide. "Dangerous part first" is what the `primary` goal must remove or make safe.
 
-**Monitors:** no battery. The goal is: mains unplugged, power board out, lamps with mercury kept whole, panel out. Rules 18 to 20. Example: `screens/dell/u2311h`.
+| Class folder | Example | Dangerous part first | Example goes down to |
+|---|---|---|---|
+| `laptops` | `laptops/lenovo/thinkpad_x390` | Battery, then coin cell | bare housings |
+| `phones` | `phones/apple/iphone_11` | Battery | all main parts |
+| `tablets` | `tablets/apple/ipad_6_wi_fi` | Battery (glued, comes last; isolated early) | all main parts |
+| `screens` | `screens/dell/173fpb` | Mains power board, mercury lamps kept whole | all main parts |
+| `desktops` | `desktops/lenovo/thinkcentre_m710q` | Coin cell | all main parts |
+| `all_in_ones` | `all_in_ones/apple/imac_21_5_4k_2017` | Mains power supply | all main parts |
+| `game_consoles` | `game_consoles/sony/playstation_4` | Mains power supply | all main parts |
+| `handheld_consoles` | `handheld_consoles/nintendo/switch` | Battery | part |
+| `game_controllers` | `game_controllers/sony/dualshock_4` | Battery | all main parts |
+| `smartwatches` | `smartwatches/apple/watch_series_3` | Battery | part |
+| `earbuds` | `earbuds/samsung/galaxy_buds` | Battery | all main parts |
+| `headphones` | `headphones/sony/wh_1000xm3` | Battery | part |
+| `speakers` | `speakers/jbl/flip_4` | Battery | part |
+| `music_players` | `music_players/apple/ipod_classic` | Battery | all main parts |
+| `media_players` | `media_players/apple/apple_tv_4k` | Mains power supply | all main parts |
+| `e_readers` | `e_readers/amazon/kindle_paperwhite_3` | Battery | all main parts |
+| `cameras` | `cameras/canon/eos_rebel_t3i` | Battery, then flash capacitor | part |
+| `security_cameras` | `security_cameras/swann/wifi_indoor` | No energy source inside, only low-voltage input | part |
+| `drones` | `drones/dji/mavic_pro` | Battery | part |
+| `keyboards` | `keyboards/apple/magic_keyboard_2_a2450` | Battery | all main parts |
+| `mice` | `mice/logitech/mx_master` | Battery | part |
+| `printers` | `printers/hp/laserjet_p1102w` | Mains socket, toner | part |
+| `projectors` | `projectors/benq/ht1075` | Mercury lamp | part |
+| `tvs` | `tvs/samsung/ln40c530f` | Mains power board | all main parts |
+| `routers` | `routers/linksys/wrt54g` | No energy source inside, only low-voltage input | all main parts |
+| `external_drives` | `external_drives/western_digital/elements_desktop` | The drive (personal data) | all main parts |
+| `power_banks` | `power_banks/xiaomi/mi_power_bank_10400` | Battery block, soldered: a human finishes | part |
+| `robot_vacuums` | `robot_vacuums/irobot/roomba_650` | Battery | part |
+| `vacuum_cleaners` | `vacuum_cleaners/dyson/v8` | Battery | part |
+| `power_tools` | `power_tools/skil/x_drive_2887` | Battery | part |
+| `ups` | `ups/apc/back_ups_450` | Lead-acid battery | part |
+| `calculators` | `calculators/texas_instruments/ti_84_plus` | AAA cells, then backup cell | part |
+| `thermostats` | `thermostats/nest/learning_thermostat_2nd_gen` | Wall wiring, then battery | all main parts |
+| `vr_headsets` | `vr_headsets/valve/index` | No battery in the headset, only its power adapter | part |
+
+"part" means that the sources stop before the device is fully apart. The last state is then called `end_of_sources`. `open_questions` in the guide says what is missing.
+The examples outside `laptops` are checked against documents only. Most have **one** source (iFixit, `community`) and **no positions in mm**: they say where each screw is in words. They show how a guide for that class is built. The laptop guides in section 1 show the full quality, with positions.
+
+**Add a device of an existing class:** follow section 4, with these changes:
+1. Open the example of the class. Copy its order of steps and its hazards, never its screw counts.
+2. Replace the laptop order (step 5) with this one: remove outside power, wait if there are capacitors, open, disconnect the battery or take out the power supply, then display, boards and the rest.
+3. Choose the orientation and write it in `coordinate_frame.description`. Every `flip` action must say which side is up afterwards.
+4. No service manual: use iFixit and set `community`. General knowledge gets the source `GENERAL-PRACTICE` and `provisional`.
+5. If the sources stop early, end the guide there. Name the missing parts in `open_questions`. Do not invent the rest.
+
+**Add a new class:** make the folder, write one good example, add a row to the table above, add its dangers to section 7, and check `NO_BATTERY` in `tools/build_index.py`.
+
+**Do not add:** microwave ovens, tube (CRT) televisions and monitors, and other devices whose capacitor can kill after unplugging. A robot guide without a tested discharge step is not acceptable.
+
+**Phones and tablets:** rules 13 to 17. For Apple's official steps (iPhone 12 and later) see `phones/apple/iphone_12`. The outline to measure is the phone with its back up.
+
+**Monitors:** rules 18 to 20. The goal is: mains unplugged, power board out, lamps with mercury kept whole, panel out.
 
 **Many drafts from iFixit:**
 1. `python tools/ifixit_import.py <iFixit category> <type folder> <manufacturer folder>`, for example `Google_Pixel phones google`.
@@ -299,6 +354,21 @@ This gives `DRAFT` guides for battery removal only. Existing guides are never ov
 23. Never overwrite a hand-made guide with an auto-generated one (the import tool skips existing guides).
 24. After any change run `python tools/check_guide.py <folder>` and then `python tools/build_index.py`.
 25. No guide in this dataset has been tested on a real device. First run of any guide: human supervised.
+
+**Other device classes** (rules 6 to 12 always apply)
+26. Mains power supply inside (TV, all-in-one, console, printer, projector, media player): unplug, wait at least 5 minutes, hold the power button about 10 s if there is one. Hold the board by its edges and never touch the solder side. Waiting lowers the risk, it does not prove that a capacitor is empty.
+27. Closed power supplies (game consoles) are taken out whole. Never open them.
+28. UPS: the sockets stay live from the battery after the mains plug is out. Pull the battery tab first. Lead-acid: keep upright, never bridge the terminals.
+29. Cameras with a flash: the flash capacitor can hold about 300 V. A human measures it before a metal tool comes near.
+30. Projector lamps: let them cool, take them out whole. Broken lamp: everybody out, ventilate (mercury).
+31. Laser printers: the fuser is hot, toner is a fine dust. Take the cartridge out level. No normal vacuum cleaner. Never power an open printer or disc drive (laser).
+32. Wall-mounted devices (thermostats): a human switches the breaker off, locks it and measures before the robot touches a wire.
+33. Soldered cells (power banks): the battery cannot be unplugged. Take the block out whole, put it in a fire-safe bin, and let a human separate the cells.
+34. Round cells and earbuds: squeeze only until the seam opens. Too much force crushes the cell.
+35. Speakers, headphones and drones have strong magnets. Keep loose screws away. Take propellers and drill bits off first.
+36. Old cordless tools and robot vacuums can have NiMH or NiCd packs. Read the label and choose the right waste bin.
+37. Reverse threads exist (drill chuck screw). If a screw gets tighter, stop and check the direction.
+38. Drives, phones, printers and cameras hold personal data. Ask the owner before the part leaves the workplace.
 
 ## 8. File format (`disassembly.yaml`)
 
@@ -361,7 +431,7 @@ Auto-generated drafts also have `step` (source step number) and `note` (the sour
 Never guess the method: a plug pulled the wrong way breaks. Take the direction from the arrow in the manual figure and write it in `direction` (`+x`, `-y`, `+z`...).
 
 ### 8.3 Screw fields
-`count`, `captive` (true/false/not_stated), `drive` (`phillips_0`, `phillips_00`, `phillips_000`, `phillips_1`, `phillips_2`, `torx_t3`, `torx_t5`, `torx_t8`, `torx_security`, `pentalobe_p2`, `tri_point_y000`, `trilobe`, `jcis`, `super_screw`, `standoff`, `hex_5mm`…), `size` (ISO style `M2x4` or length `4 mm`, use `not_stated` if unknown), `color`, `torque_nm` (for reassembly; only if the source states it), `location`.
+`count`, `captive` (true/false/not_stated), `drive` (`phillips_0`, `phillips_00`, `phillips_000`, `phillips_1`, `phillips_2`, `torx_t3`, `torx_t5`, `torx_t6`, `torx_t8`, `torx_t10`, `torx_security`, `torx_security_t8`, `jis_00`, `tri_point_y00`, `nut_5mm`, `pentalobe_p2`, `tri_point_y000`, `trilobe`, `jcis`, `super_screw`, `standoff`, `hex_5mm`…), `size` (ISO style `M2x4` or length `4 mm`, use `not_stated` if unknown), `color`, `torque_nm` (for reassembly; only if the source states it), `location`.
 
 ### 8.4 Positions (schema 1.1)
 - `coordinate_frame`: laptop with **bottom side up**, hinge edge away from the viewer, origin at the front-left corner, x right, y toward the hinge, z up, in mm. `when_flipped` gives the mirrored x.

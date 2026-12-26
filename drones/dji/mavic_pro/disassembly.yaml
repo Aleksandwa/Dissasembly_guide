@@ -1,0 +1,119 @@
+# Example guide for the device class "drones" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: drone
+  manufacturer: dji
+  model: "Mavic Pro"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Mavic Pro Platinum"
+    - "Mavic 2 Pro"
+  identification: "Folding grey drone, 'MAVIC PRO' on the arms."
+
+coordinate_frame:
+  description: "Drone stands on its feet, arms folded out, camera away from the viewer unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: []
+  final: S04_end_of_sources
+
+tools:
+  - {id: phillips_000, description: "Phillips #000"}
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: hex_1_5mm, description: "Hex 1.5 mm"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery out"}
+  - {id: S02_shell_free, description: "All screws of the upper shell out"}
+  - {id: S03_shell_off, description: "Upper shell off"}
+  - {id: S04_end_of_sources, description: "Wi-Fi board out. As far as the sources go"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: remove_accessory, target: "propellers and camera cover"}
+      - {op: press_hold, target: "both release buttons on the sides of the battery"}
+      - {op: lift_remove, target: battery, direction: "straight up"}
+    verify: "Battery compartment empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_114365_s1.jpg]
+    sources: ["IFIXIT-114365#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_shell_screws
+    from: S01_battery_out
+    to: S02_shell_free
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: hex_1_5mm, size: "5 mm", location: "top side"}
+      - {op: flip, note: "Camera side up. Nothing may press on the camera gimbal"}
+      - {op: remove_screws, count: 2, captive: false, drive: hex_1_5mm, size: "4 mm", location: "near the gimbal"}
+      - {op: remove_screws, count: 2, captive: false, drive: hex_1_5mm, size: "5 mm", location: "near the gimbal"}
+      - {op: lift_remove, target: "two small panels near the gimbal", tool: tweezers}
+      - {op: remove_screws, count: 2, captive: false, drive: hex_1_5mm, size: "5 mm", location: "under the two panels"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_000, size: not_stated, location: "under the two panels"}
+    verify: "14 screws in the bin"
+    on_failure: "n/a"
+    images: [images/ifixit_114365_s2.jpg, images/ifixit_114365_s3.jpg, images/ifixit_114365_s5.jpg]
+    sources: ["IFIXIT-114365#2-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_upper_shell
+    from: S02_shell_free
+    to: S03_shell_off
+    requires: [T02_remove_shell_screws]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Upper shell up"}
+      - {op: pry, target: "upper shell", tool: plastic_pry, note: "Tabs break easily"}
+      - {op: disconnect_connector, target: "white plug at the back of the flight board", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug at its base"}
+      - {op: lift_remove, target: "upper shell"}
+    verify: "Boards visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_114365_s6.jpg, images/ifixit_114365_s7.jpg]
+    sources: ["IFIXIT-114365#6-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_wifi_board
+    from: S03_shell_off
+    to: S04_end_of_sources
+    requires: [T03_remove_upper_shell]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "4 mm", location: "Wi-Fi board"}
+      - {op: disconnect_connector, target: "two gold antenna plugs", method: coax_snap, direction: "straight up", tool: tweezers}
+      - {op: lift_remove, target: "Wi-Fi board"}
+    verify: "Board out"
+    on_failure: "Cable under it: stop"
+    images: [images/ifixit_114369_s8.jpg, images/ifixit_114369_s9.jpg]
+    sources: ["IFIXIT-114369#8-9"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Flight board, motors, arms and gimbal are not covered."

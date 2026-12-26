@@ -1,0 +1,156 @@
+# Example guide for the device class "printers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: printer
+  manufacturer: hp
+  model: "LaserJet P1102w"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "LaserJet P1102 (no Wi-Fi)"
+    - "LaserJet M1132, M1212: scanner on top"
+  identification: "Small black laser printer, 'HP LaserJet Professional P1102w' on the front."
+
+coordinate_frame:
+  description: "Orientation changes. Each step says which side is up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_mains_socket_out
+  bonus: [S05_board_out]
+  final: S06_end_of_sources
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: laser, description: "Laser inside", mitigation: "Never power the device while it is open"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and cool"}
+  - {id: S02_front_off, description: "Front panel off"}
+  - {id: S03_side_off, description: "Side panel on the board side off"}
+  - {id: S04_mains_socket_out, description: "Mains socket out: no mains part can be plugged in again"}
+  - {id: S05_board_out, description: "Main board out"}
+  - {id: S06_end_of_sources, description: "Gears and drive belt out. As far as the sources go"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "USB cable"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+      - {op: lift_remove, target: "paper and toner cartridge", note: "Keep the cartridge level and dark: toner is a fine dust. The source does not describe this step"}
+    verify: "No cable, no cartridge, housing cool"
+    on_failure: "Toner spilled: no normal vacuum cleaner"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_front_panel
+    from: S01_safe
+    to: S02_front_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Printer on its back"}
+      - {op: pry, target: "front panel at its two pry points", tool: plastic_pry}
+      - {op: lift_remove, target: "front panel"}
+    verify: "Front open"
+    on_failure: "Do not break the tabs: move the tool"
+    images: [images/ifixit_114661_s1.jpg]
+    sources: ["IFIXIT-114661#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_side_panel
+    from: S02_front_off
+    to: S03_side_off
+    requires: [T02_remove_front_panel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "6 mm", location: "back of the printer"}
+      - {op: pry, target: "button housing, top left", tool: plastic_pry}
+      - {op: lift_remove, target: "button housing and its three buttons"}
+      - {op: pry, target: "side panel at its three pry points", tool: plastic_pry}
+      - {op: lift_remove, target: "side panel"}
+    verify: "Circuit board visible"
+    on_failure: "n/a"
+    images: [images/ifixit_114661_s3.jpg, images/ifixit_114661_s6.jpg]
+    sources: ["IFIXIT-114661#3-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_mains_socket
+    from: S03_side_off
+    to: S04_mains_socket_out
+    requires: [T03_remove_side_panel]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "wire plug of the mains socket", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "7 mm", location: "mains socket"}
+      - {op: slide_out, target: "mains socket", direction: "out of the metal housing", note: "Press on its top with a plastic tool while pulling"}
+    verify: "Socket out"
+    on_failure: "n/a"
+    images: [images/ifixit_114657_s9.jpg, images/ifixit_114657_s10.jpg]
+    sources: ["IFIXIT-114657#8-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_board
+    from: S04_mains_socket_out
+    to: S05_board_out
+    requires: [T04_remove_mains_socket]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "6 mm", location: "main board"}
+      - {op: disconnect_connector, target: "two ribbon cables", method: zif_flip, direction: "straight out", tool: tweezers, note: "Very fragile. The source does not show a latch: look for one first"}
+      - {op: release_clips, target: "small black notch that holds the board"}
+      - {op: lift_remove, target: "main board"}
+    verify: "Board out"
+    on_failure: "Ribbon still in: stop"
+    images: [images/ifixit_114661_s8.jpg, images/ifixit_114661_s9.jpg]
+    sources: ["IFIXIT-114661#8-9"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_drive_gears
+    from: S05_board_out
+    to: S06_end_of_sources
+    requires: [T05_remove_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "top screw of the gear-side panel"}
+      - {op: pry, target: "gear-side panel at its four tabs", tool: plastic_pry}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "under the panel"}
+      - {op: lift_remove, target: "two large gears at the top", tool: tweezers, note: "Photograph their places first"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "belt tensioner"}
+      - {op: lift_remove, target: "tensioner, then the loose belt", tool: tweezers}
+    verify: "Gears and belt out"
+    on_failure: "n/a"
+    images: [images/ifixit_115183_s9.jpg, images/ifixit_115183_s11.jpg]
+    sources: ["IFIXIT-115183#8-11"]
+    confidence: community
+    conflicts:
+      - "iFixit writes 60 mm for these screws. That is probably 6.0 mm, so the size is left out."
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Laser unit, fuser, rollers and motor are not covered by the sources."
+  - "The high-voltage power board is not covered. Do not touch it."

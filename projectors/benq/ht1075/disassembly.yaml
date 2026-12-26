@@ -1,0 +1,145 @@
+# Example guide for the device class "projectors" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: projector
+  manufacturer: benq
+  model: HT1075
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "HT1085ST: short-throw version"
+  identification: "White home-cinema projector, 'BenQ HT1075' on the label."
+
+coordinate_frame:
+  description: "Projector stands on its feet unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S02_lamp_out
+  bonus: [S05_end_of_sources]
+  final: S05_end_of_sources
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: nut_5mm, description: "Nut driver 5 mm"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: mercury, description: "Lamp contains mercury", mitigation: "Never break it. Send it whole to mercury-lamp treatment"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and cold"}
+  - {id: S02_lamp_out, description: "Lamp out, whole"}
+  - {id: S03_top_off, description: "Top and front cover off"}
+  - {id: S04_fan_out, description: "Main fan out"}
+  - {id: S05_end_of_sources, description: "Circuit board out. As far as the sources go"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off, note: "Let the fan stop by itself"}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "all cables"}
+      - {op: wait, duration_s: 3600, note: "The lamp is very hot after use. The source gives no time"}
+    verify: "Cold, no cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_lamp
+    from: S01_safe
+    to: S02_lamp_out
+    requires: [T01_unplug]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 1, captive: true, drive: phillips_1, size: "2.5 mm", location: "lamp cover on top"}
+      - {op: slide_out, target: "lamp cover", direction: "lift, then slide off"}
+      - {op: peel, target: "film over the lamp housing"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "2.5 mm", location: "lamp housing"}
+      - {op: lift_remove, target: "lamp by its handle", direction: "straight up", note: "Pull harder on the side opposite the screw. Never touch or break the glass"}
+    verify: "Lamp out, glass whole"
+    on_failure: "Broken lamp: STOP, everybody out, ventilate (mercury)"
+    images: [images/ifixit_98269_s1.jpg, images/ifixit_98269_s4.jpg]
+    sources: ["IFIXIT-98269#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_top_cover
+    from: S02_lamp_out
+    to: S03_top_off
+    requires: [T02_remove_lamp]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Bottom side up"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: "9.5 mm", location: bottom}
+      - {op: flip, note: "Standing on its feet again"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "sixth and last cover screw, reached from the top side"}
+      - {op: pry, target: "top cover", tool: plastic_pry}
+      - {op: disconnect_connector, target: "wire between the front cover and the board", method: jst_pull, direction: "straight out"}
+      - {op: pry, target: "front cover", tool: plastic_pry}
+      - {op: lift_remove, target: "both covers"}
+    verify: "Fan and board visible"
+    on_failure: "Wire still attached: stop"
+    images: [images/ifixit_98302_s5.jpg, images/ifixit_98302_s8.jpg]
+    sources: ["IFIXIT-98302#5-8"]
+    confidence: community
+    conflicts:
+      - "iFixit 98301 has 5 cover screws, 98302 has 5 + 1."
+
+  - id: T04_remove_fan
+    from: S03_top_off
+    to: S04_fan_out
+    requires: [T03_remove_top_cover]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "fan wire at the board", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: fan, direction: "straight up"}
+    verify: "Fan out"
+    on_failure: "n/a"
+    images: [images/ifixit_98301_s8.jpg]
+    sources: ["IFIXIT-98301#8"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_board
+    from: S04_fan_out
+    to: S05_end_of_sources
+    requires: [T04_remove_fan]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: inspect, target: board, check: "Which wire goes where"}
+      - {op: disconnect_connector, target: "every wire on the board, one at a time", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: pry, target: "side parts of the case", tool: plastic_pry}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "8.5 mm", location: "back cover"}
+      - {op: remove_screws, count: 4, captive: false, drive: nut_5mm, size: not_stated, location: "back cover"}
+      - {op: pry, target: "back cover", tool: plastic_pry}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "6.3 mm", location: "metal case over the board"}
+      - {op: lift_remove, target: "metal case"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "6.3 mm", location: board}
+      - {op: lift_remove, target: board, note: "Pull a little harder near the push buttons"}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/ifixit_98302_s10.jpg, images/ifixit_98302_s12.jpg]
+    sources: ["IFIXIT-98302#9-12"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Lamp power supply (ballast, high voltage), colour wheel and lens are not covered by the sources."
+  - "One hour cooling time is a cautious guess."

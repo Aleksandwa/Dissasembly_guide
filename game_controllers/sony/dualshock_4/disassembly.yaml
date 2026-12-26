@@ -1,0 +1,117 @@
+# Example guide for the device class "game_controllers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: game_controller
+  manufacturer: sony
+  model: "DualShock 4 (CUH-ZCT1U)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "CUH-ZCT2U (second version, light bar visible in the touch pad)"
+  identification: "Label on the back: 'CUH-ZCT1U'."
+
+coordinate_frame:
+  description: "Controller lies on its sticks on a soft cloth, back side up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off"}
+  - {id: S02_case_open, description: "Rear case folded open, one cable attached"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_fully_disassembled, description: "Motherboard out, motors hang on their wires"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: press_hold, target: "PS button", duration_s: 10, note: "Switches the controller off. Time not from the source"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-22074#1", "GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_off
+    to: S02_case_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: "6.4 mm", location: "four corners of the rear case"}
+      - {op: pry, target: "L1 and R1 button at their corners", tool: pick, note: "They can jump out: cover them"}
+      - {op: release_clips, target: "two clips between handle and action buttons, left and right", tool: pick}
+      - {op: release_clips, target: "two clips beside the extension port and headphone jack", tool: pick, note: "Twist the pick"}
+      - {op: release_clips, target: "two delicate clips, through the gap above L2 and R2", tool: plastic_pry, note: "Push outward while pulling the case"}
+      - {op: press_hold, target: "R2, then L2, while the case slides over it"}
+      - {op: rotate, target: "rear case: fold it over the top", note: "Cable attached. Two trigger springs and a grey reset pin may fall out"}
+    verify: "Battery visible, cable not tight"
+    on_failure: "Find the clip that still holds"
+    images: [images/ifixit_22074_s2.jpg, images/ifixit_22074_s5.jpg, images/ifixit_22074_s8.jpg, images/ifixit_22074_s11.jpg]
+    sources: ["IFIXIT-22074#2-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_case_open
+    to: S03_battery_out
+    requires: [T02_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "cable between the halves", method: pull_tab, direction: "straight out by the blue tab", tool: tweezers}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug, not the wires"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery out"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_22074_s12.jpg, images/ifixit_22074_s13.jpg]
+    sources: ["IFIXIT-22074#12-14"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_battery_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_battery]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: lift_remove, target: "grey reset pin"}
+      - {op: release_clips, target: "right, then left clip of the battery bracket", tool: plastic_pry}
+      - {op: lift_remove, target: "battery bracket"}
+      - {op: disconnect_connector, target: "touch pad ribbon", method: zif_flip, direction: "straight out by the blue tab", tool: plastic_pry}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "6.4 mm", location: motherboard}
+      - {op: lift_remove, target: motherboard, note: "Guide the sticks through their holes. The motor wires are soldered: keep the motors with the board"}
+    verify: "Front case empty except buttons"
+    on_failure: "Motor wire tight: lift the motor too"
+    images: [images/ifixit_156967_s16.jpg, images/ifixit_156967_s18.jpg, images/ifixit_156967_s19.jpg]
+    sources: ["IFIXIT-156967#15-20"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."

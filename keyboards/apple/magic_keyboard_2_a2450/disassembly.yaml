@@ -1,0 +1,117 @@
+# Example guide for the device class "keyboards" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: keyboard
+  manufacturer: apple
+  model: "Magic Keyboard (A2450)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Magic Keyboard A1644 (2015)"
+    - "Magic Keyboard with Touch ID A2449, with number keys A2520"
+  identification: "'A2450' on the bottom. 2021 wireless keyboard without number keys."
+
+coordinate_frame:
+  description: "Keyboard lies on its keys on a soft mat, bottom up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: [S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: torx_t3, description: "Torx T3"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: heat_pad, description: "Heat pad (iOpener) or controlled warm air"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: heat, description: "Glue has to be warmed", mitigation: "Warm, not hot. Never heat the battery directly"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Switched off"}
+  - {id: S02_bottom_open, description: "White bottom cover off"}
+  - {id: S03_battery_out, description: "Battery unplugged and out with the mid-frame"}
+  - {id: S04_fully_disassembled, description: "Lightning port and motherboard out"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Switch shows no green"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_lower_case
+    from: S01_off
+    to: S02_bottom_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: heat, target: "edge of the bottom cover", tool: heat_pad, note: "A bit too warm to touch, not hot"}
+      - {op: pry, target: "glue between cover and metal body", tool: pick, path: "all round", note: "Leave a pick in each corner"}
+      - {op: lift_remove, target: "bottom cover"}
+    verify: "Mid-frame visible"
+    on_failure: "No force. Warm the glue again and go slower"
+    images: [images/ifixit_171626_s1.jpg]
+    sources: ["IFIXIT-171626#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_midframe
+    from: S02_bottom_open
+    to: S03_battery_out
+    requires: [T02_remove_lower_case]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 12, captive: false, drive: torx_t3, size: "5 mm", location: "mid-frame"}
+      - {op: disconnect_connector, target: "battery at the motherboard", method: lift_vertical, direction: "straight up", tool: tweezers, note: "The source does not show the plug type: look first"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+      - {op: lift_remove, target: "mid-frame with the battery", note: "The source does not say how the battery is fixed to the mid-frame. Keep them together"}
+    verify: "Battery and frame away from the keyboard"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_171626_s2.jpg]
+    sources: ["IFIXIT-171626#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_motherboard
+    from: S03_battery_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_midframe]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t3, size: "5 mm", location: "Lightning port"}
+      - {op: disconnect_connector, target: "Lightning port at the motherboard", method: lift_vertical, direction: "straight up", tool: tweezers}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t3, size: "3 mm", location: motherboard}
+      - {op: peel, target: "tape over the ribbon at the top of the motherboard"}
+      - {op: disconnect_connector, target: "keyboard ribbon", method: zif_flip, direction: "straight out", tool: tweezers, note: "The source does not show a latch: look first"}
+      - {op: lift_remove, target: motherboard}
+    verify: "Board out"
+    on_failure: "Ribbon still in: stop"
+    images: [images/ifixit_171626_s3.jpg, images/ifixit_171626_s4.jpg]
+    sources: ["IFIXIT-171626#3-4"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Where the battery sits (mid-frame) is read from one source step. Confirm with the camera."
+  - "Keys and switch layer are not covered."

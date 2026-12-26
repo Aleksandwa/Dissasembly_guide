@@ -1,0 +1,104 @@
+# Example guide for the device class "routers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: router
+  manufacturer: linksys
+  model: WRT54G
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "WRT54GL, WRT54GS, WRT54GC: other versions"
+  identification: "Blue and black router with two antennas. Label on the bottom: 'WRT54G'."
+
+coordinate_frame:
+  description: "Router stands on its feet, LEDs toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S04_fully_disassembled
+  bonus: []
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_antennas_off, description: "Antennas off"}
+  - {id: S03_case_open, description: "Case open"}
+  - {id: S04_fully_disassembled, description: "Board out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "power adapter"}
+      - {op: disconnect_peripherals, target: "network cables"}
+    verify: "No cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_antennas
+    from: S01_safe
+    to: S02_antennas_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: rotate, target: "both antennas straight away from the router"}
+      - {op: slide_out, target: "black cap of each antenna", direction: "away from the router"}
+      - {op: rotate, target: "antenna collar: unscrew by hand", count: 2}
+    verify: "Two bare antenna sockets"
+    on_failure: "n/a"
+    images: [images/ifixit_7017_s1.jpg, images/ifixit_7017_s3.jpg]
+    sources: ["IFIXIT-7017#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_case
+    from: S02_antennas_off
+    to: S03_case_open
+    requires: [T02_remove_antennas]
+    goal_relevant: prerequisite
+    actions:
+      - {op: lift_remove, target: "blue front part", direction: forward, note: "Needs some force. No screws"}
+      - {op: slide_out, target: "black top half", direction: "toward the back", note: "Moves only a very short way"}
+      - {op: lift_remove, target: "black top half", direction: "straight up"}
+    verify: "Green board visible"
+    on_failure: "Slide a little further before lifting"
+    images: [images/ifixit_7017_s4.jpg, images/ifixit_7017_s5.jpg]
+    sources: ["IFIXIT-7017#4-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_board
+    from: S03_case_open
+    to: S04_fully_disassembled
+    requires: [T03_open_case]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: "M2.5x6", location: "board to the lower case"}
+      - {op: slide_out, target: board, direction: "toward the LEDs"}
+      - {op: lift_remove, target: board, direction: "straight up", note: "Hold by the edges"}
+    verify: "Lower case empty"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_7017_s6.jpg, images/ifixit_7017_s7.jpg]
+    sources: ["IFIXIT-7017#6-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Different hardware versions of the WRT54G have different boards. The source does not name the version."

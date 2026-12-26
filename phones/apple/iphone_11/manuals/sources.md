@@ -1,4 +1,3 @@
-# Manuals – iPhone 11
+# Manuals: iPhone 11
 
-No official service manual stored yet. Web guide used: https://www.ifixit.com/Guide/iPhone+11+Battery+Replacement/127450
-Official Apple manuals (iPhone 12 and later, SE 2022): https://support.apple.com/self-service-repair
+No official service manual is stored. None was searched for beyond the sources listed in `../sources.md`.

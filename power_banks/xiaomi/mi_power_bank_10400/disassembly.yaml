@@ -1,0 +1,89 @@
+# Example guide for the device class "power_banks" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: power_bank
+  manufacturer: xiaomi
+  model: "Mi Power Bank 10400 mAh"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Mi Power Bank 10000, Pro, 2: flat versions"
+  identification: "Silver metal box, '10400mAh' on the bottom."
+
+coordinate_frame:
+  description: "Power bank stands upright, USB sockets up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_checked, description: "Checked, nearly empty"}
+  - {id: S02_top_open, description: "Top cover off"}
+  - {id: S03_end_of_sources, description: "Cells and board out as ONE block. End of the robot work"}
+
+transitions:
+  - id: T01_prepare
+    from: S00_as_received
+    to: S01_checked
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_peripherals, target: "all cables"}
+      - {op: firmware_setting, target: "discharge it through a normal USB device until it switches off"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Cool, flat sides, no light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_top
+    from: S01_checked
+    to: S02_top_open
+    requires: [T01_prepare]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "top cover, held by double-sided tape", tool: plastic_pry, note: "The source uses a knife. A plastic tool is safer next to cells, but not tested here"}
+    verify: "Four screws visible"
+    on_failure: "No metal blade next to the cells"
+    images: [images/ifixit_113545_s2.jpg]
+    sources: ["IFIXIT-113545#2"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T03_remove_pack
+    from: S02_top_open
+    to: S03_end_of_sources
+    requires: [T02_remove_top]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "under the top cover"}
+      - {op: slide_out, target: "battery block with circuit board", direction: "out of the metal box", note: "Push gently. No metal may touch the cell ends"}
+      - {op: place, target: "whole block in a fire-safe bin", note: "Cells are SOLDERED to the board and always live. A human separates them"}
+    verify: "Block whole, box empty"
+    on_failure: "It sticks: STOP, human"
+    images: [images/ifixit_113545_s3.jpg]
+    sources: ["IFIXIT-113545#3"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Only one very short source (a teardown with three steps)."
+  - "No connector between cells and board: the battery cannot be unplugged."

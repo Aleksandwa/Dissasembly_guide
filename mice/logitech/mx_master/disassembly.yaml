@@ -1,0 +1,136 @@
+# Example guide for the device class "mice" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: mouse
+  manufacturer: logitech
+  model: "MX Master (first generation)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "MX Master 2S, 3, 3S"
+  identification: "'MX Master' on the bottom, micro-USB port at the front."
+
+coordinate_frame:
+  description: "Mouse lies on its back, sliding feet up, buttons away from the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_end_of_sources
+  bonus: []
+  final: S05_end_of_sources
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: torx_t5, description: "Torx T5"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: heat_pad, description: "Heat pad (iOpener) or controlled warm air"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: heat, description: "Glue has to be warmed", mitigation: "Warm, not hot. Never heat the battery directly"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Switched off"}
+  - {id: S02_feet_off, description: "Sliding feet off, screws visible"}
+  - {id: S03_shell_open, description: "Upper shell off"}
+  - {id: S04_battery_disconnected, description: "Battery unplugged"}
+  - {id: S05_end_of_sources, description: "Battery out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["IFIXIT-141816#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_feet
+    from: S01_off
+    to: S02_feet_off
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: heat, target: "left and right foot", tool: heat_pad, duration_s: 60, note: "Warm only, plastic melts"}
+      - {op: pry, target: "both feet with their glue pads", tool: pick}
+      - {op: peel, target: "both feet"}
+    verify: "Four Phillips screws visible"
+    on_failure: "n/a"
+    images: [images/ifixit_141816_s2.jpg, images/ifixit_141816_s4.jpg]
+    sources: ["IFIXIT-141816#1-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_shell
+    from: S02_feet_off
+    to: S03_shell_open
+    requires: [T02_remove_feet]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "6 mm", location: "lower half of the bottom, under the feet"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "4.3 mm", location: "upper half of the bottom"}
+      - {op: pry, target: "seam between thumb rest and bottom", tool: pick}
+      - {op: pry, target: "seam at the rear, moving away from the thumb rest", tool: pick}
+      - {op: rotate, target: "upper shell: lay it on the thumb-rest side", note: "Cable attached"}
+      - {op: disconnect_connector, target: "ribbon between the halves", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the white flap up"}
+      - {op: lift_remove, target: "upper shell"}
+    verify: "Halves apart"
+    on_failure: "Cable tight: stop"
+    images: [images/ifixit_141816_s6.jpg, images/ifixit_141816_s9.jpg, images/ifixit_141816_s10.jpg]
+    sources: ["IFIXIT-141816#6-11", "IFIXIT-161357#2-3"]
+    confidence: community
+    conflicts:
+      - "Driver for the four screws: 141816 says Phillips #1, 161357 says Phillips #00. Check the fit."
+
+  - id: T04_disconnect_battery
+    from: S03_shell_open
+    to: S04_battery_disconnected
+    requires: [T03_open_shell]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "6 mm", location: "battery housing"}
+      - {op: rotate, target: "battery housing: lay it over the rear edge", note: "Do not pull the cable"}
+      - {op: disconnect_connector, target: battery, method: jst_pull, direction: "straight out, rocking side to side", tool: tweezers, note: "Tight. Hold the plug, not the wires"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Socket empty"
+    on_failure: "Change the grip, no more force"
+    images: [images/ifixit_141816_s12.jpg, images/ifixit_141816_s14.jpg]
+    sources: ["IFIXIT-141816#12-14"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_battery_disconnected
+    to: S05_end_of_sources
+    requires: [T04_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: heat, target: "empty side of the battery housing", tool: heat_pad, duration_s: 120, note: "Heat the plastic, not the battery"}
+      - {op: pry, target: "battery glue", tool: pick, start_at: "long edge opposite the cable", note: "No bending"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery flat and whole"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_141816_s16.jpg, images/ifixit_141816_s17.jpg]
+    sources: ["IFIXIT-141816#15-17"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Main board, scroll wheel and sensor are not covered."

@@ -1,5 +1,200 @@
 [
  {
+  "category": "all_in_ones",
+  "manufacturer": "apple",
+  "model": "iMac 21.5-inch Retina 4K (2017)",
+  "aliases": [],
+  "path": "all_in_ones/apple/imac_21_5_4k_2017",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "calculators",
+  "manufacturer": "texas_instruments",
+  "model": "TI-84 Plus",
+  "aliases": [],
+  "path": "calculators/texas_instruments/ti_84_plus",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "cameras",
+  "manufacturer": "canon",
+  "model": "EOS Rebel T3i",
+  "aliases": [],
+  "path": "cameras/canon/eos_rebel_t3i",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "desktops",
+  "manufacturer": "lenovo",
+  "model": "ThinkCentre M710q",
+  "aliases": [],
+  "path": "desktops/lenovo/thinkcentre_m710q",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "official"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "drones",
+  "manufacturer": "dji",
+  "model": "Mavic Pro",
+  "aliases": [],
+  "path": "drones/dji/mavic_pro",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "e_readers",
+  "manufacturer": "amazon",
+  "model": "Kindle Paperwhite (3rd generation)",
+  "aliases": [],
+  "path": "e_readers/amazon/kindle_paperwhite_3",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "earbuds",
+  "manufacturer": "samsung",
+  "model": "Galaxy Buds (2019)",
+  "aliases": [],
+  "path": "earbuds/samsung/galaxy_buds",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "external_drives",
+  "manufacturer": "western_digital",
+  "model": "WD Elements Desktop",
+  "aliases": [],
+  "path": "external_drives/western_digital/elements_desktop",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "game_consoles",
+  "manufacturer": "sony",
+  "model": "PlayStation 4",
+  "aliases": [],
+  "path": "game_consoles/sony/playstation_4",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "game_controllers",
+  "manufacturer": "sony",
+  "model": "DualShock 4 (CUH-ZCT1U)",
+  "aliases": [],
+  "path": "game_controllers/sony/dualshock_4",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "handheld_consoles",
+  "manufacturer": "nintendo",
+  "model": "Switch",
+  "aliases": [],
+  "path": "handheld_consoles/nintendo/switch",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "headphones",
+  "manufacturer": "sony",
+  "model": "WH-1000XM3",
+  "aliases": [],
+  "path": "headphones/sony/wh_1000xm3",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "keyboards",
+  "manufacturer": "apple",
+  "model": "Magic Keyboard (A2450)",
+  "aliases": [],
+  "path": "keyboards/apple/magic_keyboard_2_a2450",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
   "category": "laptops",
   "manufacturer": "acer",
   "model": "Acer Aspire 3 A315-21-92FX",
@@ -11168,17 +11363,19 @@
   "model": "EliteBook 840 G5",
   "aliases": [
    "HP EliteBook 840 G5 Notebook PC",
-   "EliteBook 846 G5 (same guide)"
+   "HP EliteBook 840 G5 Healthcare Edition",
+   "EliteBook 846 G5 (same HP guide)"
   ],
   "path": "laptops/hp/elitebook_840_g5",
   "battery": true,
   "display": true,
   "motherboard": true,
   "confidence": [
-   "conflict"
+   "conflict",
+   "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
@@ -20310,19 +20507,17 @@
   "model": "ThinkPad T14 Gen 1",
   "aliases": [
    "ThinkPad T14 Gen 1 (Intel 20S0/20S1, AMD 20UD/20UE)",
-   "shares HMM with P14s Gen 1"
+   "shares its manual with P14s Gen 1"
   ],
   "path": "laptops/lenovo/thinkpad_t14_gen_1",
   "battery": true,
   "display": true,
   "motherboard": true,
   "confidence": [
-   "conflict",
-   "official",
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
@@ -20356,7 +20551,7 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
@@ -20370,12 +20565,11 @@
   "display": true,
   "motherboard": true,
   "confidence": [
-   "conflict",
    "official",
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "checked_against_documents"
  },
  {
   "category": "laptops",
@@ -24385,6 +24579,51 @@
   "review_status": "needs_human_review"
  },
  {
+  "category": "media_players",
+  "manufacturer": "apple",
+  "model": "Apple TV 4K (1st generation, 2017)",
+  "aliases": [],
+  "path": "media_players/apple/apple_tv_4k",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "mice",
+  "manufacturer": "logitech",
+  "model": "MX Master (first generation)",
+  "aliases": [],
+  "path": "mice/logitech/mx_master",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "music_players",
+  "manufacturer": "apple",
+  "model": "iPod Classic",
+  "aliases": [],
+  "path": "music_players/apple/ipod_classic",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
   "category": "phones",
   "manufacturer": "apple",
   "model": "iPhone 1st Generation",
@@ -24646,13 +24885,13 @@
   "aliases": [],
   "path": "phones/apple/iphone_11",
   "battery": true,
-  "display": false,
-  "motherboard": false,
+  "display": true,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
-  "auto_generated": true,
-  "review_status": "needs_human_review"
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
  },
  {
   "category": "phones",
@@ -26605,6 +26844,112 @@
   "review_status": "needs_human_review"
  },
  {
+  "category": "power_banks",
+  "manufacturer": "xiaomi",
+  "model": "Mi Power Bank 10400 mAh",
+  "aliases": [],
+  "path": "power_banks/xiaomi/mi_power_bank_10400",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "power_tools",
+  "manufacturer": "skil",
+  "model": "X-Drive 18V drill (model 2887)",
+  "aliases": [],
+  "path": "power_tools/skil/x_drive_2887",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "printers",
+  "manufacturer": "hp",
+  "model": "LaserJet P1102w",
+  "aliases": [],
+  "path": "printers/hp/laserjet_p1102w",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "projectors",
+  "manufacturer": "benq",
+  "model": "HT1075",
+  "aliases": [],
+  "path": "projectors/benq/ht1075",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "robot_vacuums",
+  "manufacturer": "irobot",
+  "model": "Roomba 650",
+  "aliases": [],
+  "path": "robot_vacuums/irobot/roomba_650",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "routers",
+  "manufacturer": "linksys",
+  "model": "WRT54G",
+  "aliases": [],
+  "path": "routers/linksys/wrt54g",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community",
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "screens",
+  "manufacturer": "dell",
+  "model": "173FPb",
+  "aliases": [],
+  "path": "screens/dell/173fpb",
+  "battery": false,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
   "category": "screens",
   "manufacturer": "dell",
   "model": "UltraSharp U2311H",
@@ -26639,5 +26984,141 @@
   ],
   "auto_generated": false,
   "review_status": "reviewed"
+ },
+ {
+  "category": "security_cameras",
+  "manufacturer": "swann",
+  "model": "Swann Wi-Fi Indoor Security Camera",
+  "aliases": [],
+  "path": "security_cameras/swann/wifi_indoor",
+  "battery": false,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "smartwatches",
+  "manufacturer": "apple",
+  "model": "Watch Series 3",
+  "aliases": [],
+  "path": "smartwatches/apple/watch_series_3",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "speakers",
+  "manufacturer": "jbl",
+  "model": "Flip 4",
+  "aliases": [],
+  "path": "speakers/jbl/flip_4",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "tablets",
+  "manufacturer": "apple",
+  "model": "iPad 6 (Wi-Fi)",
+  "aliases": [],
+  "path": "tablets/apple/ipad_6_wi_fi",
+  "battery": true,
+  "display": true,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "thermostats",
+  "manufacturer": "nest",
+  "model": "Nest Learning Thermostat (2nd generation)",
+  "aliases": [],
+  "path": "thermostats/nest/learning_thermostat_2nd_gen",
+  "battery": true,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "tvs",
+  "manufacturer": "samsung",
+  "model": "LN40C530F",
+  "aliases": [],
+  "path": "tvs/samsung/ln40c530f",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "ups",
+  "manufacturer": "apc",
+  "model": "Back-UPS 450",
+  "aliases": [],
+  "path": "ups/apc/back_ups_450",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "vacuum_cleaners",
+  "manufacturer": "dyson",
+  "model": "V8",
+  "aliases": [],
+  "path": "vacuum_cleaners/dyson/v8",
+  "battery": true,
+  "display": false,
+  "motherboard": false,
+  "confidence": [
+   "community"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
+ },
+ {
+  "category": "vr_headsets",
+  "manufacturer": "valve",
+  "model": "Index (headset)",
+  "aliases": [],
+  "path": "vr_headsets/valve/index",
+  "battery": false,
+  "display": false,
+  "motherboard": true,
+  "confidence": [
+   "community",
+   "provisional"
+  ],
+  "auto_generated": false,
+  "review_status": "checked_against_documents"
  }
 ]

@@ -1,163 +1,456 @@
-schema_version: "1.0"
+# Complete teardown, whole laptop to bare chassis and bare lid. Follow transitions top to bottom.
+# Page references are PDF page numbers of the HMM (printed page = PDF page - 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
 
 device:
   category: laptop
   manufacturer: lenovo
   model: ThinkPad T470
   aliases: ["ThinkPad T470 (20HD, 20HE, 20JM, 20JN)"]
-  machine_types: ["20HD", "20HE", "20JM", "20JN"]   # listed in HMM
+  machine_types: ["20HD", "20HE", "20JM", "20JN"]
   not_this_device:
-    - "ThinkPad T470s / T470p (different chassis and HMM)"
-    - "ThinkPad T480 (next generation, see laptops/lenovo/thinkpad_t480)"
-  identification: "Bottom label 'ThinkPad T470'. 14-inch. TWO batteries: removable rear battery + built-in front battery."
+    - "ThinkPad T470s / T470p - different chassis and manual"
+    - "ThinkPad T480 - next generation, looks the same but has 4 hinge screws and other brackets. See laptops/lenovo/thinkpad_t480"
+  identification: "Bottom label 'ThinkPad T470'. 14-inch, 336.6 x 232.5 x 19.95 mm. TWO batteries: one removable at the hinge edge (two latches) and one built in under the base cover."
+
+coordinate_frame:
+  description: "Lid closed, BOTTOM SIDE UP, hinge edge away from the viewer. Origin = front-left corner of the outline. x to the right, y toward the hinge, z up out of the table."
+  width_mm: 336.6
+  depth_mm: 232.5
+  landmarks: "The bay of the removable battery is at the hinge edge, in the middle. Fan at the rear right. Storage drive at the front left, built-in battery at the front centre, trackpad under it."
+  when_flipped: "Keyboard side up with the hinge still away from the viewer: x_new = 336.6 - x, y unchanged."
+  how_measured: "iFixit photos corrected for camera perspective using the official outer size (errors 0.7-5.7 px). The same screw in different photos agrees within about 2 mm."
+  use: "Move to the position, then find the screw head with the camera inside tol_mm. Never drive a screw from coordinates alone."
 
 goals:
-  primary: S4_builtin_battery_removed
-  bonus: [S10_lcd_removed, S20_system_board_removed]
+  primary: S05_battery_removed
+  bonus: [S06_coin_cell_removed, S12_display_removed, S14_system_board_removed]
+  final: S20_fully_disassembled
 
 tools:
-  - {id: phillips_1, description: "Phillips #1 (iFixit)"}
-  - {id: plastic_pry, description: "Plastic opening tool"}
-  - {id: torque_driver, description: "For reassembly"}
+  - {id: phillips_1, description: "Phillips #1, magnetic tip (iFixit uses it for every screw on this model)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: esd_tweezers, description: "ESD-safe plastic or coated tweezers for plugs, latches and antenna connectors"}
+  - {id: rim_fixture, description: "Padded support that holds the base by its outer rim only, so nothing presses on exposed parts"}
 
 hazards:
-  - id: li_ion_removable
-    description: "Removable rear Li-ion pack"
-    mitigation: "Remove first via two latches"
-  - id: li_ion_builtin
-    description: "Built-in Li-ion pack"
-    mitigation: "UEFI disable; disconnect connector first"
-  - id: accelerometer
-    description: "System board accelerometer"
-    mitigation: "No shocks"
+  - id: li_ion
+    description: "Two lithium-ion batteries: removable pack at the hinge edge, built-in pack at the front. Assume each is LIVE until it is out or unplugged."
+    mitigation: "Removable pack first, then unplug the built-in one before touching anything else inside. No metal tools near it. Never pry under, bend or press it."
+  - id: swollen_battery
+    description: "Bottom cover bulges, laptop rocks on a flat table, or a pouch is rounded or lifts off."
+    mitigation: "STOP. Hand over to a human. No force, no heat."
+  - {id: coin_cell, description: "Small lithium coin cell in yellow wrap on a red/black wire", mitigation: "Do not short it. Store separately from the main batteries."}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: accelerometer, description: "A drop of 15 cm onto a hard bench can break the sensor on the system board", mitigation: "Put the board on a padded ESD mat"}
+  - {id: glass, description: "LCD panel can crack", mitigation: "Hold by the edges, no point pressure"}
 
 states:
-  - {id: S0_intact, description: "As received"}
-  - {id: S0b_battery_disabled, description: "Built-in battery disabled in UEFI"}
-  - {id: S1_removable_battery_out, description: "AC unplugged; removable battery out"}
-  - {id: S2_base_cover_off, description: "Base cover removed"}
-  - {id: S4_builtin_battery_removed, description: "Built-in battery removed (PRIMARY GOAL)"}
-  - {id: S10_lcd_removed, description: "LCD unit removed (BONUS)"}
-  - {id: S15_board_prereqs_done, description: "Board prerequisites removed"}
-  - {id: S20_system_board_removed, description: "System board removed (BONUS)"}
+  - {id: S00_as_received, description: "Closed laptop"}
+  - {id: S01_powered_off, description: "Off. Built-in battery disabled in firmware, or treated as live"}
+  - {id: S02_ready_to_open, description: "No cables, removable battery and SIM out, bottom side up"}
+  - {id: S03_base_cover_off, description: "Built-in battery visible at the front"}
+  - {id: S04_battery_unplugged, description: "Built-in battery plug out of its socket"}
+  - {id: S05_battery_removed, description: "PRIMARY GOAL"}
+  - {id: S06_coin_cell_removed, description: "No energy source left inside"}
+  - {id: S07_storage_removed, description: "Storage drive out"}
+  - {id: S08_wireless_removed, description: "WLAN card and, if fitted, the card in the WWAN slot out"}
+  - {id: S09_memory_removed, description: "Memory modules out"}
+  - {id: S10_brackets_removed, description: "Two port brackets out"}
+  - {id: S11_fan_removed, description: "Fan and heat sink out"}
+  - {id: S12_display_removed, description: "Lid separate from base"}
+  - {id: S13_keyboard_removed, description: "Keyboard out"}
+  - {id: S14_system_board_removed, description: "Motherboard out"}
+  - {id: S15_power_card_removed, description: "Power-button card out"}
+  - {id: S16_speakers_removed, description: "Both speakers out"}
+  - {id: S17_trackpad_removed, description: "Trackpad out"}
+  - {id: S18_card_readers_removed, description: "Smart-card reader, fingerprint reader and NFC out. Base is a bare chassis"}
+  - {id: S19_panel_removed, description: "Lid: bezel and LCD panel out"}
+  - {id: S20_fully_disassembled, description: "Lid: hinges, camera, cables and antennas out. Only bare housings remain"}
 
 transitions:
-  - id: T00_disable_builtin_battery
-    from: S0_intact
-    to: S0b_battery_disabled
+  - id: T01_disable_battery
+    from: S00_as_received
+    to: S01_powered_off
     requires: []
-    goal_relevant: primary
+    goal_relevant: prerequisite
+    precondition: "Laptop starts and the firmware menu is not password-locked. Otherwise use T01b."
     actions:
-      - {op: unplug_ac, note: "HMM: turn off, disconnect AC and all cables first"}
-      - {op: firmware_setting, target: "Windows 10: disable Fast Startup (Power Options > Change what the power buttons do)"}
-      - {op: firmware_setting, target: "Power on, F1 at logo > Config > Power > Disable built-in battery > Yes"}
-      - {op: wait, duration_s: 180}
-    verify: "Computer off"
-    on_failure: "Continue; connector disconnect in T03"
+      - {op: inspect, target: "whole case", check: "flat, no bulge, no liquid, no smell. See hazard swollen_battery"}
+      - {op: firmware_setting, target: "Windows: Control Panel > Power Options > Choose what the power buttons do > Change settings that are currently unavailable > clear 'Turn on fast startup' > Save changes"}
+      - {op: firmware_setting, target: "Restart. When the logo shows, press F1. Config > Power > Disable built-in battery > Enter > Yes"}
+      - {op: wait, duration_s: 300, note: "Laptop turns itself off. HMM says let it cool 3-5 minutes"}
+    verify: "Screen dark, no light, no fan noise"
+    on_failure: "Use T01b"
     images: [images/hmm_p72_disable_battery_1010_removable_battery.jpg]
-    sources: [LEN-T470-HMM#p72]
+    sources: ["LEN-T470-HMM#p72"]
     confidence: official
     conflicts: []
 
-  - id: T01_remove_removable_battery
-    from: S0b_battery_disabled
-    to: S1_removable_battery_out
-    requires: [T00_disable_builtin_battery]
+  - id: T01b_cannot_boot
+    alternative_to: T01_disable_battery
+    from: S00_as_received
+    to: S01_powered_off
+    requires: []
+    goal_relevant: prerequisite
+    precondition: "Laptop is dead, locked or has no working screen"
+    actions:
+      - {op: inspect, target: "whole case", check: "as in T01"}
+      - {op: unplug_ac}
+      - {op: press_hold, target: "power button", duration_s: 10, note: "Normal forced power-off. Not from the manual"}
+    verify: "No light, no fan noise"
+    on_failure: "If it will not turn off: STOP, human"
+    note: "The built-in battery is still LIVE. T04 is then the step that makes the laptop safe."
+    images: []
+    sources: [GENERAL-PRACTICE]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_prepare_and_remove_rear_battery
+    from: S01_powered_off
+    to: S02_ready_to_open
+    requires: [T01_disable_battery]
     goal_relevant: primary
     actions:
-      - {op: flip}
-      - {op: release_latch, target: "left latch - slide left until it clicks"}
-      - {op: release_latch, target: "right latch - slide right and hold"}
-      - {op: slide_out, target: "removable battery toward rear, lift away"}
-      - {op: eject_tray, target: "micro SIM card (if present, FRU 1020)"}
-    verify: "Rear battery out"
-    on_failure: "n/a"
-    images: [images/hmm_p73_1010_removable_battery.jpg, images/ifixit_140359_s1.jpg, images/ifixit_140359_s2.jpg]
-    sources: [LEN-T470-HMM#p72-73, IFIXIT-140359#1-2]
+      - {op: unplug_ac}
+      - {op: disconnect_peripherals}
+      - {op: flip, note: "Lid closed, bottom side up, hinge away. Matches coordinate_frame"}
+      - {op: release_latch, target: "LEFT battery latch, near x 48 y 192", direction: "-x", note: "Stays in the open position by itself"}
+      - {op: release_latch, target: "RIGHT battery latch, near x 284 y 192", direction: "+x", note: "Spring-loaded: keep holding it during the next action"}
+      - {op: slide_out, target: "removable battery", direction: "+y", note: "Out over the hinge edge. Fire-safe container"}
+      - {op: remove_accessory, target: "micro- SIM card in the empty battery bay, if fitted", note: "Push it in until it clicks, let go, pull it out"}
+    verify: "Battery bay empty, nothing plugged in"
+    on_failure: "Battery does not slide: the right latch has sprung back"
+    images: [images/hmm_p73_1010_removable_battery.jpg]
+    sources: ["LEN-T470-HMM#p72-74"]
+    confidence: official
+    conflicts: []
+
+  - id: T03_remove_base_cover
+    from: S02_ready_to_open
+    to: S03_base_cover_off
+    requires: [T02_prepare_and_remove_rear_battery]
+    goal_relevant: primary
+    actions:
+      - {op: loosen_screws, count: 6, captive: true, drive: phillips_1, size: not_stated, positions: [[17, 219], [318, 220], [87, 140], [244, 160], [9, 5], [326, 5]], tol_mm: 4, note: "Screws stay in the cover. The two in the middle, (87, 140) and (244, 160), also hold the keyboard. The hole at the middle of the front edge has no screw"}
+      - {op: pry, tool: plastic_pry, start_at: "middle of the edge of the empty battery bay", path: "then both ends of the battery bay, then all round, front edge last", note: "Hold the tool flat"}
+      - {op: lift_remove, target: "base cover", direction: "+z", note: "No cable is attached to the cover"}
+    verify: "Cover off. Black built-in battery visible at the front, and it is flat"
+    on_failure: "Will not lift: re-check all 6 screws. Do not pry hard near the front, the battery is there"
+    images: [images/hmm_p74_1030_base_cover.jpg, images/hmm_p75_1030_base_cover.jpg, images/ifixit_140359_s3.jpg, images/ifixit_140359_s4.jpg]
+    sources: ["LEN-T470-HMM#p74-75", "IFIXIT-140359"]
     confidence: verified
     conflicts: []
 
-  - id: T02_remove_base_cover
-    from: S1_removable_battery_out
-    to: S2_base_cover_off
-    requires: [T01_remove_removable_battery]
+  - id: T04_unplug_battery
+    from: S03_base_cover_off
+    to: S04_battery_unplugged
+    requires: [T03_remove_base_cover]
     goal_relevant: primary
     actions:
-      - {op: loosen_screws, count: 6, captive: true, drive: phillips_1, size: not_stated}
-      - {op: release_clips, target: "clips at battery-bay edge FIRST (HMM order 2-3, iFixit warns cover cracks otherwise)"}
-      - {op: release_clips, target: "remaining perimeter clips (HMM order 4)"}
-      - {op: lift_remove, target: base_cover}
-    verify: "Built-in battery visible"
-    on_failure: "n/a"
-    images: [images/hmm_p75_1030_base_cover.jpg, images/ifixit_140359_s3.jpg, images/ifixit_140359_s4.jpg]
-    sources: [LEN-T470-HMM#p74-75, IFIXIT-140359#3-5]
+      - {op: disconnect_connector, target: "built-in battery plug, on the board just behind the battery", method: jst_pull, direction: "-x (flat along the board, toward the left)", tool: "fingers or esd_tweezers on both sides of the plug", positions: [[248, 92]], tol_mm: 5, note: "SLIDE it out sideways. Do NOT lift it and do not pull on the wires"}
+      - {op: place, target: "plug", note: "Cover it with insulating tape so it cannot touch the board"}
+    verify: "Visible gap between plug and socket"
+    on_failure: "Will not slide: stop pulling, look for tape. Do not lift, do not use metal"
+    images: [images/hmm_p90_1120_builtin_battery.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p89-90", "IFIXIT-141262"]
     confidence: verified
     conflicts: []
 
-  - id: T03_remove_builtin_battery
-    from: S2_base_cover_off
-    to: S4_builtin_battery_removed
-    requires: [T02_remove_base_cover]
+  - id: T05_remove_battery
+    from: S04_battery_unplugged
+    to: S05_battery_removed
+    requires: [T04_unplug_battery]
     goal_relevant: primary
+    note: "Lenovo says some units have a plastic spacer here instead of a battery. Then there is no plug in T04; the screws are the same."
     actions:
-      - {op: disconnect_connector, target: "built-in battery connector", method: jst_pull, note: "FIRST"}
-      - {op: remove_screws, count: not_stated, size: "M2x3 small-head", color: black, torque_nm: 0.181, note: "HMM table says 3, HMM figure shows 2, iFixit says 2 - robot must detect"}
-      - {op: lift_remove, target: builtin_battery}
-    verify: "Battery out"
-    on_failure: "Swollen -> STOP"
-    images: [images/hmm_p90_1120_builtin_battery.jpg, images/ifixit_141262_s6.jpg, images/ifixit_141262_s7.jpg]
-    sources: [LEN-T470-HMM#p89-90-1120, IFIXIT-141262#5-7]
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x3, head: "small, nylon-coated", color: black, torque_nm: 0.181, positions: [[261, 69], [130, 27]], tol_mm: 4, note: "Bin: battery"}
+      - {op: lift_remove, target: "built-in battery", direction: "raise the rear edge first, then up and toward the hinge", grip: "wide padded gripper", note: "Hooks on the front edge sit in the chassis. The speaker cable runs along the front, do not catch it"}
+      - {op: inspect, target: "battery", check: "no dent, puncture or swelling. Then fire-safe container"}
+    verify: "Battery out, 2 screws in the bin"
+    on_failure: "Does not lift with light force: count screws again. Swollen or stuck: STOP, human"
+    images: [images/hmm_p90_1120_builtin_battery.jpg, images/ifixit_battery_screws.jpg]
+    sources: ["LEN-T470-HMM#p89-90", "IFIXIT-141262"]
     confidence: conflict
-    conflicts:
-      - "Screw count: HMM table 3, HMM figure 2, iFixit 2 (5 mm). Length: HMM 3 mm vs iFixit 5 mm."
+    conflicts: ["Count: the table in the HMM says 3 screws. Its drawing, the photo and iFixit all show 2. Use 2, and look for a third if the battery is held."]
 
-  - id: T10_remove_lcd_unit
-    from: S4_builtin_battery_removed
-    to: S10_lcd_removed
-    requires: [T03_remove_builtin_battery]
+  - id: T06_remove_coin_cell
+    from: S05_battery_removed
+    to: S06_coin_cell_removed
+    requires: [T05_remove_battery]
+    goal_relevant: bonus_battery
+    actions:
+      - {op: disconnect_connector, target: "coin-cell plug, red/black wire", method: jst_pull, direction: "+x", tool: esd_tweezers, positions: [[268, 174]], tol_mm: 6, note: "Hold the plug, not the wire"}
+      - {op: lift_remove, target: "coin cell, yellow wrap, centre near x 315 y 200", tool: plastic_pry, note: "Lightly glued; lift from the edge"}
+    verify: "Cell and wire out"
+    on_failure: "Do not cut the wire"
+    images: [images/ifixit_coin_cell_plug.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p88"]
+    confidence: official
+    conflicts: []
+
+  - id: T07_remove_storage
+    from: S06_coin_cell_removed
+    to: S07_storage_removed
+    requires: [T06_remove_coin_cell]
+    goal_relevant: prerequisite
+    variants: "2.5-inch drive on two rails, or M.2 SSD inside a metal carrier. Both sit at the front left and use the same cable"
+    actions:
+      - {op: disconnect_connector, target: "storage cable at the system board", method: bail_latch, direction: "-y", tool: esd_tweezers, positions: [[111, 96]], tol_mm: 5, note: "Swing the metal bar up first, then slide the plug out flat"}
+      - {op: lift_remove, target: "drive or carrier with its cable", direction: "raise the left side by its tab, then out toward -x and up"}
+      - {op: slide_out, target: "drive out of its connector, then pull off the two side rails", variant: "2.5-inch drive"}
+      - {op: remove_screws, count: 2, unlocated: 2, captive: false, drive: phillips_1, size: M2x3, variant: "M.2 SSD", location: "cover of the metal carrier"}
+      - {op: remove_screws, count: 1, unlocated: 1, captive: false, drive: phillips_1, size: M2x3, variant: "M.2 SSD", location: "free end of the SSD inside the carrier"}
+      - {op: remove_screws, count: 2, unlocated: 2, captive: false, drive: phillips_1, size: M2x3, variant: "M.2 SSD", location: "small connector board inside the carrier. Only needed to strip the carrier"}
+      - {op: slide_out, target: "M.2 SSD", direction: "away from its socket, flat", variant: "M.2 SSD"}
+    verify: "Front left of the base is empty"
+    on_failure: "Cable tight: the metal bar is not fully open"
+    images: [images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p78-81"]
+    confidence: official
+    conflicts: []
+
+  - id: T08_remove_wireless_cards
+    from: S07_storage_removed
+    to: S08_wireless_removed
+    requires: [T07_remove_storage]
+    goal_relevant: prerequisite
+    actions:
+      - {op: rotate, target: "black film flap over the WLAN card", note: "Fold back"}
+      - {op: disconnect_connector, target: "WLAN antenna plugs: grey (MAIN, 2) and black (AUX, 1), plus a white one on socket 4 with a WiGig card", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[36, 172]], tol_mm: 5, note: "Bin: WLAN"}
+      - {op: slide_out, target: "WLAN card", direction: "+y", note: "The free end springs up a little"}
+      - {op: disconnect_connector, target: "WWAN antenna plugs: orange (MAIN) and blue (AUX)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[27, 117]], tol_mm: 5, variant: "WWAN card or M.2 SSD in this slot. Skip if the slot is empty"}
+      - {op: slide_out, target: "WWAN card or SSD", direction: "-x", variant: "WWAN card or M.2 SSD in this slot"}
+    verify: "Both sockets empty"
+    on_failure: "Do not twist the cards"
+    images: [images/ifixit_wlan_card.jpg, images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p82-85"]
+    confidence: official
+    conflicts: []
+
+  - id: T09_remove_memory
+    from: S08_wireless_removed
+    to: S09_memory_removed
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    note: "Two slots facing away from each other, in the middle of the board."
+    actions:
+      - {op: rotate, target: "black film over the memory", note: "Fold back"}
+      - {op: release_latch, target: "two metal latches on the short ends of each module", direction: "outward, along the board", note: "Module tilts up by itself"}
+      - {op: slide_out, target: "REAR module (contacts on its front edge)", direction: "+y, at the tilt angle"}
+      - {op: slide_out, target: "FRONT module (contacts on its rear edge)", direction: "-y, at the tilt angle"}
+    verify: "Both slots empty"
+    on_failure: "Module stays flat: one latch is still closed"
+    images: [images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p77"]
+    confidence: official
+    conflicts: []
+
+  - id: T10_remove_port_brackets
+    from: S09_memory_removed
+    to: S10_brackets_removed
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x3.5, head: "flat, nylon-coated", color: silver, torque_nm: 0.181, positions: [[323, 197], [322, 171]], tol_mm: 5, note: "Port (USB) bracket, right edge"}
+      - {op: lift_remove, target: "port (I/O) bracket", direction: "-x a few mm, then +z"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: M2x3.5, head: "flat, nylon-coated", color: silver, torque_nm: 0.181, positions: [[18, 165], [15, 137], [18, 114]], tol_mm: 5, note: "Ethernet (RJ45) bracket, left edge"}
+      - {op: lift_remove, target: "RJ45 bracket", direction: "up and outward, -x"}
+    verify: "Both brackets off"
+    on_failure: "Do not bend them: look for a missed screw"
+    images: [images/hmm_p92_1150_fan.jpg, images/ifixit_io_bracket.jpg, images/ifixit_rj45_bracket.jpg]
+    sources: ["LEN-T470-HMM#p92", "IFIXIT-141261"]
+    confidence: verified
+    conflicts: ["Screw length: Lenovo 3.5 mm, iFixit 4 mm. Count agrees."]
+
+  - id: T11_remove_fan
+    from: S10_brackets_removed
+    to: S11_fan_removed
+    requires: [T10_remove_port_brackets]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "fan plug", method: jst_pull, direction: "-y", tool: esd_tweezers, positions: [[238, 121]], tol_mm: 5}
+      - {op: loosen_screws, count: 4, captive: true, drive: phillips_1, size: not_stated, positions: [[218, 155], [153, 131], [153, 155], [218, 131]], tol_mm: 4, note: "Loosen in this order (a, b, c, d in the manual). Turn each a little at a time"}
+      - {op: loosen_screws, count: 1, unlocated: 1, captive: true, drive: phillips_1, size: not_stated, variant: "models with a separate graphics chip", location: "fifth screw of the heat sink, marked 2e, by the graphics chip at the rear left of the heat pipe. Loosen it last"}
+      - {op: lift_remove, target: "fan and heat sink, one piece", direction: "+z", note: "Thermal paste sticks: rock gently a few degrees. Do not press the middle of the fan"}
+    verify: "Bare CPU visible"
+    on_failure: "Still stuck: check screws. Never pry against the CPU"
+    images: [images/hmm_p93_1150_fan.jpg, images/ifixit_heat_sink_screws.jpg]
+    sources: ["LEN-T470-HMM#p92-94", "IFIXIT-141261"]
+    confidence: verified
+    conflicts: []
+
+  - id: T12_remove_display
+    from: S11_fan_removed
+    to: S12_display_removed
+    requires: [T08_remove_wireless_cards]
     goal_relevant: bonus_display
     actions:
-      - {op: disconnect_connector, target: "antenna cables, LCD cable, camera cable (HMM steps 1-8, same pattern as T480)", method: coax_snap}
-      - {op: unroute_cable, target: "cables from guides"}
-      - {op: remove_screws, count: 5, size: "M2.5x4 flat-head", color: black, torque_nm: 0.293, location: "hinges (step 9)"}
-      - {op: lift_remove, target: lcd_unit}
-    verify: "LCD separate"
-    on_failure: "n/a"
-    images: [images/hmm_p99_1200_lcd_unit.jpg, images/hmm_p100_1200_lcd_unit.jpg]
-    sources: [LEN-T470-HMM#p99-100-1200, IFIXIT-141430]
+      - {op: peel, target: "tapes that hold the screen and camera cables"}
+      - {op: disconnect_connector, target: "screen cable, rear left", method: bail_latch, direction: "+y", tool: esd_tweezers, positions: [[46, 215]], tol_mm: 5, note: "Swing the metal bar up first, then slide the plug out flat"}
+      - {op: disconnect_connector, target: "camera / touch cable, rear right", method: bail_latch, direction: "+y", tool: esd_tweezers, positions: [[288, 174]], tol_mm: 5}
+      - {op: disconnect_connector, target: "charging-socket (dc-in) plug, rear right", method: jst_pull, direction: "+y", tool: esd_tweezers, positions: [[304, 186]], tol_mm: 5, note: "The dc-in cable belongs to the base. It must be loose before the board comes out"}
+      - {op: unroute_cable, target: "antenna cables out of their guides along the hinge edge", note: "No tension on the wires"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: M2.5x4, head: "flat, nylon-coated", color: black, torque_nm: 0.293, positions: [[19, 217], [31, 222], [302, 222], [310, 217], [330, 203]], tol_mm: 4, note: "2 on the left hinge, 3 on the right. HOLD the lid now, it is loose after the last screw"}
+      - {op: rotate, target: "base, away from the lid", note: "Open the hinge as in the manual drawing"}
+      - {op: lift_remove, target: "lid", note: "Put it on foam, screen up"}
+    verify: "Lid separate, no cable between lid and base"
+    on_failure: "Resistance means a cable is still attached. Stop and look"
+    images: [images/hmm_p99_1200_lcd_unit.jpg, images/hmm_p100_1200_lcd_unit.jpg, images/ifixit_hinge_right.jpg, images/ifixit_hinge_left.jpg, images/ifixit_screen_cable.jpg, images/ifixit_camera_cable.jpg, images/ifixit_dc_in_plug.jpg]
+    sources: ["LEN-T470-HMM#p99-102", "IFIXIT-141430#48-54"]
+    confidence: verified
+    conflicts: []
+
+  - id: T13_remove_keyboard
+    from: S12_display_removed
+    to: S13_keyboard_removed
+    requires: [T03_remove_base_cover, T05_remove_battery, T12_remove_display]
+    goal_relevant: prerequisite
+    note: "The HMM does this with the lid open and the base closed. Here the lid is already off, so all batteries are out before any other electrical part is touched. The two keyboard screws are the two middle cover screws from T03."
+    actions:
+      - {op: flip, tool: rim_fixture, note: "Keyboard side up, hinge edge away. Coordinates: see when_flipped"}
+      - {op: slide_out, target: "keyboard", direction: "+y", note: "Push HARD toward the hinge with flat fingers on the keys. It moves only a few mm and frees the latches at its front edge"}
+      - {op: rotate, target: "keyboard: raise the front edge, then turn it over", note: "TWO RIBBONS are still attached underneath. Lay it down upside down, do not pull it away"}
+      - {op: disconnect_connector, target: "2 ribbons under the keyboard", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat, away from its socket"}
+      - {op: lift_remove, target: "keyboard", direction: "+z"}
+      - {op: flip, tool: rim_fixture, note: "Bottom side up again. Matches coordinate_frame"}
+    verify: "Keyboard out, no ribbon torn"
+    on_failure: "Keyboard does not slide: the two middle cover screws are not fully loose"
+    images: []
+    sources: ["LEN-T470-HMM#p86-87"]
     confidence: official
     conflicts: []
 
-  - id: T15_remove_board_prerequisites
-    from: S4_builtin_battery_removed
-    to: S15_board_prereqs_done
-    requires: [T03_remove_builtin_battery]
+  - id: T14_remove_system_board
+    from: S13_keyboard_removed
+    to: S14_system_board_removed
+    requires: [T05_remove_battery, T06_remove_coin_cell, T07_remove_storage, T08_remove_wireless_cards, T10_remove_port_brackets, T11_remove_fan, T12_remove_display, T13_remove_keyboard]
     goal_relevant: bonus_motherboard
-    note: "HMM 1160 list: 1010, 1020, 1030, 1040 memory, 1050 storage, 1060 WWAN or 1080 M.2 SSD, 1070 WLAN/WiGig, 1090 keyboard, 1100 coin cell, 1110 speaker (4x M2x4.6), 1120 battery, 1130 smart-card reader (2x M2x3), 1140 I/O bracket (2x M2x3.5) + RJ45 bracket (3x M2x3.5), 1150 fan (loosen 2a..2e alphabetical)"
     actions:
-      - {op: inspect, note: "Follow HMM in listed order"}
-    verify: "Prerequisites removed"
+      - {op: disconnect_connector, target: "speaker plug, left", method: jst_pull, direction: "-x", tool: esd_tweezers, positions: [[32, 94]], tol_mm: 5}
+      - {op: disconnect_connector, target: "power-button ribbon, rear left", method: zif_flip, direction: "+y", tool: esd_tweezers, positions: [[56, 170]], tol_mm: 5}
+      - {op: disconnect_connector, target: "trackpad ribbon and, beside it to the right, fingerprint ribbon, both at the front edge of the board", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[66, 96], [79, 96]], tol_mm: 5}
+      - {op: disconnect_connector, target: "smart-card and NFC ribbons at the front edge, right, if fitted", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[239, 80], [251, 80]], tol_mm: 5, note: "Direction not certain: a detail drawing of the smart-card ribbon shows +x. Look at the ribbon and pull it straight out of its socket"}
+      - {op: inspect, target: "whole board edge", check: "Everything loose: storage, screen, camera, speaker, coin cell, power button, trackpad, fingerprint, smart card, NFC, battery. Antenna wires lie clear"}
+      - {op: remove_screws, count: 6, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[32, 217], [103, 169], [184, 173], [140, 94], [262, 76], [11, 75]], tol_mm: 5, note: "Bin: board"}
+      - {op: lift_remove, target: "system board", direction: "+z", note: "Tilt as needed so the port sockets leave the side walls. Hold by the edges. Padded ESD mat"}
+    verify: "Board out, 6 screws in the bin"
+    on_failure: "Board flexes: a screw or ribbon is left. Stop"
+    images: [images/hmm_p95_1160_system_board.jpg, images/hmm_p96_1160_system_board.jpg, images/ifixit_board_screws.jpg, images/ifixit_front_ribbons.jpg]
+    sources: ["LEN-T470-HMM#p94-96", "IFIXIT-141261"]
+    confidence: verified
+    conflicts: ["Screw length: Lenovo 3 mm, iFixit 4 mm. Count agrees."]
+
+  - id: T15_remove_power_card
+    from: S14_system_board_removed
+    to: S15_power_card_removed
+    requires: [T14_remove_system_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[11, 218], [11, 186]], tol_mm: 5}
+      - {op: lift_remove, target: "power-button card with its ribbon", direction: "+z"}
+    verify: "Card out"
     on_failure: "n/a"
-    images: [images/hmm_p92_1150_fan.jpg, images/hmm_p93_1150_fan.jpg, images/hmm_p94_1160_system_board.jpg]
-    sources: [LEN-T470-HMM#p89-94]
+    images: [images/ifixit_power_card.jpg]
+    sources: ["LEN-T470-HMM#p97"]
     confidence: official
     conflicts: []
 
-  - id: T20_remove_system_board
-    from: S15_board_prereqs_done
-    to: S20_system_board_removed
-    requires: [T15_remove_board_prerequisites]
-    goal_relevant: bonus_motherboard
+  - id: T16_remove_speakers
+    from: S15_power_card_removed
+    to: S16_speakers_removed
+    requires: [T14_remove_system_board]
+    goal_relevant: optional
     actions:
-      - {op: disconnect_connector, target: "HMM steps 1-11 (connectors per figure)", method: zif_flip}
-      - {op: remove_screws, count: 6, size: "M2x3 flat-head", color: black, torque_nm: 0.181, note: "step 12"}
-      - {op: lift_remove, target: system_board}
-    verify: "Board out"
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2x4.6, head: "big, flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[5, 65], [14, 11], [317, 76], [321, 9]], tol_mm: 5, note: "2 per speaker"}
+      - {op: unroute_cable, target: "speaker cable along the front edge"}
+      - {op: lift_remove, target: "both speakers together, joined by the cable", direction: "+z"}
+    verify: "Both speakers out"
     on_failure: "n/a"
-    images: [images/hmm_p95_1160_system_board.jpg, images/hmm_p96_1160_system_board.jpg]
-    sources: [LEN-T470-HMM#p94-96-1160, IFIXIT-141261]
+    images: [images/ifixit_overview_battery_in.jpg]
+    sources: ["LEN-T470-HMM#p88-89"]
+    confidence: official
+    conflicts: []
+
+  - id: T17_remove_trackpad
+    from: S16_speakers_removed
+    to: S17_trackpad_removed
+    requires: [T05_remove_battery, T14_remove_system_board]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "ribbon at the trackpad", method: zif_flip, tool: esd_tweezers, positions: [[158, 54]], tol_mm: 6, note: "Latch up, pull the ribbon out flat, away from its socket"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "about M2x4 (iFixit), not in the HMM", positions: [[147, 56], [218, 55], [150, 27], [214, 26]], tol_mm: 5}
+      - {op: lift_remove, target: "trackpad", direction: "-z: it drops out through the TOP of the laptop. Support it from below"}
+    verify: "Trackpad out"
+    on_failure: "n/a"
+    images: [images/ifixit_trackpad_screws.jpg]
+    sources: ["IFIXIT-141431#48-51"]
+    confidence: single_source
+    conflicts: []
+
+  - id: T18_remove_card_readers
+    from: S17_trackpad_removed
+    to: S18_card_readers_removed
+    requires: [T16_remove_speakers]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[271, 71], [313, 6]], tol_mm: 10, note: "Smart-card reader or its dummy plate, front right. Positions are those of the T480, which has the same chassis size; not seen on a T470"}
+      - {op: lift_remove, target: "smart-card reader or dummy plate", direction: "+z"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[7, 78]], tol_mm: 5, note: "Fingerprint bracket"}
+      - {op: lift_remove, target: "fingerprint bracket, then the reader with its ribbon", direction: "+z"}
+      - {op: peel, target: "tape over the NFC module, then lift the module out", variant: "NFC models"}
+    verify: "Base holds no more electronics"
+    on_failure: "n/a"
+    images: [images/ifixit_fingerprint_bracket.jpg]
+    sources: ["LEN-T470-HMM#p90-91", "LEN-T470-HMM#p98-99"]
+    confidence: official
+    conflicts: []
+
+  - id: T19_remove_lcd_panel
+    from: S18_card_readers_removed
+    to: S19_panel_removed
+    requires: [T12_remove_display]
+    goal_relevant: bonus_display
+    note: "Works on the lid from T12. Lid lies flat, screen up, hinges toward you."
+    actions:
+      - {op: release_clips, target: "bezel sheet around the screen", tool: plastic_pry, note: "Start at the top edge. Clips and glue all round. A new bezel is needed after removal (HMM)"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2x2.5, head: "small, nylon-coated", color: silver, torque_nm: 0.181, location: "the four corners of the panel"}
+      - {op: rotate, target: "LCD panel: raise its TOP edge and turn it over toward you", note: "Cable still attached at the back"}
+      - {op: peel, target: "tape over the cable connector on the back of the panel"}
+      - {op: disconnect_connector, target: "screen cable at the panel", method: bail_latch, direction: "away from the panel socket, flat, toward the hinge edge", tool: esd_tweezers, note: "Swing the bar up, slide the plug out flat"}
+      - {op: lift_remove, target: "LCD panel"}
+    verify: "Panel out, glass whole"
+    on_failure: "Glass cracks: stop, gloves, collect all pieces"
+    images: []
+    sources: ["LEN-T470-HMM#p103-104"]
+    confidence: official
+    conflicts: []
+
+  - id: T20_strip_lid
+    from: S19_panel_removed
+    to: S20_fully_disassembled
+    requires: [T19_remove_lcd_panel]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2.5x2.5, head: "flat, nylon-coated", color: silver, torque_nm: 0.293, location: "2 per hinge, in the two lower corners of the lid"}
+      - {op: lift_remove, target: "both hinges"}
+      - {op: disconnect_connector, target: "ribbon at the camera / microphone module, top middle", method: zif_flip, tool: esd_tweezers, variant: "models with camera", note: "Pull out flat, away from the socket"}
+      - {op: lift_remove, target: "camera / microphone module", tool: plastic_pry, note: "Stuck down"}
+      - {op: peel, target: "screen and camera cables: glued flat strips on the lid"}
+      - {op: peel, target: "antenna foils at the top edge, then the antenna cables along the sides"}
+    verify: "Only the bare lid cover is left"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-T470-HMM#p105-109"]
     confidence: official
     conflicts: []
 
 open_questions:
-  - "Verify built-in battery screw count (2 vs 3) on a real unit."
+  - "Nobody has run this guide on a real T470 yet. First run: human supervised, camera check before every action."
+  - "Force limits, pry depth and loosening torque are in no source. torque_nm is Lenovo's TIGHTENING value. Measure on a real unit."
+  - "Not measured: the fifth heat-sink screw (graphics models), the screws inside the M.2 carrier, and the lid screws."
+  - "Keyboard ribbon sockets are on the top side of the board and were not measured."
+  - "The HMM has no trackpad chapter that we found, so the trackpad step rests on iFixit alone. Smart-card reader positions are borrowed from the T480."

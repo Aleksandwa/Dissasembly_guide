@@ -1,0 +1,90 @@
+# Example guide for the device class "security_cameras" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: security_camera
+  manufacturer: swann
+  model: "Swann Wi-Fi Indoor Security Camera"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Other models of the same series"
+  identification: "Small indoor camera on a round stand, Swann logo."
+
+coordinate_frame:
+  description: "Camera lies on its lens side on a soft mat."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_end_of_sources
+  bonus: []
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_case_open, description: "Back of the case off"}
+  - {id: S03_end_of_sources, description: "Infrared LED ring out. As far as the sources go"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "power adapter"}
+      - {op: eject_tray, target: "SD card"}
+    verify: "No cable, no card"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_case_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "back, above the mount"}
+      - {op: slide_out, target: mount, direction: "out of the bottom"}
+      - {op: pry, target: "back of the case", tool: plastic_pry}
+      - {op: rotate, target: "back of the case: open it slowly", note: "Wires go to the motherboard and to the speaker"}
+    verify: "Board visible, no wire torn"
+    on_failure: "n/a"
+    images: [images/ifixit_128414_s1.jpg, images/ifixit_128414_s2.jpg]
+    sources: ["IFIXIT-128414#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_led_ring
+    from: S02_case_open
+    to: S03_end_of_sources
+    requires: [T02_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_0, size: "2.0 mm, black", location: "back of the LED ring"}
+      - {op: disconnect_connector, target: "LED ring plug at the motherboard", method: jst_pull, direction: "straight out", note: "Release the clip first"}
+      - {op: lift_remove, target: "LED ring"}
+    verify: "LED ring out"
+    on_failure: "n/a"
+    images: [images/ifixit_127810_s4.jpg, images/ifixit_127810_s5.jpg]
+    sources: ["IFIXIT-127810#4-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motherboard, lens and speaker removal are in other iFixit guides (127805, 127809, 127811) that were not converted."
+  - "The exact model number is not in the source."

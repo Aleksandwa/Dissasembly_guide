@@ -1,0 +1,253 @@
+# Example guide for the device class "all_in_ones" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: all_in_one
+  manufacturer: apple
+  model: "iMac 21.5-inch Retina 4K (2017)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "iMac 21.5-inch non-Retina 2017"
+    - "iMac 27-inch"
+  identification: "21.5-inch iMac with a 4K display, made in 2017. Apple menu > About This Mac."
+
+coordinate_frame:
+  description: "iMac stands upright in a wedge, screen toward the viewer. Left and right as seen from the front."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_power_supply_out
+  bonus: [S03_display_off, S09_board_out]
+  final: S10_fully_disassembled
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: torx_t5, description: "Torx T5"}
+  - {id: torx_t8, description: "Torx T8"}
+  - {id: torx_t10, description: "Torx T10"}
+  - {id: torx_security_t10, description: "Torx security TR10 (hole in the tip)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: card, description: "Stiff plastic cards"}
+  - {id: cut_wheel, description: "Foam-tape cutting wheel with depth stop (iMac opening tool)"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and discharged"}
+  - {id: S02_glue_cut, description: "Display glue cut on three sides"}
+  - {id: S03_display_off, description: "Display off"}
+  - {id: S04_bracket_off, description: "Lower bracket and drive brackets off"}
+  - {id: S05_power_supply_out, description: "Power supply out: main hazard gone"}
+  - {id: S06_fan_out, description: "Fan out"}
+  - {id: S07_drive_out, description: "Hard drive and tray out"}
+  - {id: S08_board_unplugged, description: "All logic board cables off"}
+  - {id: S09_board_out, description: "Logic board out"}
+  - {id: S10_fully_disassembled, description: "Memory, heat sink and AirPort card off the board"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "all cables"}
+      - {op: press_hold, target: "power button", duration_s: 10, note: "Discharges the power supply"}
+      - {op: place, target: "iMac in a service wedge", note: "The hinge moves freely"}
+    verify: "No cable, stands firmly"
+    on_failure: "n/a"
+    images: [images/ifixit_95606_s1.jpg]
+    sources: ["IFIXIT-95606#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_cut_display_glue
+    from: S01_safe
+    to: S02_glue_cut
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "foam glue under the edge of the glass", tool: cut_wheel, start_at: "left side, near the power button", path: "up the left side, along the top, down the right side. NOT the bottom", note: "Max 9.5 mm (3/8 inch) deep: antenna cables behind. Push the wheel, never pull it. Go round twice"}
+      - {op: place, target: "iMac flat on its back"}
+      - {op: pry, target: "last glue at the top right corner, then top left", tool: card, note: "Max 9.5 mm deep. Twist gently to a gap of about 6 mm. Stop before the camera in the middle"}
+    verify: "Top edge of the glass is loose"
+    on_failure: "A spot still sticks: cut it again, do not twist harder"
+    images: [images/ifixit_95606_s2.jpg, images/ifixit_95606_s12.jpg]
+    sources: ["IFIXIT-95606#2-18"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_display
+    from: S02_glue_cut
+    to: S03_display_off
+    requires: [T02_cut_display_glue]
+    goal_relevant: bonus_display
+    actions:
+      - {op: rotate, target: "display: raise the top edge about 20 cm", note: "Two cables are attached. Hold the display all the time"}
+      - {op: disconnect_connector, target: "display power cable", method: jst_pull, direction: "straight out of the socket", note: "The source does not show a lock"}
+      - {op: disconnect_connector, target: "display data cable", method: bail_latch, direction: "straight out, parallel to the board", note: "Flip the metal bracket up first"}
+      - {op: rotate, target: "display to almost vertical"}
+      - {op: peel, target: "two glue strips along the bottom edge, by their tabs, toward the top", tool: tweezers, note: "Do not touch the power supply behind"}
+      - {op: lift_remove, target: display, direction: "up, one side first", note: "Big, heavy, glass. Two grippers"}
+    verify: "Display on a soft mat, face down"
+    on_failure: "A strip breaks: cut the rest with a plastic card"
+    images: [images/ifixit_95606_s19.jpg, images/ifixit_95606_s20.jpg, images/ifixit_95606_s22.jpg]
+    sources: ["IFIXIT-95606#19-24"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_support_bracket
+    from: S03_display_off
+    to: S04_bracket_off
+    requires: [T03_remove_display]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: "3.2 mm", location: "lower support bracket"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "1.7 mm", location: "lower support bracket", note: "Glue strip may hide it"}
+      - {op: lift_remove, target: "lower support bracket"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_security_t10, size: "2x 21 mm, 1x 9 mm, 1x 27 mm", location: "left and right hard drive brackets", note: "Note which length came from where"}
+      - {op: lift_remove, target: "both hard drive brackets"}
+    verify: "Power supply free at the bottom"
+    on_failure: "n/a"
+    images: [images/ifixit_95634_s24.jpg, images/ifixit_95634_s26.jpg]
+    sources: ["IFIXIT-95634#24-27"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_power_supply
+    from: S04_bracket_off
+    to: S05_power_supply_out
+    requires: [T04_remove_support_bracket]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "power button cable", method: jst_pull, direction: "out of its socket, pushing left and right side in turn", note: "Do not touch the face of the board"}
+      - {op: disconnect_connector, target: "power supply control cable", method: jst_pull, direction: "out of its socket, pushing left and right side in turn"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t8, size: "7.2 mm", location: "power supply to the rear case"}
+      - {op: rotate, target: "power supply: tilt forward, then counter-clockwise until the right side is about 25 mm higher", note: "Edges only. Solder joints must not touch metal"}
+      - {op: slide_out, target: "power supply", direction: "to the right past the posts, then forward", note: "Two cables are still attached behind"}
+      - {op: disconnect_connector, target: "DC power cable behind the logic board", method: jst_pull, direction: "straight out", note: "Squeeze the clip on the back of the plug"}
+      - {op: disconnect_connector, target: "mains inlet cable", method: jst_pull, direction: "straight out", note: "Press the side clip inward first"}
+      - {op: lift_remove, target: "power supply", note: "Insulated tray"}
+    verify: "Power supply out, nobody touched the solder side"
+    on_failure: "Clip does not open: do not pull. Press it again"
+    images: [images/ifixit_95634_s30.jpg, images/ifixit_95634_s35.jpg, images/ifixit_95634_s36.jpg]
+    sources: ["IFIXIT-95634#28-37"]
+    confidence: community
+    conflicts:
+      - "The iFixit tool list names a TR10 driver for this guide, the step text says T8 for these two screws."
+
+  - id: T06_remove_fan
+    from: S05_power_supply_out
+    to: S06_fan_out
+    requires: [T05_remove_power_supply]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "fan cable", method: jst_pull, direction: "straight out of the socket"}
+      - {op: remove_screws, count: 3, captive: false, drive: torx_t10, size: "10 mm", location: fan, note: "The top screw has a rubber post on its head: leave it on"}
+      - {op: lift_remove, target: fan}
+    verify: "Fan out"
+    on_failure: "n/a"
+    images: [images/ifixit_95631_s39.jpg]
+    sources: ["IFIXIT-95631#38-40"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_drive
+    from: S06_fan_out
+    to: S07_drive_out
+    requires: [T06_remove_fan]
+    goal_relevant: optional
+    actions:
+      - {op: rotate, target: "hard drive: lift the edge nearest the logic board"}
+      - {op: disconnect_connector, target: "one wide SATA power and data plug", method: jst_pull, direction: "away from the drive", tool: plastic_pry, note: "Pry gently at the plastic plug"}
+      - {op: lift_remove, target: "hard drive"}
+      - {op: remove_screws, count: 1, captive: false, drive: torx_t8, size: "7.3 mm", location: "drive tray"}
+      - {op: lift_remove, target: "drive tray"}
+    verify: "Drive bay empty"
+    on_failure: "n/a"
+    images: [images/ifixit_95631_s42.jpg]
+    sources: ["IFIXIT-95631#41-45"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_unplug_logic_board
+    from: S07_drive_out
+    to: S08_board_unplugged
+    requires: [T07_remove_drive]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "left speaker cable", method: jst_pull, direction: "straight out"}
+      - {op: unroute_cable, target: "left speaker, SATA and power cables out of their clip"}
+      - {op: disconnect_connector, target: "FaceTime camera cable", method: bail_latch, direction: "straight out", note: "Flip the metal bracket up. Very delicate"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "4.0 mm", location: "holder of the antenna plugs on the AirPort card"}
+      - {op: disconnect_connector, target: "four antenna plugs", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "right speaker cable", method: jst_pull, direction: "straight down"}
+      - {op: disconnect_connector, target: "headphone jack cable", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: peel, target: "tape on the exhaust duct"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t8, size: "2x 6.2 mm, 2x 4.7 mm", location: "exhaust duct"}
+      - {op: disconnect_connector, target: "microphone ribbon", method: zif_flip, direction: "straight out", note: "Flip the flap, not the socket"}
+    verify: "No cable on the board"
+    on_failure: "n/a"
+    images: [images/ifixit_95631_s50.jpg, images/ifixit_95631_s52.jpg]
+    sources: ["IFIXIT-95631#46-57"]
+    confidence: community
+    conflicts: []
+
+  - id: T09_remove_logic_board
+    from: S08_board_unplugged
+    to: S09_board_out
+    requires: [T08_unplug_logic_board]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t8, size: "7.3 mm", location: "logic board to the rear case"}
+      - {op: rotate, target: "logic board: tilt its top edge forward", note: "Move the right speaker plug aside"}
+      - {op: lift_remove, target: "logic board", direction: "straight up", note: "Do not catch it on the screw posts"}
+    verify: "Board out"
+    on_failure: "Resistance: a cable is left"
+    images: [images/ifixit_95631_s58.jpg]
+    sources: ["IFIXIT-95631#58-59"]
+    confidence: community
+    conflicts: []
+
+  - id: T10_strip_logic_board
+    from: S09_board_out
+    to: S10_fully_disassembled
+    requires: [T09_remove_logic_board]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "SATA data plug", method: jst_pull, direction: "straight up", note: "Press its clip"}
+      - {op: disconnect_connector, target: "drive power plug", method: jst_pull, direction: "straight out"}
+      - {op: release_latch, target: "two clips beside each memory module", direction: outward}
+      - {op: slide_out, target: "memory module", direction: "away from the socket, at 30 degrees"}
+      - {op: peel, target: "four black stickers over the heat sink screws"}
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: "heat sink spring, from the back of the board", note: "One turn at a time, crosswise"}
+      - {op: lift_remove, target: "spring and bracket"}
+      - {op: loosen_screws, count: 3, captive: true, drive: torx_t8, size: not_stated, location: "heat sink over the graphics chip"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t8, size: "5.4 mm", location: "heat pipe"}
+      - {op: lift_remove, target: "heat sink", note: "The processor often sticks to it. Do not let it fall"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t8, size: "3.3 mm", location: "AirPort card"}
+      - {op: slide_out, target: "AirPort card", direction: "out of its socket"}
+    verify: "Bare logic board"
+    on_failure: "n/a"
+    images: [images/ifixit_95631_s65.jpg, images/ifixit_95631_s67.jpg]
+    sources: ["IFIXIT-95631#61-71"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The logic board carries a PRAM battery. iFixit mentions it but this guide has no step for it."
+  - "Speakers, microphone, camera and antennas in the rear case are not covered."
+  - "Models with a Fusion Drive also have an SSD on the back of the logic board."

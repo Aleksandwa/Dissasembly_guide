@@ -1,0 +1,139 @@
+# Example guide for the device class "cameras" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: camera
+  manufacturer: canon
+  model: "EOS Rebel T3i"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "EOS 600D is the same camera"
+    - "EOS T2i, T4i: other inside"
+  identification: "'EOS Rebel T3i' on the front ('EOS 600D' outside America)."
+
+coordinate_frame:
+  description: "Camera stands with its lens away from the viewer, screen toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_battery_out
+  bonus: [S03_screen_out, S05_end_of_sources]
+  final: S05_end_of_sources
+
+tools:
+  - {id: jis_000, description: "JIS 000 (Japanese cross-head)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_battery_out, description: "Battery out"}
+  - {id: S02_flash_waited, description: "Waited for the flash capacitor"}
+  - {id: S03_screen_out, description: "Screen out"}
+  - {id: S04_back_off, description: "Back of the camera off"}
+  - {id: S05_end_of_sources, description: "Motherboard out. As far as the sources go"}
+
+transitions:
+  - id: T01_remove_battery
+    from: S00_as_received
+    to: S01_battery_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: eject_tray, target: "SD card"}
+      - {op: remove_accessory, target: "lens; put the body cap on"}
+      - {op: release_latch, target: "battery door on the bottom"}
+      - {op: lift_remove, target: battery}
+    verify: "Battery compartment empty"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_50560_s2.jpg, images/ifixit_50560_s3.jpg]
+    sources: ["IFIXIT-50560#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_wait_flash
+    from: S01_battery_out
+    to: S02_flash_waited
+    requires: [T01_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: wait, duration_s: 600, note: "The flash capacitor can hold about 300 V. Waiting does NOT prove it is empty"}
+      - {op: inspect, target: "nothing yet: no metal tool near the flash or the board under it until a human has measured the capacitor"}
+    verify: "A human measured the capacitor, or the robot stays away from it"
+    on_failure: "Not measured: stop before step T04"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T03_remove_screen
+    from: S02_flash_waited
+    to: S03_screen_out
+    requires: [T02_wait_flash]
+    goal_relevant: bonus_display
+    actions:
+      - {op: rotate, target: "swivel screen: open it"}
+      - {op: remove_screws, count: 2, captive: false, drive: jis_000, size: "3 mm", location: "opposite sides of the screen"}
+      - {op: lift_remove, target: "plastic back of the screen"}
+      - {op: disconnect_connector, target: "blue cable on the back of the LCD", method: jst_pull, direction: "straight out", tool: plastic_pry, note: "Look for a latch first"}
+      - {op: remove_screws, count: 2, captive: false, drive: jis_000, size: "3 mm", location: "LCD in its housing"}
+      - {op: lift_remove, target: LCD}
+    verify: "LCD out"
+    on_failure: "n/a"
+    images: [images/ifixit_50552_s4.jpg, images/ifixit_50552_s6.jpg]
+    sources: ["IFIXIT-50552#4-7"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_back
+    from: S03_screen_out
+    to: S04_back_off
+    requires: [T03_remove_screen]
+    goal_relevant: prerequisite
+    actions:
+      - {op: peel, target: "rubber grip on the left side", note: "Thick sticker"}
+      - {op: remove_screws, count: 4, captive: false, drive: jis_000, size: "3 mm", location: "left side"}
+      - {op: remove_screws, count: 4, captive: false, drive: jis_000, size: "3 mm", location: bottom}
+      - {op: remove_screws, count: 2, captive: false, drive: jis_000, size: "3 mm", location: "right side"}
+      - {op: lift_remove, target: "back, a few cm only", direction: "toward the viewer, both sides together", note: "Orange and blue cable attached"}
+      - {op: disconnect_connector, target: "orange cable at the bottom", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: disconnect_connector, target: "blue cable", method: jst_pull, direction: "straight out", tool: plastic_pry, note: "Slide a plastic tip between board and silver prongs"}
+    verify: "Motherboard visible"
+    on_failure: "Look for a missed screw (10)"
+    images: [images/ifixit_50560_s5.jpg, images/ifixit_50560_s6.jpg, images/ifixit_50560_s9.jpg]
+    sources: ["IFIXIT-50560#4-10"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_motherboard
+    from: S04_back_off
+    to: S05_end_of_sources
+    requires: [T04_remove_back]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "round white plug, top left corner", method: jst_pull, direction: "straight out", tool: tweezers}
+      - {op: disconnect_connector, target: "every other orange ribbon on the board", method: jst_pull, direction: "straight out", tool: tweezers, note: "Look for a latch on each one"}
+      - {op: slide_out, target: "black light fibre of the flash", direction: "straight out of its hole", note: "It is not a wire"}
+      - {op: remove_screws, count: 5, captive: false, drive: jis_000, size: "4 mm", location: motherboard}
+      - {op: lift_remove, target: motherboard}
+    verify: "Board out"
+    on_failure: "Ribbon still in: stop"
+    images: [images/ifixit_50560_s12.jpg, images/ifixit_50560_s13.jpg]
+    sources: ["IFIXIT-50560#11-14"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Flash, sensor, mirror box and lens are not covered."
+  - "iFixit does not warn about the flash capacitor in these guides. The warning here is general practice for cameras with a built-in flash."

@@ -1,0 +1,109 @@
+# Example guide for the device class "external_drives" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: external_drive
+  manufacturer: western_digital
+  model: "WD Elements Desktop"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "WD Elements Portable: 2.5-inch drive, USB board is part of the drive"
+    - "WD My Book: other case"
+  identification: "Black desktop drive box with 'WD Elements' on the side, separate power adapter."
+
+coordinate_frame:
+  description: "Drive stands upright, vented back frame toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_drive_out
+  bonus: [S04_fully_disassembled]
+  final: S04_fully_disassembled
+
+tools:
+  - {id: phillips_2, description: "Phillips #2"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_case_open, description: "Cover off"}
+  - {id: S03_drive_out, description: "Drive out of the frame"}
+  - {id: S04_fully_disassembled, description: "USB board off the drive"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: unplug_ac, target: "power adapter"}
+      - {op: disconnect_peripherals, target: "USB cable"}
+      - {op: wait, duration_s: 60, note: "Lets the disc stop spinning"}
+    verify: "No cable, no vibration"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-137646#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_open_case
+    from: S01_safe
+    to: S02_case_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "seam between frame and cover, one side", tool: plastic_pry, start_at: "halfway between top and bottom", note: "Pry the frame outward for the bottom clip, slide up, then the top clip. Too much force breaks the case"}
+      - {op: pry, target: "the same on the other side", tool: plastic_pry, note: "4 clips in total"}
+      - {op: slide_out, target: cover, direction: "straight off the frame"}
+    verify: "Drive visible in the frame"
+    on_failure: "Move the tool closer to the clip"
+    images: [images/ifixit_137646_s2.jpg, images/ifixit_137646_s6.jpg]
+    sources: ["IFIXIT-137646#2-6"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_drive
+    from: S02_case_open
+    to: S03_drive_out
+    requires: [T02_open_case]
+    goal_relevant: primary
+    actions:
+      - {op: slide_out, target: "clear LED light guide", direction: "out of the LED slot, then out of the frame"}
+      - {op: release_clips, target: "four rubber blocks at the corners", note: "Push one or two at a time"}
+      - {op: lift_remove, target: "hard drive", note: "Do not drop it"}
+      - {op: lift_remove, target: "four rubber blocks"}
+    verify: "Drive separate"
+    on_failure: "n/a"
+    images: [images/ifixit_137646_s7.jpg, images/ifixit_137646_s9.jpg]
+    sources: ["IFIXIT-137646#7-11"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_controller
+    from: S03_drive_out
+    to: S04_fully_disassembled
+    requires: [T03_remove_drive]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: "8.5 mm", location: "metal bracket"}
+      - {op: lift_remove, target: "metal bracket"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_2, size: "8.5 mm", location: "USB board"}
+      - {op: slide_out, target: "USB board", direction: "straight off the end of the drive", note: "Some resistance: it sits on the SATA plug"}
+    verify: "Bare hard drive"
+    on_failure: "Second screw out?"
+    images: [images/ifixit_137646_s12.jpg, images/ifixit_137646_s13.jpg]
+    sources: ["IFIXIT-137646#12-14"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The drive holds personal data. Ask the owner about wiping before it leaves the workplace."

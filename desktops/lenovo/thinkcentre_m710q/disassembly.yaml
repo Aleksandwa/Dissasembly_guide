@@ -1,0 +1,264 @@
+# Example guide for the device class "desktops" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: desktop
+  manufacturer: lenovo
+  model: "ThinkCentre M710q"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "ThinkCentre M710t / M710s (tower and small-form-factor cases)"
+    - "ThinkCentre M720q (next generation)"
+  identification: "Tiny desktop PC, 179 x 183 x 35 mm. Name on the front and on the label."
+
+coordinate_frame:
+  description: "Computer lies flat, top cover up, front edge (power button) toward the viewer unless a step says otherwise."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S07_coin_cell_out
+  bonus: [S12_fully_disassembled]
+  final: S12_fully_disassembled
+
+tools:
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: hot, description: "Parts are hot after use", mitigation: "Let the device cool down before opening"}
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged"}
+  - {id: S02_cover_off, description: "Top cover off"}
+  - {id: S03_drive_out, description: "2.5-inch drive and its bracket out"}
+  - {id: S04_speaker_out, description: "Internal speaker out"}
+  - {id: S05_fan_out, description: "Fan out"}
+  - {id: S06_heat_sink_out, description: "Heat sink out"}
+  - {id: S07_coin_cell_out, description: "Coin cell out. No energy source left"}
+  - {id: S08_wifi_out, description: "Wi-Fi card and antennas out"}
+  - {id: S09_processor_out, description: "Processor out"}
+  - {id: S10_bottom_open, description: "Bottom cover off"}
+  - {id: S11_memory_out, description: "Memory and M.2 drive out"}
+  - {id: S12_fully_disassembled, description: "System board out. Only the chassis is left"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: eject_tray, target: "any disc in an external drive box"}
+      - {op: power_off}
+      - {op: unplug_ac, target: "power adapter"}
+      - {op: disconnect_peripherals, target: "all cables"}
+      - {op: remove_accessory, target: "stand, VESA bracket or external box, if fitted"}
+      - {op: wait, duration_s: 300, note: "Lenovo: several minutes. The heat sink and processor may be very hot"}
+    verify: "No cable, no light"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-M710Q-UGHMM#p22-28", "LEN-M710Q-UGHMM#p46"]
+    confidence: official
+    conflicts: []
+
+  - id: T02_remove_cover
+    from: S01_safe
+    to: S02_cover_off
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: slide_out, target: "dust shield on the front, if fitted", direction: "forward, away from the front"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "middle of the rear side"}
+      - {op: slide_out, target: "top cover", direction: "toward the front a few mm"}
+      - {op: lift_remove, target: "top cover", direction: "straight up"}
+    verify: "Storage drive and fan visible"
+    on_failure: "Cover does not slide: check the rear screw"
+    images: [images/hmm_p28_cover.jpg]
+    sources: ["LEN-M710Q-UGHMM#p28"]
+    confidence: official
+    conflicts: []
+
+  - id: T03_remove_storage_drive
+    from: S02_cover_off
+    to: S03_drive_out
+    requires: [T02_remove_cover]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: "front Wi-Fi antenna cable at the Wi-Fi card", method: coax_snap, direction: "straight up", variant: "models with a front antenna"}
+      - {op: disconnect_connector, target: "storage drive cables at the system board", method: jst_pull, direction: "straight out of the socket", note: "The manual does not show the direction. Look for a latch first"}
+      - {op: release_latch, target: "latch at the edge of the drive bracket", note: "Press it, then the bracket is free"}
+      - {op: lift_remove, target: "drive with bracket", direction: "tilt up at the latch side, then out"}
+    verify: "Fan and board visible under the drive"
+    on_failure: "Cable still attached: stop"
+    images: [images/hmm_p29_storage_drive.jpg]
+    sources: ["LEN-M710Q-UGHMM#p29"]
+    confidence: official
+    conflicts: []
+
+  - id: T04_remove_speaker
+    from: S03_drive_out
+    to: S04_speaker_out
+    requires: [T03_remove_storage_drive]
+    goal_relevant: optional
+    precondition: "Speaker fitted"
+    actions:
+      - {op: disconnect_connector, target: "speaker cable at the system board", method: jst_pull, direction: "straight out of the socket"}
+      - {op: release_clips, target: "holder of the speaker", note: "Bend it slightly outward"}
+      - {op: lift_remove, target: speaker, direction: "straight up"}
+    verify: "Holder empty"
+    on_failure: "n/a"
+    images: []
+    sources: ["LEN-M710Q-UGHMM#p30"]
+    confidence: official
+    conflicts: []
+
+  - id: T05_remove_fan
+    from: S04_speaker_out
+    to: S05_fan_out
+    requires: [T04_remove_speaker]
+    goal_relevant: prerequisite
+    actions:
+      - {op: unroute_cable, target: "cable of the illuminated red dot, off the fan"}
+      - {op: disconnect_connector, target: "fan cable at the system board", method: jst_pull, direction: "straight out of the socket"}
+      - {op: loosen_screws, count: 3, captive: true, drive: not_stated, size: not_stated, location: "three corners of the fan, in red circles in the drawing"}
+      - {op: lift_remove, target: "fan with its air duct", direction: "straight up"}
+    verify: "Heat sink visible"
+    on_failure: "A screw still holds"
+    images: [images/hmm_p31_fan.jpg]
+    sources: ["LEN-M710Q-UGHMM#p31"]
+    confidence: official
+    conflicts: []
+
+  - id: T06_remove_heat_sink
+    from: S05_fan_out
+    to: S06_heat_sink_out
+    requires: [T05_remove_fan]
+    goal_relevant: prerequisite
+    actions:
+      - {op: loosen_screws, count: 3, captive: true, drive: not_stated, size: not_stated, location: "three corners of the heat sink", note: "Turn each a little at a time"}
+      - {op: lift_remove, target: "heat sink", direction: "slide a few mm, then straight up, as the arrow in the drawing shows", note: "Thermal paste sticks: rock it gently, no prying"}
+    verify: "Processor visible"
+    on_failure: "Still stuck: check the three screws"
+    images: [images/hmm_p45_heat_sink.jpg]
+    sources: ["LEN-M710Q-UGHMM#p45"]
+    confidence: official
+    conflicts: []
+
+  - id: T07_remove_coin_cell
+    from: S06_heat_sink_out
+    to: S07_coin_cell_out
+    requires: [T06_remove_heat_sink]
+    goal_relevant: primary
+    actions:
+      - {op: release_latch, target: "coin cell: push it sideways toward the metal clip of its holder", tool: plastic_pry}
+      - {op: rotate, target: "coin cell: its free edge tilts up"}
+      - {op: lift_remove, target: "coin cell"}
+    verify: "Holder empty"
+    on_failure: "No metal tool across the cell"
+    images: [images/hmm_p48_coin_cell.jpg]
+    sources: ["LEN-M710Q-UGHMM#p48-49"]
+    confidence: official
+    conflicts: []
+
+  - id: T08_remove_wifi_card
+    from: S07_coin_cell_out
+    to: S08_wifi_out
+    requires: [T07_remove_coin_cell]
+    goal_relevant: optional
+    precondition: "Wi-Fi fitted"
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "plastic cover at the end of the Wi-Fi card"}
+      - {op: slide_out, target: "plastic cover", direction: "away from the socket"}
+      - {op: disconnect_connector, target: "two antenna plugs on the card", method: coax_snap, direction: "straight up"}
+      - {op: slide_out, target: "Wi-Fi card", direction: "away from the socket, along the board"}
+      - {op: lift_remove, target: "front antenna", direction: "straight up", variant: "models with a front antenna"}
+      - {op: rotate, target: "rear antenna rod: swing it, then pull it off its socket", variant: "models with a rear antenna"}
+      - {op: lift_remove, target: "cap, nut and washer on the outside of the rear antenna socket, then push the socket inward", variant: "models with a rear antenna", note: "The drawing does not name the nut size"}
+    verify: "Card socket empty"
+    on_failure: "n/a"
+    images: [images/hmm_p32_wifi_card.jpg, images/hmm_p43_rear_antenna.jpg]
+    sources: ["LEN-M710Q-UGHMM#p32-33", "LEN-M710Q-UGHMM#p42-43"]
+    confidence: official
+    conflicts: []
+
+  - id: T09_remove_processor
+    from: S08_wifi_out
+    to: S09_processor_out
+    requires: [T08_remove_wifi_card]
+    goal_relevant: optional
+    actions:
+      - {op: release_latch, target: "socket lever: press down, move it sideways past the hook, swing it up"}
+      - {op: rotate, target: "metal frame: swing it open"}
+      - {op: lift_remove, target: processor, direction: "straight up", note: "Touch the edges only, never the gold contacts or the socket pins"}
+    verify: "Socket empty, pins untouched"
+    on_failure: "Do not drop anything into the socket"
+    images: [images/hmm_p46_processor.jpg]
+    sources: ["LEN-M710Q-UGHMM#p46-47"]
+    confidence: official
+    conflicts: []
+
+  - id: T10_remove_bottom_cover
+    from: S09_processor_out
+    to: S10_bottom_open
+    requires: [T09_remove_processor]
+    goal_relevant: prerequisite
+    actions:
+      - {op: flip, note: "Bottom side up. The board is now face down: hold the case by its rim"}
+      - {op: slide_out, target: "bottom cover", direction: "along the case, as the two arrows in the drawing show"}
+      - {op: lift_remove, target: "bottom cover"}
+    verify: "Memory sockets visible"
+    on_failure: "It hangs in several hooks: slide further before lifting"
+    images: [images/hmm_p34_bottom_cover.jpg]
+    sources: ["LEN-M710Q-UGHMM#p34"]
+    confidence: official
+    conflicts: []
+
+  - id: T11_remove_memory_m2
+    from: S10_bottom_open
+    to: S11_memory_out
+    requires: [T10_remove_bottom_cover]
+    goal_relevant: optional
+    actions:
+      - {op: release_latch, target: "two latches at the ends of each memory module", direction: outward}
+      - {op: slide_out, target: "memory module", direction: "away from the socket, at the tilt angle"}
+      - {op: release_latch, target: "small plastic latch at the free end of the M.2 drive", variant: "M.2 drive fitted", note: "Pull it up"}
+      - {op: slide_out, target: "M.2 drive", direction: "away from the socket", variant: "M.2 drive fitted"}
+    verify: "Sockets empty"
+    on_failure: "n/a"
+    images: [images/hmm_p35_memory.jpg]
+    sources: ["LEN-M710Q-UGHMM#p35-36"]
+    confidence: official
+    conflicts: []
+
+  - id: T12_remove_system_board
+    from: S11_memory_out
+    to: S12_fully_disassembled
+    requires: [T11_remove_memory_m2]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: flip, note: "Top side up again"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "antenna bracket, from the outside of the case"}
+      - {op: slide_out, target: "antenna bracket", direction: "to the side, then inward"}
+      - {op: inspect, target: "whole board", check: "No cable left: drive, speaker, fan, red dot, antennas"}
+      - {op: remove_screws, count: 5, captive: false, drive: not_stated, size: not_stated, location: "red screws in the drawing: three near the corners and two near the processor socket"}
+      - {op: rotate, target: "system board: raise its front edge", note: "Hold by the edges"}
+      - {op: lift_remove, target: "system board", direction: "forward, then up", note: "The rear sockets must leave the rear wall first"}
+    verify: "Chassis empty"
+    on_failure: "Board flexes: a screw or cable is left"
+    images: [images/hmm_p51_system_board.jpg]
+    sources: ["LEN-M710Q-UGHMM#p50-51"]
+    confidence: official
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The Lenovo manual shows screws only in drawings: no driver type, no screw size and no count in the text. Counts here were read from the drawings."
+  - "The system-board screw count (5) is read from a small drawing on p.51. Count the heads with the camera."
+  - "Lenovo opens the computer cover before it unplugs a front antenna. The antenna cable is unplugged here right after the cover, before the drive moves."

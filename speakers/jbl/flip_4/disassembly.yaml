@@ -1,0 +1,146 @@
+# Example guide for the device class "speakers" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: speaker
+  manufacturer: jbl
+  model: "Flip 4"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Flip 3, Flip 5"
+  identification: "Can-shaped Bluetooth speaker, 'Flip 4' on the label."
+
+coordinate_frame:
+  description: "Speaker lies on its side, rubber strip with the buttons up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_battery_out
+  bonus: []
+  final: S06_end_of_sources
+
+tools:
+  - {id: phillips_1, description: "Phillips #1"}
+  - {id: jis_0, description: "JIS 0 (Japanese cross-head)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: magnets, description: "Strong magnets", mitigation: "Keep loose steel screws and other electronics away"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off"}
+  - {id: S02_cover_off, description: "Fabric cover off"}
+  - {id: S03_spine_off, description: "Rubber strip off"}
+  - {id: S04_end_cap_off, description: "End cap and battery cover off"}
+  - {id: S05_battery_out, description: "Battery out"}
+  - {id: S06_end_of_sources, description: "Button board out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: inspect, target: "both end caps", check: "Not pushed outward. Swollen batteries are known on this model"}
+    verify: "No light"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_cover
+    from: S01_off
+    to: S02_cover_off
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "gap between fabric cover and rubber strip", tool: plastic_pry, start_at: "the side WITHOUT volume and Bluetooth buttons", note: "6 clips, 3 on each side"}
+      - {op: lift_remove, target: "fabric cover"}
+    verify: "Cover off"
+    on_failure: "Go slowly on the button side"
+    images: [images/ifixit_114461_s1.jpg]
+    sources: ["IFIXIT-114461#1"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_spine
+    from: S02_cover_off
+    to: S03_spine_off
+    requires: [T02_remove_cover]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: jis_0, size: "13 mm", location: "both ends of the rubber strip, inside"}
+      - {op: release_clips, target: "middle of the rubber strip", tool: plastic_pry}
+      - {op: lift_remove, target: "rubber strip, one end first", note: "Sits tight"}
+    verify: "Strip off"
+    on_failure: "n/a"
+    images: [images/ifixit_114461_s2.jpg]
+    sources: ["IFIXIT-114461#2"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_end_cap
+    from: S03_spine_off
+    to: S04_end_cap_off
+    requires: [T03_remove_spine]
+    goal_relevant: prerequisite
+    actions:
+      - {op: rotate, target: "end cap away from the USB port: twist it", variant: "newer version, no screws in the cap"}
+      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_1, size: "9 mm", location: "end cap away from the USB port", variant: "older version, screws in the cap"}
+      - {op: lift_remove, target: "end cap"}
+      - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "11 mm", location: "battery cover"}
+      - {op: lift_remove, target: "battery cover"}
+    verify: "Battery visible"
+    on_failure: "n/a"
+    images: [images/ifixit_114461_s3.jpg, images/ifixit_114461_s4.jpg]
+    sources: ["IFIXIT-114461#3-4"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_end_cap_off
+    to: S05_battery_out
+    requires: [T04_remove_end_cap]
+    goal_relevant: primary
+    actions:
+      - {op: disconnect_connector, target: "large white battery plug", method: jst_pull, direction: "straight out"}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+      - {op: slide_out, target: battery, direction: "out of the open end", note: "Light force only"}
+    verify: "Battery out"
+    on_failure: "It sticks: it is probably swollen. STOP. Do not pull the wires, do not push from the other end. Human"
+    images: [images/ifixit_114461_s5.jpg]
+    sources: ["IFIXIT-114461#5"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_button_board
+    from: S05_battery_out
+    to: S06_end_of_sources
+    requires: [T05_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: pry, target: "clear rubber cover over the button board", tool: plastic_pry, note: Glued}
+      - {op: pry, target: "button board", tool: plastic_pry, note: "Glued. Work from both sides"}
+      - {op: lift_remove, target: "button board"}
+    verify: "Button board out"
+    on_failure: "n/a"
+    images: [images/ifixit_114498_s2.jpg, images/ifixit_114498_s3.jpg]
+    sources: ["IFIXIT-114498#2-4"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Main board and speaker drivers are not covered."
+  - "iFixit describes pushing a swollen battery out with a pencil. This guide forbids that for a robot."

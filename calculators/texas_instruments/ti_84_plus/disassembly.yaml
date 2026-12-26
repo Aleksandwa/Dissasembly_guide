@@ -1,0 +1,97 @@
+# Example guide for the device class "calculators" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: calculator
+  manufacturer: texas_instruments
+  model: "TI-84 Plus"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "TI-84 Plus CE: rechargeable lithium battery"
+    - "TI-83 Plus: similar, not checked"
+  identification: "'TI-84 Plus' above the screen. Four AAA cells."
+
+coordinate_frame:
+  description: "Calculator lies on its screen, back side up, battery end toward the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S01_batteries_out
+  bonus: [S02_backup_cell_out]
+  final: S03_end_of_sources
+
+tools:
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: pick, description: "Thin plastic opening picks"}
+
+hazards:
+  - {id: coin_cell, description: "Small lithium coin cell", mitigation: "Do not short it. Store separately"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_batteries_out, description: "Four AAA cells out"}
+  - {id: S02_backup_cell_out, description: "Backup cell out. No energy left"}
+  - {id: S03_end_of_sources, description: "Case open. As far as the source goes"}
+
+transitions:
+  - id: T01_remove_batteries
+    from: S00_as_received
+    to: S01_batteries_out
+    requires: []
+    goal_relevant: primary
+    actions:
+      - {op: power_off}
+      - {op: remove_accessory, target: "sliding cover"}
+      - {op: release_latch, target: "battery cover"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: "four AAA cells"}
+    verify: "Battery bay empty"
+    on_failure: "Leaking cells: gloves, human"
+    images: [images/ifixit_117983_s2.jpg, images/ifixit_117983_s3.jpg]
+    sources: ["IFIXIT-117983#1-3"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_backup_cell
+    from: S01_batteries_out
+    to: S02_backup_cell_out
+    requires: [T01_remove_batteries]
+    goal_relevant: bonus_battery
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: not_stated, location: "plate over the backup cell", note: "Removing the cell clears the memory"}
+      - {op: lift_remove, target: plate}
+      - {op: lift_remove, target: "backup cell", tool: plastic_pry}
+    verify: "Holder empty"
+    on_failure: "n/a"
+    images: [images/ifixit_117983_s4.jpg, images/ifixit_117983_s5.jpg]
+    sources: ["IFIXIT-117983#4-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_open_case
+    from: S02_backup_cell_out
+    to: S03_end_of_sources
+    requires: [T02_remove_backup_cell]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 6, captive: false, drive: torx_t6, size: not_stated, location: "back cover"}
+      - {op: pry, target: "side seam", tool: pick, path: "down the side until it opens"}
+      - {op: lift_remove, target: "back cover"}
+    verify: "Circuit board visible"
+    on_failure: "Look for a missed screw"
+    images: [images/ifixit_117983_s6.jpg, images/ifixit_117983_s7.jpg]
+    sources: ["IFIXIT-117983#6-7"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Board and screen removal are not covered."
+  - "The source text does not give the screw count of the backup plate. One screw was counted in the photo of step 4."
+  - "The iFixit tool list names TR6, the step says T6."

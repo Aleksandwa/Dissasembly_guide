@@ -47,6 +47,11 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://download.lenovo.com/pccbbs/mobiles_pdf/t480_ug_en.pdf | User guide | stored |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Back+Cover+Replacement/139940 | 6 captive screws | agrees |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Internal+Battery+Replacement/139942 | 2x 4.6 mm battery screws | length differs |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Motherboard+Replacement/140250 | motherboard | listed |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Trackpad+Replacement/140277 | trackpad: 4 screws 3.1 mm, falls out of the top | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+Fingerprint+Reader+Replacement/140283 | fingerprint reader photo | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+LCD+Assembly+Replacement/140579 | LCD assembly | listed |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+LCD+Screen+Replacement/140589 | lid panel screw photo | ok |
 
 ### Lenovo ThinkPad T470 → `laptops/lenovo/thinkpad_t470/`
 | URL | Found | Status |
@@ -55,12 +60,26 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://download.lenovo.com/pccbbs/mobiles_pdf/t470_ug_en.pdf | User guide | stored |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Bottom+Cover+Replacement/140359 | 6 captive screws, clip order | agrees |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Internal+Battery+Replacement/141262 | 2x 5 mm battery screws | conflicts with HMM table |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Motherboard+Replacement/141261 | motherboard | listed |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Power+Button+Board+Replacement/141428 | power-button card photo | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Display+Assembly+Replacement/141430 | display assembly | listed |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+TrackPad+Replacement/141431 | trackpad: 4 screws 4 mm, taken out through the top | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Fingerprint+Reader+Replacement/141288 | fingerprint reader photo | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Coin+Cell+Battery+Replacement/140858 | coin cell | listed |
 
 ### Lenovo ThinkPad T14 Gen 1 → `laptops/lenovo/thinkpad_t14_gen_1/`
 | URL | Found | Status |
 |---|---|---|
 | https://download.lenovo.com/pccbbs/mobiles_pdf/t14_gen1_p14s_gen1_hmm_en.pdf | HMM: UEFI battery disable, 6 captive cover screws, battery 4x M2x4, board 4+1+3 screws, LCD 4x M2.5x4 | stored |
 | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Battery+Replacement/200043 | 6 captive screws, 4x 4.6 mm battery screws | agrees (length differs) |
+| https://download.lenovo.com/pccbbs/mobiles_pdf/t14_t15_p14s_p15s_ug_en.pdf | User guide for T14, T15, P14s and P15s Gen 1. Outer size 329 x 227 x 17.9 mm (PDF p.17) | stored |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+SSD+Replacement/198858 | SSD: 1 screw 3.3 mm | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Touchpad+Replacement/200223 | trackpad: 4 screws, ribbon | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+RAM+Replacement/200882 | memory module | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Screen+Replacement/201085 | screen | listed |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Fan+and+Heat+Sink+Assembly+Replacement/208109 | fan: plug and 5 screws | ok |
+| https://www.ifixit.com/Guide/Replacing+Lenovo+ThinkPad+T14+Gen+1+Ethernet+Port/208141 | Ethernet board | ok |
+| https://www.ifixit.com/Guide/Lenovo+ThinkPad+T14+Gen+1+Speaker+Replacement/208147 | speaker bar, best photo of the bare board | ok |
 
 ### HP EliteBook 840 G5 → `laptops/hp/elitebook_840_g5/`
 | URL | Found | Status |
@@ -69,7 +88,10 @@ User's "lenovo yoga 14s think book" interpreted as this model.
 | https://support.hp.com/ie-en/product/setup-user-guides/hp-elitebook-840-g5-notebook-pc/model/2100227884 | standard MSG listed | guide list did not load |
 | https://h10032.www1.hp.com/ctg/Manual/c05922740.pdf | old standard MSG link | 404 |
 | https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Back+Cover+Replacement/109893 | 8 screws, Phillips #1 | count differs |
-| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Battery+Replacement/109791 | Torx T9 battery screws | driver differs |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Battery+Replacement/109791 | Torx T9 battery screws. Photos seem to show the larger 850 G5 | do not use for positions |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Keyboard+Replacement/123530 | keyboard: 2 screws marked KB, clips, ribbons. Its overview photo shows a 50 Wh battery that matches the HP guide and was used for the positions | ok |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+Fan+Replacement/132519 | fan: 4 screws from the top, 2 from below, plug | count differs from HP (5 + 2) |
+| https://www.ifixit.com/Guide/HP+EliteBook+840+G5+RAM+Replacement/109792 | memory modules | ok |
 
 ### Searched, not used (HP)
 | URL | Result |
@@ -172,3 +194,75 @@ Found by search, not yet stored: (x200/x201, t420s, l420/l421/l520, e430/e430c/e
 | https://www.dell.com/support/manuals/en-us/latitude-14-7400-laptop/lat7400_setup_specifications/ | Official size and battery data |
 | https://download.lenovo.com/pccbbs/mobiles_pdf/tp_t490s_x390_hmm_en.pdf | All X390 removal sections (1010-1200, 2010-2060) read, vector drawings measured |
 | https://www.ifixit.com/api/2.0/guides/ 145613, 145642, 148344, 148346, 198636, 200748, 208102 | High-resolution photos measured for screw positions |
+
+## Update 2026-12-26: one example per device class
+
+| Guide | URL | Found | Status |
+|---|---|---|---|
+| `phones/apple/iphone_11` | https://www.ifixit.com/Guide/iPhone+11+Battery+Replacement/127450 | iPhone 11 Battery Replacement (49 steps) | read in full |
+| `phones/apple/iphone_11` | https://www.ifixit.com/Guide/iPhone+11+Logic+Board+Replacement/127445 | iPhone 11 Logic Board Replacement (45 steps) | read in full |
+| `tablets/apple/ipad_6_wi_fi` | https://www.ifixit.com/Guide/iPad+6+Wi-Fi+Battery+Replacement/107043 | iPad 6 Wi-Fi Battery Replacement (108 steps) | read in full |
+| `screens/dell/173fpb` | https://www.ifixit.com/Guide/Dell+Monitor+173FPb+Power+Supply+Replacement/158112 | Dell Monitor 173FPb Power Supply Replacement (18 steps) | read in full |
+| `desktops/lenovo/thinkcentre_m710q` | https://download.lenovo.com/pccbbs/thinkcentre_pdf/m710q_ug_hmm_en.pdf | Official user guide and hardware maintenance manual, 53 pages. PDF page numbers are used | stored |
+| `all_in_ones/apple/imac_21_5_4k_2017` | https://www.ifixit.com/Guide/iMac+Intel+21.5-Inch+Retina+4K+Display+(2017)+Display+Replacement/95606 | iMac Intel 21.5" Retina 4K Display (2017) Display Replacement (29 steps) | read in full |
+| `all_in_ones/apple/imac_21_5_4k_2017` | https://www.ifixit.com/Guide/iMac+Intel+21.5-Inch+Retina+4K+Display+(2017)+Power+Supply+Replacement/95634 | iMac Intel 21.5" Retina 4K Display (2017) Power Supply Replacement (37 steps) | read in full |
+| `all_in_ones/apple/imac_21_5_4k_2017` | https://www.ifixit.com/Guide/iMac+Intel+21.5-Inch+Retina+4K+Display+(2017)+Logic+Board+Replacement/95631 | iMac Intel 21.5" Retina 4K Display (2017) Logic Board Replacement (71 steps) | read in full |
+| `game_consoles/sony/playstation_4` | https://www.ifixit.com/Guide/PlayStation+4+Fan+Replacement/24722 | PlayStation 4 Fan Replacement (38 steps) | read in full |
+| `game_consoles/sony/playstation_4` | https://www.ifixit.com/Guide/PlayStation+4+CUH-1200+Entire+Console+Disassembly/52475 | The later CUH-1200 version: 2 back screws, TR9, other screw counts | read, used only to tell the versions apart |
+| `handheld_consoles/nintendo/switch` | https://www.ifixit.com/Guide/Nintendo+Switch+Fan+Replacement/113058 | Nintendo Switch Fan Replacement (28 steps) | read in full |
+| `handheld_consoles/nintendo/switch` | https://www.ifixit.com/Guide/Nintendo+Switch+Battery+Replacement/112995 | Nintendo Switch Battery Replacement (20 steps) | read in full |
+| `game_controllers/sony/dualshock_4` | https://www.ifixit.com/Guide/DualShock+4+(CUH-ZCT1U)+Battery+Replacement/22074 | DualShock 4 (CUH-ZCT1U) Battery Replacement (14 steps) | read in full |
+| `game_controllers/sony/dualshock_4` | https://www.ifixit.com/Guide/How+to+Remove+the+Motherboard+in+Your+DualShock+4+(CUH-ZCT1U)/156967 | How to Remove the Motherboard in Your DualShock 4 (CUH-ZCT1U) (20 steps) | read in full |
+| `smartwatches/apple/watch_series_3` | https://www.ifixit.com/Guide/Apple+Watch+Series+3+Battery+Replacement/115763 | Apple Watch Series 3 Battery Replacement (11 steps) | read in full |
+| `earbuds/samsung/galaxy_buds` | https://www.ifixit.com/Guide/Samsung+Galaxy+Buds+Battery+Replacement/127556 | Samsung Galaxy Buds Battery Replacement (10 steps) | read in full |
+| `headphones/sony/wh_1000xm3` | https://www.ifixit.com/Guide/Sony+WH-1000XM3+Battery+Replacement/147364 | Sony WH-1000XM3 Battery Replacement (16 steps) | read in full |
+| `headphones/sony/wh_1000xm3` | https://www.ifixit.com/Teardown/SONY+WH-1000XM3+Teardown/128715 | Screw count of the left cup only | read, too thin for a step |
+| `speakers/jbl/flip_4` | https://www.ifixit.com/Guide/JBL+Flip+4+Battery+Replacement/114461 | JBL Flip 4 Battery Replacement (5 steps) | read in full |
+| `speakers/jbl/flip_4` | https://www.ifixit.com/Guide/JBL+Flip+4+Controls+Board+Replacement/114498 | JBL Flip 4 Controls Board Replacement (4 steps) | read in full |
+| `music_players/apple/ipod_classic` | https://www.ifixit.com/Guide/iPod+Classic+Battery+Replacement/561 | iPod Classic Battery Replacement (24 steps) | read in full |
+| `music_players/apple/ipod_classic` | https://www.ifixit.com/Guide/iPod+Classic+Hard+Drive+Replacement/564 | iPod Classic Hard Drive Replacement (25 steps) | read in full |
+| `music_players/apple/ipod_classic` | https://www.ifixit.com/Guide/iPod+Classic+Click+Wheel+Replacement/571 | iPod Classic Click Wheel Replacement (38 steps) | read in full |
+| `media_players/apple/apple_tv_4k` | https://www.ifixit.com/Guide/Apple+TV+4K+Power+Supply+Replacement/115189 | Apple TV 4K Power Supply Replacement (10 steps) | read in full |
+| `media_players/apple/apple_tv_4k` | https://www.ifixit.com/Teardown/Apple+TV+4K+Teardown/97511 | Apple TV 4K Teardown (11 steps) | read in full |
+| `e_readers/amazon/kindle_paperwhite_3` | https://www.ifixit.com/Guide/Kindle+Paperwhite+3rd+Generation+Battery+Replacement/61550 | Kindle Paperwhite 3rd Generation Battery Replacement (6 steps) | read in full |
+| `e_readers/amazon/kindle_paperwhite_3` | https://www.ifixit.com/Guide/Kindle+Paperwhite+3rd+Generation+Motherboard+Replacement/61696 | Kindle Paperwhite 3rd Generation Motherboard Replacement (12 steps) | read in full |
+| `cameras/canon/eos_rebel_t3i` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Motherboard+Replacement/50560 | Canon EOS Rebel T3i Motherboard Replacement (14 steps) | read in full |
+| `cameras/canon/eos_rebel_t3i` | https://www.ifixit.com/Guide/Canon+EOS+Rebel+T3i+Screen+Replacement/50552 | Canon EOS Rebel T3i Screen Replacement (7 steps) | read in full |
+| `security_cameras/swann/wifi_indoor` | https://www.ifixit.com/Guide/Swann+Wi-Fi+Indoor+Security+Camera+Case+Replacement/128414 | Swann Wi-Fi Indoor Security Camera Case Replacement (3 steps) | read in full |
+| `security_cameras/swann/wifi_indoor` | https://www.ifixit.com/Guide/Swann+Wi-Fi+Indoor+Security+Camera+Infrared+LED+Replacement/127810 | Swann Wi-Fi Indoor Security Camera Infrared LED Replacement (5 steps) | read in full |
+| `drones/dji/mavic_pro` | https://www.ifixit.com/Guide/DJI+Mavic+Pro+Upper+Shell+Replacement/114365 | DJI Mavic Pro Upper Shell Replacement (7 steps) | read in full |
+| `drones/dji/mavic_pro` | https://www.ifixit.com/Guide/DJI+Mavic+Pro+WiFi+Board+Replacement/114369 | DJI Mavic Pro WiFi Board Replacement (9 steps) | read in full |
+| `keyboards/apple/magic_keyboard_2_a2450` | https://www.ifixit.com/Guide/Apple+Magic+Keyboard+2+A2450+Motherboard+Replacement/171626 | Apple Magic Keyboard 2 A2450 Motherboard Replacement (4 steps) | read in full |
+| `mice/logitech/mx_master` | https://www.ifixit.com/Guide/Logitech+MX+Master+Battery+Replacement/141816 | Logitech MX Master Battery Replacement (17 steps) | read in full |
+| `mice/logitech/mx_master` | https://www.ifixit.com/Guide/Logitech+MX+Master+Mouse+Battery+Replacement/161357 | Logitech MX Master Mouse Battery Replacement (9 steps) | read in full |
+| `printers/hp/laserjet_p1102w` | https://www.ifixit.com/Guide/HP+LaserJet+P1102w+Motherboard+Replacement/114661 | HP LaserJet P1102w Motherboard Replacement (9 steps) | read in full |
+| `printers/hp/laserjet_p1102w` | https://www.ifixit.com/Guide/HP+LaserJet+P1102w+Power+Plug+Replacement/114657 | HP LaserJet P1102w Power Plug Replacement (10 steps) | read in full |
+| `printers/hp/laserjet_p1102w` | https://www.ifixit.com/Guide/HP+LaserJet+P1102w+Drive+Belt+Replacement/115183 | HP LaserJet P1102w Drive Belt Replacement (11 steps) | read in full |
+| `projectors/benq/ht1075` | https://www.ifixit.com/Guide/BenQ+HT1075+Projector+Bulb+Replacement/98269 | BenQ HT1075 Projector Bulb Replacement (8 steps) | read in full |
+| `projectors/benq/ht1075` | https://www.ifixit.com/Guide/BenQ+HT1075+Projector+Circuit+Board+Replacement/98302 | BenQ HT1075 Projector Circuit Board Replacement (12 steps) | read in full |
+| `projectors/benq/ht1075` | https://www.ifixit.com/Guide/BenQ+HT1075+Projector+Fan+Replacement/98301 | BenQ HT1075 Projector Fan Replacement (8 steps) | read in full |
+| `tvs/samsung/ln40c530f` | https://www.ifixit.com/Guide/Samsung+LN40C530F+TV++Board(s)+Replacement/112347 | Samsung LN40C530F TV  Board(s) Replacement (7 steps) | read in full |
+| `routers/linksys/wrt54g` | https://www.ifixit.com/Guide/Linksys+WRT54G+Motherboard+Replacement/7017 | Linksys WRT54G Motherboard Replacement (7 steps) | read in full |
+| `external_drives/western_digital/elements_desktop` | https://www.ifixit.com/Guide/How+to+Shuck+a+WD+Elements+External+Hard+Drive/137646 | How to Shuck a WD Elements External Hard Drive (14 steps) | read in full |
+| `power_banks/xiaomi/mi_power_bank_10400` | https://www.ifixit.com/Teardown/Xiaomi+Mi+Power+Bank++10400mAh+Teardown/113545 | Xiaomi Mi Power Bank  10400mAh Teardown (3 steps) | read in full |
+| `robot_vacuums/irobot/roomba_650` | https://www.ifixit.com/Guide/iRobot+Roomba+650+Battery+Replacement/36788 | iRobot Roomba 650 Battery Replacement (3 steps) | read in full |
+| `robot_vacuums/irobot/roomba_650` | https://www.ifixit.com/Guide/Roomba+650+wheel+module+Disassembly/97733 | Roomba 650 wheel module Disassembly (11 steps) | read in full |
+| `robot_vacuums/irobot/roomba_650` | https://www.ifixit.com/Guide/iRobot+Roomba+650+Side+Brush+Motor+Replacement/36792 | iRobot Roomba 650 Side Brush Motor Replacement (5 steps) | read in full |
+| `vacuum_cleaners/dyson/v8` | https://www.ifixit.com/Guide/Dyson+V8+Battery+Replacement/224767 | Dyson V8 Battery Replacement (11 steps) | read in full |
+| `power_tools/skil/x_drive_2887` | https://www.ifixit.com/Guide/Skil+X-Drive+18V+Cordless+Drill+Model+No.+2887+Trigger+Replacement/31098 | Skil X-Drive 18V Cordless Drill Model No. 2887 Trigger Replacement (14 steps) | read in full |
+| `ups/apc/back_ups_450` | https://www.ifixit.com/Guide/APC+Back-UPS+450+battery+Replacement/161234 | APC Back-UPS 450 battery Replacement (4 steps) | read in full |
+| `calculators/texas_instruments/ti_84_plus` | https://www.ifixit.com/Guide/TI-84+Plus+Disassembly/117983 | TI-84 Plus Disassembly (7 steps) | read in full |
+| `thermostats/nest/learning_thermostat_2nd_gen` | https://www.ifixit.com/Guide/Nest+Learning+Thermostat+2nd+Generation+Base+Motherboard+Replacement/30864 | Nest Learning Thermostat 2nd Generation Base Motherboard Replacement (7 steps) | read in full |
+| `thermostats/nest/learning_thermostat_2nd_gen` | https://www.ifixit.com/Guide/Nest+Learning+Thermostat+2nd+Generation+Battery+Replacement/30626 | Nest Learning Thermostat 2nd Generation Battery Replacement (7 steps) | read in full |
+| `thermostats/nest/learning_thermostat_2nd_gen` | https://www.ifixit.com/Guide/Nest+Learning+Thermostat+2nd+Generation+Motherboard++Replacement/31037 | Nest Learning Thermostat 2nd Generation Motherboard  Replacement (16 steps) | read in full |
+| `vr_headsets/valve/index` | https://www.ifixit.com/Guide/Valve+Index+Headset+Motherboard+Replacement/150320 | Valve Index Headset Motherboard Replacement (21 steps) | read in full |
+
+Searched, nothing usable:
+
+| Searched | Result |
+|---|---|
+| Lenovo ThinkCentre M720q user guide and HMM on download.lenovo.com (several file names) | 404. The M710q manual was found and used |
+| iFixit category pages for ThinkCentre M720q, Netgear R7000, HP DeskJet 3630, Epson WF-2630, Samsung UN40H5003AF, E320i, GoPro Hero7, Logitech G502, K120, Corsair K70, Anker PowerCore 10000, Epson 2030, Xiaomi M365 | 404 on the API under the names tried |
+| iFixit 152882 (Watch Series 3 Taptic Engine) | Page exists, 0 steps |
+| iFixit 77717 (HP LE2202X), 209257 (Dell E2310H) | First one read, Dell 173FPb was more complete. Second one has no steps |
+| Microwave ovens | Not searched on purpose: high-voltage capacitor |

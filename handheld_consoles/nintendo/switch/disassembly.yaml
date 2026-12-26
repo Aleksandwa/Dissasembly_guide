@@ -1,0 +1,197 @@
+# Example guide for the device class "handheld_consoles" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: handheld_console
+  manufacturer: nintendo
+  model: Switch
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Switch Lite (HDH-001)"
+    - "Switch OLED (HEG-001)"
+  identification: "Handheld with detachable Joy-Con controllers. Label under the kickstand area: 'HAC-001'."
+
+coordinate_frame:
+  description: "Console lies on its screen on a soft mat, back side up, kickstand on the left, top edge (fan exhaust) away from the viewer."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_battery_out
+  bonus: []
+  final: S08_end_of_sources
+
+tools:
+  - {id: tri_point_y00, description: "Tri-point Y00"}
+  - {id: jis_00, description: "JIS 00 (Japanese cross-head)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: tweezers, description: "ESD-safe blunt tweezers"}
+  - {id: ipa, description: "Isopropyl alcohol, over 90 %"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+  - {id: glass, description: "Glass can crack", mitigation: "Hold by the edges, no point pressure. Cracked: gloves and eye protection for people nearby"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, controllers, cards out"}
+  - {id: S02_back_open, description: "Rear panel off"}
+  - {id: S03_shield_off, description: "microSD reader and shield off"}
+  - {id: S04_battery_disconnected, description: "Battery unplugged"}
+  - {id: S05_battery_out, description: "Battery out"}
+  - {id: S06_heat_sink_out, description: "Heat sink out"}
+  - {id: S07_game_card_board_out, description: "Headphone and game card board out"}
+  - {id: S08_end_of_sources, description: "Fan out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: disconnect_peripherals, target: "charger and all cables"}
+      - {op: eject_tray, target: "game card and microSD card"}
+      - {op: press_hold, target: "round release button on the back of each Joy-Con"}
+      - {op: slide_out, target: "both Joy-Con", direction: up, note: "Each has its own battery"}
+      - {op: inspect, target: "battery and case", check: "No swelling, smell, heat or leak. If any: STOP, human"}
+    verify: "Bare console"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_113058_s1.jpg]
+    sources: ["IFIXIT-113058#1-2", "IFIXIT-113058#6"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_rear_panel
+    from: S01_off
+    to: S02_back_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: tri_point_y00, size: "6.3 mm", location: "four corners of the rear panel"}
+      - {op: remove_screws, count: 1, captive: false, drive: jis_00, size: "2.5 mm", location: "top edge"}
+      - {op: remove_screws, count: 2, captive: false, drive: jis_00, size: "2.5 mm", location: "bottom edge"}
+      - {op: remove_screws, count: 2, captive: false, drive: jis_00, size: "3.8 mm", location: "middle of the left and right side", note: "Tight: push down firmly"}
+      - {op: rotate, target: "kickstand: open it"}
+      - {op: remove_screws, count: 1, captive: false, drive: jis_00, size: "1.6 mm", location: "well under the kickstand"}
+      - {op: rotate, target: "game card flap: open it", note: "It hooks into the front half"}
+      - {op: lift_remove, target: "rear panel", direction: "straight up", note: "Start at the bottom edge. Do not tilt: tabs at the top break"}
+    verify: "Metal shield visible"
+    on_failure: "Look for a missed screw (10 in total)"
+    images: [images/ifixit_113058_s3.jpg, images/ifixit_113058_s5.jpg, images/ifixit_113058_s7.jpg, images/ifixit_113058_s8.jpg]
+    sources: ["IFIXIT-113058#3-8"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_shield
+    from: S02_back_open
+    to: S03_shield_off
+    requires: [T02_remove_rear_panel]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: jis_00, size: "3.1 mm", location: "microSD reader"}
+      - {op: disconnect_connector, target: "microSD reader", method: lift_vertical, direction: "straight up", tool: plastic_pry, note: "A foam pad may sit on top"}
+      - {op: remove_screws, count: 6, captive: false, drive: jis_00, size: "3 mm", location: "shield plate"}
+      - {op: peel, target: "foam at the fan exhaust, if there", tool: tweezers}
+      - {op: pry, target: "shield plate", tool: plastic_pry, start_at: "along the edge", note: "Thermal paste holds it"}
+      - {op: lift_remove, target: "shield plate"}
+    verify: "Battery plug visible"
+    on_failure: "n/a"
+    images: [images/ifixit_113058_s9.jpg, images/ifixit_113058_s12.jpg, images/ifixit_113058_s14.jpg]
+    sources: ["IFIXIT-113058#9-14"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_disconnect_battery
+    from: S03_shield_off
+    to: S04_battery_disconnected
+    requires: [T03_remove_shield]
+    goal_relevant: prerequisite
+    actions:
+      - {op: disconnect_connector, target: battery, method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
+    verify: "Plug bent clear of the socket"
+    on_failure: "Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_113058_s15.jpg]
+    sources: ["IFIXIT-113058#15"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_battery
+    from: S04_battery_disconnected
+    to: S05_battery_out
+    requires: [T04_disconnect_battery]
+    goal_relevant: primary
+    actions:
+      - {op: rotate, target: "console: raise its bottom edge"}
+      - {op: place, target: "a few drops of solvent through the cut-out at the bottom of the battery well", tool: ipa}
+      - {op: wait, duration_s: 120}
+      - {op: pry, target: battery, tool: plastic_pry, start_at: "cut-out of the battery well", note: "Slow and steady. It must not bend"}
+      - {op: lift_remove, target: battery, note: "Fire-safe bin. Never use it again"}
+    verify: "Battery flat and whole"
+    on_failure: "It bends: more solvent, wait. Battery bent, pierced, hot or swollen: STOP, human"
+    images: [images/ifixit_112995_s17.jpg, images/ifixit_112995_s18.jpg]
+    sources: ["IFIXIT-112995#16-19"]
+    confidence: community
+    conflicts: []
+
+  - id: T06_remove_heat_sink
+    from: S05_battery_out
+    to: S06_heat_sink_out
+    requires: [T05_remove_battery]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: jis_00, size: "3 mm", location: "heat sink"}
+      - {op: peel, target: "two foam pieces off the fan", note: "Tears easily"}
+      - {op: lift_remove, target: "heat sink", direction: "straight up", note: "Thermal paste holds it"}
+    verify: "Processor visible"
+    on_failure: "n/a"
+    images: [images/ifixit_113058_s16.jpg]
+    sources: ["IFIXIT-113058#16-18"]
+    confidence: community
+    conflicts: []
+
+  - id: T07_remove_game_card_board
+    from: S06_heat_sink_out
+    to: S07_game_card_board_out
+    requires: [T06_remove_heat_sink]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "touch cable at the game card board", method: zif_flip, direction: "straight out, level with the board"}
+      - {op: disconnect_connector, target: "game card board plug on the motherboard", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: remove_screws, count: 3, captive: false, drive: jis_00, size: "3.1 mm", location: "headphone and game card board"}
+      - {op: lift_remove, target: "headphone jack bracket", tool: tweezers}
+      - {op: lift_remove, target: "headphone and game card board", tool: tweezers}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/ifixit_113058_s19.jpg, images/ifixit_113058_s22.jpg]
+    sources: ["IFIXIT-113058#19-24"]
+    confidence: community
+    conflicts: []
+
+  - id: T08_remove_fan
+    from: S07_game_card_board_out
+    to: S08_end_of_sources
+    requires: [T07_remove_game_card_board]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "fan ribbon", method: zif_flip, direction: "straight out", tool: tweezers}
+      - {op: remove_screws, count: 3, captive: false, drive: jis_00, size: "4.8 mm", location: fan}
+      - {op: lift_remove, target: fan, direction: "straight up"}
+    verify: "Fan out"
+    on_failure: "n/a"
+    images: [images/ifixit_113058_s27.jpg]
+    sources: ["IFIXIT-113058#25-28"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "Motherboard and screen removal are not in the sources read."
+  - "The Joy-Con batteries need their own guides."
+  - "The model code HAC-001 is from memory. Later units may be HAC-001(-01): check."

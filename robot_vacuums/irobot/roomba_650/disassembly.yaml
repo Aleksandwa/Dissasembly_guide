@@ -1,0 +1,129 @@
+# Example guide for the device class "robot_vacuums" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: robot_vacuum
+  manufacturer: irobot
+  model: "Roomba 650"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Roomba 600 models with other batteries: same layout, not checked"
+  identification: "'Roomba 650' label under the dust bin."
+
+coordinate_frame:
+  description: "Robot lies upside down, wheels up, side brush to the right front."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S03_battery_out
+  bonus: []
+  final: S05_end_of_sources
+
+tools:
+  - {id: phillips_00, description: "Phillips #00"}
+  - {id: phillips_0, description: "Phillips #0"}
+  - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
+
+hazards:
+  - {id: li_ion, description: "Lithium-ion battery. Fire risk if it is bent, pierced, crushed, heated or short-circuited", mitigation: "Unplug it before other work. No metal tools near it. Sand or fire-safe bin within reach"}
+  - {id: swollen, description: "Battery is swollen, hot, dented or smells", mitigation: "STOP. Hand over to a human. No force, no heat"}
+  - {id: dust, description: "Dust falls out when the device is opened", mitigation: "Work over a tray with extraction"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_off, description: "Off, bin out"}
+  - {id: S02_bottom_open, description: "Side brush and bottom panel off"}
+  - {id: S03_battery_out, description: "Battery out"}
+  - {id: S04_wheels_out, description: "Both wheel modules out"}
+  - {id: S05_end_of_sources, description: "Side brush motor out. As far as the sources go"}
+
+transitions:
+  - id: T01_power_off
+    from: S00_as_received
+    to: S01_off
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: remove_accessory, target: "take it off the charging dock"}
+      - {op: lift_remove, target: "dust bin"}
+      - {op: flip, note: "Upside down"}
+    verify: "No light, wheels up"
+    on_failure: "n/a"
+    images: []
+    sources: ["IFIXIT-36788#1", "GENERAL-PRACTICE"]
+    confidence: community
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_off
+    to: S02_bottom_open
+    requires: [T01_power_off]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "3.5 mm", location: "middle of the side brush"}
+      - {op: lift_remove, target: "side brush"}
+      - {op: loosen_screws, count: 4, captive: true, drive: phillips_0, size: not_stated, location: "bottom panel", note: "The screws stay in the panel"}
+      - {op: lift_remove, target: "bottom panel"}
+    verify: "Battery visible"
+    on_failure: "One screw is not loose"
+    images: [images/ifixit_36788_s1.jpg, images/ifixit_36788_s2.jpg]
+    sources: ["IFIXIT-36788#1-2"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_battery
+    from: S02_bottom_open
+    to: S03_battery_out
+    requires: [T02_remove_bottom]
+    goal_relevant: primary
+    actions:
+      - {op: lift_remove, target: "battery by its two green flaps", direction: "straight up"}
+    verify: "Battery bay empty"
+    on_failure: "Leaking battery: STOP, human with gloves"
+    images: [images/ifixit_36788_s3.jpg]
+    sources: ["IFIXIT-36788#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T04_remove_wheels
+    from: S03_battery_out
+    to: S04_wheels_out
+    requires: [T03_remove_battery]
+    goal_relevant: optional
+    actions:
+      - {op: loosen_screws, count: 6, captive: true, drive: phillips_00, size: "12 mm", location: "three at each wheel module", note: "The screws stay in the module"}
+      - {op: lift_remove, target: "both wheel modules", direction: "straight up"}
+    verify: "Two empty wheel bays"
+    on_failure: "n/a"
+    images: [images/ifixit_97733_s3.jpg]
+    sources: ["IFIXIT-97733#3"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_side_brush_motor
+    from: S04_wheels_out
+    to: S05_end_of_sources
+    requires: [T04_remove_wheels]
+    goal_relevant: optional
+    actions:
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_00, size: not_stated, location: "side brush motor housing"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: not_stated, location: "top of the housing"}
+      - {op: pry, target: "gear box, at the slot on its end", tool: flat_2_5mm}
+      - {op: loosen_screws, count: 2, captive: true, drive: phillips_00, size: not_stated, location: "inside the gear box"}
+      - {op: lift_remove, target: motor}
+    verify: "Motor out"
+    on_failure: "n/a"
+    images: [images/ifixit_36792_s3.jpg, images/ifixit_36792_s5.jpg]
+    sources: ["IFIXIT-36792#3-5"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The original battery may be NiMH and not lithium. Read its label and choose the right waste bin."
+  - "Main board, bumper and vacuum motor are not covered."

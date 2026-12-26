@@ -1,0 +1,137 @@
+# Example guide for the device class "media_players" (class example, see README section 6).
+schema_version: "1.1"
+review_status: "checked_against_documents"   # NOT tested on a physical unit
+
+device:
+  category: media_player
+  manufacturer: apple
+  model: "Apple TV 4K (1st generation, 2017)"
+  aliases: []
+  machine_types: []
+  not_this_device:
+    - "Apple TV 4th generation (HD)"
+    - "Apple TV 4K 2nd and 3rd generation"
+  identification: "Black box, about 98 mm square, 'Apple TV 4K' in the settings, model A1842."
+
+coordinate_frame:
+  description: "Box lies upside down, bottom panel up."
+  note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
+
+goals:
+  primary: S05_fully_disassembled
+  bonus: [S04_board_out]
+  final: S05_fully_disassembled
+
+tools:
+  - {id: torx_t6, description: "Torx T6"}
+  - {id: torx_security_t7, description: "Torx security TR7 (hole in the tip)"}
+  - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+
+hazards:
+  - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
+  - {id: capacitors, description: "Large capacitors on the power board can stay charged after unplugging", mitigation: "Wait at least 5 minutes. Hold the board by its edges only. Never touch the solder side"}
+  - {id: esd, description: "Circuit boards are static-sensitive", mitigation: "Grounded gripper and mat"}
+
+states:
+  - {id: S00_as_received, description: "As received"}
+  - {id: S01_safe, description: "Unplugged and waited"}
+  - {id: S02_bottom_open, description: "Bottom panel off"}
+  - {id: S03_heat_sink_out, description: "Fan and heat sink out"}
+  - {id: S04_board_out, description: "Logic board out"}
+  - {id: S05_fully_disassembled, description: "Power supply out"}
+
+transitions:
+  - id: T01_unplug
+    from: S00_as_received
+    to: S01_safe
+    requires: []
+    goal_relevant: prerequisite
+    actions:
+      - {op: power_off}
+      - {op: unplug_ac, target: "mains plug"}
+      - {op: disconnect_peripherals, target: "HDMI and network cable"}
+      - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
+    verify: "No cable"
+    on_failure: "n/a"
+    images: []
+    sources: ["GENERAL-PRACTICE"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T02_remove_bottom
+    from: S01_safe
+    to: S02_bottom_open
+    requires: [T01_unplug]
+    goal_relevant: prerequisite
+    actions:
+      - {op: pry, target: "bottom panel", tool: plastic_pry, path: "all round", note: "Clips on the inside hold tightly"}
+      - {op: lift_remove, target: "bottom panel"}
+    verify: "Fan visible"
+    on_failure: "Move the tool along the seam"
+    images: [images/ifixit_115189_s1.jpg]
+    sources: ["IFIXIT-115189#1", "IFIXIT-97511#4"]
+    confidence: community
+    conflicts: []
+
+  - id: T03_remove_heat_sink
+    from: S02_bottom_open
+    to: S03_heat_sink_out
+    requires: [T02_remove_bottom]
+    goal_relevant: prerequisite
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: torx_t6, size: "10 mm", location: "heat sink with fan"}
+      - {op: lift_remove, target: "heat sink with fan", direction: "straight up", note: "Metal posts under it carry the power: do not lose them"}
+    verify: "Logic board visible"
+    on_failure: "n/a"
+    images: [images/ifixit_115189_s2.jpg]
+    sources: ["IFIXIT-115189#2", "IFIXIT-97511#5", "IFIXIT-97511#8"]
+    confidence: conflict
+    conflicts:
+      - "Driver: iFixit 115189 says T6, iFixit teardown 97511 says T7. Try T6 and check the fit."
+
+  - id: T04_remove_logic_board
+    from: S03_heat_sink_out
+    to: S04_board_out
+    requires: [T03_remove_heat_sink]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: disconnect_connector, target: "three antenna plugs", method: coax_snap, direction: "straight up", tool: plastic_pry}
+      - {op: lift_remove, target: "rubber piece at the front"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t7, size: "3 mm, black", location: "logic board"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t7, size: "4 mm, silver", location: "logic board"}
+      - {op: pry, target: "logic board", tool: plastic_pry, start_at: "front side"}
+      - {op: lift_remove, target: "logic board"}
+    verify: "Board out"
+    on_failure: "n/a"
+    images: [images/ifixit_115189_s3.jpg, images/ifixit_115189_s4.jpg]
+    sources: ["IFIXIT-115189#3-5"]
+    confidence: community
+    conflicts: []
+
+  - id: T05_remove_power_supply
+    from: S04_board_out
+    to: S05_fully_disassembled
+    requires: [T04_remove_logic_board]
+    goal_relevant: primary
+    actions:
+      - {op: remove_screws, count: 5, captive: false, drive: torx_security_t7, size: "5 mm", location: "mount of logic board and power supply"}
+      - {op: flip, target: mount, note: "Carefully: a wire is attached"}
+      - {op: disconnect_connector, target: "power plug at the power supply", method: jst_pull, direction: "straight out", note: "Undo the latch first"}
+      - {op: unroute_cable, target: "wire through the mount"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_security_t7, size: "4 mm, silver", location: "mains socket"}
+      - {op: remove_screws, count: 5, captive: false, drive: torx_security_t7, size: "3 mm, black", location: "power supply"}
+      - {op: lift_remove, target: "power supply", note: "By its edges"}
+      - {op: remove_screws, count: 2, captive: false, drive: torx_t6, size: "3 mm", location: "power connector"}
+      - {op: lift_remove, target: "power connector"}
+    verify: "Case empty"
+    on_failure: "n/a"
+    images: [images/ifixit_115189_s7.jpg, images/ifixit_115189_s9.jpg]
+    sources: ["IFIXIT-115189#6-10"]
+    confidence: community
+    conflicts: []
+
+open_questions:
+  - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
+  - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
+  - "The remote has its own lithium battery and is not covered (iFixit 115176)."
+  - "Case size and model number A1842 are from memory. Check the label."
