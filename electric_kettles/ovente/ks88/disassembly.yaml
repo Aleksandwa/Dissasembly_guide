@@ -84,10 +84,11 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: disconnect_connector, target: "yellow earth wire", method: jst_pull, direction: "straight off", note: "Press its small tab"}
-      - {op: disconnect_connector, target: "black wires on the thermal switch", method: jst_pull, direction: "straight off, wiggling"}
+      - {op: disconnect_connector, target: "one black wire on the thermal switch", method: jst_pull, direction: "straight off, wiggling", repeat_until: "no wire left on the thermal switch"}
       - {op: remove_screws, count: 3, captive: false, drive: nut_5_5mm, size: not_stated, location: "nuts of the thermal switch", note: "The top one has a washer. Count read from the photo, not from the text"}
       - {op: lift_remove, target: "thermal switch"}
-      - {op: disconnect_connector, target: "two black wires on the heater", method: jst_pull, direction: "straight off, wiggling"}
+      - {op: disconnect_connector, target: "black wire on the heater, 1 of 2", method: jst_pull, direction: "straight off, wiggling"}
+      - {op: disconnect_connector, target: "black wire on the heater, 2 of 2", method: jst_pull, direction: "straight off, wiggling"}
     verify: "No wire on the heater"
     on_failure: "n/a"
     images: [images/ifixit_137016_s3.jpg, images/ifixit_137016_s4.jpg, images/ifixit_137016_s7.jpg]
@@ -103,7 +104,8 @@ transitions:
     actions:
       - {op: pry, target: "handle cover: sides and bottom", tool: plastic_pry}
       - {op: slide_out, target: "handle cover", direction: up, note: "Press it toward the kettle first"}
-      - {op: lift_remove, target: "button and gel piece"}
+      - {op: lift_remove, target: button}
+      - {op: lift_remove, target: "gel piece"}
       - {op: disconnect_connector, target: "wires on the small boards", method: jst_pull, direction: "straight out", note: "Hold the plug"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: "8.2 mm", location: "lower board"}
       - {op: unroute_cable, target: "wires through the base of the handle, with the lower board and the LED"}

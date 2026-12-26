@@ -201,7 +201,7 @@ transitions:
     actions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x3, positions: [[41, 187]], tol_mm: 5}
       - {op: lift_remove, target: "metal bracket over the antenna plugs"}
-      - {op: disconnect_connector, target: "antenna plugs on the card, up to 4", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "one antenna plug on the card, up to 4", method: coax_snap, direction: "+z", tool: esd_tweezers, repeat_until: "no antenna wire left on the card"}
       - {op: slide_out, target: "WWAN card", direction: "+y"}
     verify: "Socket empty"
     on_failure: "n/a"
@@ -218,7 +218,8 @@ transitions:
     actions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x3, positions: [[26, 131]], tol_mm: 4}
       - {op: lift_remove, target: "metal bracket over the antenna plugs"}
-      - {op: disconnect_connector, target: "2 antenna plugs, black and white", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "antenna plug, black wire", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "antenna plug, white wire", method: coax_snap, direction: "+z", tool: esd_tweezers}
       - {op: slide_out, target: "Wi-Fi card", direction: "-x", note: "Lift the free end slightly first. It may stick to a foam pad"}
     verify: "Socket marked WLAN/BT empty"
     on_failure: "n/a"
@@ -391,7 +392,7 @@ transitions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M2x4, positions: [[15, 187]], tol_mm: 4, note: "Holds a small bracket over the antenna cable, rear left"}
       - {op: lift_remove, target: "that bracket"}
       - {op: disconnect_connector, target: "power-button cable, only with fingerprint reader", method: lift_vertical, direction: "+z", tool: esd_tweezers, variant: "fingerprint models"}
-      - {op: disconnect_connector, target: "WWAN antenna cables at the system board", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN models"}
+      - {op: disconnect_connector, target: "one WWAN antenna cable at the system board", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN models", repeat_until: "no WWAN antenna wire left on the system board"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_0, size: M2x4, positions: [[314, 177], [316, 161]], tol_mm: 4, note: "USB-C bracket, right edge. Printed M2X4 on the board"}
       - {op: lift_remove, target: "USB-C bracket"}
       - {op: disconnect_connector, target: "USH-board ribbon, front edge of the board", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[49, 115]], tol_mm: 5}
@@ -477,7 +478,7 @@ transitions:
     goal_relevant: optional
     actions:
       - {op: peel, target: "tape holding the cable at the camera module, top middle"}
-      - {op: disconnect_connector, target: "cable at the camera / microphone module", method: lift_vertical, tool: esd_tweezers}
+      - {op: disconnect_connector, target: "cable at the camera / microphone module", method: lift_vertical, direction: "+z (straight up)", tool: esd_tweezers}
       - {op: pry, target: "camera / microphone module", tool: plastic_scribe, note: "Stuck down. Lift gently from one end"}
       - {op: peel, target: "display cable out of its channel in the lid"}
     verify: "Bare lid with only the glued antennas left. Dell has no removal step for the antennas"

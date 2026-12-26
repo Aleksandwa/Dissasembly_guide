@@ -88,7 +88,7 @@ transitions:
       - {op: rotate, target: display, note: "tilt up onto repair-tray suction cups after internal clips release"}
     verify: "Display free on all edges, held up by suction cups"
     on_failure: "Battery dented/punctured visible -> STOP"
-    images: [images/apple_d01_bottom_security_screws.jpg, images/apple_d03_heat_pocket.jpg, images/apple_d10_display_gap.jpg, images/apple_d11_adhesive_cutter.jpg, images/apple_d18_max_5_degrees.jpg, images/apple_d20_display_lift.png]
+    images: [images/apple_d01_bottom_security_screws.jpg, images/apple_d03_heat_pocket.jpg, images/apple_d10_display_gap.jpg, images/apple_d11_adhesive_cutter.jpg, images/apple_d18_max_5_degrees.jpg, images/apple_d20_display_lift.jpg]
     sources: [APPLE-IP12#display, IFIXIT-140588#3-21]
     confidence: verified
     conflicts:
@@ -105,10 +105,10 @@ transitions:
       - {op: lift_remove, target: lower_cowling, tool: tweezers}
       - {op: remove_screws, count: 4, drive: micro_stix, location: "upper cowling (trilobe); hold cowling while removing last screw"}
       - {op: lift_remove, target: upper_cowling, tool: tweezers}
-      - {op: disconnect_connector, target: "battery flex cable", method: lift_vertical, tool: black_stick, note: "MUST be first connector (Apple). Bend slightly away from socket (iFixit)."}
+      - {op: disconnect_connector, target: "battery flex cable", method: lift_vertical, direction: "straight up", tool: black_stick, note: "MUST be first connector (Apple). Bend slightly away from socket (iFixit)."}
     verify: "Battery flex lifted clear of socket"
     on_failure: "n/a"
-    images: [images/apple_d20_lower_cowling_screws.jpg, images/apple_d21_upper_cowling_screws.png]
+    images: [images/apple_d20_lower_cowling_screws.jpg, images/apple_d21_upper_cowling_screws.jpg]
     sources: [APPLE-IP12#display, IFIXIT-140588#22-24]
     confidence: conflict
     conflicts:
@@ -120,14 +120,14 @@ transitions:
     requires: [T02_disconnect_battery]
     goal_relevant: bonus_display
     actions:
-      - {op: disconnect_connector, target: "display flex", method: lift_vertical, tool: black_stick}
-      - {op: disconnect_connector, target: "Multi-Touch flex", method: lift_vertical, tool: black_stick}
-      - {op: disconnect_connector, target: "receiver (front sensor) flex", method: lift_vertical, tool: black_stick}
+      - {op: disconnect_connector, target: "display flex", method: lift_vertical, direction: "straight up", tool: black_stick}
+      - {op: disconnect_connector, target: "Multi-Touch flex", method: lift_vertical, direction: "straight up", tool: black_stick}
+      - {op: disconnect_connector, target: "receiver (front sensor) flex", method: lift_vertical, direction: "straight up", tool: black_stick}
       - {op: lift_remove, target: display, note: "hold by edges; place face down on clean surface; do not touch back of display"}
       - {op: peel, target: "residual adhesive around enclosure perimeter (tweezers)"}
     verify: "Display removed"
     on_failure: "n/a"
-    images: [images/apple_d20_display_lift.png]
+    images: [images/apple_d20_display_lift.jpg]
     sources: [APPLE-IP12#display, IFIXIT-140588#25-30]
     confidence: verified
     conflicts: []
@@ -159,7 +159,8 @@ transitions:
       - {op: peel, target: "bottom-right adhesive strip: twist strip around tweezers held close and parallel to battery, pull toward bottom of phone until fully out", note: "do not pull strip against parts or screws"}
       - {op: peel, target: "bottom-left adhesive strip, same method; pull away from Taptic Engine"}
       - {op: rotate, target: repair_tray}
-      - {op: peel, target: "two top adhesive strips; keep tweezers in channel between battery and camera cowling"}
+      - {op: peel, target: "top adhesive strip, 1 of 2; keep tweezers in channel between battery and camera cowling"}
+      - {op: peel, target: "top adhesive strip, 2 of 2; keep tweezers in channel between battery and camera cowling"}
       - {op: inspect, note: "if all 4 strips came out -> lift battery. If >=1 strip out -> lift with black stick only at an insertion point whose strip is fully removed. If all 4 broke -> STOP, do not pry."}
       - {op: lift_remove, target: battery, tool: black_stick, note: "lift just enough to grip; never lever on enclosure edge"}
       - {op: inspect, target: "enclosure damage"}

@@ -13,7 +13,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "all_in_ones",
@@ -28,7 +29,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "baby_monitors",
@@ -43,7 +45,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "blenders",
@@ -58,7 +61,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "blood_pressure_monitors",
@@ -73,7 +77,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "boomboxes",
@@ -88,7 +93,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "calculators",
@@ -103,7 +109,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "camcorders",
@@ -118,7 +125,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "cameras",
@@ -133,7 +141,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "car_key_fobs",
@@ -148,7 +157,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "clock_radios",
@@ -164,7 +174,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "coffee_makers",
@@ -179,7 +190,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "cordless_phones",
@@ -194,7 +206,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "dash_cams",
@@ -209,7 +222,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "desktops",
@@ -224,7 +238,8 @@
    "official"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "docking_stations",
@@ -240,7 +255,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "drones",
@@ -255,7 +271,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "e_readers",
@@ -270,7 +287,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "earbuds",
@@ -285,7 +303,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "electric_kettles",
@@ -300,7 +319,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "electric_scooters",
@@ -315,7 +335,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "electric_shavers",
@@ -330,7 +351,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "electric_skateboards",
@@ -345,7 +367,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "electric_toothbrushes",
@@ -360,7 +383,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "electronic_toys",
@@ -375,7 +399,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "external_drives",
@@ -390,7 +415,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "fans",
@@ -405,7 +431,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "fitness_trackers",
@@ -420,7 +447,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "flashlights",
@@ -435,7 +463,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "food_processors",
@@ -450,7 +479,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "game_consoles",
@@ -465,7 +495,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "game_controllers",
@@ -480,7 +511,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "gps_navigators",
@@ -495,7 +527,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "graphics_cards",
@@ -511,7 +544,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "hair_dryers",
@@ -526,7 +560,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "handheld_consoles",
@@ -541,7 +576,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "headphones",
@@ -556,7 +592,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "item_trackers",
@@ -571,7 +608,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "keyboards",
@@ -586,7 +624,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "kitchen_scales",
@@ -601,7 +640,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "laptops",
@@ -619,7 +659,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -639,7 +680,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -658,7 +700,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -676,7 +719,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -695,7 +739,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -713,7 +758,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "laptops",
@@ -730,7 +776,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full with positions"
  },
  {
   "category": "massage_guns",
@@ -745,7 +792,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "media_players",
@@ -760,7 +808,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "mice",
@@ -775,7 +824,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "mobile_hotspots",
@@ -790,7 +840,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "multimeters",
@@ -805,7 +856,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "music_keyboards",
@@ -820,7 +872,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "music_players",
@@ -835,7 +888,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "network_storage",
@@ -850,7 +904,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "network_switches",
@@ -865,7 +920,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "phones",
@@ -880,7 +936,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "phones",
@@ -899,7 +956,8 @@
    "verified"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "phones",
@@ -918,7 +976,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "phones",
@@ -936,7 +995,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "phones",
@@ -955,7 +1015,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "photo_frames",
@@ -970,7 +1031,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "portable_radios",
@@ -985,7 +1047,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "power_banks",
@@ -1000,7 +1063,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "power_tools",
@@ -1015,7 +1079,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "printers",
@@ -1030,7 +1095,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "projectors",
@@ -1045,7 +1111,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "racing_wheels",
@@ -1061,7 +1128,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "rc_cars",
@@ -1076,7 +1144,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "rice_cookers",
@@ -1091,7 +1160,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "robot_vacuums",
@@ -1106,7 +1176,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "routers",
@@ -1122,7 +1193,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "scanners",
@@ -1137,7 +1209,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "screens",
@@ -1152,7 +1225,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "screens",
@@ -1170,7 +1244,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "screens",
@@ -1188,7 +1263,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "reviewed"
+  "review_status": "reviewed",
+  "readiness": "partial"
  },
  {
   "category": "security_cameras",
@@ -1203,7 +1279,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "set_top_boxes",
@@ -1218,7 +1295,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "smart_displays",
@@ -1233,7 +1311,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "smart_home_hubs",
@@ -1249,7 +1328,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "smart_locks",
@@ -1264,7 +1344,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "smart_speakers",
@@ -1280,7 +1361,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "smartwatches",
@@ -1295,7 +1377,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "solar_lanterns",
@@ -1310,7 +1393,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "soldering_irons",
@@ -1325,7 +1409,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "soundbars",
@@ -1340,7 +1425,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "speakers",
@@ -1355,7 +1441,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "tablets",
@@ -1370,7 +1457,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "thermometers",
@@ -1385,7 +1473,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "thermostats",
@@ -1400,7 +1489,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "toasters",
@@ -1415,7 +1505,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "turntables",
@@ -1430,7 +1521,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "tvs",
@@ -1445,7 +1537,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "ups",
@@ -1460,7 +1553,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "vacuum_cleaners",
@@ -1475,7 +1569,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "video_doorbells",
@@ -1490,7 +1585,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "vr_headsets",
@@ -1506,7 +1602,8 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "partial"
  },
  {
   "category": "walkie_talkies",
@@ -1521,7 +1618,8 @@
    "community"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  },
  {
   "category": "webcams",
@@ -1537,6 +1635,7 @@
    "provisional"
   ],
   "auto_generated": false,
-  "review_status": "checked_against_documents"
+  "review_status": "checked_against_documents",
+  "readiness": "full without positions"
  }
 ]

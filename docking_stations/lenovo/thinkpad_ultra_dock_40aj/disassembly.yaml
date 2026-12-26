@@ -22,6 +22,8 @@ goals:
   final: S04_fully_disassembled
 
 tools:
+  - {id: nut_driver_unsized, description: "Nut driver for hex posts, size not stated: measure the post"}
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
 
@@ -62,7 +64,8 @@ transitions:
     actions:
       - {op: flip, note: "Bottom up"}
       - {op: remove_screws, count: 8, captive: false, drive: not_stated, size: not_stated, location: bottom}
-      - {op: remove_screws, count: 5, captive: false, drive: not_stated, size: not_stated, location: "rear side"}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: not_stated, location: "rear side, between the sockets", note: "The other two of the five in the source are the hex posts below"}
+      - {op: remove_screws, count: 2, captive: false, drive: nut_driver_unsized, size: not_stated, location: "hex posts, one on each side of the VGA socket", note: "Type read from the photo, size not stated"}
       - {op: flip, note: "On its feet"}
     verify: "13 screws in the bin, sorted"
     on_failure: "n/a"
@@ -80,9 +83,9 @@ transitions:
       - {op: pry, target: "cover at the top left corner", tool: plastic_pry}
       - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "under that cover", note: "Not the screw of the key lock"}
       - {op: peel, target: "left half of the ThinkPad logo"}
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "under the logo"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: not_stated, location: "under the logo", note: "Head type read from the photo, size not stated"}
       - {op: pry, target: "ring round the key lock", tool: plastic_pry, note: "Three tabs"}
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "button unit, beside the lock"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: not_stated, location: "button unit, beside the lock", note: "Head type read from the photo, size not stated"}
       - {op: pry, target: "two screw covers on the top", tool: plastic_pry}
       - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: not_stated, location: "under the two covers"}
       - {op: lift_remove, target: "button unit", note: "Springs and sliders inside: note their places"}

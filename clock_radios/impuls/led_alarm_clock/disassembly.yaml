@@ -81,7 +81,10 @@ transitions:
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "display board", note: "Two grippers hold top and bottom"}
       - {op: release_clips, target: "four plastic buttons", note: "All different: note their places"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "radio tuning unit"}
-      - {op: lift_remove, target: "gear in front of the tuning capacitor, small gear, flexible pin rack and its holder"}
+      - {op: lift_remove, target: "gear in front of the tuning capacitor"}
+      - {op: lift_remove, target: "small gear"}
+      - {op: lift_remove, target: "flexible pin rack"}
+      - {op: lift_remove, target: "holder of the pin rack"}
     verify: "Tuning parts in the bin"
     on_failure: "n/a"
     images: [images/ifixit_104213_s3.jpg, images/ifixit_104213_s5.jpg, images/ifixit_104213_s8.jpg]
@@ -97,7 +100,8 @@ transitions:
     actions:
       - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: not_stated, location: "large board"}
       - {op: lift_remove, target: "back of the case"}
-      - {op: lift_remove, target: "grey double gear and switch housing"}
+      - {op: lift_remove, target: "grey double gear"}
+      - {op: lift_remove, target: "switch housing"}
       - {op: flip, target: "large board"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: not_stated, location: "black gear housing, on the back of the board"}
       - {op: lift_remove, target: "black gear housing"}

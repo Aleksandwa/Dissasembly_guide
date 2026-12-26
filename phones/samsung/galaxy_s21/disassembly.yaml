@@ -84,7 +84,7 @@ transitions:
     actions:
       - {op: remove_screws, count: 5, size: "4 mm", drive: phillips_00, location: "motherboard bracket"}
       - {op: release_clips, target: "motherboard bracket (unclip with tweezers, keep attached to charging coil)"}
-      - {op: disconnect_connector, target: "battery press connector", method: lift_vertical, tool: spudger, note: "pry only under connector edge"}
+      - {op: disconnect_connector, target: "battery press connector", method: lift_vertical, direction: "straight up", tool: spudger, note: "pry only under connector edge"}
     verify: "Battery connector lifted"
     on_failure: "n/a"
     images: [images/ifixit_148741_s19.jpg, images/ifixit_148741_s20.jpg, images/ifixit_148741_s21.jpg]
@@ -98,13 +98,18 @@ transitions:
     requires: [T02_disconnect_battery]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "wireless charging coil press connector", method: lift_vertical}
+      - {op: disconnect_connector, target: "wireless charging coil press connector", method: lift_vertical, direction: "straight up", tool: spudger}
       - {op: peel, target: "wireless charging coil (light adhesive) - remove with bracket"}
       - {op: remove_screws, count: 6, size: "4 mm", drive: phillips_00, location: "loudspeaker"}
       - {op: lift_remove, target: loudspeaker}
-      - {op: disconnect_connector, target: "primary + secondary interconnect cables (both ends)", method: lift_vertical}
-      - {op: lift_remove, target: "interconnect cables"}
-      - {op: disconnect_connector, target: "display cable bottom and top press connectors", method: lift_vertical}
+      - {op: disconnect_connector, target: "primary interconnect cable, first end", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "secondary interconnect cable, first end", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "secondary interconnect cable, other end", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "primary interconnect cable, other end", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "secondary interconnect cable"}
+      - {op: lift_remove, target: "primary interconnect cable"}
+      - {op: disconnect_connector, target: "display cable, bottom plug", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "display cable, top plug", method: lift_vertical, direction: "straight up", tool: spudger}
       - {op: lift_remove, target: "display cable (runs over battery)"}
       - {op: peel, tool: ipa, note: "1-2 drops IPA >90 % into gaps around battery perimeter; wait"}
       - {op: pry, tool: suction_cup, note: "suction cup at centre of right edge; pick in widest gap, rotate to long edge; steady pull"}
@@ -120,19 +125,33 @@ transitions:
     from: S3_battery_removed
     to: S20_motherboard_removed
     requires: [T03_remove_battery]
-    note: "iFixit does this with the battery still in place. Here the battery is already out, so the charging coil, display cable and interconnect cables are already unplugged: skip those plugs."
+    note: "iFixit does this with the battery still in place. Here the charging coil, display cable and interconnect cables are already off."
     goal_relevant: bonus_motherboard
     actions:
-      - {op: disconnect_connector, target: "wireless coil, earpiece speaker", method: lift_vertical}
-      - {op: remove_screws, count: 7, size: "4 mm", location: "earpiece speaker to motherboard"}
-      - {op: disconnect_connector, target: "front camera, 5G antenna (orange, green, cable), power button, display, secondary + main interconnect", method: lift_vertical}
-      - {op: remove_screws, count: 1, size: "4 mm", location: "camera bracket / motherboard"}
-      - {op: disconnect_connector, target: "ultra-wide camera, wide+tele camera (remove cameras)", method: lift_vertical}
+      - {op: disconnect_connector, target: "earpiece speaker cable", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: remove_screws, count: 7, drive: phillips_00, size: "4 mm", location: "earpiece speaker to motherboard"}
+      - {op: release_clips, target: "earpiece speaker: pry at its right edge", tool: spudger}
+      - {op: lift_remove, target: "earpiece speaker"}
+      - {op: disconnect_connector, target: "front camera", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "orange 5G antenna cable", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "green 5G antenna cable", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "5G antenna cable at the left edge", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: disconnect_connector, target: "power button cable", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: unroute_cable, target: "power button cable", note: "Bend it aside, never fold it"}
+      - {op: unroute_cable, target: "5G antenna cable at the left edge", note: "Bend it aside, never fold it"}
+      - {op: unroute_cable, target: "orange 5G antenna cable", note: "Bend it aside, never fold it"}
+      - {op: unroute_cable, target: "green 5G antenna cable", note: "Bend it aside, never fold it"}
+      - {op: remove_screws, count: 1, drive: phillips_00, size: "4 mm", location: "camera bracket / motherboard"}
+      - {op: release_clips, target: "motherboard: pry between its bottom right edge and the frame", tool: spudger}
       - {op: lift_remove, target: motherboard}
+      - {op: disconnect_connector, target: "ultra-wide camera, on the loose motherboard", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "ultra-wide camera"}
+      - {op: disconnect_connector, target: "wide and tele camera, on the loose motherboard", method: lift_vertical, direction: "straight up", tool: spudger}
+      - {op: lift_remove, target: "wide and tele camera"}
     verify: "Board out"
     on_failure: "n/a"
     images: []
-    sources: [IFIXIT-148811]
+    sources: ["IFIXIT-148811#24-39"]
     confidence: community
     conflicts: []
 

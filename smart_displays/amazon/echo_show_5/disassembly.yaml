@@ -79,7 +79,11 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: disconnect_connector, target: "red and black power plug", method: jst_pull, direction: "straight out", note: "Look for a lock first"}
-      - {op: disconnect_connector, target: "five ribbons, one at a time", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: disconnect_connector, target: "ribbon 1 of 5: hinge edge, left of the middle", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: disconnect_connector, target: "ribbon 2 of 5: hinge edge, right beside ribbon 1", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: disconnect_connector, target: "ribbon 3 of 5: hinge edge, left corner", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: disconnect_connector, target: "ribbon 4 of 5: middle of the left edge", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
+      - {op: disconnect_connector, target: "ribbon 5 of 5: near the lower left corner", method: zif_flip, direction: "straight out", tool: plastic_pry, note: "Flip the flap, not the socket"}
       - {op: remove_screws, count: 6, captive: false, drive: torx_t6, size: "4 mm", location: motherboard}
       - {op: lift_remove, target: motherboard, direction: "straight up"}
     verify: "Board out"

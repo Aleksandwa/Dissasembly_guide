@@ -94,7 +94,9 @@ transitions:
     requires: [T03_remove_brackets]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: disconnect_connector, target: "fan and light cables, both sides", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
+      - {op: disconnect_connector, target: "red plug at the board edge, SUPRIM side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
+      - {op: disconnect_connector, target: "black plug at the board edge, SUPRIM side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug"}
+      - {op: disconnect_connector, target: "one plug on the other long side", method: jst_pull, direction: "straight out", tool: tweezers, note: "Hold the plug", repeat_until: "no wire between cooler and board"}
       - {op: remove_screws, count: not_stated, captive: false, drive: not_stated, size: not_stated, location: "fan frame: beside the fans"}
       - {op: lift_remove, target: "fan frame"}
       - {op: rotate, target: "circuit board: twist it a few degrees to loosen the paste", note: "Never pry at the chip"}

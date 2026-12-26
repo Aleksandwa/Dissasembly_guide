@@ -78,7 +78,7 @@ transitions:
       - {op: remove_screws, count: 10, size: "4.4 mm", drive: phillips_00, location: "motherboard cover"}
       - {op: pry, tool: opening_pick, target: "motherboard cover from left edge"}
       - {op: lift_remove, target: motherboard_cover}
-      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, tool: spudger}
+      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, direction: "straight up", tool: spudger}
     verify: "Battery disconnected"
     on_failure: "n/a"
     images: [images/ifixit_148528_s9.jpg, images/ifixit_148528_s11.jpg]
@@ -92,7 +92,7 @@ transitions:
     requires: [T02_disconnect_battery]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "interconnect cable", method: lift_vertical}
+      - {op: disconnect_connector, target: "interconnect cable", method: lift_vertical, direction: "straight up"}
       - {op: unroute_cable, target: "bend interconnect cable toward charging port (no sharp fold); tape aside"}
       - {op: peel, tool: ipa, note: "drops into left-edge gap; tilt 45 degrees; wait >= 1 min"}
       - {op: pry, tool: plastic_card, note: "insert at widest gap, slide under battery"}

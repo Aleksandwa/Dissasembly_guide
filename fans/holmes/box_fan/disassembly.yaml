@@ -22,6 +22,7 @@ goals:
   final: S03_fully_disassembled
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
 
 hazards:
@@ -77,9 +78,9 @@ transitions:
     requires: [T02_remove_grilles]
     goal_relevant: primary
     actions:
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "motor mounts to the frame"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: "motor mounts to the frame", note: "Head type read from the photo, size not stated"}
       - {op: lift_remove, target: "frame off the motor"}
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "mounts on the motor"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: "mounts on the motor", note: "Head type read from the photo, size not stated"}
       - {op: lift_remove, target: mounts}
       - {op: slide_out, target: "blade off the motor shaft", note: "The source does not say how it is fixed: look for a clip or nut"}
     verify: "Motor, blade, frame separate"

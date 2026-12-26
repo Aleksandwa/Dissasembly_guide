@@ -80,7 +80,8 @@ transitions:
       - {op: lift_remove, target: "lens cover"}
       - {op: remove_screws, count: 5, captive: false, drive: phillips_0, size: not_stated, location: "metal bracket"}
       - {op: lift_remove, target: "rubber pieces of both microphones"}
-      - {op: lift_remove, target: "metal supports and foot"}
+      - {op: lift_remove, target: "metal supports"}
+      - {op: lift_remove, target: foot}
     verify: "Circuit board visible"
     on_failure: "Look for a missed screw"
     images: [images/ifixit_115077_s3.jpg, images/ifixit_115077_s4.jpg, images/ifixit_115077_s5.jpg]

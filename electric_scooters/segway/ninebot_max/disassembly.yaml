@@ -75,7 +75,7 @@ transitions:
     requires: [T02_remove_base_plate]
     goal_relevant: prerequisite
     actions:
-      - {op: disconnect_connector, target: "every plug between battery and scooter, one at a time", method: jst_pull, direction: "apart, along the wire", note: "Very high energy. Do not let two contacts touch. Colours and locks are not in the source: look first"}
+      - {op: disconnect_connector, target: "one plug between battery and scooter", method: jst_pull, direction: "apart, along the wire", note: "Very high energy. Do not let two contacts touch. Colours and locks are not in the source: look first", repeat_until: "no wire between battery and scooter"}
       - {op: place, target: "insulating tape over the loose battery plug", note: "The battery still holds energy"}
     verify: "No wire between battery and scooter"
     on_failure: "Battery bent, pierced, hot or swollen: STOP, human"

@@ -94,7 +94,7 @@ transitions:
       - {op: remove_screws, count: 4, captive: false, drive: phillips_00, size: "3.2 mm", location: fan}
       - {op: lift_remove, target: fan, note: "Wires may hold it"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_00, size: "1.25 mm", location: "circuit board"}
-      - {op: disconnect_connector, target: "cables on the circuit board, one at a time", method: jst_pull, direction: "out, along the wire", note: "The ionizer cable carries high voltage when powered"}
+      - {op: disconnect_connector, target: "one cable on the circuit board", method: jst_pull, direction: "out, along the wire", note: "The ionizer cable carries high voltage when powered", repeat_until: "no cable left on the circuit board"}
       - {op: lift_remove, target: "circuit board"}
     verify: "Shell empty"
     on_failure: "n/a"

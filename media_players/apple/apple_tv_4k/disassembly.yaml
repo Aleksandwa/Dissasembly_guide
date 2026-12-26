@@ -95,7 +95,9 @@ transitions:
     requires: [T03_remove_heat_sink]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: disconnect_connector, target: "three antenna plugs", method: coax_snap, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "antenna plug, 1 of 3", method: coax_snap, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "antenna plug, 2 of 3", method: coax_snap, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "antenna plug, 3 of 3", method: coax_snap, direction: "straight up", tool: plastic_pry}
       - {op: lift_remove, target: "rubber piece at the front"}
       - {op: remove_screws, count: 2, captive: false, drive: torx_security_t7, size: "3 mm, black", location: "logic board"}
       - {op: remove_screws, count: 2, captive: false, drive: torx_security_t7, size: "4 mm, silver", location: "logic board"}

@@ -104,7 +104,8 @@ transitions:
     goal_relevant: optional
     actions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "4 mm", location: "Wi-Fi board"}
-      - {op: disconnect_connector, target: "two gold antenna plugs", method: coax_snap, direction: "straight up", tool: tweezers}
+      - {op: disconnect_connector, target: "gold antenna plug, 1 of 2", method: coax_snap, direction: "straight up", tool: tweezers}
+      - {op: disconnect_connector, target: "gold antenna plug, 2 of 2", method: coax_snap, direction: "straight up", tool: tweezers}
       - {op: lift_remove, target: "Wi-Fi board"}
     verify: "Board out"
     on_failure: "Cable under it: stop"

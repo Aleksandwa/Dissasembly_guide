@@ -201,7 +201,9 @@ transitions:
     actions:
       - {op: disconnect_connector, target: "storage cable at the system board", method: bail_latch, direction: "-y", tool: esd_tweezers, positions: [[113, 100]], tol_mm: 5, note: "Swing the metal bar up first, then slide the plug out flat"}
       - {op: lift_remove, target: "drive or carrier with its cable", direction: "raise the left side by its tab, then out toward -x and up"}
-      - {op: slide_out, target: "drive out of its connector, then pull off the two side rails", variant: "2.5-inch drive"}
+      - {op: slide_out, target: "drive out of its connector", variant: "2.5-inch drive"}
+      - {op: slide_out, target: "left side rail off the drive", variant: "2.5-inch drive"}
+      - {op: slide_out, target: "right side rail off the drive", variant: "2.5-inch drive"}
       - {op: remove_screws, count: 2, unlocated: 2, captive: false, drive: phillips_1, size: M2x3, variant: "M.2 SSD", location: "cover of the metal carrier"}
       - {op: remove_screws, count: 1, unlocated: 1, captive: false, drive: phillips_1, size: M2x3, variant: "M.2 SSD", location: "free end of the SSD inside the carrier"}
       - {op: slide_out, target: "M.2 SSD", direction: "away from its socket, flat", variant: "M.2 SSD"}
@@ -219,10 +221,12 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: rotate, target: "black film flap over the WLAN card", note: "Fold back"}
-      - {op: disconnect_connector, target: "WLAN antenna plugs: grey (MAIN, 2) and black (AUX, 1)", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "WLAN antenna plug, grey (MAIN, 2)", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "WLAN antenna plug, black (AUX, 1)", method: coax_snap, direction: "+z", tool: esd_tweezers}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[34, 175]], tol_mm: 5, note: "Bin: WLAN"}
       - {op: slide_out, target: "WLAN card", direction: "+y", note: "The free end springs up a little"}
-      - {op: disconnect_connector, target: "WWAN antenna plugs: orange (MAIN) and blue (AUX)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: disconnect_connector, target: "WWAN antenna plug, orange (MAIN)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: disconnect_connector, target: "WWAN antenna plug, blue (AUX)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[24, 118]], tol_mm: 5, variant: "WWAN card or M.2 SSD in this slot. Skip if the slot is empty"}
       - {op: slide_out, target: "WWAN card or SSD", direction: "-x", variant: "WWAN card or M.2 SSD in this slot"}
     verify: "Both sockets empty"
@@ -314,13 +318,14 @@ transitions:
       - {op: flip, tool: rim_fixture, note: "Keyboard side up, hinge edge away. Coordinates: see when_flipped"}
       - {op: slide_out, target: "keyboard", direction: "+y", note: "Push HARD toward the hinge with flat fingers on the keys. It moves only a few mm and frees the latches at its front edge"}
       - {op: rotate, target: "keyboard: raise the front edge, then turn it over", note: "TWO RIBBONS are still attached underneath. Lay it down upside down, do not pull it away"}
-      - {op: disconnect_connector, target: "2 ribbons under the keyboard", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat, away from its socket"}
+      - {op: disconnect_connector, target: "ribbon under the keyboard, 1 of 2", method: zif_flip, direction: "flat, away from the socket, toward the front edge (palm rest)", tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat, away from its socket"}
+      - {op: disconnect_connector, target: "ribbon under the keyboard, 2 of 2", method: zif_flip, direction: "flat, away from the socket, toward the front edge (palm rest)", tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat, away from its socket"}
       - {op: lift_remove, target: "keyboard", direction: "+z"}
       - {op: flip, tool: rim_fixture, note: "Bottom side up again. Matches coordinate_frame"}
     verify: "Keyboard out, no ribbon torn"
     on_failure: "Keyboard does not slide: the two middle cover screws are not fully loose"
     images: []
-    sources: ["LEN-T480-HMM#p81-82"]
+    sources: ["LEN-T480-HMM#p81-83"]
     confidence: official
     conflicts: []
 
@@ -332,8 +337,10 @@ transitions:
     actions:
       - {op: disconnect_connector, target: "speaker plug, left", method: jst_pull, direction: "-x", tool: esd_tweezers, positions: [[30, 95]], tol_mm: 5}
       - {op: disconnect_connector, target: "power-button ribbon, rear left", method: zif_flip, direction: "+y", tool: esd_tweezers, positions: [[55, 172]], tol_mm: 5}
-      - {op: disconnect_connector, target: "trackpad ribbon and, beside it to the right, fingerprint ribbon, both at the front edge of the board", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[66, 99], [79, 100]], tol_mm: 5}
-      - {op: disconnect_connector, target: "smart-card and NFC ribbons at the front edge, right, if fitted", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[240, 81], [251, 81]], tol_mm: 5}
+      - {op: disconnect_connector, target: "trackpad ribbon, front edge of the board, the left one", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[66, 99]], tol_mm: 5}
+      - {op: disconnect_connector, target: "fingerprint ribbon, front edge of the board, the right one", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[79, 100]], tol_mm: 5}
+      - {op: disconnect_connector, target: "smart-card ribbon, front edge, right area, the left one", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[240, 81]], tol_mm: 5, variant: "if fitted"}
+      - {op: disconnect_connector, target: "NFC ribbon, front edge, right area, the right one", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[251, 81]], tol_mm: 5, variant: "if fitted"}
       - {op: inspect, target: "whole board edge", check: "Everything loose: storage, screen, camera, speaker, coin cell, power button, trackpad, fingerprint, smart card, NFC, battery. Antenna wires lie clear"}
       - {op: remove_screws, count: 6, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[28, 218], [102, 171], [185, 174], [140, 93], [263, 79], [10, 74]], tol_mm: 5, note: "Bin: board"}
       - {op: lift_remove, target: "system board", direction: "+z", note: "Tilt as needed so the port sockets leave the side walls. Hold by the edges. Padded ESD mat"}
@@ -381,7 +388,7 @@ transitions:
     requires: [T05_remove_battery, T14_remove_system_board]
     goal_relevant: optional
     actions:
-      - {op: disconnect_connector, target: "ribbon at the trackpad", method: zif_flip, tool: esd_tweezers, positions: [[160, 50]], tol_mm: 6, note: "Latch up, pull the ribbon out flat, away from its socket"}
+      - {op: disconnect_connector, target: "ribbon at the trackpad", method: zif_flip, direction: "-y", tool: esd_tweezers, positions: [[160, 50]], tol_mm: 6, note: "Latch up, pull the ribbon out flat, away from its socket"}
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2x2.8, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[148, 52], [220, 52], [151, 22], [217, 22]], tol_mm: 5}
       - {op: lift_remove, target: "trackpad", direction: "-z: it drops out through the TOP of the laptop. Support it from below"}
     verify: "Trackpad out"
@@ -400,8 +407,10 @@ transitions:
       - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[271, 71], [313, 6]], tol_mm: 5, note: "Smart-card reader or its dummy plate, front right"}
       - {op: lift_remove, target: "smart-card reader or dummy plate", direction: "+z"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2x3, head: "flat, nylon-coated", color: black, torque_nm: 0.181, positions: [[6, 72]], tol_mm: 5, note: "Fingerprint bracket"}
-      - {op: lift_remove, target: "fingerprint bracket, then the reader with its ribbon", direction: "+z"}
-      - {op: peel, target: "tape over the NFC module, then lift the module out", variant: "NFC models"}
+      - {op: lift_remove, target: "fingerprint bracket", direction: "+z"}
+      - {op: lift_remove, target: "fingerprint reader with its ribbon", direction: "+z"}
+      - {op: peel, target: "tape over the NFC module", variant: "NFC models"}
+      - {op: lift_remove, target: "NFC module", variant: "NFC models"}
     verify: "Base holds no more electronics"
     on_failure: "n/a"
     images: [images/ifixit_fingerprint_bracket.jpg]
@@ -416,7 +425,8 @@ transitions:
     goal_relevant: bonus_display
     note: "Works on the lid from T12. Lid lies flat, screen up, hinges toward you."
     actions:
-      - {op: release_clips, target: "bezel sheet around the screen, and the camera shutter if fitted", tool: plastic_pry, note: "Clips all round. The bottom edge is also glued: do it last. A new bezel is needed after removal (HMM)"}
+      - {op: release_clips, target: "bezel sheet around the screen", tool: plastic_pry, note: "Clips all round. The bottom edge is also glued: do it last. A new bezel is needed after removal (HMM)"}
+      - {op: lift_remove, target: "camera shutter", variant: "if fitted"}
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2x2.5, head: "small, nylon-coated", color: silver, torque_nm: 0.181, location: "the four corners of the panel", variant: "HD, FHD and touch panels. The WQHD panel has no screws: skip"}
       - {op: rotate, target: "LCD panel: raise its TOP edge and turn it over toward you", note: "Cable still attached at the back"}
       - {op: peel, target: "tape over the cable connector on the back of the panel"}
@@ -438,14 +448,15 @@ transitions:
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: M2.5x2.5, head: "flat, nylon-coated", color: silver, torque_nm: 0.293, location: "2 per hinge, in the two lower corners of the lid"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: M2x2.5, unlocated: 2, variant: "WQHD models only", location: "one more per hinge"}
       - {op: lift_remove, target: "both hinges"}
-      - {op: disconnect_connector, target: "ribbon at the camera / microphone module, top middle", method: zif_flip, tool: esd_tweezers, variant: "models with camera", note: "Pull out flat, away from the socket"}
+      - {op: disconnect_connector, target: "ribbon at the camera / microphone module, top middle", method: zif_flip, direction: "flat, away from the top edge of the lid, toward the hinges", tool: esd_tweezers, variant: "models with camera", note: "Pull out flat, away from the socket"}
       - {op: lift_remove, target: "camera / microphone module", tool: plastic_pry, note: "Stuck down"}
       - {op: peel, target: "screen and camera cables: glued flat strips on the lid"}
-      - {op: peel, target: "antenna foils at the top edge, then the antenna cables along the sides"}
+      - {op: peel, target: "one antenna foil at the top edge", repeat_until: "no foil left at the top edge"}
+      - {op: peel, target: "one antenna cable along the side", repeat_until: "no antenna cable left on the lid"}
     verify: "Only the bare lid cover is left"
     on_failure: "n/a"
     images: [images/ifixit_panel_screws.jpg]
-    sources: ["LEN-T480-HMM#p102-103"]
+    sources: ["LEN-T480-HMM#p102-105"]
     confidence: official
     conflicts: []
 

@@ -96,7 +96,8 @@ transitions:
     actions:
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "load cell mount"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_2, size: not_stated, location: "load cell on its bracket"}
-      - {op: lift_remove, target: "bracket and spacer plate"}
+      - {op: lift_remove, target: bracket}
+      - {op: lift_remove, target: "spacer plate"}
     verify: "Base empty"
     on_failure: "n/a"
     images: [images/ifixit_137064_s7.jpg, images/ifixit_137064_s8.jpg]

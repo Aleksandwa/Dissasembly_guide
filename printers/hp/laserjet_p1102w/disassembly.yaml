@@ -54,7 +54,8 @@ transitions:
       - {op: unplug_ac, target: "mains plug"}
       - {op: disconnect_peripherals, target: "USB cable"}
       - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
-      - {op: lift_remove, target: "paper and toner cartridge", note: "Keep the cartridge level and dark: toner is a fine dust. The source does not describe this step"}
+      - {op: lift_remove, target: paper}
+      - {op: lift_remove, target: "toner cartridge", note: "Keep the cartridge level and dark: toner is a fine dust. The source does not describe this step"}
     verify: "No cable, no cartridge, housing cool"
     on_failure: "Toner spilled: no normal vacuum cleaner"
     images: []
@@ -119,7 +120,8 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: remove_screws, count: 3, captive: false, drive: phillips_1, size: "6 mm", location: "main board"}
-      - {op: disconnect_connector, target: "two ribbon cables", method: zif_flip, direction: "straight out", tool: tweezers, note: "Very fragile. The source does not show a latch: look for one first"}
+      - {op: disconnect_connector, target: "ribbon cable, 1 of 2", method: zif_flip, direction: "straight out", tool: tweezers, note: "Very fragile. The source does not show a latch: look for one first"}
+      - {op: disconnect_connector, target: "ribbon cable, 2 of 2", method: zif_flip, direction: "straight out", tool: tweezers, note: "Very fragile. The source does not show a latch: look for one first"}
       - {op: release_clips, target: "small black notch that holds the board"}
       - {op: lift_remove, target: "main board"}
     verify: "Board out"
@@ -140,7 +142,8 @@ transitions:
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: not_stated, location: "under the panel"}
       - {op: lift_remove, target: "two large gears at the top", tool: tweezers, note: "Photograph their places first"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: not_stated, location: "belt tensioner"}
-      - {op: lift_remove, target: "tensioner, then the loose belt", tool: tweezers}
+      - {op: lift_remove, target: "belt tensioner", tool: tweezers}
+      - {op: lift_remove, target: "loose belt", tool: tweezers}
     verify: "Gears and belt out"
     on_failure: "n/a"
     images: [images/ifixit_115183_s9.jpg, images/ifixit_115183_s11.jpg]

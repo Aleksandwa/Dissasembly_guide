@@ -218,7 +218,8 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: peel, target: "clear film over the antenna plugs on the Wi-Fi card"}
-      - {op: disconnect_connector, target: "2 antenna plugs, black and grey wire", method: coax_snap, direction: "+z", tool: esd_tweezers, positions: [[128, 145], [128, 140]], tol_mm: 3}
+      - {op: disconnect_connector, target: "antenna plug, 1 of 2 (black and grey wire, which is which is not shown)", method: coax_snap, direction: "+z", tool: esd_tweezers, positions: [[128, 145]], tol_mm: 3}
+      - {op: disconnect_connector, target: "antenna plug, 2 of 2", method: coax_snap, direction: "+z", tool: esd_tweezers, positions: [[128, 140]], tol_mm: 3}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: M1.98x3, positions: [[126, 135]], tol_mm: 3}
       - {op: slide_out, target: "Wi-Fi card", direction: "-x (toward the fan)", note: "Lift the screw end slightly first"}
     verify: "Socket empty"
@@ -462,7 +463,8 @@ transitions:
       - {op: lift_remove, target: "2 square microphone rubbers at the top edge", tool: esd_tweezers}
       - {op: lift_remove, target: "camera shutter, top middle", tool: esd_tweezers}
       - {op: disconnect_connector, target: "camera ribbon marked 'Camera'", method: zif_flip, direction: "away from the top edge, flat", tool: esd_tweezers}
-      - {op: lift_remove, target: "camera, then the sensor board with its cable", tool: plastic_pry}
+      - {op: lift_remove, target: camera, tool: plastic_pry}
+      - {op: lift_remove, target: "sensor board with its cable", tool: plastic_pry}
       - {op: remove_screws, count: 6, captive: false, drive: phillips_0, size: M2x2, location: "3 per hinge, in the two lower corners of the lid"}
       - {op: lift_remove, target: "both hinges"}
     verify: "Bare lid with only the glued antennas left. Lenovo has no removal step for the antennas"

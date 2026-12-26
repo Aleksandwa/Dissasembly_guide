@@ -50,7 +50,8 @@ transitions:
       - {op: unplug_ac, target: "mains cable"}
       - {op: eject_tray, target: "CD and cassette"}
       - {op: flip, note: "Upside down"}
-      - {op: lift_remove, target: "battery cover and all batteries"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: "all batteries"}
       - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
     verify: "Battery bay empty, no cable"
     on_failure: "Leaking cells: gloves, human"
@@ -85,8 +86,13 @@ transitions:
     actions:
       - {op: rotate, target: "top: lift it a little", note: "Many wires join top and board"}
       - {op: inspect, target: wires, check: "Photo of every plug"}
-      - {op: disconnect_connector, target: "three red-white, one white and one black wire set at the board", method: jst_pull, direction: "straight out", note: "Hold the plug"}
-      - {op: disconnect_connector, target: "two ribbons at the board", method: zif_flip, direction: "straight out", note: "The source does not show a latch: look first"}
+      - {op: disconnect_connector, target: "red and white wire set at the board, 1 of 3", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "red and white wire set at the board, 2 of 3", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "red and white wire set at the board, 3 of 3", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "white wire set at the board", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "black wire set at the board", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "ribbon at the board, 1 of 2", method: zif_flip, direction: "straight out", note: "The source does not show a latch: look first"}
+      - {op: disconnect_connector, target: "ribbon at the board, 2 of 2", method: zif_flip, direction: "straight out", note: "The source does not show a latch: look first"}
       - {op: lift_remove, target: top}
     verify: "Board visible, no wire to the top"
     on_failure: "n/a"

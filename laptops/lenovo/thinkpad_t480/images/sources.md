@@ -17,3 +17,5 @@
 | `ifixit_panel_screws.jpg` (iFixit image tCRpPtvtpnbr5fwT) | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T480+LCD+Screen+Replacement/140589 |
 
 iFixit images: CC BY-NC-SA 3.0 (credit iFixit). HMM pages: © Lenovo.
+
+Photos that were identical in two guides are stored once. Removed copies (same file as): `ifixit_139942_s1.jpg` = `ifixit_139940_s1.jpg`, `ifixit_139942_s2.jpg` = `ifixit_139940_s2.jpg`, `ifixit_139942_s3.jpg` = `ifixit_139940_s3.jpg`, `ifixit_139942_s4.jpg` = `ifixit_139940_s4.jpg`.

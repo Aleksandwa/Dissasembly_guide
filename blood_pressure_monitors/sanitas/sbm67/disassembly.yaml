@@ -22,6 +22,7 @@ goals:
   final: S03_end_of_sources
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
 
@@ -44,7 +45,8 @@ transitions:
     actions:
       - {op: power_off}
       - {op: disconnect_peripherals, target: "cuff and its air hose"}
-      - {op: lift_remove, target: "battery cover and batteries"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: batteries}
     verify: "Battery bay empty"
     on_failure: "Leaking cells: gloves, human"
     images: [images/ifixit_199501_s1.jpg]
@@ -59,7 +61,7 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: peel, target: "two lower rubber feet"}
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "two in the battery bay, two under the feet", note: "Phillips, size not stated"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: "two in the battery bay, two under the feet", note: "The source says Phillips, size not stated. Phillips, size not stated"}
       - {op: flip, note: "Screen up"}
       - {op: release_clips, target: "six clips round the display", tool: plastic_pry}
       - {op: lift_remove, target: "upper case"}

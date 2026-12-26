@@ -102,7 +102,7 @@ transitions:
     actions:
       - {op: disconnect_connector, target: "front button cable", method: jst_pull, direction: "straight out of the socket", note: "No lock"}
       - {op: slide_out, target: "metal cover over the lamp plugs", direction: "against the arrow stamped on it"}
-      - {op: disconnect_connector, target: "lamp (CCFL) plugs, one at a time", method: jst_pull, direction: "straight out of the socket", note: "Hold the plug, not the wire. No lock, tight fit. High voltage when powered"}
+      - {op: disconnect_connector, target: "one lamp (CCFL) plug", method: jst_pull, direction: "straight out of the socket", note: "Hold the plug, not the wire. No lock, tight fit. High voltage when powered", repeat_until: "no lamp wire left on the board"}
       - {op: slide_out, target: "thin metal cover over the picture (LVDS) cable", direction: "against the arrow stamped on it", note: "Bends easily"}
       - {op: disconnect_connector, target: "picture (LVDS) cable", method: lift_vertical, direction: "straight up", note: "Hold the plug, never the wires. No lock"}
     verify: "Button, lamp and picture sockets are empty"

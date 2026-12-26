@@ -103,7 +103,9 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: remove_screws, count: not_stated, target: "metal shield over boards"}
-      - {op: disconnect_connector, target: "AC inlet wires, LED backlight driver cable, power-to-main-board harness", method: jst_pull}
+      - {op: disconnect_connector, target: "mains inlet wires", method: jst_pull}
+      - {op: disconnect_connector, target: "LED backlight driver cable", method: jst_pull}
+      - {op: disconnect_connector, target: "harness from power board to main board", method: jst_pull}
       - {op: remove_screws, count: not_stated, target: "power board", note: "ZR24w: 6 screws hold M/B and P/I boards together"}
       - {op: lift_remove, target: power_board}
     verify: "Power board out"
@@ -120,7 +122,8 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: disconnect_connector, target: "LVDS/eDP cable to panel", method: pull_tab}
-      - {op: disconnect_connector, target: "button/OSD board ribbon, USB hub cable", method: pull_tab}
+      - {op: disconnect_connector, target: "button/OSD board ribbon", method: pull_tab}
+      - {op: disconnect_connector, target: "USB hub cable", method: pull_tab}
       - {op: remove_screws, count: not_stated, target: "main board + connector jack screws"}
       - {op: lift_remove, target: main_board}
     verify: "Main board out"
@@ -141,7 +144,8 @@ transitions:
       - {op: lift_remove, target: "metal chassis"}
       - {op: release_clips, target: "front bezel snaps", tool: plastic_pry}
       - {op: lift_remove, target: "LCD module (LG LM240WU8-SLA1)"}
-      - {op: lift_remove, target: "button board and lens"}
+      - {op: lift_remove, target: "button board"}
+      - {op: lift_remove, target: "button lens"}
     verify: "Panel, bezel, buttons, chassis separated"
     on_failure: "n/a"
     images: []

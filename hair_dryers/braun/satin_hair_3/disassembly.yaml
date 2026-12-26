@@ -66,7 +66,8 @@ transitions:
       - {op: pry, target: "snap-fits of the front cap, one at a time", tool: plastic_pry, start_at: "cord end", path: "round the case, handle corner last", note: "Leave picks in the gap: they close again"}
       - {op: slide_out, target: "grey cord protector", direction: "down the cord"}
       - {op: lift_remove, target: "front cap"}
-      - {op: lift_remove, target: "sliders and button", tool: tweezers, note: "They fit only through the wide part of the slit"}
+      - {op: lift_remove, target: "one slider", tool: tweezers, note: "They fit only through the wide part of the slit", repeat_until: "no slider left in the slit"}
+      - {op: lift_remove, target: button, tool: tweezers, note: "They fit only through the wide part of the slit"}
     verify: "Second screw visible"
     on_failure: "No force. Go back along the seam"
     images: [images/ifixit_104458_s1.jpg, images/ifixit_104458_s3.jpg, images/ifixit_104458_s4.jpg]

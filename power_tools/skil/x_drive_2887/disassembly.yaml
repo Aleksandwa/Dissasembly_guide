@@ -133,7 +133,7 @@ transitions:
     goal_relevant: optional
     actions:
       - {op: inspect, target: wires, check: "Photo of every wire"}
-      - {op: disconnect_connector, target: "all wires on the trigger", method: jst_pull, direction: "straight off", tool: pliers}
+      - {op: disconnect_connector, target: "one wire on the trigger", method: jst_pull, direction: "straight off", tool: pliers, repeat_until: "no wire left on the trigger"}
       - {op: lift_remove, target: trigger}
     verify: "Trigger out"
     on_failure: "n/a"

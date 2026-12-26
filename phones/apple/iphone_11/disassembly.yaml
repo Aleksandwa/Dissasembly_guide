@@ -179,7 +179,12 @@ transitions:
     actions:
       - {op: peel, target: "three black glue tabs at the bottom edge off the battery", tool: tweezers, note: "Blunt tool only"}
       - {op: peel, target: "bottom glue strips, one at a time: pull slowly until each slides out", direction: "toward the bottom of the phone", note: "Flat, low angle, no twist. Do not press on the battery"}
-      - {op: peel, target: "three tabs at the top edge, then their strips, one at a time", direction: "toward the top of the phone", note: "Hold the battery at the last strip: it can jump out. Do not touch the Face ID parts"}
+      - {op: peel, target: "glue tab at the top edge, 1 of 3", direction: "up, off the battery"}
+      - {op: peel, target: "glue tab at the top edge, 2 of 3", direction: "up, off the battery"}
+      - {op: peel, target: "glue tab at the top edge, 3 of 3", direction: "up, off the battery"}
+      - {op: peel, target: "glue strip at the top edge, 1 of 3: pull slowly", direction: "toward the top of the phone", note: "Hold the battery at the last strip: it can jump out. Do not touch the Face ID parts"}
+      - {op: peel, target: "glue strip at the top edge, 2 of 3: pull slowly", direction: "toward the top of the phone", note: "Hold the battery at the last strip: it can jump out. Do not touch the Face ID parts"}
+      - {op: peel, target: "glue strip at the top edge, 3 of 3: pull slowly", direction: "toward the top of the phone", note: "Hold the battery at the last strip: it can jump out. Do not touch the Face ID parts"}
       - {op: inspect, target: "glue strips", check: "All 6 out. A broken strip: next action"}
       - {op: place, target: "a few drops of solvent beside the broken strip", tool: ipa, variant: "only if a strip broke", note: "Wait 1 minute. The battery must come up with almost no force"}
       - {op: lift_remove, target: battery, note: "Fire-safe bin. Never use it again"}
@@ -199,7 +204,8 @@ transitions:
       - {op: remove_screws, count: 1, captive: false, drive: phillips_000, size: "1.4 mm", location: "rear camera cover"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_000, size: "1.3 mm", location: "rear camera cover"}
       - {op: rotate, target: "camera cover: lift the edge nearest the battery, then unhook it"}
-      - {op: disconnect_connector, target: "two camera plugs", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "camera plug, 1 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "camera plug, 2 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
       - {op: pry, target: camera, tool: plastic_pry, start_at: "bottom right corner, against the frame"}
       - {op: lift_remove, target: camera}
     verify: "Camera out"
@@ -236,7 +242,8 @@ transitions:
     requires: [T09_remove_sim_reader]
     goal_relevant: prerequisite
     actions:
-      - {op: disconnect_connector, target: "two front camera plugs", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "front camera plug, 1 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "front camera plug, 2 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
       - {op: lift_remove, target: "front camera unit", note: "Paired with this logic board: keep them together"}
     verify: "Unit out"
     on_failure: "n/a"
@@ -253,8 +260,9 @@ transitions:
     actions:
       - {op: remove_screws, count: 2, captive: false, drive: standoff, size: "3.2 mm", location: "upper cable bracket"}
       - {op: lift_remove, target: "upper cable bracket", tool: tweezers}
-      - {op: disconnect_connector, target: "volume, power and silent switch plugs", method: lift_vertical, direction: "straight up", tool: plastic_pry}
-      - {op: disconnect_connector, target: "Lightning port and wireless charging plugs", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "one plug of the volume, power and silent switch cable", method: lift_vertical, direction: "straight up", tool: plastic_pry, repeat_until: "no plug of these switches left on the board"}
+      - {op: disconnect_connector, target: "Lightning port plug", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "wireless charging plug", method: lift_vertical, direction: "straight up", tool: plastic_pry}
       - {op: inspect, target: "whole edge of the logic board", check: "No cable left on it"}
       - {op: lift_remove, target: "logic board", direction: "straight up", note: "Hold by the edges"}
     verify: "Board out, no cable torn"

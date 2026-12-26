@@ -191,7 +191,10 @@ transitions:
       - {op: unroute_cable, target: "left speaker, SATA and power cables out of their clip"}
       - {op: disconnect_connector, target: "FaceTime camera cable", method: bail_latch, direction: "straight out", note: "Flip the metal bracket up. Very delicate"}
       - {op: remove_screws, count: 2, captive: false, drive: torx_t5, size: "4.0 mm", location: "holder of the antenna plugs on the AirPort card"}
-      - {op: disconnect_connector, target: "four antenna plugs", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug, 1 of 4", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug, 2 of 4", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug, 3 of 4", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug, 4 of 4", method: coax_snap, direction: "straight up"}
       - {op: disconnect_connector, target: "right speaker cable", method: jst_pull, direction: "straight down"}
       - {op: disconnect_connector, target: "headphone jack cable", method: lift_vertical, direction: "straight up", tool: plastic_pry}
       - {op: peel, target: "tape on the exhaust duct"}
@@ -232,7 +235,8 @@ transitions:
       - {op: slide_out, target: "memory module", direction: "away from the socket, at 30 degrees"}
       - {op: peel, target: "four black stickers over the heat sink screws"}
       - {op: remove_screws, count: 4, captive: false, drive: torx_t10, size: not_stated, location: "heat sink spring, from the back of the board", note: "One turn at a time, crosswise"}
-      - {op: lift_remove, target: "spring and bracket"}
+      - {op: lift_remove, target: spring}
+      - {op: lift_remove, target: bracket}
       - {op: loosen_screws, count: 3, captive: true, drive: torx_t8, size: not_stated, location: "heat sink over the graphics chip"}
       - {op: remove_screws, count: 2, captive: false, drive: torx_t8, size: "5.4 mm", location: "heat pipe"}
       - {op: lift_remove, target: "heat sink", note: "The processor often sticks to it. Do not let it fall"}

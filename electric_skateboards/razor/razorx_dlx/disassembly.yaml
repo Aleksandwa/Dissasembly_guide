@@ -125,7 +125,9 @@ transitions:
       - {op: disconnect_connector, target: "DC plug, two wires", method: jst_pull, direction: "straight out"}
       - {op: disconnect_connector, target: "power button plug, four wires", method: jst_pull, direction: "straight out"}
       - {op: disconnect_connector, target: "hall sensor plug, six wires", method: jst_pull, direction: "straight out"}
-      - {op: disconnect_connector, target: "three green motor plugs", method: jst_pull, direction: "apart, along the wire", note: "Tight. Hold both housings"}
+      - {op: disconnect_connector, target: "green motor plug, 1 of 3", method: jst_pull, direction: "apart, along the wire", note: "Tight. Hold both housings"}
+      - {op: disconnect_connector, target: "green motor plug, 2 of 3", method: jst_pull, direction: "apart, along the wire", note: "Tight. Hold both housings"}
+      - {op: disconnect_connector, target: "green motor plug, 3 of 3", method: jst_pull, direction: "apart, along the wire", note: "Tight. Hold both housings"}
       - {op: lift_remove, target: "control board"}
     verify: "Plastic housing empty"
     on_failure: "n/a"

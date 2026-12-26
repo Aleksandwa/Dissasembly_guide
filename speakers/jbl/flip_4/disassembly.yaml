@@ -96,7 +96,7 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: rotate, target: "end cap away from the USB port: twist it", variant: "newer version, no screws in the cap"}
-      - {op: remove_screws, count: not_stated, captive: false, drive: phillips_1, size: "9 mm", location: "end cap away from the USB port", variant: "older version, screws in the cap"}
+      - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: "9 mm", location: "end cap away from the USB port", variant: "older version, screws in the cap", note: "Count read from the photo"}
       - {op: lift_remove, target: "end cap"}
       - {op: remove_screws, count: 2, captive: false, drive: phillips_1, size: "11 mm", location: "battery cover"}
       - {op: lift_remove, target: "battery cover"}

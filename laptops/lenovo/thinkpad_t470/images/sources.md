@@ -24,3 +24,5 @@
 | `ifixit_fingerprint_bracket.jpg` (iFixit image qHQ2rrMaSGuEMQdy) | https://www.ifixit.com/Guide/Lenovo+ThinkPad+T470+Fingerprint+Reader+Replacement/141288 |
 
 iFixit images: CC BY-NC-SA 3.0 (credit iFixit). HMM pages: © Lenovo.
+
+Photos that were identical in two guides are stored once. Removed copies (same file as): `ifixit_141262_s1.jpg` = `ifixit_140359_s1.jpg`, `ifixit_141262_s2.jpg` = `ifixit_140359_s2.jpg`, `ifixit_141262_s3.jpg` = `ifixit_140359_s3.jpg`, `ifixit_141262_s4.jpg` = `ifixit_140359_s4.jpg`, `ifixit_141262_s5.jpg` = `ifixit_140359_s5.jpg`.

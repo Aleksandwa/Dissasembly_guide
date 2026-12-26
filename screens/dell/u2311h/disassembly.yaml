@@ -106,7 +106,9 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: remove_screws, count: not_stated, target: "metal shield"}
-      - {op: disconnect_connector, target: "4 CCFL lamp connectors (high voltage), AC inlet, harness to main board", method: jst_pull}
+      - {op: disconnect_connector, target: "one CCFL lamp plug (high voltage)", method: jst_pull, repeat_until: "no lamp wire left on the board"}
+      - {op: disconnect_connector, target: "mains inlet", method: jst_pull}
+      - {op: disconnect_connector, target: "harness to the main board", method: jst_pull}
       - {op: remove_screws, count: not_stated, target: "power/inverter board"}
       - {op: lift_remove, target: power_board}
     verify: "Board out"
@@ -122,7 +124,9 @@ transitions:
     requires: [T03_remove_power_board]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: disconnect_connector, target: "LVDS cable, OSD button cable, USB hub cable", method: pull_tab}
+      - {op: disconnect_connector, target: "LVDS cable", method: pull_tab}
+      - {op: disconnect_connector, target: "OSD button cable", method: pull_tab}
+      - {op: disconnect_connector, target: "USB hub cable", method: pull_tab}
       - {op: remove_screws, count: not_stated, drive: hex_5mm, target: "DVI/VGA jack screws"}
       - {op: remove_screws, count: not_stated, target: "main board"}
       - {op: lift_remove, target: main_board}

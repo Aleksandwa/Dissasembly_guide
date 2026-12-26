@@ -45,7 +45,8 @@ transitions:
     actions:
       - {op: power_off}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "5 mm", location: "battery cover, between the rear wheels"}
-      - {op: lift_remove, target: "battery cover and batteries"}
+      - {op: lift_remove, target: "battery cover"}
+      - {op: lift_remove, target: batteries}
     verify: "Battery bay empty"
     on_failure: "Leaking cells: gloves, human"
     images: [images/ifixit_37068_s1.jpg]

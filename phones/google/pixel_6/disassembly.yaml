@@ -73,7 +73,7 @@ transitions:
       - {op: pry, tool: opening_pick, path: "bottom -> bottom-left corner -> left edge -> top (2-3 mm near camera) -> right edge; leave picks in; reheat 1-2 min if adhesive cools"}
       - {op: rotate, target: screen, note: "open right side to the left like a book; do not strain display cable"}
       - {op: lift_remove, target: "metal bracket over display connector", tool: tweezers}
-      - {op: disconnect_connector, target: "display flex cable", method: lift_vertical, tool: spudger}
+      - {op: disconnect_connector, target: "display flex cable", method: lift_vertical, direction: "straight up", tool: spudger}
       - {op: lift_remove, target: screen, note: "edges only; soft cloth"}
     verify: "Screen removed"
     on_failure: "Pick blocked = too deep (clips) -> withdraw"
@@ -93,7 +93,7 @@ transitions:
       - {op: remove_screws, count: 8, size: "4.8 mm", drive: torx_t3, location: "motherboard cover"}
       - {op: remove_screws, count: 1, size: "2.4 mm", drive: torx_t3, location: "motherboard cover"}
       - {op: lift_remove, target: motherboard_cover}
-      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, tool: spudger}
+      - {op: disconnect_connector, target: "battery cable", method: lift_vertical, direction: "straight up", tool: spudger}
     verify: "Battery disconnected"
     on_failure: "n/a"
     images: [images/ifixit_148797_s18.jpg, images/ifixit_148797_s20.jpg, images/ifixit_148797_s22.jpg]

@@ -91,7 +91,7 @@ transitions:
     goal_relevant: prerequisite
     actions:
       - {op: disconnect_connector, target: "front Wi-Fi antenna cable at the Wi-Fi card", method: coax_snap, direction: "straight up", variant: "models with a front antenna"}
-      - {op: disconnect_connector, target: "storage drive cables at the system board", method: jst_pull, direction: "straight out of the socket", note: "The manual does not show the direction. Look for a latch first"}
+      - {op: disconnect_connector, target: "one storage drive cable at the system board", method: jst_pull, direction: "straight out of the socket", note: "The manual does not show the direction. Look for a latch first", repeat_until: "no cable between storage drive and system board"}
       - {op: release_latch, target: "latch at the edge of the drive bracket", note: "Press it, then the bracket is free"}
       - {op: lift_remove, target: "drive with bracket", direction: "tilt up at the latch side, then out"}
     verify: "Fan and board visible under the drive"
@@ -175,11 +175,15 @@ transitions:
     actions:
       - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "plastic cover at the end of the Wi-Fi card"}
       - {op: slide_out, target: "plastic cover", direction: "away from the socket"}
-      - {op: disconnect_connector, target: "two antenna plugs on the card", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug on the card, 1 of 2", method: coax_snap, direction: "straight up"}
+      - {op: disconnect_connector, target: "antenna plug on the card, 2 of 2", method: coax_snap, direction: "straight up"}
       - {op: slide_out, target: "Wi-Fi card", direction: "away from the socket, along the board"}
       - {op: lift_remove, target: "front antenna", direction: "straight up", variant: "models with a front antenna"}
       - {op: rotate, target: "rear antenna rod: swing it, then pull it off its socket", variant: "models with a rear antenna"}
-      - {op: lift_remove, target: "cap, nut and washer on the outside of the rear antenna socket, then push the socket inward", variant: "models with a rear antenna", note: "The drawing does not name the nut size"}
+      - {op: lift_remove, target: "cap on the outside of the rear antenna socket", variant: "models with a rear antenna"}
+      - {op: lift_remove, target: "nut on the outside of the rear antenna socket", variant: "models with a rear antenna", note: "The drawing does not name the nut size"}
+      - {op: lift_remove, target: "washer under that nut", variant: "models with a rear antenna"}
+      - {op: lift_remove, target: "rear antenna socket: push it inward", variant: "models with a rear antenna"}
     verify: "Card socket empty"
     on_failure: "n/a"
     images: [images/hmm_p32_wifi_card.jpg, images/hmm_p43_rear_antenna.jpg]

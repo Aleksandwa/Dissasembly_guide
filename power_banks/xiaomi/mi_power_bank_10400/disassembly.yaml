@@ -22,6 +22,7 @@ goals:
   final: S03_end_of_sources
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
 
@@ -72,7 +73,7 @@ transitions:
     requires: [T02_remove_top]
     goal_relevant: primary
     actions:
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "under the top cover"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: "under the top cover", note: "Head type read from the photo, size not stated"}
       - {op: slide_out, target: "battery block with circuit board", direction: "out of the metal box", note: "Push gently. No metal may touch the cell ends"}
       - {op: place, target: "whole block in a fire-safe bin", note: "Cells are SOLDERED to the board and always live. A human separates them"}
     verify: "Block whole, box empty"

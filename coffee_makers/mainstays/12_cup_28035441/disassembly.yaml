@@ -45,7 +45,9 @@ transitions:
     actions:
       - {op: unplug_ac, target: "mains plug"}
       - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
-      - {op: lift_remove, target: "jug, filter basket and water rests"}
+      - {op: lift_remove, target: jug}
+      - {op: lift_remove, target: "filter basket"}
+      - {op: lift_remove, target: "water rests"}
     verify: "Cold and dry"
     on_failure: "Water inside: let it drain"
     images: []

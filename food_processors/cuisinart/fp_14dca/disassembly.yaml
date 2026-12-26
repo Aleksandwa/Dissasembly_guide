@@ -47,7 +47,9 @@ transitions:
     actions:
       - {op: power_off}
       - {op: unplug_ac, target: "mains plug"}
-      - {op: lift_remove, target: "bowl, lid and blade discs", note: "Very sharp"}
+      - {op: lift_remove, target: lid}
+      - {op: lift_remove, target: "blade discs", note: "Very sharp"}
+      - {op: lift_remove, target: bowl}
       - {op: wait, duration_s: 300, note: "Lets the capacitors discharge"}
       - {op: flip, note: "Feet up"}
     verify: "Only the base is left"

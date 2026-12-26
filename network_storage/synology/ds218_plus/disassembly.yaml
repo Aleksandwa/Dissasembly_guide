@@ -22,6 +22,7 @@ goals:
   final: S04_fully_disassembled
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
   - {id: flat_2_5mm, description: "Flat screwdriver 2.5 mm"}
 
@@ -74,7 +75,7 @@ transitions:
     requires: [T02_remove_drives]
     goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "back, beside the lock slot", note: "Not the fan screws"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: not_stated, location: "back, beside the lock slot", note: "Head type read from the photo, size not stated. Not the fan screws"}
       - {op: release_latch, target: "two tabs on the left side of the front", tool: flat_2_5mm, note: "Do not bend the metal bar"}
       - {op: slide_out, target: "case half", direction: "along the length of the box"}
     verify: "Fan and board visible"
@@ -90,16 +91,16 @@ transitions:
     requires: [T03_open_case]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "first plastic spacer"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: not_stated, location: "first plastic spacer", note: "Head type read from the photo, size not stated"}
       - {op: lift_remove, target: "first spacer"}
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "second plastic spacer"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: not_stated, location: "second plastic spacer", note: "Same type as the first spacer screw: \"same as before\" in the source"}
       - {op: lift_remove, target: "second spacer"}
       - {op: peel, target: "tape on the fan cable"}
       - {op: disconnect_connector, target: "fan cable", method: jst_pull, direction: "straight out"}
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: motherboard}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: motherboard, note: "Head type read from the photo, size not stated"}
       - {op: rotate, target: "front: pull it slightly outward", note: "Lets the front plugs pass"}
       - {op: lift_remove, target: "motherboard, held by the drive cage"}
-      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: not_stated, location: "drive cage to the motherboard"}
+      - {op: remove_screws, count: 4, captive: false, drive: phillips_unsized, size: not_stated, location: "drive cage to the motherboard", note: "Head type read from the photo, size not stated"}
       - {op: inspect, target: motherboard, check: "Coin cell? The source does not name one. Take it out if there is"}
     verify: "Empty case"
     on_failure: "n/a"

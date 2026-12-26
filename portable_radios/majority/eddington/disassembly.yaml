@@ -22,6 +22,7 @@ goals:
   final: S03_end_of_sources
 
 tools:
+  - {id: phillips_unsized, description: "Phillips head, size not stated: take the largest bit that fills the cross"}
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
 
@@ -60,8 +61,8 @@ transitions:
     requires: [T01_power_off]
     goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "6 mm self-tapping", location: base}
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: "6 mm machine screw", location: "antenna, at the back"}
+      - {op: remove_screws, count: 3, captive: false, drive: phillips_unsized, size: "6 mm self-tapping", location: base, note: "Head type read from the photo, size not stated"}
+      - {op: remove_screws, count: 1, captive: false, drive: phillips_unsized, size: "6 mm machine screw", location: "antenna, at the back", note: "Head type read from the photo, size not stated"}
       - {op: slide_out, target: antenna}
       - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "9 mm self-tapping", location: "behind the closed antenna"}
       - {op: pry, target: back, tool: plastic_pry, note: "The battery is glued to it, wires go to the board: open it like a book"}

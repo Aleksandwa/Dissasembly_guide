@@ -61,7 +61,8 @@ transitions:
     actions:
       - {op: slide_out, target: cap}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_0, size: "8.0 mm", location: "deep inside the cap", note: "Needs a long driver"}
-      - {op: lift_remove, target: "cap tip and spring clip"}
+      - {op: lift_remove, target: "cap tip"}
+      - {op: lift_remove, target: "spring clip"}
       - {op: slide_out, target: "soldering tip", direction: "straight out of the front", note: "Cold? Check again"}
     verify: "Handle without tip"
     on_failure: "n/a"

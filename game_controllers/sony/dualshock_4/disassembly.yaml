@@ -100,7 +100,8 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: lift_remove, target: "grey reset pin"}
-      - {op: release_clips, target: "right, then left clip of the battery bracket", tool: plastic_pry}
+      - {op: release_clips, target: "right clip of the battery bracket", tool: plastic_pry}
+      - {op: release_clips, target: "left clip of the battery bracket", tool: plastic_pry}
       - {op: lift_remove, target: "battery bracket"}
       - {op: disconnect_connector, target: "touch pad ribbon", method: zif_flip, direction: "straight out by the blue tab", tool: plastic_pry}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_00, size: "6.4 mm", location: motherboard}

@@ -152,7 +152,8 @@ transitions:
     actions:
       - {op: peel, target: "tape over the home button cable"}
       - {op: disconnect_connector, target: "home button ribbon", method: zif_flip, direction: "straight out", tool: plastic_pry}
-      - {op: disconnect_connector, target: "two digitizer plugs", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "digitizer plug, 1 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
+      - {op: disconnect_connector, target: "digitizer plug, 2 of 2", method: lift_vertical, direction: "straight up", tool: plastic_pry}
       - {op: peel, target: "home button ribbon off the rear case"}
       - {op: lift_remove, target: glass}
     verify: "Glass off"
@@ -176,9 +177,11 @@ transitions:
       - {op: pry, target: "foam glue between antenna and speaker", tool: plastic_pry, path: "toward the home button"}
       - {op: lift_remove, target: "right antenna"}
       - {op: disconnect_connector, target: "left antenna plug", method: coax_snap, direction: "straight up", tool: plastic_pry}
-      - {op: peel, target: "five tapes round the left antenna cable, then the tape over the speaker plug"}
+      - {op: peel, target: "one tape round the left antenna cable", repeat_until: "all five tapes are off"}
+      - {op: peel, target: "tape over the speaker plug"}
       - {op: disconnect_connector, target: "right speaker ribbon", method: zif_flip, direction: "straight out"}
-      - {op: peel, target: "tape on the speaker and the LCD buffer tape"}
+      - {op: peel, target: "tape on the speaker"}
+      - {op: peel, target: "LCD buffer tape"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_000, size: "2.2 mm", location: "right speaker"}
       - {op: slide_out, target: "right speaker", direction: "away from the corner, then out from under the edge"}
     verify: "Right corner empty"

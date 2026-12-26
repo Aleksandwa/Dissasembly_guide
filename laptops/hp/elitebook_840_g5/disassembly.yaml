@@ -219,10 +219,12 @@ transitions:
     requires: [T05_remove_battery]
     goal_relevant: prerequisite
     actions:
-      - {op: disconnect_connector, target: "WLAN antenna plugs, marked 1 (main) and 2 (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "WLAN antenna plug marked 1 (main)", method: coax_snap, direction: "+z", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "WLAN antenna plug marked 2 (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x2.0, positions: [[89, 198]], tol_mm: 6, note: "Rear end of the WLAN card. The antenna plugs hide it in the photo"}
       - {op: slide_out, target: "WLAN card", direction: "+y", note: "The free end springs up a little"}
-      - {op: disconnect_connector, target: "WWAN antenna plugs: red (main) and blue (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: disconnect_connector, target: "WWAN antenna plug, red (main)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
+      - {op: disconnect_connector, target: "WWAN antenna plug, blue (aux)", method: coax_snap, direction: "+z", tool: esd_tweezers, variant: "WWAN card fitted"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x2.0, positions: [[61, 200]], tol_mm: 6, variant: "WWAN card fitted"}
       - {op: slide_out, target: "WWAN card", direction: "+y", variant: "WWAN card fitted"}
     verify: "Both sockets empty"
@@ -255,7 +257,8 @@ transitions:
     goal_relevant: bonus_display
     actions:
       - {op: unroute_cable, target: "antenna cables out of the clips at the rear left", note: "No tension on the wires"}
-      - {op: disconnect_connector, target: "display cable (left) and camera cable (right), side by side at the hinge edge", method: pull_tab, tool: esd_tweezers, positions: [[130, 197], [154, 197]], tol_mm: 6, note: "HP does not show latch or direction. Look for a metal bar first: if there is one, swing it up. Then slide the plug out flat, never up"}
+      - {op: disconnect_connector, target: "display cable, the left of the two at the hinge edge", method: pull_tab, tool: esd_tweezers, positions: [[130, 197]], tol_mm: 6, note: "HP does not show latch or direction. Look for a metal bar first: if there is one, swing it up. Then slide the plug out flat, never up"}
+      - {op: disconnect_connector, target: "camera cable, the right of the two at the hinge edge", method: pull_tab, tool: esd_tweezers, positions: [[154, 197]], tol_mm: 6, note: "HP does not show latch or direction. Look for a metal bar first: if there is one, swing it up. Then slide the plug out flat, never up"}
       - {op: unroute_cable, target: "both cables out of the clips along the hinge edge, past the fan to the rear right corner"}
       - {op: place, target: "base", note: "Bottom side still up. Open the lid so that it hangs down over the table edge, and support it"}
       - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: M2.5x5.0, positions: [[23, 209], [33, 217], [36, 211], [317, 222], [319, 209]], tol_mm: 4, note: "3 on the left hinge, 2 on the right. HOLD the lid now, it is loose after the last screw"}
@@ -277,7 +280,9 @@ transitions:
       - {op: press_hold, target: "back of the keyboard, through the release hole at the hinge side of the fan, about x 250 y 195", tool: thin_rod, note: "Press toward the table until the keyboard clicks free. The position is a rough reading of the drawing. Ribbons are still attached: only a few mm"}
       - {op: flip, tool: rim_fixture, note: "Keyboard side up, hinge edge away. Coordinates: see when_flipped"}
       - {op: rotate, target: "keyboard: raise its REAR edge, then turn it over onto the palm rest", note: "RIBBONS are still attached underneath"}
-      - {op: disconnect_connector, target: "keyboard ribbon, pointing-stick ribbon and, if fitted, backlight ribbon", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat by its blue tab, away from its socket. One is lightly glued to the frame in two places"}
+      - {op: disconnect_connector, target: "main keyboard ribbon", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat by its blue tab, away from its socket. One is lightly glued to the frame in two places"}
+      - {op: disconnect_connector, target: "pointing-stick ribbon", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat by its blue tab, away from its socket. One is lightly glued to the frame in two places"}
+      - {op: disconnect_connector, target: "keyboard backlight ribbon", method: zif_flip, tool: esd_tweezers, note: "Latch up, then pull each ribbon out flat by its blue tab, away from its socket. One is lightly glued to the frame in two places", variant: "if fitted"}
       - {op: lift_remove, target: "keyboard", direction: "+z"}
     verify: "Keyboard out, no ribbon torn"
     on_failure: "Keyboard does not come up: run a plastic pick along the left, right and rear edge. There are no clips at the front edge (iFixit)"
@@ -344,7 +349,7 @@ transitions:
     goal_relevant: optional
     note: "HP folds the right hinge up for this step. Here the whole lid is already off."
     actions:
-      - {op: disconnect_connector, target: "ribbon at the power-button board, rear right", method: zif_flip, tool: esd_tweezers, positions: [[285, 209]], tol_mm: 5, note: "Latch up, pull out flat, away from the socket"}
+      - {op: disconnect_connector, target: "ribbon at the power-button board, rear right", method: zif_flip, direction: "flat, away from the board, toward the fan", tool: esd_tweezers, positions: [[285, 209]], tol_mm: 5, note: "Latch up, pull out flat, away from the socket"}
       - {op: remove_screws, count: 1, captive: false, drive: phillips_1, size: M2.0x3.0, positions: [[298, 209]], tol_mm: 5}
       - {op: lift_remove, target: "power-button board", direction: "+z"}
     verify: "Board out"
@@ -404,7 +409,7 @@ transitions:
     goal_relevant: optional
     actions:
       - {op: disconnect_connector, target: "ribbon at the NFC module, if fitted", method: zif_flip, tool: esd_tweezers, note: "Latch up, pull out flat, away from the socket"}
-      - {op: disconnect_connector, target: "button-board ribbon at the TouchPad", method: zif_flip, tool: esd_tweezers, note: "As above"}
+      - {op: disconnect_connector, target: "button-board ribbon at the TouchPad", method: zif_flip, direction: "flat, away from the TouchPad, toward the button board", tool: esd_tweezers, note: "As above"}
       - {op: disconnect_connector, target: "card-reader ribbon at the TouchPad", method: zif_flip, tool: esd_tweezers, note: "As above"}
       - {op: remove_screws, count: 5, captive: false, drive: phillips_1, size: M2.0x2.5, positions: [[136, 5], [185, 5], [235, 5]], unlocated: 2, tol_mm: 6, location: "the other two at the two rear corners of the TouchPad"}
       - {op: lift_remove, target: "TouchPad", direction: "+z"}
@@ -463,13 +468,16 @@ transitions:
     actions:
       - {op: peel, target: "tape on the camera module, top middle"}
       - {op: pry, tool: plastic_pry, target: "camera module, glued", start_at: "upper edge"}
-      - {op: disconnect_connector, target: "camera cables at both ends of the module", method: jst_pull, direction: "outward: left plug to the left, right plug to the right", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "camera cable at the left end of the module", method: jst_pull, direction: "outward, to the left", tool: esd_tweezers}
+      - {op: disconnect_connector, target: "camera cable at the right end of the module", method: jst_pull, direction: "outward, to the right", tool: esd_tweezers}
       - {op: lift_remove, target: "camera module"}
       - {op: disconnect_connector, target: "cable at the ambient light sensor board, if fitted", method: not_stated, tool: esd_tweezers, note: "Then lift the glued board off"}
       - {op: pry, tool: plastic_pry, target: "display panel, glued", start_at: "top left corner", path: "top edge, then left and right sides", note: "Flat tool. Go slowly, the panel is glass"}
       - {op: rotate, target: "panel: turn it over toward you", note: "Cables are still attached at its lower edge"}
-      - {op: disconnect_connector, target: "2 ribbons and the touch cable at the touch control board", method: zif_flip, tool: esd_tweezers, variant: "touch models", note: "Turn the small board over and lift the clear film first"}
-      - {op: disconnect_connector, target: "display cable at the panel", method: bail_latch, tool: esd_tweezers, note: "Lift the clear film first. HP does not show the latch: look for a metal bar. Slide the plug out flat"}
+      - {op: disconnect_connector, target: "ribbon with blue tab at the touch control board, 1 of 2", method: zif_flip, direction: "flat, away from the touch board, toward the lower edge of the screen", tool: esd_tweezers, variant: "touch models", note: "Turn the small board over and lift the clear film first"}
+      - {op: disconnect_connector, target: "ribbon with blue tab at the touch control board, 2 of 2", method: zif_flip, direction: "flat, away from the touch board, toward the lower edge of the screen", tool: esd_tweezers, variant: "touch models", note: "Turn the small board over and lift the clear film first"}
+      - {op: disconnect_connector, target: "touch cable at the touch control board", method: zif_flip, direction: "flat, away from the touch board, toward the lower edge of the screen", tool: esd_tweezers, variant: "touch models", note: "Turn the small board over and lift the clear film first"}
+      - {op: disconnect_connector, target: "display cable at the panel", method: bail_latch, direction: "flat, away from the panel, toward the lower edge of the screen", tool: esd_tweezers, note: "Lift the clear film first. HP does not show the latch: look for a metal bar. Slide the plug out flat"}
       - {op: lift_remove, target: "display panel"}
     verify: "Panel out, glass whole"
     on_failure: "Glass cracks: stop, gloves, collect all pieces"
@@ -487,7 +495,11 @@ transitions:
       - {op: remove_screws, count: 6, unlocated: 6, captive: false, drive: phillips_1, size: M2.5x11.0, location: "3 per hinge, in the two lower corners of the lid"}
       - {op: lift_remove, target: "both hinges"}
       - {op: unroute_cable, target: "display cable and camera cable out of the lid"}
-      - {op: peel, target: "4 antenna foils at the top edge (2 WLAN, 2 WWAN), then their cables along the sides and the bottom"}
+      - {op: peel, target: "WLAN antenna foil at the top edge, 1 of 2"}
+      - {op: peel, target: "WLAN antenna foil at the top edge, 2 of 2"}
+      - {op: peel, target: "WWAN antenna foil at the top edge, 1 of 2"}
+      - {op: peel, target: "WWAN antenna foil at the top edge, 2 of 2"}
+      - {op: peel, target: "one antenna cable along the sides and the bottom", repeat_until: "no antenna cable left on the lid"}
     verify: "Only the bare lid cover is left"
     on_failure: "n/a"
     images: [images/msg_p83_display_hinges.jpg]

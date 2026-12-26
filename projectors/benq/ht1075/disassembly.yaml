@@ -122,7 +122,7 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: inspect, target: board, check: "Which wire goes where"}
-      - {op: disconnect_connector, target: "every wire on the board, one at a time", method: jst_pull, direction: "straight out", note: "Hold the plug"}
+      - {op: disconnect_connector, target: "one wire on the board", method: jst_pull, direction: "straight out", note: "Hold the plug", repeat_until: "no wire left on the board"}
       - {op: pry, target: "side parts of the case", tool: plastic_pry}
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "8.5 mm", location: "back cover"}
       - {op: remove_screws, count: 4, captive: false, drive: nut_5mm, size: not_stated, location: "back cover"}

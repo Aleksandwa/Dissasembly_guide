@@ -44,7 +44,8 @@ transitions:
     actions:
       - {op: unplug_ac, target: "mains plug"}
       - {op: wait, duration_s: 1800, note: "Lets the heater cool. The time is a cautious guess"}
-      - {op: lift_remove, target: "lid and inner bowl"}
+      - {op: lift_remove, target: lid}
+      - {op: lift_remove, target: "inner bowl"}
       - {op: flip, note: "Bottom up"}
     verify: "Cold, no mains"
     on_failure: "n/a"

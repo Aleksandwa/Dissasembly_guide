@@ -77,7 +77,7 @@ transitions:
     requires: [T02_open_back]
     goal_relevant: primary
     actions:
-      - {op: disconnect_connector, target: "cables of the inner power adapter", method: jst_pull, direction: "straight out", note: "Hold the plug, not the board"}
+      - {op: disconnect_connector, target: "one cable of the inner power adapter", method: jst_pull, direction: "straight out", note: "Hold the plug, not the board", repeat_until: "no wire left on the inner power adapter"}
       - {op: lift_remove, target: "inner power adapter", note: "Edges only"}
     verify: "Adapter out"
     on_failure: "n/a"
@@ -92,7 +92,9 @@ transitions:
     requires: [T03_remove_power_supply]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: disconnect_connector, target: "three wire sets on the motherboard", method: jst_pull, direction: "straight up"}
+      - {op: disconnect_connector, target: "small plug with blue and black wires", method: jst_pull, direction: "straight up"}
+      - {op: disconnect_connector, target: "larger plug with yellow, red and black wires", method: jst_pull, direction: "straight up"}
+      - {op: disconnect_connector, target: "plug with red and black wires, beside it", method: jst_pull, direction: "straight up"}
       - {op: remove_screws, count: 4, captive: false, drive: phillips_1, size: "10 mm", location: "motherboard, two on each side"}
       - {op: rotate, target: "motherboard: lift one edge"}
       - {op: disconnect_connector, target: "wire set on its underside", method: jst_pull, direction: "straight out"}

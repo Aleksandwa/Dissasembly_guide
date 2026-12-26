@@ -35,7 +35,10 @@ Copy the quality of these: `laptops/lenovo/thinkpad_x390`, `laptops/lenovo/think
 
 ## 2. Find a guide
 
-1. Search for the model in [DEVICES.md](DEVICES.md). Programs: use `index.json`.
+1. Search for the model in [DEVICES.md](DEVICES.md). Programs: use `index.json`. The column **Readiness** (`readiness` in `index.json`) says how far the guide goes:
+   - `full with positions`: all main parts, screw positions in mm.
+   - `full without positions`: all main parts, but the robot must find the screws by camera from a description in words.
+   - `partial`: the guide stops early. Read `open_questions` before you start.
 2. Open `<folder>/disassembly.yaml`. Compare `device.identification` and `not_this_device` with the real device.
 3. Follow `transitions` from top to bottom. `screw_map.svg` shows the positions, if the guide has them.
 4. Not listed: there is no guide. Make one (section 4). Some ThinkPad folders hold only `manuals/` and `sources.md`: the service manual is ready there, the guide is not made yet.
@@ -176,7 +179,7 @@ copy _template/disassembly.yaml  ->  laptops/BRAND/MODEL/disassembly.yaml
 copy _template/sources.md        ->  laptops/BRAND/MODEL/sources.md
 ```
 Fill in and continue to the last part. Section 8 explains every field. How to write so that a robot can act on it:
-- **One movement per action.** Not "disconnect all cables" but one action per cable.
+- **One movement per action.** Not "disconnect all cables" but one action per cable. If the source gives no number, write one action with `repeat_until`: "no plug left on the board".
 - **Say what it looks like and where it is:** "fan plug, white, behind the copper pipe".
 - **Say which way:** `direction: "-y"`. Sideways and up are different movements.
 - **Say what must not happen:** "Do NOT lift it: lifting can break the socket".
@@ -497,6 +500,9 @@ Auto-generated drafts also have `step` (source step number) and `note` (the sour
 
 ### 8.1 Action vocabulary (`op`)
 `power_off`, `unplug_ac`, `disconnect_peripherals`, `firmware_setting` (BIOS/UEFI/OS setting, e.g. disable battery, flashlight discharge), `eject_tray`, `remove_accessory` (pen, SIM, connector cover…), `flip` (turn device over), `place` (position/orientation/fixture), `heat` (soften adhesive; see rule 14), `loosen_screws` (captive screws, stay in part), `remove_screws` (screws come out — robot must store them), `pry` (plastic tool / pick / suction along a seam), `release_latch` / `release_clips`, `disconnect_connector`, `peel` (tape, mylar, film, adhesive strips, adhesive remover), `unroute_cable`, `lift_remove`, `slide_out`, `rotate` (hinge/lid/display/battery), `press_hold` (e.g. power button), `wait`, `inspect`.
+
+`repeat_until` on an action: do it again, one plug or part at a time, until this text is true. Used where the source gives no number.
+`drive` values that end in `_unsized`: the type of head is known (read from a photo), the size is not. Try the bit that fills the head.
 
 ### 8.2 Connector `method` vocabulary
 `pull_tab` (pull tag/loop straight out), `fingernail_lever` (lever plug out with fingernail, never pull wire), `zif_flip` (flip locking flap, then slide ribbon out), `lift_vertical` (press-fit board-to-board / phone flex, lift straight up), `coax_snap` (antenna U.FL, lift straight up with tweezers/spudger), `jst_pull` (grip housing sides, pull parallel to board), `bail_latch` (swing the metal bar up, then slide the plug out parallel to the board).

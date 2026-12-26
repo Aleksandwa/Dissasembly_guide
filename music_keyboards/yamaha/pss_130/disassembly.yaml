@@ -77,7 +77,7 @@ transitions:
     requires: [T02_open_back]
     goal_relevant: optional
     actions:
-      - {op: remove_screws, count: not_stated, captive: false, drive: nut_11mm, size: not_stated, location: "fasteners of the speaker", note: "Plastic threads strip: turn left, very lightly"}
+      - {op: remove_screws, count: 2, captive: false, drive: nut_11mm, size: not_stated, location: "nuts at the edge of the speaker", note: "Count read from the photo. A third one may be hidden: look first. Plastic threads strip: turn left, very lightly"}
       - {op: lift_remove, target: speaker, note: "Wires are soldered: human"}
     verify: "Speaker loose"
     on_failure: "n/a"

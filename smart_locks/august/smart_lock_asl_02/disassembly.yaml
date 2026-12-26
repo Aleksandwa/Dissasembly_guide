@@ -62,7 +62,8 @@ transitions:
     goal_relevant: primary
     actions:
       - {op: lift_remove, target: "loose gears"}
-      - {op: disconnect_connector, target: "two battery plugs at the motherboard", method: jst_pull, direction: "straight out", note: "Red and black wires"}
+      - {op: disconnect_connector, target: "battery plug at the motherboard, 1 of 2", method: jst_pull, direction: "straight out", note: "Red and black wires"}
+      - {op: disconnect_connector, target: "battery plug at the motherboard, 2 of 2", method: jst_pull, direction: "straight out", note: "Red and black wires"}
       - {op: disconnect_connector, target: speaker, method: jst_pull, direction: "straight out"}
       - {op: lift_remove, target: "back cover"}
     verify: "Three sockets empty"

@@ -121,7 +121,7 @@ transitions:
     goal_relevant: bonus_motherboard
     actions:
       - {op: disconnect_connector, target: "round white plug, top left corner", method: jst_pull, direction: "straight out", tool: tweezers}
-      - {op: disconnect_connector, target: "every other orange ribbon on the board", method: jst_pull, direction: "straight out", tool: tweezers, note: "Look for a latch on each one"}
+      - {op: disconnect_connector, target: "one orange ribbon on the board", method: jst_pull, direction: "straight out", tool: tweezers, note: "Look for a latch on each one", repeat_until: "no orange ribbon left on the board"}
       - {op: slide_out, target: "black light fibre of the flash", direction: "straight out of its hole", note: "It is not a wire"}
       - {op: remove_screws, count: 5, captive: false, drive: jis_000, size: "4 mm", location: motherboard}
       - {op: lift_remove, target: motherboard}
