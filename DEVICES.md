@@ -4,7 +4,7 @@
 
 B = battery removal, D = display/screen, M = motherboard. Readiness: `full with positions` = all main parts, screw positions in mm. `full without positions` = all main parts, but the robot finds the screws by camera from a description in words. `partial` = the guide stops early: read `open_questions` first. "Full" = all main parts (battery, main board, screen and the main units the device has) come out as far as possible without soldering or cutting. Parts that stay in are named in `open_questions`. All guides are checked against documents only. No guide has been tested on a real device yet.
 
-full with positions: 7 | full without positions: 63 | partial: 29
+full with positions: 7 | full without positions: 68 | partial: 24
 
 ## air_purifiers / fulminare
 
@@ -40,7 +40,7 @@ full with positions: 7 | full without positions: 63 | partial: 29
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| CFD-S05 | `boomboxes/sony/cfd_s05` | x |  | x | community | partial |
+| CFD-S05 | `boomboxes/sony/cfd_s05` | x |  | x | community | full without positions |
 
 ## calculators / texas_instruments
 
@@ -130,7 +130,7 @@ full with positions: 7 | full without positions: 63 | partial: 29
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| Ninebot Max | `electric_scooters/segway/ninebot_max` | x |  |  | community | partial |
+| Ninebot Max | `electric_scooters/segway/ninebot_max` | x |  | x | community | partial |
 
 ## electric_shavers / braun
 
@@ -226,13 +226,13 @@ full with positions: 7 | full without positions: 63 | partial: 29
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| WH-1000XM3 | `headphones/sony/wh_1000xm3` | x |  | x | community | partial |
+| WH-1000XM3 | `headphones/sony/wh_1000xm3` | x |  | x | community | full without positions |
 
 ## item_trackers / apple
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| AirTag (1st generation) | `item_trackers/apple/airtag` | x |  |  | community | partial |
+| AirTag (1st generation) | `item_trackers/apple/airtag` | x |  |  | community | full without positions |
 
 ## keyboards / apple
 
@@ -376,7 +376,7 @@ full with positions: 7 | full without positions: 63 | partial: 29
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| HT1075 | `projectors/benq/ht1075` |  |  | x | community | partial |
+| HT1075 | `projectors/benq/ht1075` |  |  | x | community | full without positions |
 
 ## racing_wheels / logitech
 
@@ -521,7 +521,7 @@ full with positions: 7 | full without positions: 63 | partial: 29
 
 | Model | Folder | B | D | M | Confidence | Readiness |
 |---|---|---|---|---|---|---|
-| SL-1900 | `turntables/technics/sl_1900` |  |  |  | community | partial |
+| SL-1900 | `turntables/technics/sl_1900` |  |  | x | community | full without positions |
 
 ## tvs / samsung
 

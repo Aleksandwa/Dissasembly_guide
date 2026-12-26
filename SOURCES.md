@@ -369,7 +369,7 @@ Guide removed, official service manual kept, ready for a real guide:
 
 ## Update 2026-12-26: partial guides completed
 
-48 guides stopped early. 19 now cover all main parts, 29 are still `partial`. The iFixit guides that were added are listed in the `sources.md` of each device. Other new sources:
+48 guides stopped early. 24 now cover all main parts, 24 are still `partial`. The iFixit guides that were added are listed in the `sources.md` of each device. Other new sources:
 
 | Device | URL | What it gave |
 |---|---|---|
@@ -377,6 +377,13 @@ Guide removed, official service manual kept, ready for a real guide:
 | `phones/samsung/galaxy_a52` | https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-a52-sm-a525 | Lower board and motherboard |
 | `cameras/canon/eos_rebel_t3i` | https://kolarivision.com/diy-infrared-conversion/canon-eos-rebel-t3i-top-casing-replacement/ | Order, image sensor |
 | `calculators/texas_instruments/ti_84_plus` | https://elektrotricks.blogspot.com/2018/05/texas-instruments-ti-84-plus-silver.html | Sister model, used as `provisional` |
+| `projectors/benq/ht1075` | https://www.manualslib.com/manual/4597903/Benq-W1070Plus.html | BenQ W1070+ Service Manual: power board, ballast, optical engine |
+| `turntables/technics/sl_1900` | https://www.manualslib.com/manual/689429/Technics-Sl-1900-M.html | Service manual: motor, board, transformer |
+| `boomboxes/sony/cfd_s05` | https://www.manualslib.com/manual/1193349/Sony-Cfd-S05.html | Service manual: cabinets, main board, power board |
+| `boomboxes/sony/cfd_s05` | https://www.manualslib.com/manual/2108516/Sony-Cfd-S07cp.html | Sister model: CD unit, cassette drive |
+| `headphones/sony/wh_1000xm3` | https://www.manualslib.com/manual/2070987/Sony-Wh-1000xm3.html | Service manual: boards are soldered |
+| `item_trackers/apple/airtag` | https://adamcatley.com/AirTag.html | Board is soldered to its tray |
+| `electric_scooters/segway/ninebot_max` | https://joeybabcock.me/blog/electric-scooters/how-to-stlink-fix-bricked-ninebot-max-g30-controller-esc/ | Controller |
 | `speakers/jbl/flip_4` | https://hackaday.io/project/162337-reverse-engineering-jbl-flip-4/details | Main board is soldered to the speakers |
 
 Found, but refused automated reading. A person can open them in a browser and save the file in the `manuals` folder of the device:
@@ -384,7 +391,7 @@ Found, but refused automated reading. A person can open them in a browser and sa
 | Device | Where |
 |---|---|
 | `printers/hp/laserjet_p1102w` | HP LaserJet Professional P1100 Series Service Manual, on https://www.ifixit.com/Device/HP_LaserJet_P1102w |
-| `boomboxes/sony/cfd_s05` | Sony CFD-S05 Service Manual, on https://www.ifixit.com/Device/Sony_Radio_CD_player_and_cassette_player_CFD-S05 |
-| `turntables/technics/sl_1900` | Technics SL-1900 Service Manual, on https://www.ifixit.com/Device/Technics_SL-1900 |
 | `speakers/jbl/flip_4` | JBL Flip 4 Service Manual, on https://www.ifixit.com/Device/JBL_Flip_4 |
 | `vacuum_cleaners/dyson/v8` | Motor guide, https://www.espares.co.uk/advice/careandmaintenance/how-to-replace-the-motor-on-a-dyson-v8-handheld-stick-vacuum |
+
+Searched again without a usable source: Dell U2311H, HP ZR2440w (recycling sheet refuses reading), TiVo Bolt, Roomba 650, Dyson V8, Echo Show 5 (two teardowns of the 2nd generation leave the glued screen in), Apple Watch Series 3, Xiaomi LYWSD03MMC, Cisco 2960-S, APC BE450G, Yamaha PSS-130, Cuisinart FP-14, Hyggly massage gun, Braun Series 4, Anker LC90, CanoScan N670U.

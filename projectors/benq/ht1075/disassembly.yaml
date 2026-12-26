@@ -19,13 +19,14 @@ coordinate_frame:
 goals:
   primary: S02_lamp_out
   bonus: [S05_board_out]
-  final: S06_end_of_sources
+  final: S11_disassembled
 
 tools:
   - {id: phillips_2, description: "Phillips #2"}
   - {id: phillips_1, description: "Phillips #1"}
   - {id: nut_5mm, description: "Nut driver 5 mm"}
   - {id: plastic_pry, description: "Plastic opening tool, no metal"}
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
 
 hazards:
   - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
@@ -42,7 +43,12 @@ states:
   - {id: S03_top_off, description: "Top and front cover off"}
   - {id: S04_fan_out, description: "Main fan out"}
   - {id: S05_board_out, description: "Circuit board out"}
-  - {id: S06_end_of_sources, description: "Blower out. As far as the sources go"}
+  - {id: S06_blower_out, description: "Blower out"}
+  - {id: S07_power_board_out, description: "Power board out"}
+  - {id: S08_engine_out, description: "Optical engine out"}
+  - {id: S09_ballast_out, description: "Lamp power supply (ballast) out"}
+  - {id: S10_case_empty, description: "Bottom case empty"}
+  - {id: S11_disassembled, description: "Lens, chip board and colour wheel apart"}
 
 transitions:
   - id: T01_unplug
@@ -142,7 +148,7 @@ transitions:
 
   - id: T06_remove_blower
     from: S05_board_out
-    to: S06_end_of_sources
+    to: S06_blower_out
     requires: [T05_remove_board]
     goal_relevant: optional
     actions:
@@ -160,8 +166,107 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T07_remove_power_board
+    from: S06_blower_out
+    to: S07_power_board_out
+    requires: [T06_remove_blower]
+    goal_relevant: optional
+    actions:
+      - {op: wait, duration_s: 300, note: "Lamp voltage parts can hold a charge. Touch insulated parts only"}
+      - {op: disconnect_connector, target: "door switch wire", method: jst_pull, direction: "straight out", note: "Opens with the lamp cover"}
+      - {op: disconnect_connector, target: "thermal wire", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "ballast wire at the power board", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "rubber part on the power board"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: "not_stated", location: "power board"}
+      - {op: lift_remove, target: "power board", note: "By its edges. Never touch the solder side"}
+    verify: "Power board out, no wire torn"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BENQ-W1070P-SM#p85"]
+    confidence: provisional
+    conflicts:
+      - "The manual calls this board main board in step 7. Its photo shows the power board, and the main board is already out in step 5."
+
+  - id: T08_remove_engine
+    from: S07_power_board_out
+    to: S08_engine_out
+    requires: [T07_remove_power_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "not_stated", location: "optical engine to the bottom case"}
+      - {op: lift_remove, target: "optical engine with lens and colour wheel", note: "Hold the black body, not the lens and not the colour wheel"}
+      - {op: lift_remove, target: "inlet fan beside the lens, if it is still in the case"}
+    verify: "Engine lies in a clean tray, lens covered"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BENQ-W1070P-SM#p85"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T09_remove_ballast
+    from: S08_engine_out
+    to: S09_ballast_out
+    requires: [T08_remove_engine]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: "not_stated", location: "ballast module to the bottom case"}
+      - {op: lift_remove, target: "ballast module"}
+      - {op: disconnect_connector, target: "wire from the ballast to the lamp", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "ballast wire, 1 of 2", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "ballast wire, 2 of 2", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "ballast holder, 1 of 2"}
+      - {op: lift_remove, target: "ballast holder, 2 of 2"}
+      - {op: lift_remove, target: "plastic film round the ballast"}
+    verify: "Ballast board alone"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BENQ-W1070P-SM#p85"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T10_remove_lamp_box
+    from: S09_ballast_out
+    to: S10_case_empty
+    requires: [T09_remove_ballast]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "not_stated", location: "lamp box: two in front, one at the back"}
+      - {op: lift_remove, target: "lamp box"}
+      - {op: lift_remove, target: "shielding in the bottom case"}
+    verify: "Bottom case empty"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["BENQ-W1070P-SM#p85"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T11_split_engine
+    from: S10_case_empty
+    to: S11_disassembled
+    requires: [T10_remove_lamp_box]
+    goal_relevant: optional
+    actions:
+      - {op: lift_remove, target: "gasket on the engine"}
+      - {op: lift_remove, target: "focus ring of the lens"}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "not_stated", location: "round the foot of the lens"}
+      - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: "not_stated", location: "zoom ring"}
+      - {op: lift_remove, target: "zoom ring"}
+      - {op: lift_remove, target: "lens", note: "Do not touch the glass"}
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: "not_stated", location: "corners of the heat sink"}
+      - {op: lift_remove, target: "heat sink"}
+      - {op: lift_remove, target: "chip board with the mirror chip (DMD)", note: "Do not touch the chip window"}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "not_stated", location: "colour wheel module: two on one side, one on the other"}
+      - {op: lift_remove, target: "colour wheel module", note: "Thin glass wheel: hold the frame only"}
+    verify: "Lens, chip board, heat sink and colour wheel lie apart, all glass whole"
+    on_failure: "Colour wheel broken: glass splinters, STOP, human"
+    images: []
+    sources: ["BENQ-W1070P-SM#p86"]
+    confidence: provisional
+    conflicts: []
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Lamp power supply (ballast, high voltage), colour wheel and lens are not covered by the sources."
+  - "Steps T07 to T11 come from the BenQ service manual of the W1070+. ManualsLib lists it for the HT1075 too, and its lamp, cover and rear screw counts match iFixit, but the HT1075 is not named in the steps read: compare first."
+  - "The mirrors and the light tube stay in the engine body. The manual shows how to go on (p86-87), but they are small bare glass parts."
   - "One hour cooling time is a cautious guess."

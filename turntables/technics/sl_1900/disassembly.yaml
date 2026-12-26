@@ -17,12 +17,13 @@ coordinate_frame:
   note: "No positions in mm were measured. Each screw action says where the screws are. Find every head with the camera."
 
 goals:
-  primary: S04_end_of_sources
+  primary: S04_tone_arm_out
   bonus: []
-  final: S04_end_of_sources
+  final: S05_disassembled
 
 tools:
   - {id: phillips_0, description: "Phillips #0"}
+  - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
 
 hazards:
   - {id: mains, description: "Mains voltage (100-240 V) inside the device when plugged in", mitigation: "Pull the mains plug first. Never open the device with a cable in it"}
@@ -35,7 +36,8 @@ states:
   - {id: S01_safe, description: "Unplugged"}
   - {id: S02_platter_off, description: "Cover, cartridge and platter off"}
   - {id: S03_top_off, description: "Plastic top off"}
-  - {id: S04_end_of_sources, description: "Tone arm out. Motor and board stay in the base. As far as the source goes"}
+  - {id: S04_tone_arm_out, description: "Tone arm out"}
+  - {id: S05_disassembled, description: "Motor, circuit board and transformer out"}
 
 transitions:
   - id: T01_unplug
@@ -79,21 +81,26 @@ transitions:
     requires: [T02_remove_platter]
     goal_relevant: prerequisite
     actions:
+      - {op: lift_remove, target: "small operation cover at the lower right"}
+      - {op: lift_remove, target: "speed selector knob", direction: "straight up"}
+      - {op: lift_remove, target: "pitch knob, 1 of 2", direction: "straight up"}
+      - {op: lift_remove, target: "pitch knob, 2 of 2", direction: "straight up"}
       - {op: flip, note: "On its side, not on the tone arm"}
       - {op: remove_screws, count: 8, captive: false, drive: phillips_0, size: not_stated, location: bottom}
-      - {op: flip, note: "On its feet"}
+      - {op: flip, note: "On its feet. Hold top and bottom together: the screws are out"}
+      - {op: rotate, target: "cueing lever: turn it up"}
       - {op: rotate, target: "tone arm: move it toward the middle"}
-      - {op: lift_remove, target: "plastic top", note: "Three speed knobs lie loose under a small cover at the lower right"}
+      - {op: lift_remove, target: "plastic top"}
     verify: "Board and motor visible"
     on_failure: "Look for a missed screw"
     images: [images/ifixit_147873_s2.jpg]
-    sources: ["IFIXIT-147873#2"]
+    sources: ["IFIXIT-147873#2", "TECHNICS-SL1900-SM#p2"]
     confidence: community
     conflicts: []
 
   - id: T04_remove_tone_arm
     from: S03_top_off
-    to: S04_end_of_sources
+    to: S04_tone_arm_out
     requires: [T03_remove_top]
     goal_relevant: primary
     actions:
@@ -111,7 +118,28 @@ transitions:
     confidence: community
     conflicts: []
 
+  - id: T05_remove_motor_board_transformer
+    from: S04_tone_arm_out
+    to: S05_disassembled
+    requires: [T04_remove_tone_arm]
+    goal_relevant: bonus_motherboard
+    actions:
+      - {op: inspect, target: "all wires between motor, circuit board, transformer and mains cable", check: "Plug or solder? The drawing does not say"}
+      - {op: disconnect_connector, target: "one plug between these parts, if there are any", method: jst_pull, direction: "straight out", repeat_until: "only soldered wires are left"}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "3 x 8 mm", location: "motor unit, on its flat plate round the motor", note: "Part XTN3+8B"}
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: "3 x 8 mm", location: "circuit board, from above", note: "Part XTN3+8B. Leave the screws of the chip cooler, they come from below"}
+      - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: "3 x 8 mm", location: "transformer", note: "Part XTN3+8B"}
+      - {op: lift_remove, target: "motor unit, circuit board and transformer", note: "Lift them together if soldered wires join them. Never pull a wire. A human cuts or desolders"}
+    verify: "Bottom cover holds only the levers and gears of the automatic arm"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["TECHNICS-SL1900-SM#p10-12"]
+    confidence: official
+    conflicts:
+      - "Transformer: the drawing on page 10 shows 2 screws, the parts list on page 12 counts 1. Count what you see."
+
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Motor, transformer and circuit board removal are not covered."
+  - "The service manual shows motor, board and transformer only in an exploded drawing, without steps. The order in T05 is ours. Whether their wires are soldered is not stated."
+  - "Levers, gears and springs of the automatic arm stay on the metal base plate."

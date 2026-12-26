@@ -275,7 +275,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `game_controllers` | `game_controllers/sony/dualshock_4` | Battery | all main parts |
 | `smartwatches` | `smartwatches/apple/watch_series_3` | Battery | part |
 | `earbuds` | `earbuds/samsung/galaxy_buds` | Battery | all main parts |
-| `headphones` | `headphones/sony/wh_1000xm3` | Battery | part |
+| `headphones` | `headphones/sony/wh_1000xm3` | Battery | all main parts |
 | `speakers` | `speakers/jbl/flip_4` | Battery | all main parts |
 | `music_players` | `music_players/apple/ipod_classic` | Battery | all main parts |
 | `media_players` | `media_players/apple/apple_tv_4k` | Mains power supply | all main parts |
@@ -286,7 +286,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `keyboards` | `keyboards/apple/magic_keyboard_2_a2450` | Battery | all main parts |
 | `mice` | `mice/logitech/mx_master` | Battery | all main parts |
 | `printers` | `printers/hp/laserjet_p1102w` | Mains socket, toner | part |
-| `projectors` | `projectors/benq/ht1075` | Mercury lamp | part |
+| `projectors` | `projectors/benq/ht1075` | Mercury lamp | all main parts |
 | `tvs` | `tvs/samsung/ln40c530f` | Mains power board | all main parts |
 | `routers` | `routers/linksys/wrt54g` | No energy source inside, only low-voltage input | all main parts |
 | `external_drives` | `external_drives/western_digital/elements_desktop` | The drive (personal data) | all main parts |
@@ -311,10 +311,10 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `smart_speakers` | `smart_speakers/google/home_mini` | No energy source inside, only low-voltage input | all main parts |
 | `smart_displays` | `smart_displays/amazon/echo_show_5` | No energy source inside, only low-voltage input | part |
 | `soundbars` | `soundbars/polk/magnifi` | Mains power supply | all main parts |
-| `boomboxes` | `boomboxes/sony/cfd_s05` | Batteries and mains | part |
+| `boomboxes` | `boomboxes/sony/cfd_s05` | Batteries and mains | all main parts |
 | `portable_radios` | `portable_radios/majority/eddington` | Battery, soldered: a human finishes | part |
 | `clock_radios` | `clock_radios/impuls/led_alarm_clock` | Mains | all main parts |
-| `turntables` | `turntables/technics/sl_1900` | Mains | part |
+| `turntables` | `turntables/technics/sl_1900` | Mains | all main parts |
 | `set_top_boxes` | `set_top_boxes/tivo/bolt` | Drive (personal data) | part |
 | `photo_frames` | `photo_frames/smartparts/sp800ws` | Coin cell | all main parts |
 | `music_keyboards` | `music_keyboards/yamaha/pss_130` | Batteries | part |
@@ -349,7 +349,7 @@ Every device class has one example guide. "Dangerous part first" is what the `pr
 | `gps_navigators` | `gps_navigators/garmin/nuvi_255w` | Battery | all main parts |
 | `dash_cams` | `dash_cams/garmin/dash_cam_20` | Battery | all main parts |
 | `car_key_fobs` | `car_key_fobs/volkswagen/3g0_959_752` | Coin cell | all main parts |
-| `item_trackers` | `item_trackers/apple/airtag` | Coin cell | part |
+| `item_trackers` | `item_trackers/apple/airtag` | Coin cell | all main parts |
 | `solar_lanterns` | `solar_lanterns/d_light/s2` | Battery | all main parts |
 | `flashlights` | `flashlights/anker/lc_90` | Battery cell | part |
 | `walkie_talkies` | `walkie_talkies/kidzlane/walkie_talkie` | Batteries | all main parts |

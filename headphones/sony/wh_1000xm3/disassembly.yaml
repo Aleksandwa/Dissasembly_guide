@@ -19,7 +19,7 @@ coordinate_frame:
 goals:
   primary: S05_battery_out
   bonus: []
-  final: S06_end_of_sources
+  final: S06_disassembled
 
 tools:
   - {id: phillips_00, description: "Phillips #00"}
@@ -40,7 +40,7 @@ states:
   - {id: S03_cup_open, description: "Outer cover folded open and unplugged"}
   - {id: S04_battery_disconnected, description: "Battery unplugged"}
   - {id: S05_battery_out, description: "Battery out"}
-  - {id: S06_end_of_sources, description: "Left cup open, main board visible. As far as the sources go"}
+  - {id: S06_disassembled, description: "Both cups open, battery out. Boards, speakers and headband are one soldered block"}
 
 transitions:
   - id: T01_power_off
@@ -129,7 +129,7 @@ transitions:
 
   - id: T06_open_left_cup
     from: S05_battery_out
-    to: S06_end_of_sources
+    to: S06_disassembled
     requires: [T05_remove_battery]
     goal_relevant: bonus_motherboard
     actions:
@@ -148,4 +148,4 @@ transitions:
 open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
-  - "Main board and speakers stay in: no source shows this model. iFixit 167572 shows the newer WH-1000XM4 only."
+  - "The robot stops here. Boards and speakers are soldered to the cables. Sony service manual, viewer pages 15 and 20: 19 joints on the right board (13 cable through the headband, 2 speaker, 4 microphones) and 13 cable joints in the left cup. A human desolders them."

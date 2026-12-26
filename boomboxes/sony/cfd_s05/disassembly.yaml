@@ -18,8 +18,8 @@ coordinate_frame:
 
 goals:
   primary: S01_safe
-  bonus: [S04_board_out]
-  final: S06_end_of_sources
+  bonus: [S05_board_out]
+  final: S09_disassembled
 
 tools:
   - {id: not_stated, description: "Driver not stated in the source: look at the screw head"}
@@ -37,9 +37,12 @@ states:
   - {id: S01_safe, description: "Without mains and batteries"}
   - {id: S02_top_loose, description: "All ten cover screws out"}
   - {id: S03_top_off, description: "Top off"}
-  - {id: S04_board_out, description: "Circuit board out"}
-  - {id: S05_top_stripped, description: "Laser unit, tape motor and audio-in socket out of the top"}
-  - {id: S06_end_of_sources, description: "Antenna off. As far as the sources go"}
+  - {id: S04_front_off, description: "Front with speakers off"}
+  - {id: S05_board_out, description: "Main board out"}
+  - {id: S06_power_board_out, description: "Power board with transformer out"}
+  - {id: S07_top_stripped, description: "Laser unit, tape motor and audio-in socket out of the top"}
+  - {id: S08_drives_out, description: "CD unit and cassette drive out"}
+  - {id: S09_disassembled, description: "Antenna off, both cabinets empty"}
 
 transitions:
   - id: T01_unplug
@@ -68,7 +71,7 @@ transitions:
     requires: [T01_unplug]
     goal_relevant: prerequisite
     actions:
-      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "battery bay, below the batteries"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: not_stated, location: "battery bay, below the batteries", note: "Sony: 2.6 mm self-tapping"}
       - {op: flip, note: "On its feet"}
       - {op: remove_screws, count: 6, captive: false, drive: not_stated, size: not_stated, location: top, note: "Count read from the photo, not from the text"}
       - {op: press_hold, target: "lower left corner of the CD door, then the stop/eject key of the cassette door", note: "Opens both doors"}
@@ -76,8 +79,8 @@ transitions:
     verify: "Ten screws in the bin"
     on_failure: "n/a"
     images: [images/ifixit_19918_s1.jpg, images/ifixit_19918_s2.jpg]
-    sources: ["IFIXIT-19918#1-3"]
-    confidence: community
+    sources: ["IFIXIT-19918#1-3", "SONY-CFDS05-SM#p6"]
+    confidence: verified
     conflicts: []
 
   - id: T03_remove_top
@@ -99,30 +102,72 @@ transitions:
     verify: "Board visible, no wire to the top"
     on_failure: "n/a"
     images: [images/ifixit_19918_s4.jpg, images/ifixit_19918_s5.jpg]
-    sources: ["IFIXIT-19918#4-5"]
-    confidence: community
+    sources: ["IFIXIT-19918#4-5", "SONY-CFDS05-SM#p6"]
+    confidence: conflict
+    conflicts:
+      - "Sony shows 4 plugs (CN317, CN316, S801, CN807) and 2 flat cables (CN808 with 6 cores, CN810 with 16 cores) to the top. iFixit unplugs 5 wire sets and 2 ribbons. The top is free when no wire joins it."
+
+  - id: T04_remove_front
+    from: S03_top_off
+    to: S04_front_off
+    requires: [T03_remove_top]
+    goal_relevant: optional
+    actions:
+      - {op: disconnect_connector, target: "flat 5-core cable at CN801 on the main board", method: zif_flip, direction: "straight out", note: "Latch not stated: look first"}
+      - {op: disconnect_connector, target: "CN310, 3 pins, on the main board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "CN301, 4 pins, on the main board", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 6, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "back and lower edge of the rear cabinet"}
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "inside the rear cabinet, toward the front"}
+      - {op: lift_remove, target: "front cabinet with both speakers", note: "Two strong magnets inside"}
+    verify: "Front with speakers lies apart"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["SONY-CFDS05-SM#p6"]
+    confidence: official
     conflicts: []
 
-  - id: T04_remove_board
-    from: S03_top_off
-    to: S04_board_out
-    requires: [T03_remove_top]
+  - id: T05_remove_board
+    from: S04_front_off
+    to: S05_board_out
+    requires: [T04_remove_front]
     goal_relevant: bonus_motherboard
     actions:
-      - {op: remove_screws, count: 7, captive: false, drive: not_stated, size: not_stated, location: "circuit board", note: "Count read from the photo, not from the text"}
+      - {op: disconnect_connector, target: "CN901, 3 pins, wire from the power board", method: jst_pull, direction: "straight out"}
+      - {op: disconnect_connector, target: "CN1, 2 pins", method: jst_pull, direction: "straight out"}
+      - {op: remove_screws, count: 6, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "main board"}
       - {op: release_clips, target: "green headphone socket: bend the back wall lightly", note: "The case can crack"}
       - {op: lift_remove, target: "circuit board"}
     verify: "Board out"
     on_failure: "n/a"
     images: [images/ifixit_19918_s6.jpg, images/ifixit_19918_s7.jpg]
-    sources: ["IFIXIT-19918#6-8"]
-    confidence: community
+    sources: ["SONY-CFDS05-SM#p7", "IFIXIT-19918#6-8"]
+    confidence: conflict
+    conflicts:
+      - "Main board screws: Sony says 6 (3 + 3), an iFixit photo seems to show 7. Count what you see."
+
+  - id: T06_remove_power_board
+    from: S05_board_out
+    to: S06_power_board_out
+    requires: [T05_remove_board]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "metal bracket of the transformer", note: "Place read from the drawing"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "beside the mains socket", note: "Place read from the drawing"}
+      - {op: remove_screws, count: 2, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "power board, end with the mains socket", note: "Place read from the drawing"}
+      - {op: slide_out, target: "power board with transformer and mains socket", direction: "out of the rear cabinet, a little"}
+      - {op: disconnect_connector, target: "CN903, 2 pins, on the power board", method: jst_pull, direction: "straight out"}
+      - {op: lift_remove, target: "power board with transformer", note: "Heavy. Hold the transformer"}
+    verify: "No mains part is left in the case"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["SONY-CFDS05-SM#p7"]
+    confidence: official
     conflicts: []
 
-  - id: T05_strip_top
-    from: S04_board_out
-    to: S05_top_stripped
-    requires: [T04_remove_board]
+  - id: T07_strip_top
+    from: S06_power_board_out
+    to: S07_top_stripped
+    requires: [T06_remove_power_board]
     goal_relevant: optional
     actions:
       - {op: flip, target: "top: inside up"}
@@ -142,10 +187,32 @@ transitions:
     confidence: community
     conflicts: []
 
-  - id: T06_remove_antenna
-    from: S05_top_stripped
-    to: S06_end_of_sources
-    requires: [T05_strip_top]
+  - id: T08_remove_drives
+    from: S07_top_stripped
+    to: S08_drives_out
+    requires: [T07_strip_top]
+    goal_relevant: optional
+    actions:
+      - {op: remove_screws, count: 4, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "CD unit, through its four rubber feet"}
+      - {op: lift_remove, target: "CD unit", direction: "straight up"}
+      - {op: lift_remove, target: "two green rubber feet"}
+      - {op: lift_remove, target: "two red rubber feet"}
+      - {op: lift_remove, target: "CD cover under the unit"}
+      - {op: remove_screws, count: 1, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "small switch board at the end of the cassette drive"}
+      - {op: lift_remove, target: "switch board"}
+      - {op: remove_screws, count: 3, captive: false, drive: not_stated, size: "2.6 mm self-tapping, length not_stated", location: "corners of the cassette drive"}
+      - {op: lift_remove, target: "cassette drive with its motor"}
+    verify: "Top holds only plastic parts and doors"
+    on_failure: "Something holds: look for a screw, plug or glue you missed. No force"
+    images: []
+    sources: ["SONY-CFDS07CP-SM#p8-9"]
+    confidence: provisional
+    conflicts: []
+
+  - id: T09_remove_antenna
+    from: S08_drives_out
+    to: S09_disassembled
+    requires: [T08_remove_drives]
     goal_relevant: optional
     actions:
       - {op: remove_screws, count: 1, drive: not_stated, size: not_stated, location: "back of the radio, right corner"}
@@ -161,4 +228,6 @@ open_questions:
   - "Nobody has run this guide on a real device yet. First run: human supervised, camera check before every action."
   - "No screw positions in mm, no pry force and no loosening torque: none of the sources gives them."
   - "The source names no driver."
-  - "Speakers and the rest of the cassette drive stay in the top: no source shows their screws. A Sony service manual exists on the iFixit device page, but it must be downloaded by hand."
+  - "The speakers stay in the front cabinet: no page read shows their screws."
+  - "CD unit and cassette drive (T08) come from the service manual of the sister model CFD-S07CP. The CFD-S05 manual lists the same sections, but those pages are missing in the copy read."
+  - "The small board on the two CD motors is soldered with four joints: it stays on the CD unit."

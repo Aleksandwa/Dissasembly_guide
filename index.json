@@ -94,7 +94,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "calculators",
@@ -330,7 +330,7 @@
   "path": "electric_scooters/segway/ninebot_max",
   "battery": true,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
@@ -593,7 +593,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "item_trackers",
@@ -609,7 +609,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "keyboards",
@@ -1112,7 +1112,7 @@
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "racing_wheels",
@@ -1516,13 +1516,13 @@
   "path": "turntables/technics/sl_1900",
   "battery": false,
   "display": false,
-  "motherboard": false,
+  "motherboard": true,
   "confidence": [
    "community"
   ],
   "auto_generated": false,
   "review_status": "checked_against_documents",
-  "readiness": "partial"
+  "readiness": "full without positions"
  },
  {
   "category": "tvs",
